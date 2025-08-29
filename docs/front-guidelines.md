@@ -1,6 +1,6 @@
 ---
 Description: This document contains guidelines for the front-end of the Lonestone project.
-Globs: apps/web-ssr/* & apps/web-spa/*
+Globs: apps/web-spa/*
 ---
 
 # Front-end Guidelines

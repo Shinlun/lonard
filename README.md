@@ -10,17 +10,32 @@ To start a new project using this boilerplate, simply create a project on Github
 
 ## 📋 Table of Contents
 
-- [Overview](#-overview)
-- [Tech Stack](#️-tech-stack)
-- [Project Structure](#-project-structure)
-- [Prerequisites](#-prerequisites)
-- [Installation](#-installation)
-- [Docker Services](#-docker-services)
-- [Useful Commands](#️-useful-commands)
-- [Development](#-development)
-- [Continuous Integration (CI)](#-continuous-integration-ci)
-- [Documentation](#-documentation)
-- [Deployment](#-deployment)
+- [Boilerplate project](#boilerplate-project)
+  - [📋 Table of Contents](#-table-of-contents)
+  - [🔍 Overview](#-overview)
+  - [🛠️ Tech Stack](#️-tech-stack)
+    - [Frontend](#frontend)
+    - [Backend](#backend)
+    - [Infrastructure](#infrastructure)
+  - [📁 Project Structure](#-project-structure)
+  - [📋 Prerequisites](#-prerequisites)
+  - [🚀 Installation](#-installation)
+  - [🐳 Docker Services](#-docker-services)
+  - [⌨️ Useful Commands](#️-useful-commands)
+    - [Docker](#docker)
+    - [Development](#development)
+    - [Database (API)](#database-api)
+    - [Tests](#tests)
+  - [💻 Development](#-development)
+    - [Applications](#applications)
+    - [Shared Packages](#shared-packages)
+  - [🔄 Continuous Integration (CI)](#-continuous-integration-ci)
+    - [CI Workflow](#ci-workflow)
+  - [📚 Documentation](#-documentation)
+  - [🚀 Deployment](#-deployment)
+    - [Building with Docker](#building-with-docker)
+      - [Prerequisites](#prerequisites)
+    - [Deployment with Docker Compose](#deployment-with-docker-compose)
 
 ## 🔍 Overview
 
@@ -65,7 +80,6 @@ lonestone/
 ├── apps/                  # Main applications
 │   ├── api/               # Backend API (NestJS)
 │   ├── web-spa/           # Web SPA application (React)
-│   └── web-ssr/           # Web SSR application (React)
 ├── packages/              # Shared packages
 │   ├── ui/                # Reusable UI components (shadcn/ui)
 │   ├── openapi-generator/ # OpenAPI client generator
@@ -114,7 +128,6 @@ Each app then has its own `.env` file in its corresponding subfolder.
 cp .env.example .env
 cp apps/api/.env.example apps/api/.env
 cp apps/web-spa/.env.example apps/web-spa/.env
-cp apps/web-ssr/.env.example apps/web-ssr/.env
 cp packages/openapi-generator/.env.example packages/openapi-generator/.env
 ```
 
@@ -173,7 +186,6 @@ The project uses Docker Compose to provide the following services:
 
 - The API is built with NestJS and provides a REST API. See the [API README](apps/api/README.md) for more information.
 - The web-spa is built with React and provides a single-page application. See the [Web SPA README](apps/web-spa/README.md) for more information.
-- The web-ssr is built with React and provides a server-side rendered application. See the [Web SSR README](apps/web-ssr/README.md) for more information.
 
 You can start each application in development mode with the following commands:
 
