@@ -9,11 +9,9 @@ import {
 } from '@lonestone/nzoth/server'
 import {
   Optional,
-  UseGuards,
 } from '@nestjs/common'
 import { z } from 'zod'
 import { Session } from '../auth/auth.decorator'
-import { AuthGuard } from '../auth/auth.guard'
 import { CommentsService } from './comments.service'
 import {
   CommentFiltering,
@@ -79,7 +77,6 @@ export class CommentsController {
   }
 
   @TypedRoute.Delete(':commentId')
-  @UseGuards(AuthGuard)
   async deleteComment(
     @TypedParam('commentId', z.string()) commentId: string,
     @Session() session: { user: { id: string } },

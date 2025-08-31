@@ -131,7 +131,7 @@ export class UserController {
 // Base schema for common fields
 const userBaseSchema = z.object({
   name: z.string().min(2),
-  email: z.string().email(),
+  email: z.email(),
 })
 
 // Create schema (all fields required)
@@ -150,9 +150,9 @@ export const updateUserSchema = userBaseSchema.partial().meta({
 **Response Schemas:**
 ```typescript
 export const userResponseSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   createdAt: z.date(),
   updatedAt: z.date(),
 }).meta({

@@ -9,7 +9,7 @@ import { z } from 'zod'
 // Schema for creating a comment
 export const createCommentSchema = z.object({
   content: z.string().min(1).max(1000),
-  parentId: z.string().uuid().optional(),
+  parentId: z.uuid().optional(),
 }).meta({
   title: 'CreateCommentSchema',
   description: 'Schema for creating a comment',
@@ -20,18 +20,18 @@ export type CreateCommentInput = z.infer<typeof createCommentSchema>
 // Schema for comment response
 // Using a simpler approach to avoid recursive type issues
 export const commentSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   content: z.string(),
   authorName: z.string().nullable(),
   createdAt: z.date(),
   user: z.object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     name: z.string(),
   }).nullable(),
-  parentId: z.string().uuid().nullable(),
+  parentId: z.uuid().nullable(),
   // For replies, we'll just include the IDs in the base schema
   // and load the full replies separately when needed
-  replyIds: z.array(z.string().uuid()).optional(),
+  replyIds: z.array(z.uuid()).optional(),
   replyCount: z.number().optional(),
 }).meta({
   title: 'CommentSchema',

@@ -11,10 +11,11 @@ import {
 import { Input } from '@lonestone/ui/components/primitives/input'
 import React from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 
 const forgotPasswordSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
 })
 
 export type AuthForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>
@@ -25,6 +26,7 @@ interface AuthForgotPasswordFormProps {
 }
 
 export const AuthForgotPasswordForm: React.FC<AuthForgotPasswordFormProps> = ({ onSubmit, isPending }) => {
+  const { t } = useTranslation('translation', { keyPrefix: 'auth-forgot-password-form' })
   const form = useForm<AuthForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
   })
@@ -37,9 +39,9 @@ export const AuthForgotPasswordForm: React.FC<AuthForgotPasswordFormProps> = ({ 
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="email">Email</FormLabel>
+              <FormLabel htmlFor="email">{t('email')}</FormLabel>
               <FormControl>
-                <Input id="email" {...field} type="email" autoComplete="email" placeholder="your@email.com" />
+                <Input id="email" {...field} type="email" autoComplete="email" placeholder={t('email-placeholder')} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -47,7 +49,7 @@ export const AuthForgotPasswordForm: React.FC<AuthForgotPasswordFormProps> = ({ 
         />
 
         <Button type="submit" className="w-full" disabled={isPending}>
-          Send Reset Link
+          {t('send-reset-link')}
         </Button>
       </form>
     </Form>

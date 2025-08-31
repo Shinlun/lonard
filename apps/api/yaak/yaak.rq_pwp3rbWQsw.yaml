@@ -1,0 +1,27 @@
+type: http_request
+model: http_request
+id: rq_pwp3rbWQsw
+createdAt: 2025-08-31T20:33:12.272456
+updatedAt: 2025-08-31T20:41:38.820303
+workspaceId: wk_R2mpdheU2k
+folderId: fl_suQKFicSbL
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "email": "${[ email ]}",
+      "password": "${[ password ]}"
+    }
+bodyType: application/json
+description: ''
+headers:
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: QQqHrveJc2
+method: POST
+name: login
+sortPriority: -0.0001
+url: ${[ api_url ]}/api/auth/sign-in/email
+urlParameters: []

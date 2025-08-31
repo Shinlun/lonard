@@ -12,7 +12,8 @@ export class MinimalSeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {
     // Create user
     const user = new User()
-    user.name = 'Test User'
+    user.firstName = 'Test'
+    user.lastName = 'User'
     user.email = 'test@example.com'
     user.emailVerified = true
     await em.persistAndFlush(user)

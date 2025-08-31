@@ -1,22 +1,41 @@
 import {
+  Check,
+  Collection,
   Entity,
+  Enum,
   ManyToOne,
+  OneToMany,
   PrimaryKey,
   Property,
   Unique,
 } from '@mikro-orm/core'
+import { Relation } from '../relations/relations.entity'
+
+export enum Role {
+  USER = 'user',
+  ADMIN = 'admin',
+}
 
 @Entity({ tableName: 'user' })
+@Check({ expression: 'email IS NOT NULL OR username IS NOT NULL' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
 
   @Property()
-  name!: string
+  firstName!: string
 
   @Property()
   @Unique()
-  email!: string
+  lastName!: string
+
+  @Property({ nullable: true })
+  @Unique()
+  email: string | null = null
+
+  @Property({ nullable: true })
+  @Unique()
+  username: string | null = null
 
   @Property({ fieldName: 'emailVerified' })
   emailVerified: boolean = false
@@ -24,11 +43,26 @@ export class User {
   @Property({ nullable: true })
   image?: string
 
+  @Enum({ items: () => Role, default: Role.USER })
+  role!: Role
+
+  @Property({ type: 'boolean', default: false })
+  banned!: boolean
+
+  @Property({ fieldName: 'banReason', nullable: true })
+  banReason: string | null = null
+
+  @Property({ fieldName: 'banExpires', nullable: true })
+  banExpires: Date | null = null
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 
   @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
   updatedAt: Date = new Date()
+
+  @OneToMany(() => Relation, relation => relation.user)
+  relations = new Collection<Relation>(this)
 }
 
 @Entity({ tableName: 'session' })

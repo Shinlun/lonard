@@ -16,7 +16,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(94.03% 0.1688 103.72);
+	--primary: oklch(0.73 0.18 150.0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -52,7 +52,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(94.03% 0.1688 103.72);
+	--primary: oklch(0.73 0.18 150.0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -81,7 +81,7 @@
 }
 
 @theme inline {
-  --font-display: 'Source Sans Pro', sans-serif;
+  --font-display: 'Atkinson Hyperlegible', 'Source Sans Pro', sans-serif;
   --font-display--font-feature-settings: "cv02", "cv03", "cv04", "cv11"; 
   --font-display--font-variation-settings: "opsz" 32; 
 

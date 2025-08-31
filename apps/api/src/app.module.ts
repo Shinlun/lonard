@@ -1,14 +1,16 @@
 import { IncomingMessage, ServerResponse } from 'node:http'
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
+import { APP_GUARD } from '@nestjs/core'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
+import { AuthGuard } from './modules/auth/auth.guard'
 import { AuthModule } from './modules/auth/auth.module'
 import { CommentsModule } from './modules/comments/comments.module'
 import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
 import { PostModule } from './modules/posts/posts.module'
-
+import { UserModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
 interface ExpressRequest extends IncomingMessage {
   originalUrl?: string
@@ -88,11 +90,19 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     DbModule,
     AuthModule.forRootAsync(),
     EmailModule,
+    NestConfigModule,
+
+    // Entities modules
+    UserModule,
     PostModule,
     CommentsModule,
-    NestConfigModule,
   ],
   controllers: [AppController],
-  providers: [],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
+  ],
 })
 export class AppModule {}

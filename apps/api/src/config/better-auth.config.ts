@@ -1,5 +1,5 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
-import { openAPI } from 'better-auth/plugins'
+import { admin, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
 
 interface BetterAuthOptionsDynamic {
@@ -74,6 +74,10 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
       after: options?.afterHook,
     },
     plugins: [
+      admin({
+        defaultRole: 'user',
+        adminRoles: ['admin'],
+      }),
       openAPI(),
     ],
   } satisfies BetterAuthOptions

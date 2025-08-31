@@ -57,7 +57,7 @@ export const postPaginationSchema = createPaginationQuerySchema()
 export type PostPagination = z.infer<typeof postPaginationSchema>
 
 export const postVersionSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   title: z.string(),
   createdAt: z.date(),
 }).meta({
@@ -91,7 +91,7 @@ export const updatePostSchema = z.object({
 export type UpdatePostInput = z.infer<typeof updatePostSchema>
 
 export const userPostSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   slug: z.string().nullish(),
   title: z.string(),
   content: z.array(postContentSchema),

@@ -1,0 +1,22 @@
+type: http_request
+model: http_request
+id: rq_yuY3FZf2bi
+createdAt: 2025-08-31T22:50:53.775262
+updatedAt: 2025-08-31T22:51:30.977202
+workspaceId: wk_R2mpdheU2k
+folderId: fl_uQYzvgxbQJ
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: application/json
+description: ''
+headers:
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HEU8Y58MKV
+method: GET
+name: find
+sortPriority: -0.0001
+url: ${[ api_url ]}/api/users
+urlParameters: []

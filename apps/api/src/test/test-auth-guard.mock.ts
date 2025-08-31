@@ -1,6 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { Observable } from 'rxjs'
+import { Role } from 'src/modules/auth/auth.entity'
 import { LoggedInBetterAuthSession } from '../config/better-auth.config'
 
 export const MOCK_AUTH_TOKEN = 'test-auth-token'
@@ -42,6 +43,10 @@ export class MockAuthGuard implements CanActivate {
           email: 'test@lonestone.com',
           name: 'Test User',
           emailVerified: true,
+          banned: false,
+          role: Role.USER,
+          banReason: null,
+          banExpires: null,
           createdAt: new Date(),
           updatedAt: new Date(),
         },

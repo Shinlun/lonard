@@ -15,6 +15,7 @@
     "db:migrate:seed": "npx mikro-orm migration:fresh --seed",
     "db:fresh": "npx mikro-orm schema:fresh --run",
     "db:fresh:seed": "npx mikro-orm schema:fresh --run --seed",
+    "db:sync": "npx mikro-orm schema:update --run",
     "test": "pnpm run db:migrate:fresh && NODE_ENV=test jest",
     "test:watch": "NODE_ENV=test jest --watch",
     "typecheck": "tsc --noEmit"

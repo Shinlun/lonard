@@ -9,7 +9,6 @@ import {
 } from '@lonestone/nzoth/server'
 import {
   Param,
-  UseGuards,
 } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import {
@@ -31,13 +30,11 @@ import {
 } from 'src/modules/posts/contracts/posts.contract'
 import { z } from 'zod'
 import { Session } from '../auth/auth.decorator'
-import { AuthGuard } from '../auth/auth.guard'
 import { PostService } from './posts.service'
 
 @TypedController('admin/posts', undefined, {
   tags: ['Admin Posts'],
 })
-@UseGuards(AuthGuard)
 export class PostController {
   constructor(private readonly postService: PostService) {}
 

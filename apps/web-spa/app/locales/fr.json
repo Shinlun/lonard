@@ -1,0 +1,39 @@
+{
+  "auth-login-page": {
+    "title": "Connexion",
+    "description": "Entrez vos identifiants pour vous connecter.",
+    "banned-user": "Utilisateur banni",
+    "bad-credentials": "Identifiants incorrects"
+  },
+  "auth-login-form": {
+    "email": "Email",
+    "email-placeholder": "votre@email.com",
+    "password": "Mot de passe",
+    "forgot-password": "Mot de passe oublié ?",
+    "sign-in": "Se connecter"
+  },
+  "auth-forgot-password-page": {
+    "title": "Mot de passe oublié",
+    "description": "Entrez votre email pour recevoir un lien pour réinitialiser votre mot de passe.",
+    "success": "Lien de réinitialisation envoyé à votre email",
+    "failed-to-send-reset-link": "Erreur lors de l'envoi du lien de réinitialisation",
+    "back-to-login": "Retour à la connexion"
+  },
+  "auth-forgot-password-form": {
+    "email": "Email",
+    "email-placeholder": "votre@email.com",
+    "send-reset-link": "Envoyer le lien de réinitialisation"
+  },
+  "error-boundary": {
+    "message": {
+      "default": "Oops!",
+      "error": "Erreur",
+      "404": "404"
+    },
+    "details": {
+      "default": "Une erreur est survenue.",
+      "404": "Cette page n'existe pas."
+    },
+    "back-to-home": "Retour à l'accueil"
+  }
+}

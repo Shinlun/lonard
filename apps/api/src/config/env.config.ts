@@ -38,7 +38,7 @@ export const configValidationSchema = z.object({
   EMAIL_SECURE: z.coerce.boolean().default(false),
   EMAIL_USER: z.string().optional(),
   EMAIL_PASSWORD: z.string().optional(),
-  EMAIL_FROM: z.string().email().default('noreply@lonestone.io'),
+  EMAIL_FROM: z.email().default('noreply@lonestone.io'),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
