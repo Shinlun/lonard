@@ -1,8 +1,11 @@
 import type { Route } from './+types/root'
 import { client } from '@lonestone/openapi-generator'
+import { ArrowLeft } from '@lonestone/ui/icons'
 import { QueryClientProvider } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import {
   isRouteErrorResponse,
+  Link,
   Links,
   Meta,
   Outlet,
@@ -12,6 +15,7 @@ import {
 import { queryClient } from '@/lib/query-client'
 import '@fontsource/source-sans-pro'
 import '@lonestone/ui/globals.css'
+import './lib/i18n'
 
 client.setConfig({
   baseUrl: import.meta.env.VITE_API_URL,
@@ -35,19 +39,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <title>Dashboard</title>
+        <title>Lonard</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="author" content="Lonestone" />
+        <meta name="author" content="Ronan" />
         <meta
           name="keywords"
-          content="Lonestone, platform, create, share, ideas"
+          content="Lonard, social network, family"
         />
 
         <meta
           name="description"
-          content="Lonestone is a platform for creating and sharing your ideas."
+          content="Lonard is a private family social network."
         />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
         <Meta />
         <Links />
       </head>
@@ -70,15 +79,16 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = 'Oops!'
-  let details = 'An unexpected error occurred.'
+  const { t } = useTranslation('translation', { keyPrefix: 'error-boundary' })
+  let message = t('message.default')
+  let details = t('details.default')
   let stack: string | undefined
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? '404' : 'Error'
+    message = error.status === 404 ? t('message.404') : t('message.error')
     details
       = error.status === 404
-        ? 'The requested page could not be found.'
+        ? t('details.404')
         : error.statusText || details
   }
   else if (import.meta.env.DEV && error && error instanceof Error) {
@@ -88,13 +98,19 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
+      <h1 className="text-2xl font-bold">{message}</h1>
       <p>{details}</p>
       {stack && (
         <pre className="w-full p-4 overflow-x-auto">
           <code>{stack}</code>
         </pre>
       )}
+      <p className="mt-4">
+        <Link to="/" className="text-sm text-muted-foreground hover:text-primary flex items-center center gap-2">
+          <ArrowLeft className="h-4 w-4" />
+          {t('back-to-home')}
+        </Link>
+      </p>
     </main>
   )
 }

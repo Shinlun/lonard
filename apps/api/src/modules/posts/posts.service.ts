@@ -358,7 +358,7 @@ export class PostService {
       title: latestVersion.title,
       content: latestVersion.content || [],
       author: {
-        name: post.user.name,
+        name: `${post.user.firstName} ${post.user.lastName}`,
       },
       slug: post.slug,
       commentCount,
@@ -482,7 +482,7 @@ export class PostService {
         publishedAt: post.publishedAt!,
         slug: post.slug,
         author: {
-          name: post.user.name,
+          name: `${post.user.firstName} ${post.user.lastName}`,
         },
         contentPreview,
         commentCount: commentCountByPostId.get(post.id) || 0,

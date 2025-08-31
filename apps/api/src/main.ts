@@ -1,4 +1,5 @@
 import { createOpenApiDocument, ZodSerializationExceptionFilter, ZodValidationExceptionFilter } from '@lonestone/nzoth/server'
+import { MikroORM } from '@mikro-orm/core'
 import { NestFactory } from '@nestjs/core'
 import { DocumentBuilder } from '@nestjs/swagger'
 import { apiReference } from '@scalar/nestjs-api-reference'
@@ -6,6 +7,8 @@ import * as express from 'express'
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino'
 import { AppModule } from './app.module'
 import { config } from './config/env.config'
+import { User } from './modules/auth/auth.entity'
+import { InitialSeeder } from './seeders/initial.seeder'
 
 const PREFIX = '/api'
 
@@ -77,6 +80,16 @@ async function bootstrap() {
         url: `${PREFIX}/docs.json`,
       }),
     )
+  }
+
+  // Initial seeding
+  const orm = app.get(MikroORM)
+  const em = orm.em.fork()
+
+  const adminExist = await em.findOne(User, { email: 'ronanlet@gmail.com' })
+
+  if (!adminExist) {
+    await new InitialSeeder().run(em)
   }
 
   app.enableShutdownHooks()

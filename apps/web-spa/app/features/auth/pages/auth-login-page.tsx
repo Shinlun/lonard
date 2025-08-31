@@ -1,7 +1,8 @@
 import type { AuthLoginFormData } from '../forms/auth-login-form'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { useMutation } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import { authClient } from '@/lib/auth-client'
 import { AuthPageHeader } from '../components/auth-page-header'
 import { AuthLoginForm } from '../forms/auth-login-form'
@@ -34,20 +35,17 @@ export default function Login() {
     loginMutate(data)
   }
 
+  const { t } = useTranslation('translation', { keyPrefix: 'auth-login-page' })
+
   return (
     <div className="space-y-6">
-      <AuthPageHeader title="Login" description="Enter your email and password to login." />
+      <AuthPageHeader title={t('title')} description={t('description')} />
       <AuthLoginForm
         onSubmit={handleLogin}
         isPending={isLoginPending}
       />
       <div className="h-10">
-        {error ? <div className="text-sm font-medium text-red-500">{error.message === 'BANNED_USER' ? 'Banned user' : 'Bad credentials'}</div> : null}
-      </div>
-      <div className="text-sm text-center">
-        <Link to="/register" className="font-medium transition-colors">
-          Don&apos;t have an account? Sign up
-        </Link>
+        {error ? <div className="text-sm font-medium text-red-500">{error.message === 'BANNED_USER' ? t('banned-user') : t('bad-credentials')}</div> : null}
       </div>
     </div>
   )

@@ -1,0 +1,39 @@
+{
+  "auth-login-page": {
+    "title": "Login",
+    "description": "Enter your email and password to login.",
+    "banned-user": "Banned user",
+    "bad-credentials": "Bad credentials"
+  },
+  "auth-login-form": {
+    "email": "Email",
+    "email-placeholder": "your@email.com",
+    "password": "Password",
+    "forgot-password": "Forgot password?",
+    "sign-in": "Sign in"
+  },
+  "auth-forgot-password-page": {
+    "title": "Forgot Password",
+    "description": "Enter your email to receive a link to reset your password.",
+    "success": "Reset link sent to your email",
+    "failed-to-send-reset-link": "Failed to send reset link",
+    "back-to-login": "Back to Login"
+  },
+  "auth-forgot-password-form": {
+    "email": "Email",
+    "email-placeholder": "your@email.com",
+    "send-reset-link": "Send Reset Link"
+  },
+  "error-boundary": {
+    "message": {
+      "default": "Oops!",
+      "error": "Error",
+      "404": "404"
+    },
+    "details": {
+      "default": "An unexpected error occurred.",
+      "404": "This page does not exist."
+    },
+    "back-to-home": "Back to home"
+  }
+}

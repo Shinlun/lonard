@@ -2,13 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
-import React from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { z } from 'zod'
 
 const loginSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(6),
 })
 
@@ -20,6 +20,7 @@ interface AuthLoginFormProps {
 }
 
 export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({ onSubmit, isPending }) => {
+  const { t } = useTranslation('translation', { keyPrefix: 'auth-login-form' })
   const form = useForm<AuthLoginFormData>({
     resolver: zodResolver(loginSchema),
   })
@@ -32,9 +33,9 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({ onSubmit, isPendin
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel htmlFor="email">Email</FormLabel>
+              <FormLabel htmlFor="email">{t('email')}</FormLabel>
               <FormControl>
-                <Input id="email" {...field} type="email" autoComplete="email" placeholder="your@email.com" />
+                <Input id="email" {...field} type="email" autoComplete="email" placeholder={t('email-placeholder')} tabIndex={10} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -46,21 +47,21 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({ onSubmit, isPendin
           render={({ field }) => (
             <FormItem>
               <div className="flex justify-between">
-                <FormLabel htmlFor="password">Password</FormLabel>
+                <FormLabel htmlFor="password">{t('password')}</FormLabel>
                 <Link className="text-sm text-muted-foreground" to="/forgot-password">
-                  Forgot password?
+                  {t('forgot-password')}
                 </Link>
               </div>
               <FormControl>
-                <Input id="password" {...field} autoComplete="current-password" placeholder="••••••••" type="password" />
+                <Input id="password" {...field} autoComplete="current-password" placeholder="••••••••" type="password" tabIndex={20} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
 
-        <Button className="w-full" type="submit" disabled={isPending}>
-          Sign In
+        <Button className="w-full" type="submit" disabled={isPending} tabIndex={30}>
+          {t('sign-in')}
         </Button>
       </form>
     </Form>

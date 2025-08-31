@@ -49,17 +49,22 @@ export class EmailService {
     html,
   }: EmailOptions): Promise<void> {
     try {
-      const mailOptions = {
-        from: config.email.from,
-        to,
-        subject,
-        text: content,
-        html: html || content,
-      }
+      // Only log for now
+      this.logger.log(`Sending email to ${to}: ${subject}`)
+      this.logger.log(`Content: ${content}`)
+      this.logger.log(`HTML: ${html}`)
 
-      const info = await this.transporter.sendMail(mailOptions)
+      // const mailOptions = {
+      //   from: config.email.from,
+      //   to,
+      //   subject,
+      //   text: content,
+      //   html: html || content,
+      // }
 
-      this.logger.log(`Email sent successfully to ${to}: ${info.messageId}`)
+      // const info = await this.transporter.sendMail(mailOptions)
+
+      // this.logger.log(`Email sent successfully to ${to}: ${info.messageId}`)
     }
     catch (error) {
       this.logger.error(`Failed to send email to ${to}:`, error)

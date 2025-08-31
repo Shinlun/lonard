@@ -1,0 +1,14 @@
+type: workspace
+model: workspace
+id: wk_R2mpdheU2k
+createdAt: 2025-08-31T18:01:16.115845
+updatedAt: 2025-08-31T18:01:23.060443
+authentication: {}
+authenticationType: null
+description: ''
+headers: []
+name: lonard
+encryptionKeyChallenge: eUE0azNuQwFGf3qPCpvEONTnr7ZBbxtzcBSAPIqxmclwljRhiwyv69lfOm5bPqBqOipKYlFf0cJ1324VNStmdwPnSI/0tbAekK2JBABxIihfbCKLi7MNzbCH45pD3lDymT0=
+settingValidateCertificates: true
+settingFollowRedirects: true
+settingRequestTimeout: 0
