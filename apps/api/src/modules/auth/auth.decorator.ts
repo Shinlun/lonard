@@ -7,6 +7,7 @@ export const HOOK_KEY = Symbol('HOOK')
 
 export const Public = () => SetMetadata('PUBLIC', true)
 export const Optional = () => SetMetadata('OPTIONAL', true)
+export const Admin = () => SetMetadata('ADMIN', true)
 
 export const Session = createParamDecorator(
   (_data: unknown, context: ExecutionContext) => {

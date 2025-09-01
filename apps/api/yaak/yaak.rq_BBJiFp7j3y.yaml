@@ -1,0 +1,43 @@
+type: http_request
+model: http_request
+id: rq_BBJiFp7j3y
+createdAt: 2025-09-01T22:27:24.876814
+updatedAt: 2025-09-01T23:18:33.578504
+workspaceId: wk_R2mpdheU2k
+folderId: fl_uQYzvgxbQJ
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "firstName": "Baekin",
+      "lastName": "Hong Letellier",
+      "email": "baekinh@gmail.com",
+      "username": "baekju",
+      "role": "user",
+      "password": "Password123!",
+      "relations": [{
+        "type": "spouse",
+        "userId": "7374d2e7-5648-40d9-8f20-3057e58aaddc"
+      }]
+    }
+bodyType: application/json
+description: ''
+headers:
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HDU4eEktur
+method: POST
+name: create
+sortPriority: 0.001
+url: ${[ api_url ]}/api/users
+urlParameters:
+  - enabled: true
+    name: :id
+    value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
+    id: Gq6EHSZcTp
+  - enabled: true
+    name: ''
+    value: ''
+    id: FFDsvJG7qD

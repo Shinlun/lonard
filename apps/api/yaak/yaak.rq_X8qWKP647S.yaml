@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_X8qWKP647S
 createdAt: 2025-08-31T18:02:41.738073
-updatedAt: 2025-08-31T21:24:07.048897
+updatedAt: 2025-09-01T22:54:09.689153
 workspaceId: wk_R2mpdheU2k
 folderId: fl_uQYzvgxbQJ
 authentication: {}
@@ -18,9 +18,13 @@ url: ${[ api_url ]}/api/users/:id
 urlParameters:
   - enabled: true
     name: :id
-    value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
+    value: 7374d2e7-5648-40d9-8f20-3057e58aaddc
     id: Gq6EHSZcTp
+  - enabled: false
+    name: :id
+    value: 350d0675-6745-48a4-9fcd-df00286d9bca
+    id: tZQefAhpxe
   - enabled: true
     name: ''
     value: ''
-    id: FFDsvJG7qD
+    id: EvvbM0a8pv

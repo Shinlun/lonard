@@ -26,6 +26,22 @@ export class AuthGuard implements CanActivate {
       request.session = session
       request.user = session?.user ?? null // useful for observability tools like Sentry
 
+      // If user is admin, skip all guards
+      const isAdmin = session?.user?.role === 'admin'
+
+      if (isAdmin)
+        return true
+
+      // Admin guard
+      const adminGuard = this.reflector.get('ADMIN', context.getHandler())
+      if (adminGuard) {
+        if (!session)
+          throw new UnauthorizedException()
+
+        if (!isAdmin)
+          throw new UnauthorizedException()
+      }
+
       const isPublic = this.reflector.get('PUBLIC', context.getHandler())
 
       if (isPublic)

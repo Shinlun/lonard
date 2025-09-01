@@ -1,0 +1,34 @@
+import { EntityManager } from '@mikro-orm/postgresql'
+
+import { Injectable, NotFoundException } from '@nestjs/common'
+import { CreateRelationDto } from './contracts/relations.contract'
+import { Relation } from './relations.entity'
+
+@Injectable()
+export class RelationsService {
+  constructor(private readonly em: EntityManager) {}
+
+  async create(data: CreateRelationDto): Promise<Relation> {
+    const relation = this.em.create(Relation, {
+      type: data.type,
+      // Ensure uniqueness by always creating the relation in the same order
+      ...(data.user1Id < data.user2Id ? { user1: data.user1Id, user2: data.user2Id } : { user1: data.user2Id, user2: data.user1Id }),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    })
+
+    await this.em.persistAndFlush(relation)
+
+    return relation
+  }
+
+  async remove(id: string): Promise<void> {
+    const relation = await this.em.findOne(Relation, { id })
+
+    if (!relation) {
+      throw new NotFoundException('Relation not found')
+    }
+
+    await this.em.removeAndFlush(relation)
+  }
+}

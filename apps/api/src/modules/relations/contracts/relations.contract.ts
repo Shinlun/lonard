@@ -1,23 +1,37 @@
 import { z } from 'zod'
+import { RelationType } from '../relations.entity'
 
 export const relationSchema = z.object({
   id: z.uuid(),
-  type: z.enum(['parent', 'spouse', 'partner']),
+  type: z.enum(RelationType),
   createdAt: z.date(),
   updatedAt: z.date(),
-  user: z.object({
+  user1: z.object({
     id: z.uuid(),
-    firstName: z.string(),
-    lastName: z.string(),
+    name: z.string(),
+    firstName: z.string().nullable(),
+    lastName: z.string().nullable(),
   }),
-  targetUser: z.object({
+  user2: z.object({
     id: z.uuid(),
-    firstName: z.string(),
-    lastName: z.string(),
+    name: z.string(),
+    firstName: z.string().nullable(),
+    lastName: z.string().nullable(),
   }),
 }).meta({
   title: 'RelationSchema',
   description: 'Schema for a relation',
 })
 
-export type RelationDTO = z.infer<typeof relationSchema>
+export const createRelationSchema = relationSchema.pick({
+  type: true,
+}).extend({
+  user1Id: z.uuid(),
+  user2Id: z.uuid(),
+}).meta({
+  title: 'CreateRelationSchema',
+  description: 'Schema for creating a relation',
+})
+
+export type RelationDto = z.infer<typeof relationSchema>
+export type CreateRelationDto = z.infer<typeof createRelationSchema>

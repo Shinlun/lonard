@@ -1,5 +1,4 @@
 import {
-  Check,
   Collection,
   Entity,
   Enum,
@@ -17,25 +16,30 @@ export enum Role {
 }
 
 @Entity({ tableName: 'user' })
-@Check({ expression: 'email IS NOT NULL OR username IS NOT NULL' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
 
   @Property()
-  firstName!: string
+  name!: string
+
+  @Property({ nullable: true })
+  firstName: string | null = null
+
+  @Property({ nullable: true })
+  lastName: string | null = null
 
   @Property()
   @Unique()
-  lastName!: string
-
-  @Property({ nullable: true })
-  @Unique()
-  email: string | null = null
+  email!: string
 
   @Property({ nullable: true })
   @Unique()
   username: string | null = null
+
+  @Property({ nullable: true })
+  @Unique()
+  displayUsername: string | null = null
 
   @Property({ fieldName: 'emailVerified' })
   emailVerified: boolean = false
@@ -61,8 +65,15 @@ export class User {
   @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
   updatedAt: Date = new Date()
 
-  @OneToMany(() => Relation, relation => relation.user)
-  relations = new Collection<Relation>(this)
+  @OneToMany(() => Relation, relation => relation.user1)
+  incomingRelations = new Collection<Relation>(this)
+
+  @OneToMany(() => Relation, relation => relation.user2)
+  outgoingRelations = new Collection<Relation>(this)
+
+  get relations() {
+    return new Collection<Relation>(this, [...this.incomingRelations.getItems(), ...this.outgoingRelations.getItems()])
+  }
 }
 
 @Entity({ tableName: 'session' })
@@ -76,6 +87,9 @@ export class Session {
   @Property()
   @Unique()
   token!: string
+
+  @Property()
+  impersonatedBy!: string | null
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()

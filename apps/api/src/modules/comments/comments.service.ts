@@ -190,7 +190,7 @@ export class CommentsService {
       user: comment.user
         ? {
             id: comment.user.id,
-            name: comment.user.firstName,
+            name: comment.user.name,
           }
         : null,
       parentId: comment.parent?.id || null,
