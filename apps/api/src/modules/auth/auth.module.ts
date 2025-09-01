@@ -117,18 +117,18 @@ export class AuthModule implements NestModule, OnModuleInit {
     )
   }
 
-  static forRootAsync() {
-    return {
-      module: AuthModule,
-      imports: [EmailModule],
-      providers: [
-        AuthService,
-        {
-          provide: 'AUTH_OPTIONS',
-          useClass: AuthService,
-        },
-      ],
-      exports: [AuthService, 'AUTH_OPTIONS'],
-    }
-  }
+  // static forRootAsync() {
+  //   return {
+  //     module: AuthModule,
+  //     imports: [EmailModule],
+  //     providers: [
+  //       AuthService,
+  //       {
+  //         provide: 'AUTH_OPTIONS',
+  //         useClass: AuthService,
+  //       },
+  //     ],
+  //     exports: [AuthService, 'AUTH_OPTIONS'],
+  //   }
+  // }
 }

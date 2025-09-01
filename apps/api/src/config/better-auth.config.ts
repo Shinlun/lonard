@@ -1,11 +1,12 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
-import { admin, openAPI } from 'better-auth/plugins'
+import { admin, openAPI, username } from 'better-auth/plugins'
 import { Pool } from 'pg'
 
 interface BetterAuthOptionsDynamic {
   secret: string
   trustedOrigins: string[]
   connectionStringUrl: string
+  user?: BetterAuthOptions['user']
   sendResetPassword?: (
     data: { user: User, url: string, token: string },
     request: Request | undefined
@@ -78,6 +79,10 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
         defaultRole: 'user',
         adminRoles: ['admin'],
       }),
+      username({
+        minUsernameLength: 3,
+        maxUsernameLength: 20,
+      }),
       openAPI(),
     ],
   } satisfies BetterAuthOptions
@@ -87,6 +92,20 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
   // See https://www.better-auth.com/docs/concepts/session-management#customizing-session-response
   return betterAuth({
     ...authOptions,
+    user: {
+      additionalFields: {
+        firstName: {
+          type: 'string',
+          required: true,
+          input: true,
+        },
+        lastName: {
+          type: 'string',
+          required: true,
+          input: true,
+        },
+      },
+    },
     plugins: [
       ...(authOptions.plugins ?? []),
     ],

@@ -215,6 +215,83 @@ export const zPublicPostsSchema = z.object({
 });
 
 /**
+ * RelationSchema
+ * Schema for a relation
+ */
+export const zRelationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: z.enum(["parent", "spouse", "partner"]),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  user: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string(),
+    lastName: z.string(),
+  }),
+  targetUser: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string(),
+    lastName: z.string(),
+  }),
+});
+
+/**
+ * UserSchema
+ * Schema for a user
+ */
+export const zUserSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.union([
+    z
+      .email()
+      .regex(
+        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+      ),
+    z.null(),
+  ]),
+  username: z.union([z.string(), z.null()]),
+  role: z.string(),
+  banned: z.boolean(),
+  banReason: z.union([z.string(), z.null()]),
+  banExpires: z.union([z.string(), z.null()]),
+  relations: z.array(zRelationSchema),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/**
+ * UserPaginatedSchema
+ * Schema for a paginated list of users
+ */
+export const zUserPaginatedSchema = z.object({
+  data: z.array(zUserSchema),
+  meta: z.object({
+    offset: z.number(),
+    pageSize: z.number(),
+    itemCount: z.number(),
+    hasMore: z.boolean(),
+  }),
+});
+
+/**
  * PaginationQuerySchema
  * Schema for pagination query
  */
@@ -229,7 +306,12 @@ export const zPaginationQuerySchema = z.object({
  */
 export const zSortingQueryStringSchema = z.array(
   z.object({
-    property: z.union([z.literal("title"), z.literal("createdAt")]),
+    property: z.union([
+      z.literal("firstName"),
+      z.literal("lastName"),
+      z.literal("email"),
+      z.literal("createdAt"),
+    ]),
     direction: z.enum(["asc", "desc"]),
   }),
 );
@@ -238,11 +320,15 @@ export const zSortingQueryStringSchema = z.array(
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * <br> Available properties: title
+ * <br> Available properties: firstName, lastName, email
  */
 export const zFilterQueryStringSchema = z.array(
   z.object({
-    property: z.literal("title"),
+    property: z.union([
+      z.literal("firstName"),
+      z.literal("lastName"),
+      z.literal("email"),
+    ]),
     rule: z.enum([
       "eq",
       "neq",
@@ -268,6 +354,70 @@ export const zAppControllerGetHelloData = z.object({
   path: z.optional(z.never()),
   query: z.optional(z.never()),
 });
+
+export const zUserControllerGetUsersData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.object({
+    filter: z.array(
+      z.object({
+        property: z.union([
+          z.literal("firstName"),
+          z.literal("lastName"),
+          z.literal("email"),
+        ]),
+        rule: z.enum([
+          "eq",
+          "neq",
+          "gt",
+          "gte",
+          "lt",
+          "lte",
+          "like",
+          "nlike",
+          "in",
+          "nin",
+          "isnull",
+          "isnotnull",
+        ]),
+        value: z.optional(z.string()),
+      }),
+    ),
+    sort: z.array(
+      z.object({
+        property: z.union([
+          z.literal("firstName"),
+          z.literal("lastName"),
+          z.literal("email"),
+          z.literal("createdAt"),
+        ]),
+        direction: z.enum(["asc", "desc"]),
+      }),
+    ),
+    pagination: z.object({
+      offset: z.int().gte(0).lte(9007199254740991).default(0),
+      pageSize: z.int().gte(1).lte(100).default(20),
+    }),
+  }),
+});
+
+/**
+ * Schema for a paginated list of users
+ */
+export const zUserControllerGetUsersResponse = zUserPaginatedSchema;
+
+export const zUserControllerGetByIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z.string(),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a user
+ */
+export const zUserControllerGetByIdResponse = zUserSchema;
 
 export const zPostControllerGetUserPostsData = z.object({
   body: z.optional(z.never()),

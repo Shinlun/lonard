@@ -164,6 +164,60 @@ export type PublicPostsSchema = {
 };
 
 /**
+ * UserPaginatedSchema
+ * Schema for a paginated list of users
+ */
+export type UserPaginatedSchema = {
+  data: Array<UserSchema>;
+  meta: {
+    offset: number;
+    pageSize: number;
+    itemCount: number;
+    hasMore: boolean;
+  };
+};
+
+/**
+ * UserSchema
+ * Schema for a user
+ */
+export type UserSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  username: string | null;
+  role: string;
+  banned: boolean;
+  banReason: string | null;
+  banExpires: string | null;
+  relations: Array<RelationSchema>;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/**
+ * RelationSchema
+ * Schema for a relation
+ */
+export type RelationSchema = {
+  id: string;
+  type: "parent" | "spouse" | "partner";
+  createdAt: string;
+  updatedAt: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+  targetUser: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+};
+
+/**
  * PaginationQuerySchema
  * Schema for pagination query
  */
@@ -183,7 +237,7 @@ export type PaginationQuerySchema = {
  * Schema for sorting items
  */
 export type SortingQueryStringSchema = Array<{
-  property: "title" | "createdAt";
+  property: "firstName" | "lastName" | "email" | "createdAt";
   direction: "asc" | "desc";
 }>;
 
@@ -191,10 +245,10 @@ export type SortingQueryStringSchema = Array<{
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * <br> Available properties: title
+ * <br> Available properties: firstName, lastName, email
  */
 export type FilterQueryStringSchema = Array<{
-  property: "title";
+  property: "firstName" | "lastName" | "email";
   rule:
     | "eq"
     | "neq"
@@ -223,6 +277,88 @@ export type AppControllerGetHelloData = {
 export type AppControllerGetHelloResponses = {
   200: unknown;
 };
+
+export type UserControllerGetUsersData = {
+  body?: never;
+  path?: never;
+  query: {
+    /**
+     * FilterQueryStringSchema
+     * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
+     * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
+     * <br> Available properties: firstName, lastName, email
+     */
+    filter: Array<{
+      property: "firstName" | "lastName" | "email";
+      rule:
+        | "eq"
+        | "neq"
+        | "gt"
+        | "gte"
+        | "lt"
+        | "lte"
+        | "like"
+        | "nlike"
+        | "in"
+        | "nin"
+        | "isnull"
+        | "isnotnull";
+      value?: string;
+    }>;
+    /**
+     * SortingQueryStringSchema
+     * Schema for sorting items
+     */
+    sort: Array<{
+      property: "firstName" | "lastName" | "email" | "createdAt";
+      direction: "asc" | "desc";
+    }>;
+    /**
+     * PaginationQuerySchema
+     * Schema for pagination query
+     */
+    pagination: {
+      /**
+       * Starting position of the query
+       */
+      offset: number;
+      /**
+       * Number of items to return
+       */
+      pageSize: number;
+    };
+  };
+  url: "/api/users";
+};
+
+export type UserControllerGetUsersResponses = {
+  /**
+   * Schema for a paginated list of users
+   */
+  200: UserPaginatedSchema;
+};
+
+export type UserControllerGetUsersResponse =
+  UserControllerGetUsersResponses[keyof UserControllerGetUsersResponses];
+
+export type UserControllerGetByIdData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/users/{id}";
+};
+
+export type UserControllerGetByIdResponses = {
+  /**
+   * Schema for a user
+   */
+  200: UserSchema;
+};
+
+export type UserControllerGetByIdResponse =
+  UserControllerGetByIdResponses[keyof UserControllerGetByIdResponses];
 
 export type PostControllerGetUserPostsData = {
   body?: never;

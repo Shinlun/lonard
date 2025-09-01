@@ -7,6 +7,7 @@ import { Account, User } from '../modules/auth/auth.entity'
 const password = 'Password123!'
 
 const defaultUser = {
+  name: 'John Doe',
   firstName: 'John',
   lastName: 'Doe',
   email: 'user@lonestone.com',
@@ -14,6 +15,7 @@ const defaultUser = {
 }
 
 const users = Array.from({ length: faker.number.int({ min: 5, max: 10 }) }, () => ({
+  name: faker.person.fullName(),
   firstName: faker.person.firstName(),
   lastName: faker.person.lastName(),
   email: faker.internet.email(),
@@ -26,6 +28,7 @@ export class AuthSeeder extends Seeder {
     for (const userData of [defaultUser, ...users]) {
       // Create user
       const user = new User()
+      user.name = userData.name
       user.firstName = userData.firstName
       user.lastName = userData.lastName
       user.email = userData.email.toLowerCase()

@@ -1,21 +1,23 @@
-import { RelationDTO } from '../contracts/relations.contract'
+import { RelationDto } from '../contracts/relations.contract'
 import { Relation } from '../relations.entity'
 
-export function relationToDto(relation: Relation): RelationDTO {
+export function relationToDto(relation: Relation): RelationDto {
   return {
     id: relation.id,
     type: relation.type,
     createdAt: relation.createdAt,
     updatedAt: relation.updatedAt,
-    user: {
-      id: relation.user.id,
-      firstName: relation.user.firstName,
-      lastName: relation.user.lastName,
+    user1: {
+      id: relation.user1.id,
+      name: relation.user1.name,
+      firstName: relation.user1.firstName,
+      lastName: relation.user1.lastName,
     },
-    targetUser: {
-      id: relation.targetUser.id,
-      firstName: relation.targetUser.firstName,
-      lastName: relation.targetUser.lastName,
+    user2: {
+      id: relation.user2.id,
+      name: relation.user2.name,
+      firstName: relation.user2.firstName,
+      lastName: relation.user2.lastName,
     },
   }
 }

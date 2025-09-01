@@ -10,7 +10,8 @@ import { CommentsModule } from './modules/comments/comments.module'
 import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
 import { PostModule } from './modules/posts/posts.module'
-import { UserModule } from './modules/users/users.module'
+import { RelationsModule } from './modules/relations/relations.module'
+import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
 interface ExpressRequest extends IncomingMessage {
   originalUrl?: string
@@ -88,12 +89,13 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
       },
     }),
     DbModule,
-    AuthModule.forRootAsync(),
+    AuthModule,
     EmailModule,
     NestConfigModule,
 
     // Entities modules
-    UserModule,
+    UsersModule,
+    RelationsModule,
     PostModule,
     CommentsModule,
   ],

@@ -10,6 +10,7 @@ export class InitialSeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {
     // Create user
     const user = new User()
+    user.name = 'James Doe'
     user.firstName = 'James'
     user.lastName = 'Doe'
     user.email = 'admin@example.com'

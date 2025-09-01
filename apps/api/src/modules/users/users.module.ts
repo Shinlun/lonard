@@ -1,10 +1,13 @@
 import { Module } from '@nestjs/common'
-import { UserController } from './users.controller'
-import { UserService } from './users.service'
+import { AuthModule } from '../auth/auth.module'
+import { RelationsModule } from '../relations/relations.module'
+import { UsersController } from './users.controller'
+import { UsersService } from './users.service'
 
 @Module({
-  controllers: [UserController],
-  providers: [UserService],
-  exports: [UserService],
+  imports: [AuthModule, RelationsModule],
+  controllers: [UsersController],
+  providers: [UsersService],
+  exports: [UsersService],
 })
-export class UserModule {}
+export class UsersModule {}

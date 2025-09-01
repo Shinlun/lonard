@@ -4,6 +4,10 @@ import type { Options as ClientOptions, TDataShape, Client } from "./client";
 import type {
   AppControllerGetHelloData,
   AppControllerGetHelloResponses,
+  UserControllerGetUsersData,
+  UserControllerGetUsersResponses,
+  UserControllerGetByIdData,
+  UserControllerGetByIdResponses,
   PostControllerGetUserPostsData,
   PostControllerGetUserPostsResponses,
   PostControllerCreatePostData,
@@ -61,6 +65,32 @@ export const appControllerGetHello = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api",
+    ...options,
+  });
+};
+
+export const userControllerGetUsers = <ThrowOnError extends boolean = false>(
+  options: Options<UserControllerGetUsersData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    UserControllerGetUsersResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users",
+    ...options,
+  });
+};
+
+export const userControllerGetById = <ThrowOnError extends boolean = false>(
+  options: Options<UserControllerGetByIdData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    UserControllerGetByIdResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/{id}",
     ...options,
   });
 };
