@@ -12,7 +12,10 @@ export class RelationsService {
     const relation = this.em.create(Relation, {
       type: data.type,
       // Ensure uniqueness by always creating the relation in the same order
-      ...(data.user1Id < data.user2Id ? { user1: data.user1Id, user2: data.user2Id } : { user1: data.user2Id, user2: data.user1Id }),
+      ...(data.member1Id < data.member2Id
+        ? { member1: data.member1Id, member2: data.member2Id }
+        : { member1: data.member2Id, member2: data.member1Id }
+      ),
       createdAt: new Date(),
       updatedAt: new Date(),
     })

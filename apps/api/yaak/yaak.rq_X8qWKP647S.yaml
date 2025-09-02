@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_X8qWKP647S
 createdAt: 2025-08-31T18:02:41.738073
-updatedAt: 2025-09-01T22:54:09.689153
+updatedAt: 2025-09-02T22:54:06.471672
 workspaceId: wk_R2mpdheU2k
 folderId: fl_uQYzvgxbQJ
 authentication: {}
@@ -14,17 +14,17 @@ headers: []
 method: GET
 name: get by id
 sortPriority: 0.0
-url: ${[ api_url ]}/api/users/:id
+url: ${[ api_url ]}/api/members/:id
 urlParameters:
-  - enabled: true
-    name: :id
-    value: 7374d2e7-5648-40d9-8f20-3057e58aaddc
-    id: Gq6EHSZcTp
-  - enabled: false
-    name: :id
-    value: 350d0675-6745-48a4-9fcd-df00286d9bca
-    id: tZQefAhpxe
-  - enabled: true
-    name: ''
-    value: ''
-    id: EvvbM0a8pv
+- enabled: false
+  name: :id
+  value: 08f29bbf-4ce0-4dad-bce1-885afedffb85
+  id: Gq6EHSZcTp
+- enabled: true
+  name: :id
+  value: b56117e9-5740-4267-8e1c-92838ad7c48c
+  id: tZQefAhpxe
+- enabled: true
+  name: ''
+  value: ''
+  id: pdiiYQ6rHW

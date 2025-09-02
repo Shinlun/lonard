@@ -18,6 +18,108 @@ export const zCreateCommentSchema = z.object({
 });
 
 /**
+ * CreateRelationSchema
+ * Schema for creating a relation
+ */
+export const zCreateRelationSchema = z.object({
+  type: z.enum(["parent", "spouse", "partner"]),
+  member1Id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  member2Id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+});
+
+/**
+ * Create Auth User
+ * Pass an auth user create input if the member should also have an account
+ */
+export const zCreateAuthUser = z.object({
+  email: z.optional(
+    z
+      .email()
+      .regex(
+        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+      ),
+  ),
+  role: z.enum(["user", "admin"]),
+  password: z.string(),
+});
+
+/**
+ * CreateMemberSchema
+ * Schema for creating a member
+ */
+export const zCreateMemberSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  relations: z.optional(
+    z.array(
+      z.object({
+        type: z.enum(["parent", "spouse", "partner"]),
+        memberId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+    ),
+  ),
+  authUser: z.optional(zCreateAuthUser),
+});
+
+/**
+ * Update Auth User
+ * Update auth user
+ */
+export const zUpdateAuthUser = z.object({
+  email: z.optional(
+    z
+      .email()
+      .regex(
+        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+      ),
+  ),
+  role: z.optional(z.enum(["user", "admin"])),
+});
+
+/**
+ * UpdateMemberSchema
+ * Schema for updating a member
+ */
+export const zUpdateMemberSchema = z.object({
+  firstName: z.optional(z.string()),
+  lastName: z.optional(z.string()),
+  relations: z.optional(
+    z.array(
+      z.object({
+        type: z.enum(["parent", "spouse", "partner"]),
+        memberId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+    ),
+  ),
+  authUser: z.optional(zUpdateAuthUser),
+});
+
+/**
+ * BanAuthUserSchema
+ * Schema for banning a user
+ */
+export const zBanAuthUserSchema = z.object({
+  banReason: z.union([z.string(), z.null()]),
+  banExpires: z.union([z.string(), z.null()]),
+});
+
+/**
  * PostContentSchema
  * Schema for content items (text, image, video)
  */
@@ -104,6 +206,92 @@ export const zCommentSchema = z.object({
  */
 export const zCommentsSchema = z.object({
   data: z.array(zCommentSchema),
+  meta: z.object({
+    offset: z.number(),
+    pageSize: z.number(),
+    itemCount: z.number(),
+    hasMore: z.boolean(),
+  }),
+});
+
+/**
+ * RelationSchema
+ * Schema for a relation
+ */
+export const zRelationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: z.enum(["parent", "spouse", "partner"]),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  member1: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.union([z.string(), z.null()]),
+    lastName: z.union([z.string(), z.null()]),
+  }),
+  member2: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.union([z.string(), z.null()]),
+    lastName: z.union([z.string(), z.null()]),
+  }),
+});
+
+/**
+ * Auth User
+ * Auth user
+ */
+export const zAuthUser = z.object({
+  id: z.string(),
+  email: z.optional(
+    z
+      .email()
+      .regex(
+        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+      ),
+  ),
+  role: z.enum(["user", "admin"]),
+  banned: z.boolean(),
+  banReason: z.union([z.string(), z.null()]),
+  banExpires: z.union([z.string(), z.null()]),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/**
+ * UserSchema
+ * Schema for a user
+ */
+export const zUserSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  authUser: z.optional(zAuthUser),
+  relations: z.array(zRelationSchema),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/**
+ * MemberPaginatedSchema
+ * Schema for a paginated list of members
+ */
+export const zMemberPaginatedSchema = z.object({
+  data: z.array(zUserSchema),
   meta: z.object({
     offset: z.number(),
     pageSize: z.number(),
@@ -215,83 +403,6 @@ export const zPublicPostsSchema = z.object({
 });
 
 /**
- * RelationSchema
- * Schema for a relation
- */
-export const zRelationSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  type: z.enum(["parent", "spouse", "partner"]),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-  user: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-    firstName: z.string(),
-    lastName: z.string(),
-  }),
-  targetUser: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-    firstName: z.string(),
-    lastName: z.string(),
-  }),
-});
-
-/**
- * UserSchema
- * Schema for a user
- */
-export const zUserSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  firstName: z.string(),
-  lastName: z.string(),
-  email: z.union([
-    z
-      .email()
-      .regex(
-        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
-      ),
-    z.null(),
-  ]),
-  username: z.union([z.string(), z.null()]),
-  role: z.string(),
-  banned: z.boolean(),
-  banReason: z.union([z.string(), z.null()]),
-  banExpires: z.union([z.string(), z.null()]),
-  relations: z.array(zRelationSchema),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-});
-
-/**
- * UserPaginatedSchema
- * Schema for a paginated list of users
- */
-export const zUserPaginatedSchema = z.object({
-  data: z.array(zUserSchema),
-  meta: z.object({
-    offset: z.number(),
-    pageSize: z.number(),
-    itemCount: z.number(),
-    hasMore: z.boolean(),
-  }),
-});
-
-/**
  * PaginationQuerySchema
  * Schema for pagination query
  */
@@ -306,12 +417,7 @@ export const zPaginationQuerySchema = z.object({
  */
 export const zSortingQueryStringSchema = z.array(
   z.object({
-    property: z.union([
-      z.literal("firstName"),
-      z.literal("lastName"),
-      z.literal("email"),
-      z.literal("createdAt"),
-    ]),
+    property: z.union([z.literal("title"), z.literal("createdAt")]),
     direction: z.enum(["asc", "desc"]),
   }),
 );
@@ -320,15 +426,11 @@ export const zSortingQueryStringSchema = z.array(
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * <br> Available properties: firstName, lastName, email
+ * <br> Available properties: title
  */
 export const zFilterQueryStringSchema = z.array(
   z.object({
-    property: z.union([
-      z.literal("firstName"),
-      z.literal("lastName"),
-      z.literal("email"),
-    ]),
+    property: z.literal("title"),
     rule: z.enum([
       "eq",
       "neq",
@@ -355,7 +457,7 @@ export const zAppControllerGetHelloData = z.object({
   query: z.optional(z.never()),
 });
 
-export const zUserControllerGetUsersData = z.object({
+export const zMembersControllerGetUsersData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
@@ -402,11 +504,62 @@ export const zUserControllerGetUsersData = z.object({
 });
 
 /**
- * Schema for a paginated list of users
+ * Schema for a paginated list of members
  */
-export const zUserControllerGetUsersResponse = zUserPaginatedSchema;
+export const zMembersControllerGetUsersResponse = zMemberPaginatedSchema;
 
-export const zUserControllerGetByIdData = z.object({
+export const zMembersControllerCreateData = z.object({
+  body: z.object({
+    firstName: z.string(),
+    lastName: z.string(),
+    relations: z.optional(
+      z.array(
+        z.object({
+          type: z.enum(["parent", "spouse", "partner"]),
+          memberId: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+      ),
+    ),
+    authUser: z.optional(
+      z.object({
+        email: z.optional(
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ),
+        role: z.enum(["user", "admin"]),
+        password: z.string(),
+      }),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a user
+ */
+export const zMembersControllerCreateResponse = zUserSchema;
+
+export const zMembersControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zMembersControllerGetByIdData = z.object({
   body: z.optional(z.never()),
   path: z.object({
     id: z.string(),
@@ -417,7 +570,119 @@ export const zUserControllerGetByIdData = z.object({
 /**
  * Schema for a user
  */
-export const zUserControllerGetByIdResponse = zUserSchema;
+export const zMembersControllerGetByIdResponse = zUserSchema;
+
+export const zMembersControllerUpdateData = z.object({
+  body: z.object({
+    firstName: z.optional(z.string()),
+    lastName: z.optional(z.string()),
+    relations: z.optional(
+      z.array(
+        z.object({
+          type: z.enum(["parent", "spouse", "partner"]),
+          memberId: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+      ),
+    ),
+    authUser: z.optional(
+      z.object({
+        email: z.optional(
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ),
+        role: z.optional(z.enum(["user", "admin"])),
+      }),
+    ),
+  }),
+  path: z.object({
+    id: z.string(),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a user
+ */
+export const zMembersControllerUpdateResponse = zUserSchema;
+
+export const zMembersControllerBanData = z.object({
+  body: z.object({
+    banReason: z.union([z.string(), z.null()]),
+    banExpires: z.union([z.string(), z.null()]),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a user
+ */
+export const zMembersControllerBanResponse = zUserSchema;
+
+export const zMembersControllerUnbanData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a user
+ */
+export const zMembersControllerUnbanResponse = zUserSchema;
+
+export const zRelationsControllerCreateData = z.object({
+  body: z.object({
+    type: z.enum(["parent", "spouse", "partner"]),
+    member1Id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    member2Id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a relation
+ */
+export const zRelationsControllerCreateResponse = zRelationSchema;
+
+export const zRelationsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
 
 export const zPostControllerGetUserPostsData = z.object({
   body: z.optional(z.never()),

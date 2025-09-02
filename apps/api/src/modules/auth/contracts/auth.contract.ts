@@ -1,0 +1,46 @@
+import { z } from 'zod'
+import { Role } from '../auth.entity'
+
+export const authUserSchema = z.object({
+  id: z.string(),
+  email: z.email().optional(),
+  role: z.enum(Role),
+  banned: z.boolean(),
+  banReason: z.string().nullable(),
+  banExpires: z.date().nullable(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+}).meta({
+  title: 'Auth User',
+  description: 'Auth user',
+})
+
+export const createAuthUserSchema = authUserSchema.pick({
+  email: true,
+  role: true,
+}).extend({
+  password: z.string(),
+}).meta({
+  title: 'Create Auth User',
+  description: 'Create auth user',
+})
+
+export const updateAuthUserSchema = createAuthUserSchema.partial().omit({
+  password: true,
+}).meta({
+  title: 'Update Auth User',
+  description: 'Update auth user',
+})
+
+export const banAuthUserSchema = authUserSchema.pick({
+  banReason: true,
+  banExpires: true,
+}).meta({
+  title: 'BanAuthUserSchema',
+  description: 'Schema for banning a user',
+})
+
+export type AuthUserDto = z.infer<typeof authUserSchema>
+export type CreateAuthUserDto = z.infer<typeof createAuthUserSchema>
+export type UpdateAuthUserDto = z.infer<typeof updateAuthUserSchema>
+export type BanAuthUserDto = z.infer<typeof banAuthUserSchema>

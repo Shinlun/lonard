@@ -7,17 +7,15 @@ export function relationToDto(relation: Relation): RelationDto {
     type: relation.type,
     createdAt: relation.createdAt,
     updatedAt: relation.updatedAt,
-    user1: {
-      id: relation.user1.id,
-      name: relation.user1.name,
-      firstName: relation.user1.firstName,
-      lastName: relation.user1.lastName,
+    member1: {
+      id: relation.member1.id,
+      firstName: relation.member1.firstName,
+      lastName: relation.member1.lastName,
     },
-    user2: {
-      id: relation.user2.id,
-      name: relation.user2.name,
-      firstName: relation.user2.firstName,
-      lastName: relation.user2.lastName,
+    member2: {
+      id: relation.member2.id,
+      firstName: relation.member2.firstName,
+      lastName: relation.member2.lastName,
     },
   }
 }

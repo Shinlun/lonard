@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_BBJiFp7j3y
 createdAt: 2025-09-01T22:27:24.876814
-updatedAt: 2025-09-01T23:18:33.578504
+updatedAt: 2025-09-02T22:41:40.269226
 workspaceId: wk_R2mpdheU2k
 folderId: fl_uQYzvgxbQJ
 authentication: {}
@@ -12,32 +12,34 @@ body:
     {
       "firstName": "Anna",
       "lastName": "Taylor Doe",
-      "email": "jane.doe@example.com",
-      "username": "janedoe",
-      "role": "user",
-      "password": "Password123!",
+      "authUser": {
+        "email": "jane.doe@example.com",
+        "username": "janedoe",
+        "role": "user",
+        "password": "Password123!"
+      },
       "relations": [{
         "type": "spouse",
-        "userId": "7374d2e7-5648-40d9-8f20-3057e58aaddc"
+        "memberId": "08f29bbf-4ce0-4dad-bce1-885afedffb85"
       }]
     }
 bodyType: application/json
 description: ''
 headers:
-  - enabled: true
-    name: Content-Type
-    value: application/json
-    id: HDU4eEktur
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: HDU4eEktur
 method: POST
 name: create
 sortPriority: 0.001
-url: ${[ api_url ]}/api/users
+url: ${[ api_url ]}/api/members
 urlParameters:
-  - enabled: true
-    name: :id
-    value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
-    id: Gq6EHSZcTp
-  - enabled: true
-    name: ''
-    value: ''
-    id: FFDsvJG7qD
+- enabled: true
+  name: :id
+  value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
+  id: Gq6EHSZcTp
+- enabled: true
+  name: ''
+  value: ''
+  id: FFDsvJG7qD

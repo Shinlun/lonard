@@ -1,21 +1,20 @@
 import {
-  Collection,
   Entity,
   Enum,
   ManyToOne,
-  OneToMany,
+  OneToOne,
   PrimaryKey,
   Property,
   Unique,
 } from '@mikro-orm/core'
-import { Relation } from '../relations/relations.entity'
+import { Member } from '../members/members.entity'
 
 export enum Role {
   USER = 'user',
   ADMIN = 'admin',
 }
 
-@Entity({ tableName: 'user' })
+@Entity({ tableName: 'auth_user' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -23,29 +22,12 @@ export class User {
   @Property()
   name!: string
 
-  @Property({ nullable: true })
-  firstName: string | null = null
-
-  @Property({ nullable: true })
-  lastName: string | null = null
-
   @Property()
   @Unique()
   email!: string
 
-  @Property({ nullable: true })
-  @Unique()
-  username: string | null = null
-
-  @Property({ nullable: true })
-  @Unique()
-  displayUsername: string | null = null
-
   @Property({ fieldName: 'emailVerified' })
   emailVerified: boolean = false
-
-  @Property({ nullable: true })
-  image?: string
 
   @Enum({ items: () => Role, default: Role.USER })
   role!: Role
@@ -65,18 +47,11 @@ export class User {
   @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
   updatedAt: Date = new Date()
 
-  @OneToMany(() => Relation, relation => relation.user1)
-  incomingRelations = new Collection<Relation>(this)
-
-  @OneToMany(() => Relation, relation => relation.user2)
-  outgoingRelations = new Collection<Relation>(this)
-
-  get relations() {
-    return new Collection<Relation>(this, [...this.incomingRelations.getItems(), ...this.outgoingRelations.getItems()])
-  }
+  @OneToOne(() => Member, { nullable: true, deleteRule: 'cascade' })
+  member?: Member
 }
 
-@Entity({ tableName: 'session' })
+@Entity({ tableName: 'auth_session' })
 export class Session {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -107,7 +82,7 @@ export class Session {
   user!: User
 }
 
-@Entity({ tableName: 'account' })
+@Entity({ tableName: 'auth_account' })
 export class Account {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -149,7 +124,7 @@ export class Account {
   updatedAt: Date = new Date()
 }
 
-@Entity({ tableName: 'verification' })
+@Entity({ tableName: 'auth_verification' })
 export class Verification {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
