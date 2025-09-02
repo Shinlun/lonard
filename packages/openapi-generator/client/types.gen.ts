@@ -10,6 +10,53 @@ export type CreateCommentSchema = {
 };
 
 /**
+ * CreateRelationSchema
+ * Schema for creating a relation
+ */
+export type CreateRelationSchema = {
+  type: "parent" | "spouse" | "partner";
+  member1Id: string;
+  member2Id: string;
+};
+
+/**
+ * CreateMemberSchema
+ * Schema for creating a member
+ */
+export type CreateMemberSchema = {
+  firstName: string;
+  lastName: string;
+  relations?: Array<{
+    type: "parent" | "spouse" | "partner";
+    memberId: string;
+  }>;
+  authUser?: CreateAuthUser;
+};
+
+/**
+ * UpdateMemberSchema
+ * Schema for updating a member
+ */
+export type UpdateMemberSchema = {
+  firstName?: string;
+  lastName?: string;
+  relations?: Array<{
+    type: "parent" | "spouse" | "partner";
+    memberId: string;
+  }>;
+  authUser?: UpdateAuthUser;
+};
+
+/**
+ * BanAuthUserSchema
+ * Schema for banning a user
+ */
+export type BanAuthUserSchema = {
+  banReason: string | null;
+  banExpires: string | null;
+};
+
+/**
  * CreatePostSchema
  * Schema for creating/updating a post
  */
@@ -57,6 +104,70 @@ export type CommentsSchema = {
     itemCount: number;
     hasMore: boolean;
   };
+};
+
+/**
+ * RelationSchema
+ * Schema for a relation
+ */
+export type RelationSchema = {
+  id: string;
+  type: "parent" | "spouse" | "partner";
+  createdAt: string;
+  updatedAt: string;
+  member1: {
+    id: string;
+    firstName: string | null;
+    lastName: string | null;
+  };
+  member2: {
+    id: string;
+    firstName: string | null;
+    lastName: string | null;
+  };
+};
+
+/**
+ * MemberPaginatedSchema
+ * Schema for a paginated list of members
+ */
+export type MemberPaginatedSchema = {
+  data: Array<UserSchema>;
+  meta: {
+    offset: number;
+    pageSize: number;
+    itemCount: number;
+    hasMore: boolean;
+  };
+};
+
+/**
+ * UserSchema
+ * Schema for a user
+ */
+export type UserSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  authUser?: AuthUser;
+  relations: Array<RelationSchema>;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/**
+ * Auth User
+ * Auth user
+ */
+export type AuthUser = {
+  id: string;
+  email?: string;
+  role: "user" | "admin";
+  banned: boolean;
+  banReason: string | null;
+  banExpires: string | null;
+  createdAt: string;
+  updatedAt: string;
 };
 
 /**
@@ -164,60 +275,6 @@ export type PublicPostsSchema = {
 };
 
 /**
- * UserPaginatedSchema
- * Schema for a paginated list of users
- */
-export type UserPaginatedSchema = {
-  data: Array<UserSchema>;
-  meta: {
-    offset: number;
-    pageSize: number;
-    itemCount: number;
-    hasMore: boolean;
-  };
-};
-
-/**
- * UserSchema
- * Schema for a user
- */
-export type UserSchema = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string | null;
-  username: string | null;
-  role: string;
-  banned: boolean;
-  banReason: string | null;
-  banExpires: string | null;
-  relations: Array<RelationSchema>;
-  createdAt: string;
-  updatedAt: string;
-};
-
-/**
- * RelationSchema
- * Schema for a relation
- */
-export type RelationSchema = {
-  id: string;
-  type: "parent" | "spouse" | "partner";
-  createdAt: string;
-  updatedAt: string;
-  user: {
-    id: string;
-    firstName: string;
-    lastName: string;
-  };
-  targetUser: {
-    id: string;
-    firstName: string;
-    lastName: string;
-  };
-};
-
-/**
  * PaginationQuerySchema
  * Schema for pagination query
  */
@@ -237,7 +294,7 @@ export type PaginationQuerySchema = {
  * Schema for sorting items
  */
 export type SortingQueryStringSchema = Array<{
-  property: "firstName" | "lastName" | "email" | "createdAt";
+  property: "title" | "createdAt";
   direction: "asc" | "desc";
 }>;
 
@@ -245,10 +302,10 @@ export type SortingQueryStringSchema = Array<{
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * <br> Available properties: firstName, lastName, email
+ * <br> Available properties: title
  */
 export type FilterQueryStringSchema = Array<{
-  property: "firstName" | "lastName" | "email";
+  property: "title";
   rule:
     | "eq"
     | "neq"
@@ -267,6 +324,25 @@ export type FilterQueryStringSchema = Array<{
 
 export type CommentsControllerPostSlug = string;
 
+/**
+ * Create Auth User
+ * Pass an auth user create input if the member should also have an account
+ */
+export type CreateAuthUser = {
+  email?: string;
+  role: "user" | "admin";
+  password: string;
+};
+
+/**
+ * Update Auth User
+ * Update auth user
+ */
+export type UpdateAuthUser = {
+  email?: string;
+  role?: "user" | "admin";
+};
+
 export type AppControllerGetHelloData = {
   body?: never;
   path?: never;
@@ -278,7 +354,7 @@ export type AppControllerGetHelloResponses = {
   200: unknown;
 };
 
-export type UserControllerGetUsersData = {
+export type MembersControllerGetUsersData = {
   body?: never;
   path?: never;
   query: {
@@ -328,37 +404,208 @@ export type UserControllerGetUsersData = {
       pageSize: number;
     };
   };
-  url: "/api/users";
+  url: "/api/members";
 };
 
-export type UserControllerGetUsersResponses = {
+export type MembersControllerGetUsersResponses = {
   /**
-   * Schema for a paginated list of users
+   * Schema for a paginated list of members
    */
-  200: UserPaginatedSchema;
+  200: MemberPaginatedSchema;
 };
 
-export type UserControllerGetUsersResponse =
-  UserControllerGetUsersResponses[keyof UserControllerGetUsersResponses];
+export type MembersControllerGetUsersResponse =
+  MembersControllerGetUsersResponses[keyof MembersControllerGetUsersResponses];
 
-export type UserControllerGetByIdData = {
-  body?: never;
-  path: {
-    id: string;
+export type MembersControllerCreateData = {
+  /**
+   * CreateMemberSchema
+   * Schema for creating a member
+   */
+  body: {
+    firstName: string;
+    lastName: string;
+    relations?: Array<{
+      type: "parent" | "spouse" | "partner";
+      memberId: string;
+    }>;
+    /**
+     * Create Auth User
+     * Pass an auth user create input if the member should also have an account
+     */
+    authUser?: {
+      email?: string;
+      role: "user" | "admin";
+      password: string;
+    };
   };
+  path?: never;
   query?: never;
-  url: "/api/users/{id}";
+  url: "/api/members";
 };
 
-export type UserControllerGetByIdResponses = {
+export type MembersControllerCreateResponses = {
   /**
    * Schema for a user
    */
   200: UserSchema;
 };
 
-export type UserControllerGetByIdResponse =
-  UserControllerGetByIdResponses[keyof UserControllerGetByIdResponses];
+export type MembersControllerCreateResponse =
+  MembersControllerCreateResponses[keyof MembersControllerCreateResponses];
+
+export type MembersControllerRemoveData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/members/{id}";
+};
+
+export type MembersControllerRemoveResponses = {
+  200: unknown;
+};
+
+export type MembersControllerGetByIdData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/members/{id}";
+};
+
+export type MembersControllerGetByIdResponses = {
+  /**
+   * Schema for a user
+   */
+  200: UserSchema;
+};
+
+export type MembersControllerGetByIdResponse =
+  MembersControllerGetByIdResponses[keyof MembersControllerGetByIdResponses];
+
+export type MembersControllerUpdateData = {
+  /**
+   * UpdateMemberSchema
+   * Schema for updating a member
+   */
+  body: {
+    firstName?: string;
+    lastName?: string;
+    relations?: Array<{
+      type: "parent" | "spouse" | "partner";
+      memberId: string;
+    }>;
+    /**
+     * Update Auth User
+     * Update auth user
+     */
+    authUser?: {
+      email?: string;
+      role?: "user" | "admin";
+    };
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/members/{id}";
+};
+
+export type MembersControllerUpdateResponses = {
+  /**
+   * Schema for a user
+   */
+  200: UserSchema;
+};
+
+export type MembersControllerUpdateResponse =
+  MembersControllerUpdateResponses[keyof MembersControllerUpdateResponses];
+
+export type MembersControllerBanData = {
+  /**
+   * BanAuthUserSchema
+   * Schema for banning a user
+   */
+  body: {
+    banReason: string | null;
+    banExpires: string | null;
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/members/{id}/ban";
+};
+
+export type MembersControllerBanResponses = {
+  /**
+   * Schema for a user
+   */
+  200: UserSchema;
+};
+
+export type MembersControllerBanResponse =
+  MembersControllerBanResponses[keyof MembersControllerBanResponses];
+
+export type MembersControllerUnbanData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/members/{id}/unban";
+};
+
+export type MembersControllerUnbanResponses = {
+  /**
+   * Schema for a user
+   */
+  200: UserSchema;
+};
+
+export type MembersControllerUnbanResponse =
+  MembersControllerUnbanResponses[keyof MembersControllerUnbanResponses];
+
+export type RelationsControllerCreateData = {
+  /**
+   * CreateRelationSchema
+   * Schema for creating a relation
+   */
+  body: {
+    type: "parent" | "spouse" | "partner";
+    member1Id: string;
+    member2Id: string;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/relations";
+};
+
+export type RelationsControllerCreateResponses = {
+  /**
+   * Schema for a relation
+   */
+  200: RelationSchema;
+};
+
+export type RelationsControllerCreateResponse =
+  RelationsControllerCreateResponses[keyof RelationsControllerCreateResponses];
+
+export type RelationsControllerRemoveData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/relations/{id}";
+};
+
+export type RelationsControllerRemoveResponses = {
+  200: unknown;
+};
 
 export type PostControllerGetUserPostsData = {
   body?: never;

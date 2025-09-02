@@ -11,8 +11,6 @@ import { Account, Role, User } from '../modules/auth/auth.entity'
 export async function createUserData(em: EntityManager, overrides?: Partial<User>, password?: string): Promise<User> {
   const user = em.create(User, {
     name: overrides?.name ?? 'Test User',
-    firstName: overrides?.firstName ?? 'Test User',
-    lastName: overrides?.lastName ?? 'Test User',
     email: overrides?.email ?? `test-${Math.random().toString(36).substring(2, 8)}@lonestone.com`,
     emailVerified: overrides?.emailVerified ?? true,
     role: overrides?.role ?? Role.USER,

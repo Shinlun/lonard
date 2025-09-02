@@ -1,5 +1,5 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
-import { admin, openAPI, username } from 'better-auth/plugins'
+import { admin, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
 
 interface BetterAuthOptionsDynamic {
@@ -79,10 +79,6 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
         defaultRole: 'user',
         adminRoles: ['admin'],
       }),
-      username({
-        minUsernameLength: 3,
-        maxUsernameLength: 20,
-      }),
       openAPI(),
     ],
   } satisfies BetterAuthOptions
@@ -93,18 +89,16 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
   return betterAuth({
     ...authOptions,
     user: {
-      additionalFields: {
-        firstName: {
-          type: 'string',
-          required: true,
-          input: true,
-        },
-        lastName: {
-          type: 'string',
-          required: true,
-          input: true,
-        },
-      },
+      modelName: 'auth_user',
+    },
+    session: {
+      modelName: 'auth_session',
+    },
+    account: {
+      modelName: 'auth_account',
+    },
+    verification: {
+      modelName: 'auth_verification',
     },
     plugins: [
       ...(authOptions.plugins ?? []),

@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker'
 import { Dictionary, EntityManager } from '@mikro-orm/core'
 import { Seeder } from '@mikro-orm/seeder'
 import { hashPassword } from 'better-auth/crypto'
+import { Member } from 'src/modules/members/members.entity'
 import { Account, User } from '../modules/auth/auth.entity'
 
 const password = 'Password123!'
@@ -29,10 +30,15 @@ export class AuthSeeder extends Seeder {
       // Create user
       const user = new User()
       user.name = userData.name
-      user.firstName = userData.firstName
-      user.lastName = userData.lastName
       user.email = userData.email.toLowerCase()
       user.emailVerified = true
+
+      const member = new Member()
+      member.firstName = userData.firstName
+      member.lastName = userData.lastName
+
+      user.member = member
+
       await em.persistAndFlush(user)
       context.users.push(user)
 

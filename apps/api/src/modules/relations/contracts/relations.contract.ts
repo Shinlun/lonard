@@ -6,15 +6,13 @@ export const relationSchema = z.object({
   type: z.enum(RelationType),
   createdAt: z.date(),
   updatedAt: z.date(),
-  user1: z.object({
+  member1: z.object({
     id: z.uuid(),
-    name: z.string(),
     firstName: z.string().nullable(),
     lastName: z.string().nullable(),
   }),
-  user2: z.object({
+  member2: z.object({
     id: z.uuid(),
-    name: z.string(),
     firstName: z.string().nullable(),
     lastName: z.string().nullable(),
   }),
@@ -26,8 +24,8 @@ export const relationSchema = z.object({
 export const createRelationSchema = relationSchema.pick({
   type: true,
 }).extend({
-  user1Id: z.uuid(),
-  user2Id: z.uuid(),
+  member1Id: z.uuid(),
+  member2Id: z.uuid(),
 }).meta({
   title: 'CreateRelationSchema',
   description: 'Schema for creating a relation',

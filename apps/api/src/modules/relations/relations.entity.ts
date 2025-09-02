@@ -1,5 +1,6 @@
 import { Entity, Enum, Index, ManyToOne, PrimaryKey, Property, Unique } from '@mikro-orm/core'
 import { User } from '../auth/auth.entity'
+import { Member } from '../members/members.entity'
 
 export enum RelationType {
   PARENT = 'parent',
@@ -8,7 +9,7 @@ export enum RelationType {
 }
 
 @Entity({ tableName: 'relation' })
-@Unique({ properties: ['user1', 'user2'] })
+@Unique({ properties: ['member1', 'member2'] })
 export class Relation {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -16,13 +17,13 @@ export class Relation {
   @Enum(() => RelationType)
   type!: RelationType
 
-  @ManyToOne(() => User, { fieldName: 'user1Id' })
+  @ManyToOne(() => Member, { fieldName: 'member1Id', deleteRule: 'cascade' })
   @Index()
-  user1!: User
+  member1!: Member
 
-  @ManyToOne(() => User, { fieldName: 'user2Id' })
+  @ManyToOne(() => Member, { fieldName: 'member2Id', deleteRule: 'cascade' })
   @Index()
-  user2!: User
+  member2!: Member
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
