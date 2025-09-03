@@ -1,4 +1,4 @@
-import { Collection, Entity, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Collection, Entity, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
 import { User } from '../auth/auth.entity'
 import { Media } from '../media/media.entity'
 import { Relation } from '../relations/relations.entity'
@@ -9,9 +9,11 @@ export class Member {
   id!: string
 
   @Property()
+  @Index()
   firstName!: string
 
   @Property()
+  @Index()
   lastName!: string
 
   @Property({ fieldName: 'createdAt' })
@@ -34,6 +36,9 @@ export class Member {
 
   @OneToMany(() => Media, media => media.uploadedBy)
   media = new Collection<Media>(this)
+
+  @ManyToOne(() => User, { nullable: true, fieldName: 'created_by', deleteRule: 'set null' })
+  createdBy?: User
 
   get relations() {
     return new Collection<Relation>(this, [...this.incomingRelations.getItems(), ...this.outgoingRelations.getItems()])

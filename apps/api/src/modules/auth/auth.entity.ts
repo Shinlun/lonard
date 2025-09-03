@@ -1,7 +1,9 @@
 import {
+  Collection,
   Entity,
   Enum,
   ManyToOne,
+  OneToMany,
   OneToOne,
   PrimaryKey,
   Property,
@@ -49,6 +51,9 @@ export class User {
 
   @OneToOne(() => Member, { nullable: true, deleteRule: 'cascade' })
   member?: Member
+
+  @OneToMany(() => Member, member => member.createdBy)
+  createdMembers = new Collection<Member>(this)
 }
 
 @Entity({ tableName: 'auth_session' })
