@@ -4,6 +4,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { Account, Session, User } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
 import { BanAuthUserDto } from '../auth/contracts/auth.contract'
+import { MediaService } from '../media/media.service'
 import { RelationsService } from '../relations/relations.service'
 import { CreateMemberDto, MemberDto, MemberFiltering, MemberPagination, MemberSorting, PaginatedMemberDTO, UpdateMemberDto } from './contracts/members.contract'
 import { memberToDto } from './mappers/users.mapper'
@@ -17,6 +18,7 @@ const memberPopulate = [
   'outgoingRelations',
   'outgoingRelations.member1',
   'outgoingRelations.member2',
+  'avatar',
 ] as const
 
 @Injectable()
@@ -25,6 +27,7 @@ export class MembersService {
     private readonly em: EntityManager,
     private readonly authService: AuthService,
     private readonly relationsService: RelationsService,
+    private readonly mediaService: MediaService,
   ) {}
 
   async find(pagination: MemberPagination, sort?: MemberSorting, filter?: MemberFiltering): Promise<PaginatedMemberDTO> {
@@ -57,7 +60,7 @@ export class MembersService {
       })
     }
 
-    const [users, total] = await this.em.findAndCount(Member, where, {
+    const [members, total] = await this.em.findAndCount(Member, where, {
       orderBy,
       limit: pagination.pageSize,
       offset: pagination.offset,
@@ -67,6 +70,8 @@ export class MembersService {
         'lastName',
         'authUser',
         'relations',
+        'avatar',
+        'media',
         'createdAt',
         'updatedAt',
       ],
@@ -74,12 +79,12 @@ export class MembersService {
     })
 
     return {
-      data: users.map(memberToDto),
+      data: await Promise.all(members.map(async member => memberToDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined))),
       meta: {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
         itemCount: total,
-        hasMore: users.length === pagination.pageSize,
+        hasMore: members.length === pagination.pageSize,
       },
     }
   }
@@ -93,7 +98,7 @@ export class MembersService {
       throw new NotFoundException('Member not found')
     }
 
-    return memberToDto(member)
+    return memberToDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined)
   }
 
   async create(data: CreateMemberDto): Promise<Member> {

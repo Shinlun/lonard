@@ -8,6 +8,7 @@ export const memberSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   authUser: authUserSchema.optional(),
+  avatar: z.string().optional(),
   relations: z.array(relationSchema),
   createdAt: z.date(),
   updatedAt: z.date(),

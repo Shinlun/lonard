@@ -43,8 +43,6 @@ export class MembersController {
   async create(@TypedBody(createMemberSchema) body: CreateMemberDto): Promise<MemberDto> {
     const member = await this.membersService.create(body)
 
-    console.log({ member })
-
     return this.membersService.getById(member.id)
   }
 

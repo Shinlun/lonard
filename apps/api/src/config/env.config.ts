@@ -39,6 +39,14 @@ export const configValidationSchema = z.object({
   EMAIL_USER: z.string().optional(),
   EMAIL_PASSWORD: z.string().optional(),
   EMAIL_FROM: z.email().default('noreply@lonestone.io'),
+
+  // File storage
+  STORAGE_ENDPOINT: z.string(),
+  STORAGE_ACCESS_KEY: z.string(),
+  STORAGE_SECRET_KEY: z.string(),
+  STORAGE_BUCKET: z.string(),
+  STORAGE_PORT: z.coerce.number().optional(),
+  STORAGE_REGION: z.string().default('fr-par'),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
@@ -69,6 +77,14 @@ export const config = {
     host: configParsed.data.DATABASE_HOST,
     port: configParsed.data.DATABASE_PORT,
     connectionStringUrl: `postgresql://${configParsed.data.DATABASE_USER}:${configParsed.data.DATABASE_PASSWORD}@${configParsed.data.DATABASE_HOST}:${configParsed.data.DATABASE_PORT}/${configParsed.data.DATABASE_NAME}`,
+  },
+  storage: {
+    endpoint: configParsed.data.STORAGE_ENDPOINT,
+    accessKey: configParsed.data.STORAGE_ACCESS_KEY,
+    secretKey: configParsed.data.STORAGE_SECRET_KEY,
+    bucket: configParsed.data.STORAGE_BUCKET,
+    region: configParsed.data.STORAGE_REGION,
+    port: configParsed.data.STORAGE_PORT,
   },
   email: {
     host: configParsed.data.EMAIL_HOST,

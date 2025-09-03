@@ -9,6 +9,7 @@ import { AuthModule } from './modules/auth/auth.module'
 import { CommentsModule } from './modules/comments/comments.module'
 import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
+import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
 import { PostModule } from './modules/posts/posts.module'
 import { RelationsModule } from './modules/relations/relations.module'
@@ -98,6 +99,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     RelationsModule,
     PostModule,
     CommentsModule,
+    MediaModule,
   ],
   controllers: [AppController],
   providers: [

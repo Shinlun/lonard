@@ -1,0 +1,32 @@
+import { Entity, Enum, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Member } from '../members/members.entity'
+
+export enum MediaType {
+  IMAGE = 'image',
+  VIDEO = 'video',
+  AUDIO = 'audio',
+}
+
+@Entity({ tableName: 'media' })
+export class Media {
+  @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
+  id!: string
+
+  @Enum(() => MediaType)
+  type!: MediaType
+
+  @Property()
+  bucketName!: string
+
+  @Property()
+  fileName!: string
+
+  @Property()
+  createdAt!: Date
+
+  @Property()
+  updatedAt!: Date
+
+  @ManyToOne(() => Member, { fieldName: 'uploaded_by', deleteRule: 'set null', nullable: true })
+  uploadedBy: Member | null = null
+}
