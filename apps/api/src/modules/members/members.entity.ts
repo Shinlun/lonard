@@ -3,6 +3,11 @@ import { User } from '../auth/auth.entity'
 import { Media } from '../media/media.entity'
 import { Relation } from '../relations/relations.entity'
 
+export interface UiPreferences {
+  theme: 'dark' | 'light'
+  language: 'en' | 'fr'
+}
+
 @Entity({ tableName: 'member' })
 export class Member {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
@@ -15,6 +20,18 @@ export class Member {
   @Property()
   @Index()
   lastName!: string
+
+  @Property({
+    type: 'jsonb',
+    default: JSON.stringify({
+      theme: 'dark',
+      language: 'fr',
+    }),
+  })
+  uiPreferences: UiPreferences = {
+    theme: 'dark',
+    language: 'fr',
+  }
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()

@@ -1,7 +1,9 @@
 import type { Route } from './+types/root'
 import { client } from '@lonestone/openapi-generator'
 import { ArrowLeft } from '@lonestone/ui/icons'
+import { cn } from '@lonestone/ui/lib/utils'
 import { QueryClientProvider } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   isRouteErrorResponse,
@@ -13,6 +15,7 @@ import {
   ScrollRestoration,
 } from 'react-router'
 import { queryClient } from '@/lib/query-client'
+import useThemeStore from './hooks/useThemeStore'
 import '@fontsource/source-sans-pro'
 import '@lonestone/ui/globals.css'
 import './lib/i18n'
@@ -36,6 +39,8 @@ export const links: Route.LinksFunction = () => [
 ]
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const [storeTheme] = useThemeStore()
+
   return (
     <html lang="en">
       <head>
@@ -60,11 +65,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="dark bg-gradient-bg">
+      <body className={cn('bg-gradient-bg', storeTheme === 'dark' && 'dark')}>
         {children}
         <ScrollRestoration />
         <Scripts />
-
       </body>
     </html>
   )

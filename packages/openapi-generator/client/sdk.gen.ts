@@ -8,12 +8,16 @@ import type {
   MembersControllerGetUsersResponses,
   MembersControllerCreateData,
   MembersControllerCreateResponses,
+  MembersControllerGetMeData,
+  MembersControllerGetMeResponses,
   MembersControllerRemoveData,
   MembersControllerRemoveResponses,
   MembersControllerGetByIdData,
   MembersControllerGetByIdResponses,
   MembersControllerUpdateData,
   MembersControllerUpdateResponses,
+  MembersControllerUpdateUiPreferencesData,
+  MembersControllerUpdateUiPreferencesResponses,
   MembersControllerBanData,
   MembersControllerBanResponses,
   MembersControllerUnbanData,
@@ -113,6 +117,19 @@ export const membersControllerCreate = <ThrowOnError extends boolean = false>(
   });
 };
 
+export const membersControllerGetMe = <ThrowOnError extends boolean = false>(
+  options?: Options<MembersControllerGetMeData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    MembersControllerGetMeResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/members/me",
+    ...options,
+  });
+};
+
 export const membersControllerRemove = <ThrowOnError extends boolean = false>(
   options: Options<MembersControllerRemoveData, ThrowOnError>,
 ) => {
@@ -148,6 +165,25 @@ export const membersControllerUpdate = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/members/{id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const membersControllerUpdateUiPreferences = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<MembersControllerUpdateUiPreferencesData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    MembersControllerUpdateUiPreferencesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/members/me/ui-preferences",
     ...options,
     headers: {
       "Content-Type": "application/json",

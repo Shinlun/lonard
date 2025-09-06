@@ -11,7 +11,7 @@ import { Link } from 'react-router'
 export function UserPostCard({ post }: { post: Omit<UserPostSchema, 'content'> }) {
   return (
     <Card className="hover:bg-background transition-colors bg-background/50 duration-200 backdrop-blur-sm" asChild>
-      <Link to={`/home/posts/${post.id}/edit`}>
+      <Link to={`/posts/${post.id}/edit`}>
         <CardHeader>
           <CardTitle>
             {post.title}

@@ -35,5 +35,18 @@
       "404": "Cette page n'existe pas."
     },
     "back-to-home": "Retour à l'accueil"
+  },
+  "main-layout": {
+    "my-account": "Mon compte",
+    "settings": "Paramètres",
+    "logout": "Déconnexion",
+    "open-user-menu": "Ouvrir le menu utilisateur",
+    "menu": {
+      "home": "Accueil",
+      "timeline": "Actualités",
+      "calendar": "Calendrier",
+      "members": "Membres",
+      "genealogy": "Généalogie"
+    }
   }
 }

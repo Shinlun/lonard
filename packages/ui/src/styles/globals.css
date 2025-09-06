@@ -126,6 +126,19 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+
+		scrollbar-width: thin;
+		scrollbar-color: var(--muted-foreground) transparent;
+		scrollbar-track-color: transparent;
+		&::-webkit-scrollbar {
+			width: 8px;
+		}
+		&::-webkit-scrollbar-thumb {
+			background-color: var(--muted-foreground);
+		}
+		&::-webkit-scrollbar-track {
+			background-color: transparent;
+		}
   }
   body {
     @apply font-display min-h-screen bg-background text-foreground;

@@ -35,5 +35,18 @@
       "404": "This page does not exist."
     },
     "back-to-home": "Back to home"
+  },
+  "main-layout": {
+    "my-account": "My account",
+    "settings": "Settings",
+    "logout": "Log out",
+    "open-user-menu": "Open user menu",
+    "menu": {
+      "home": "Home",
+      "timeline": "Timeline",
+      "calendar": "Calendar",
+      "members": "Members",
+      "genealogy": "Genealogy"
+    }
   }
 }

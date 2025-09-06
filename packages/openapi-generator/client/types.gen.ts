@@ -48,6 +48,15 @@ export type UpdateMemberSchema = {
 };
 
 /**
+ * UpdateMemberUiPreferencesSchema
+ * Schema for updating a member's ui preferences
+ */
+export type UpdateMemberUiPreferencesSchema = {
+  theme?: "dark" | "light";
+  language?: "en" | "fr";
+};
+
+/**
  * BanAuthUserSchema
  * Schema for banning a user
  */
@@ -132,7 +141,7 @@ export type RelationSchema = {
  * Schema for a paginated list of members
  */
 export type MemberPaginatedSchema = {
-  data: Array<UserSchema>;
+  data: Array<MemberSchema>;
   meta: {
     offset: number;
     pageSize: number;
@@ -142,14 +151,16 @@ export type MemberPaginatedSchema = {
 };
 
 /**
- * UserSchema
- * Schema for a user
+ * MemberSchema
+ * Schema for a member
  */
-export type UserSchema = {
+export type MemberSchema = {
   id: string;
   firstName: string;
   lastName: string;
   authUser?: AuthUser;
+  avatar?: string;
+  uiPreferences: UiPreferencesSchema;
   relations: Array<RelationSchema>;
   createdAt: string;
   updatedAt: string;
@@ -168,6 +179,15 @@ export type AuthUser = {
   banExpires: string | null;
   createdAt: string;
   updatedAt: string;
+};
+
+/**
+ * UiPreferencesSchema
+ * Schema for a member's ui preferences
+ */
+export type UiPreferencesSchema = {
+  theme: "dark" | "light";
+  language: "en" | "fr";
 };
 
 /**
@@ -446,13 +466,30 @@ export type MembersControllerCreateData = {
 
 export type MembersControllerCreateResponses = {
   /**
-   * Schema for a user
+   * Schema for a member
    */
-  200: UserSchema;
+  200: MemberSchema;
 };
 
 export type MembersControllerCreateResponse =
   MembersControllerCreateResponses[keyof MembersControllerCreateResponses];
+
+export type MembersControllerGetMeData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/members/me";
+};
+
+export type MembersControllerGetMeResponses = {
+  /**
+   * Schema for a member
+   */
+  200: MemberSchema;
+};
+
+export type MembersControllerGetMeResponse =
+  MembersControllerGetMeResponses[keyof MembersControllerGetMeResponses];
 
 export type MembersControllerRemoveData = {
   body?: never;
@@ -478,9 +515,9 @@ export type MembersControllerGetByIdData = {
 
 export type MembersControllerGetByIdResponses = {
   /**
-   * Schema for a user
+   * Schema for a member
    */
-  200: UserSchema;
+  200: MemberSchema;
 };
 
 export type MembersControllerGetByIdResponse =
@@ -516,13 +553,37 @@ export type MembersControllerUpdateData = {
 
 export type MembersControllerUpdateResponses = {
   /**
-   * Schema for a user
+   * Schema for a member
    */
-  200: UserSchema;
+  200: MemberSchema;
 };
 
 export type MembersControllerUpdateResponse =
   MembersControllerUpdateResponses[keyof MembersControllerUpdateResponses];
+
+export type MembersControllerUpdateUiPreferencesData = {
+  /**
+   * UpdateMemberUiPreferencesSchema
+   * Schema for updating a member's ui preferences
+   */
+  body: {
+    theme?: "dark" | "light";
+    language?: "en" | "fr";
+  };
+  path?: never;
+  query?: never;
+  url: "/api/members/me/ui-preferences";
+};
+
+export type MembersControllerUpdateUiPreferencesResponses = {
+  /**
+   * Schema for a member
+   */
+  200: MemberSchema;
+};
+
+export type MembersControllerUpdateUiPreferencesResponse =
+  MembersControllerUpdateUiPreferencesResponses[keyof MembersControllerUpdateUiPreferencesResponses];
 
 export type MembersControllerBanData = {
   /**
@@ -542,9 +603,9 @@ export type MembersControllerBanData = {
 
 export type MembersControllerBanResponses = {
   /**
-   * Schema for a user
+   * Schema for a member
    */
-  200: UserSchema;
+  200: MemberSchema;
 };
 
 export type MembersControllerBanResponse =
@@ -561,9 +622,9 @@ export type MembersControllerUnbanData = {
 
 export type MembersControllerUnbanResponses = {
   /**
-   * Schema for a user
+   * Schema for a member
    */
-  200: UserSchema;
+  200: MemberSchema;
 };
 
 export type MembersControllerUnbanResponse =

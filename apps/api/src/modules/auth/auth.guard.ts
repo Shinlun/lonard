@@ -52,6 +52,16 @@ export class AuthGuard implements CanActivate {
       if (isOptional && !session)
         return true
 
+      const isCurrentMember = this.reflector.get('CURRENT_MEMBER', context.getHandler())
+
+      if (isCurrentMember) {
+        if (!session)
+          throw new UnauthorizedException()
+
+        if (session.user.id !== request.session.user.id)
+          throw new UnauthorizedException()
+      }
+
       if (!session)
         throw new UnauthorizedException()
       return true

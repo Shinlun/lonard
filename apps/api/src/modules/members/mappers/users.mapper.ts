@@ -12,6 +12,7 @@ export function memberToDto(member: Member, avatarUrl?: string): MemberDto {
       ? authUserToDto(member.authUser)
       : undefined,
     avatar: avatarUrl,
+    uiPreferences: member.uiPreferences,
     relations: member.relations.map(relationToDto),
     createdAt: member.createdAt,
     updatedAt: member.updatedAt,

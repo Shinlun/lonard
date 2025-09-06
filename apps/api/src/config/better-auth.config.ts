@@ -1,6 +1,8 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
-import { admin, openAPI } from 'better-auth/plugins'
+import { admin, customSession, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
+import { User as AuthUser } from 'src/modules/auth/auth.entity'
+import { Member } from 'src/modules/members/members.entity'
 
 interface BetterAuthOptionsDynamic {
   secret: string
@@ -18,6 +20,7 @@ interface BetterAuthOptionsDynamic {
   beforeHook?: ((inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<unknown>)
   afterHook?: ((inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<unknown>)
   databaseHooks?: BetterAuthOptions['databaseHooks']
+  getMember?: (userId: string) => Promise<Member | null>
 }
 
 // We should use this, but sadly we do not have our custom fields in the session object (only the plugin added fields)
@@ -29,6 +32,7 @@ export type BetterAuthSession = Awaited<ReturnType<ReturnType<typeof createBette
 export type LoggedInBetterAuthSession = NonNullable<BetterAuthSession>
 
 export type BetterAuthType = ReturnType<typeof createBetterAuth>
+
 /**
  * The context type for BetterAuth middleware.
  * This type is derived from the first parameter of the $context method of BetterAuthType.
@@ -102,6 +106,17 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
     },
     plugins: [
       ...(authOptions.plugins ?? []),
+      customSession(async ({ user, session }) => {
+        const member = await options?.getMember?.(user.id)
+
+        return {
+          session,
+          user: {
+            ...user,
+            member,
+          },
+        }
+      }, authOptions),
     ],
   })
 }

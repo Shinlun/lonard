@@ -28,7 +28,7 @@ export default function UserPostCreatePage() {
       }
       setStatus('success')
       await new Promise(resolve => setTimeout(resolve, 800))
-      navigate(`/home/posts/${result.data.id}/edit`)
+      navigate(`/posts/${result.data.id}/edit`)
     },
     onError: (error) => {
       setStatus('error')
