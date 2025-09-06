@@ -39,7 +39,7 @@ export default function UserPostEditPage() {
         },
       }),
     onSuccess: (result) => {
-      navigate(`/home/posts/${result.data?.id}/edit`)
+      navigate(`/posts/${result.data?.id}/edit`)
     },
   })
 

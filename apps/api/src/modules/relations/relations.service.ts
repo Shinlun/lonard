@@ -2,7 +2,7 @@ import { EntityManager } from '@mikro-orm/postgresql'
 
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { CreateRelationDto } from './contracts/relations.contract'
-import { Relation } from './relations.entity'
+import { Relation, RelationType } from './relations.entity'
 
 @Injectable()
 export class RelationsService {
@@ -11,8 +11,8 @@ export class RelationsService {
   async create(data: CreateRelationDto): Promise<Relation> {
     const relation = this.em.create(Relation, {
       type: data.type,
-      // Ensure uniqueness by always creating the relation in the same order
-      ...(data.member1Id < data.member2Id
+      // Ensure uniqueness by always creating the relation in the same order for spouses and partners
+      ...(data.member1Id < data.member2Id || data.type === RelationType.PARENT
         ? { member1: data.member1Id, member2: data.member2Id }
         : { member1: data.member2Id, member2: data.member1Id }
       ),

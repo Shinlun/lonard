@@ -43,6 +43,7 @@ export class MockAuthGuard implements CanActivate {
           email: 'test@lonestone.com',
           name: 'Test User',
           emailVerified: true,
+          member: undefined,
           banned: false,
           role: Role.USER,
           banReason: null,

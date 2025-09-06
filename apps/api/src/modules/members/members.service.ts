@@ -6,7 +6,7 @@ import { AuthService } from '../auth/auth.service'
 import { BanAuthUserDto } from '../auth/contracts/auth.contract'
 import { MediaService } from '../media/media.service'
 import { RelationsService } from '../relations/relations.service'
-import { CreateMemberDto, MemberDto, MemberFiltering, MemberPagination, MemberSorting, PaginatedMemberDTO, UpdateMemberDto } from './contracts/members.contract'
+import { CreateMemberDto, MemberDto, MemberFiltering, MemberPagination, MemberSorting, PaginatedMemberDTO, UpdateMemberDto, UpdateMemberUiPreferencesDto } from './contracts/members.contract'
 import { memberToDto } from './mappers/users.mapper'
 import { Member } from './members.entity'
 
@@ -72,6 +72,7 @@ export class MembersService {
         'relations',
         'avatar',
         'media',
+        'uiPreferences',
         'createdAt',
         'updatedAt',
       ],
@@ -105,6 +106,10 @@ export class MembersService {
     const member = this.em.create(Member, {
       firstName: data.firstName,
       lastName: data.lastName,
+      uiPreferences: {
+        theme: 'dark',
+        language: 'fr',
+      },
       createdAt: new Date(),
       updatedAt: new Date(),
     })
@@ -129,8 +134,8 @@ export class MembersService {
     if (data.relations) {
       const newRelations = await Promise.all(data.relations.map(relation => this.relationsService.create({
         ...relation,
-        member1Id: member.id,
-        member2Id: relation.memberId,
+        member1Id: relation.memberId,
+        member2Id: member.id,
       })))
 
       this.em.assign(member, {
@@ -173,6 +178,25 @@ export class MembersService {
         },
       })
     }
+
+    await this.em.flush()
+
+    return member
+  }
+
+  async updateUiPreferences(id: string, data: UpdateMemberUiPreferencesDto): Promise<Member> {
+    const member = await this.em.findOne(Member, { id })
+
+    if (!member) {
+      throw new NotFoundException('Member not found')
+    }
+
+    this.em.assign(member, {
+      uiPreferences: {
+        theme: data.theme || member.uiPreferences.theme,
+        language: data.language || member.uiPreferences.language,
+      },
+    })
 
     await this.em.flush()
 

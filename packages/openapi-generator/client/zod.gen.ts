@@ -111,6 +111,15 @@ export const zUpdateMemberSchema = z.object({
 });
 
 /**
+ * UpdateMemberUiPreferencesSchema
+ * Schema for updating a member's ui preferences
+ */
+export const zUpdateMemberUiPreferencesSchema = z.object({
+  theme: z.optional(z.enum(["dark", "light"])),
+  language: z.optional(z.enum(["en", "fr"])),
+});
+
+/**
  * BanAuthUserSchema
  * Schema for banning a user
  */
@@ -269,10 +278,19 @@ export const zAuthUser = z.object({
 });
 
 /**
- * UserSchema
- * Schema for a user
+ * UiPreferencesSchema
+ * Schema for a member's ui preferences
  */
-export const zUserSchema = z.object({
+export const zUiPreferencesSchema = z.object({
+  theme: z.enum(["dark", "light"]),
+  language: z.enum(["en", "fr"]),
+});
+
+/**
+ * MemberSchema
+ * Schema for a member
+ */
+export const zMemberSchema = z.object({
   id: z
     .uuid()
     .regex(
@@ -281,6 +299,8 @@ export const zUserSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   authUser: z.optional(zAuthUser),
+  avatar: z.optional(z.string()),
+  uiPreferences: zUiPreferencesSchema,
   relations: z.array(zRelationSchema),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -291,7 +311,7 @@ export const zUserSchema = z.object({
  * Schema for a paginated list of members
  */
 export const zMemberPaginatedSchema = z.object({
-  data: z.array(zUserSchema),
+  data: z.array(zMemberSchema),
   meta: z.object({
     offset: z.number(),
     pageSize: z.number(),
@@ -543,9 +563,20 @@ export const zMembersControllerCreateData = z.object({
 });
 
 /**
- * Schema for a user
+ * Schema for a member
  */
-export const zMembersControllerCreateResponse = zUserSchema;
+export const zMembersControllerCreateResponse = zMemberSchema;
+
+export const zMembersControllerGetMeData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a member
+ */
+export const zMembersControllerGetMeResponse = zMemberSchema;
 
 export const zMembersControllerRemoveData = z.object({
   body: z.optional(z.never()),
@@ -568,9 +599,9 @@ export const zMembersControllerGetByIdData = z.object({
 });
 
 /**
- * Schema for a user
+ * Schema for a member
  */
-export const zMembersControllerGetByIdResponse = zUserSchema;
+export const zMembersControllerGetByIdResponse = zMemberSchema;
 
 export const zMembersControllerUpdateData = z.object({
   body: z.object({
@@ -608,9 +639,23 @@ export const zMembersControllerUpdateData = z.object({
 });
 
 /**
- * Schema for a user
+ * Schema for a member
  */
-export const zMembersControllerUpdateResponse = zUserSchema;
+export const zMembersControllerUpdateResponse = zMemberSchema;
+
+export const zMembersControllerUpdateUiPreferencesData = z.object({
+  body: z.object({
+    theme: z.optional(z.enum(["dark", "light"])),
+    language: z.optional(z.enum(["en", "fr"])),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a member
+ */
+export const zMembersControllerUpdateUiPreferencesResponse = zMemberSchema;
 
 export const zMembersControllerBanData = z.object({
   body: z.object({
@@ -628,9 +673,9 @@ export const zMembersControllerBanData = z.object({
 });
 
 /**
- * Schema for a user
+ * Schema for a member
  */
-export const zMembersControllerBanResponse = zUserSchema;
+export const zMembersControllerBanResponse = zMemberSchema;
 
 export const zMembersControllerUnbanData = z.object({
   body: z.optional(z.never()),
@@ -645,9 +690,9 @@ export const zMembersControllerUnbanData = z.object({
 });
 
 /**
- * Schema for a user
+ * Schema for a member
  */
-export const zMembersControllerUnbanResponse = zUserSchema;
+export const zMembersControllerUnbanResponse = zMemberSchema;
 
 export const zRelationsControllerCreateData = z.object({
   body: z.object({

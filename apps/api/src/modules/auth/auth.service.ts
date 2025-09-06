@@ -3,6 +3,7 @@ import { Injectable, OnModuleInit } from '@nestjs/common'
 import { BetterAuthType, createBetterAuth } from '../../config/better-auth.config'
 import { config } from '../../config/env.config'
 import { EmailService } from '../email/email.service'
+import { Member } from '../members/members.entity'
 
 @Injectable()
 export class AuthService implements OnModuleInit {
@@ -41,6 +42,11 @@ export class AuthService implements OnModuleInit {
           subject: 'Verify your email',
           content: `Hello ${data.user.name}, please verify your email by clicking on the link below: <a href="${url}">${url}</a>`,
         })
+      },
+      getMember: async (userId: string) => {
+        return this.em.findOne(Member, {
+          authUser: userId,
+        }, { populate: ['avatar'] })
       },
     })
   }

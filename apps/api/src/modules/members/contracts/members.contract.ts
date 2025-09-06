@@ -3,18 +3,27 @@ import { authUserSchema, createAuthUserSchema, updateAuthUserSchema } from 'src/
 import { z } from 'zod'
 import { createRelationSchema, relationSchema } from '../../relations/contracts/relations.contract'
 
+export const uiPreferencesSchema = z.object({
+  theme: z.enum(['dark', 'light']),
+  language: z.enum(['en', 'fr']),
+}).meta({
+  title: 'UiPreferencesSchema',
+  description: 'Schema for a member\'s ui preferences',
+})
+
 export const memberSchema = z.object({
   id: z.uuid(),
   firstName: z.string(),
   lastName: z.string(),
   authUser: authUserSchema.optional(),
   avatar: z.string().optional(),
+  uiPreferences: uiPreferencesSchema,
   relations: z.array(relationSchema),
   createdAt: z.date(),
   updatedAt: z.date(),
 }).meta({
-  title: 'UserSchema',
-  description: 'Schema for a user',
+  title: 'MemberSchema',
+  description: 'Schema for a member',
 })
 
 export const createMemberSchema = memberSchema.pick({
@@ -39,6 +48,11 @@ export const updateMemberSchema = createMemberSchema.partial().extend({
 }).meta({
   title: 'UpdateMemberSchema',
   description: 'Schema for updating a member',
+})
+
+export const updateMemberUiPreferencesSchema = uiPreferencesSchema.partial().meta({
+  title: 'UpdateMemberUiPreferencesSchema',
+  description: 'Schema for updating a member\'s ui preferences',
 })
 
 export const memberPaginatedSchema = paginatedSchema(memberSchema).meta({
@@ -77,4 +91,5 @@ export type MemberFiltering = z.infer<typeof memberFilteringSchema>
 export type MemberDto = z.infer<typeof memberSchema>
 export type CreateMemberDto = z.infer<typeof createMemberSchema>
 export type UpdateMemberDto = z.infer<typeof updateMemberSchema>
+export type UpdateMemberUiPreferencesDto = z.infer<typeof updateMemberUiPreferencesSchema>
 export type PaginatedMemberDTO = z.infer<typeof memberPaginatedSchema>
