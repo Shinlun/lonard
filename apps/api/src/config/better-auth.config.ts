@@ -1,7 +1,7 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
 import { admin, customSession, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
-import { User as AuthUser } from 'src/modules/auth/auth.entity'
+import { User as AuthUser, UiPreferences } from 'src/modules/auth/auth.entity'
 import { Member } from 'src/modules/members/members.entity'
 
 interface BetterAuthOptionsDynamic {
@@ -94,6 +94,12 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
     ...authOptions,
     user: {
       modelName: 'auth_user',
+      additionalFields: {
+        uiPreferences: {
+          type: 'string',
+          input: false,
+        },
+      },
     },
     session: {
       modelName: 'auth_session',
@@ -108,11 +114,13 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
       ...(authOptions.plugins ?? []),
       customSession(async ({ user, session }) => {
         const member = await options?.getMember?.(user.id)
+        const fullUser = member?.authUser
 
         return {
           session,
           user: {
             ...user,
+            uiPreferences: fullUser?.uiPreferences,
             member,
           },
         }

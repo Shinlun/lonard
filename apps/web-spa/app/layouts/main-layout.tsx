@@ -17,7 +17,7 @@ import {
   Calendar,
   ChartGantt,
   House,
-  LayoutDashboard,
+  // LayoutDashboard,
   LogOut,
   MoonStar,
   Settings,
@@ -31,7 +31,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useNavigate } from 'react-router'
 import useThemeStore from '@/hooks/useThemeStore'
 import { authClient } from '@/lib/auth-client'
-import { useGetMe, useUpdateUiPreferences } from '@/queries/members'
+import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 
 export default function MainLayout() {
   const { data: sessionData, isPending } = authClient.useSession()
@@ -47,9 +47,9 @@ export default function MainLayout() {
     }
   }, [sessionData, navigate, isPending])
 
-  const { data: currentMember } = useGetMe()
+  const { data: uiPreferences } = useGetUiPreferences()
 
-  const theme = currentMember?.uiPreferences.theme || 'dark'
+  const theme = uiPreferences?.theme || 'dark'
 
   const [, setTheme] = useThemeStore()
 

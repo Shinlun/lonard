@@ -16,6 +16,11 @@ export enum Role {
   ADMIN = 'admin',
 }
 
+export interface UiPreferences {
+  theme: 'dark' | 'light'
+  language: 'en' | 'fr'
+}
+
 @Entity({ tableName: 'auth_user' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
@@ -42,6 +47,18 @@ export class User {
 
   @Property({ fieldName: 'banExpires', nullable: true })
   banExpires: Date | null = null
+
+  @Property({
+    type: 'jsonb',
+    default: JSON.stringify({
+      theme: 'dark',
+      language: 'fr',
+    }),
+  })
+  uiPreferences: UiPreferences = {
+    theme: 'dark',
+    language: 'fr',
+  }
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()

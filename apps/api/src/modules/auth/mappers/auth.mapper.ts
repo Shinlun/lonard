@@ -9,6 +9,7 @@ export function authUserToDto(authUser: User): AuthUserDto {
     banned: authUser.banned,
     banReason: authUser.banReason || null,
     banExpires: authUser.banExpires || null,
+    uiPreferences: authUser.uiPreferences,
     createdAt: authUser.createdAt,
     updatedAt: authUser.updatedAt,
   }

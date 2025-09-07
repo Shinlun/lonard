@@ -2,25 +2,22 @@ import { createFilterQueryStringSchema, createPaginationQuerySchema, createSorti
 import { authUserSchema, createAuthUserSchema, updateAuthUserSchema } from 'src/modules/auth/contracts/auth.contract'
 import { z } from 'zod'
 import { createRelationSchema, relationSchema } from '../../relations/contracts/relations.contract'
-
-export const uiPreferencesSchema = z.object({
-  theme: z.enum(['dark', 'light']),
-  language: z.enum(['en', 'fr']),
-}).meta({
-  title: 'UiPreferencesSchema',
-  description: 'Schema for a member\'s ui preferences',
-})
+import { MemberGender } from '../members.entity'
 
 export const memberSchema = z.object({
   id: z.uuid(),
   firstName: z.string(),
   lastName: z.string(),
+  maidenName: z.string().nullable(),
+  nickname: z.string().nullable(),
+  gender: z.enum(MemberGender),
+  birthDate: z.coerce.date().nullable(),
+  deathDate: z.coerce.date().nullable(),
   authUser: authUserSchema.optional(),
   avatar: z.string().optional(),
-  uiPreferences: uiPreferencesSchema,
   relations: z.array(relationSchema),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
 }).meta({
   title: 'MemberSchema',
   description: 'Schema for a member',
@@ -29,6 +26,11 @@ export const memberSchema = z.object({
 export const createMemberSchema = memberSchema.pick({
   firstName: true,
   lastName: true,
+  gender: true,
+  maidenName: true,
+  nickname: true,
+  birthDate: true,
+  deathDate: true,
 }).extend({
   relations: z.array(createRelationSchema.pick({
     type: true,
@@ -48,11 +50,6 @@ export const updateMemberSchema = createMemberSchema.partial().extend({
 }).meta({
   title: 'UpdateMemberSchema',
   description: 'Schema for updating a member',
-})
-
-export const updateMemberUiPreferencesSchema = uiPreferencesSchema.partial().meta({
-  title: 'UpdateMemberUiPreferencesSchema',
-  description: 'Schema for updating a member\'s ui preferences',
 })
 
 export const memberPaginatedSchema = paginatedSchema(memberSchema).meta({
@@ -84,6 +81,14 @@ export const memberFilteringSchema = createFilterQueryStringSchema(
   enabledMemberFilteringKeys,
 )
 
+export const memberStatsSchema = z.object({
+  membersCount: z.number(),
+  generationsCount: z.number(),
+}).meta({
+  title: 'MemberStatsSchema',
+  description: 'Schema for members stats',
+})
+
 export type MemberPagination = z.infer<typeof memberPaginationQuerySchema>
 export type MemberSorting = z.infer<typeof memberSortingSchema>
 export type MemberFiltering = z.infer<typeof memberFilteringSchema>
@@ -91,5 +96,5 @@ export type MemberFiltering = z.infer<typeof memberFilteringSchema>
 export type MemberDto = z.infer<typeof memberSchema>
 export type CreateMemberDto = z.infer<typeof createMemberSchema>
 export type UpdateMemberDto = z.infer<typeof updateMemberSchema>
-export type UpdateMemberUiPreferencesDto = z.infer<typeof updateMemberUiPreferencesSchema>
 export type PaginatedMemberDTO = z.infer<typeof memberPaginatedSchema>
+export type MemberStatsDto = z.infer<typeof memberStatsSchema>

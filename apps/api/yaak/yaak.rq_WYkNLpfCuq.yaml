@@ -1,0 +1,22 @@
+type: http_request
+model: http_request
+id: rq_WYkNLpfCuq
+createdAt: 2025-09-07T21:40:07.511633
+updatedAt: 2025-09-07T21:42:17.012445
+workspaceId: wk_R2mpdheU2k
+folderId: fl_Gsb6CfA6it
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: get stats
+sortPriority: 3000.0
+url: ${[ api_url ]}/api/members/stats
+urlParameters:
+- enabled: true
+  name: ''
+  value: ''
+  id: 8DYbR5iIZS

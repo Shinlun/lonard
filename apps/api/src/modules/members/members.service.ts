@@ -1,12 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { EntityManager, FilterQuery } from '@mikro-orm/core'
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { Account, Session, User } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
-import { BanAuthUserDto } from '../auth/contracts/auth.contract'
 import { MediaService } from '../media/media.service'
+import { Relation, RelationType } from '../relations/relations.entity'
 import { RelationsService } from '../relations/relations.service'
-import { CreateMemberDto, MemberDto, MemberFiltering, MemberPagination, MemberSorting, PaginatedMemberDTO, UpdateMemberDto, UpdateMemberUiPreferencesDto } from './contracts/members.contract'
+import { UsersService } from '../users/users.service'
+import { CreateMemberDto, MemberDto, MemberFiltering, MemberPagination, MemberSorting, MemberStatsDto, PaginatedMemberDTO, UpdateMemberDto } from './contracts/members.contract'
 import { memberToDto } from './mappers/users.mapper'
 import { Member } from './members.entity'
 
@@ -28,6 +29,7 @@ export class MembersService {
     private readonly authService: AuthService,
     private readonly relationsService: RelationsService,
     private readonly mediaService: MediaService,
+    private readonly usersService: UsersService,
   ) {}
 
   async find(pagination: MemberPagination, sort?: MemberSorting, filter?: MemberFiltering): Promise<PaginatedMemberDTO> {
@@ -68,11 +70,15 @@ export class MembersService {
         'id',
         'firstName',
         'lastName',
+        'maidenName',
+        'nickname',
+        'gender',
+        'birthDate',
+        'deathDate',
         'authUser',
         'relations',
         'avatar',
         'media',
-        'uiPreferences',
         'createdAt',
         'updatedAt',
       ],
@@ -106,10 +112,7 @@ export class MembersService {
     const member = this.em.create(Member, {
       firstName: data.firstName,
       lastName: data.lastName,
-      uiPreferences: {
-        theme: 'dark',
-        language: 'fr',
-      },
+      gender: data.gender,
       createdAt: new Date(),
       updatedAt: new Date(),
     })
@@ -124,6 +127,11 @@ export class MembersService {
           password: data.authUser.password,
           role: data.authUser.role as 'admin' | 'user',
         },
+      })
+
+      this.usersService.updateUiPreferences(user.id, {
+        theme: 'dark',
+        language: 'fr',
       })
 
       this.em.assign(member, {
@@ -184,25 +192,6 @@ export class MembersService {
     return member
   }
 
-  async updateUiPreferences(id: string, data: UpdateMemberUiPreferencesDto): Promise<Member> {
-    const member = await this.em.findOne(Member, { id })
-
-    if (!member) {
-      throw new NotFoundException('Member not found')
-    }
-
-    this.em.assign(member, {
-      uiPreferences: {
-        theme: data.theme || member.uiPreferences.theme,
-        language: data.language || member.uiPreferences.language,
-      },
-    })
-
-    await this.em.flush()
-
-    return member
-  }
-
   async remove(id: string): Promise<void> {
     await this.em.transactional(async (em) => {
       const member = await em.findOne(Member, { id }, { populate: ['authUser'] })
@@ -231,39 +220,38 @@ export class MembersService {
     })
   }
 
-  async ban(id: string, data: BanAuthUserDto): Promise<void> {
-    const member = await this.em.findOne(Member, { id }, { populate: ['authUser'] })
-
-    if (!member) {
-      throw new NotFoundException('Member not found')
+  async getStats(): Promise<MemberStatsDto> {
+    return {
+      membersCount: await this.em.count(Member),
+      generationsCount: await this.countGenerations(),
     }
-
-    if (!member.authUser) {
-      throw new BadRequestException('Member doesn\'t have an auth account')
-    }
-
-    this.em.assign(member.authUser, {
-      banned: true,
-      banReason: data.banReason,
-      banExpires: data.banExpires,
-    })
-
-    await this.em.flush()
   }
 
-  async unban(id: string): Promise<void> {
-    const user = await this.em.findOne(User, { id })
+  private async countGenerations(): Promise<number> {
+    const parentRelations = await this.em.find(Relation, { type: RelationType.PARENT }, { populate: ['member1', 'member2'] })
 
-    if (!user) {
-      throw new NotFoundException('User not found')
+    if (!parentRelations.length) {
+      return 1
     }
 
-    this.em.assign(user, {
-      banned: false,
-      banReason: null,
-      banExpires: null,
-    })
+    const checkedRelations = new Set<string>()
 
-    await this.em.flush()
+    const recursiveCount = (relation: Relation, generationCount: number = 1): number => {
+      checkedRelations.add(relation.id)
+
+      const nextGenerationRelations = parentRelations.filter(r => r.member1.id === relation.member2.id && !checkedRelations.has(r.id))
+
+      if (nextGenerationRelations.length) {
+        return nextGenerationRelations.reduce(
+          (max, relation) =>
+            Math.max(max, recursiveCount(relation, generationCount + 1)),
+          generationCount + 1,
+        )
+      }
+
+      return generationCount + 1
+    }
+
+    return parentRelations.reduce((max, relation) => Math.max(max, recursiveCount(relation)), 1)
   }
 }

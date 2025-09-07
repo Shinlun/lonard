@@ -36,6 +36,24 @@ export const zCreateRelationSchema = z.object({
 });
 
 /**
+ * BanAuthUserSchema
+ * Schema for banning a user
+ */
+export const zBanAuthUserSchema = z.object({
+  banReason: z.union([z.string(), z.null()]),
+  banExpires: z.union([z.string(), z.null()]),
+});
+
+/**
+ * UpdateUserUiPreferencesSchema
+ * Schema for updating a user's ui preferences
+ */
+export const zUpdateUserUiPreferencesSchema = z.object({
+  theme: z.optional(z.enum(["dark", "light"])),
+  language: z.optional(z.enum(["en", "fr"])),
+});
+
+/**
  * Create Auth User
  * Pass an auth user create input if the member should also have an account
  */
@@ -58,6 +76,11 @@ export const zCreateAuthUser = z.object({
 export const zCreateMemberSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
+  gender: z.enum(["male", "female", "other", "unknown"]),
+  maidenName: z.union([z.string(), z.null()]),
+  nickname: z.union([z.string(), z.null()]),
+  birthDate: z.union([z.string(), z.null()]),
+  deathDate: z.union([z.string(), z.null()]),
   relations: z.optional(
     z.array(
       z.object({
@@ -95,6 +118,11 @@ export const zUpdateAuthUser = z.object({
 export const zUpdateMemberSchema = z.object({
   firstName: z.optional(z.string()),
   lastName: z.optional(z.string()),
+  gender: z.optional(z.enum(["male", "female", "other", "unknown"])),
+  maidenName: z.optional(z.union([z.string(), z.null()])),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  birthDate: z.optional(z.union([z.string(), z.null()])),
+  deathDate: z.optional(z.union([z.string(), z.null()])),
   relations: z.optional(
     z.array(
       z.object({
@@ -108,24 +136,6 @@ export const zUpdateMemberSchema = z.object({
     ),
   ),
   authUser: z.optional(zUpdateAuthUser),
-});
-
-/**
- * UpdateMemberUiPreferencesSchema
- * Schema for updating a member's ui preferences
- */
-export const zUpdateMemberUiPreferencesSchema = z.object({
-  theme: z.optional(z.enum(["dark", "light"])),
-  language: z.optional(z.enum(["en", "fr"])),
-});
-
-/**
- * BanAuthUserSchema
- * Schema for banning a user
- */
-export const zBanAuthUserSchema = z.object({
-  banReason: z.union([z.string(), z.null()]),
-  banExpires: z.union([z.string(), z.null()]),
 });
 
 /**
@@ -257,6 +267,15 @@ export const zRelationSchema = z.object({
 });
 
 /**
+ * UiPreferencesSchema
+ * Schema for a member's ui preferences
+ */
+export const zUiPreferencesSchema = z.object({
+  theme: z.enum(["dark", "light"]),
+  language: z.enum(["en", "fr"]),
+});
+
+/**
  * Auth User
  * Auth user
  */
@@ -273,17 +292,12 @@ export const zAuthUser = z.object({
   banned: z.boolean(),
   banReason: z.union([z.string(), z.null()]),
   banExpires: z.union([z.string(), z.null()]),
+  uiPreferences: z.object({
+    theme: z.enum(["dark", "light"]),
+    language: z.enum(["en", "fr"]),
+  }),
   createdAt: z.string(),
   updatedAt: z.string(),
-});
-
-/**
- * UiPreferencesSchema
- * Schema for a member's ui preferences
- */
-export const zUiPreferencesSchema = z.object({
-  theme: z.enum(["dark", "light"]),
-  language: z.enum(["en", "fr"]),
 });
 
 /**
@@ -298,9 +312,13 @@ export const zMemberSchema = z.object({
     ),
   firstName: z.string(),
   lastName: z.string(),
+  maidenName: z.union([z.string(), z.null()]),
+  nickname: z.union([z.string(), z.null()]),
+  gender: z.enum(["male", "female", "other", "unknown"]),
+  birthDate: z.union([z.string(), z.null()]),
+  deathDate: z.union([z.string(), z.null()]),
   authUser: z.optional(zAuthUser),
   avatar: z.optional(z.string()),
-  uiPreferences: zUiPreferencesSchema,
   relations: z.array(zRelationSchema),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -318,6 +336,15 @@ export const zMemberPaginatedSchema = z.object({
     itemCount: z.number(),
     hasMore: z.boolean(),
   }),
+});
+
+/**
+ * MemberStatsSchema
+ * Schema for members stats
+ */
+export const zMemberStatsSchema = z.object({
+  membersCount: z.number(),
+  generationsCount: z.number(),
 });
 
 /**
@@ -532,6 +559,11 @@ export const zMembersControllerCreateData = z.object({
   body: z.object({
     firstName: z.string(),
     lastName: z.string(),
+    gender: z.enum(["male", "female", "other", "unknown"]),
+    maidenName: z.union([z.string(), z.null()]),
+    nickname: z.union([z.string(), z.null()]),
+    birthDate: z.union([z.string(), z.null()]),
+    deathDate: z.union([z.string(), z.null()]),
     relations: z.optional(
       z.array(
         z.object({
@@ -567,17 +599,6 @@ export const zMembersControllerCreateData = z.object({
  */
 export const zMembersControllerCreateResponse = zMemberSchema;
 
-export const zMembersControllerGetMeData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a member
- */
-export const zMembersControllerGetMeResponse = zMemberSchema;
-
 export const zMembersControllerRemoveData = z.object({
   body: z.optional(z.never()),
   path: z.object({
@@ -607,6 +628,11 @@ export const zMembersControllerUpdateData = z.object({
   body: z.object({
     firstName: z.optional(z.string()),
     lastName: z.optional(z.string()),
+    gender: z.optional(z.enum(["male", "female", "other", "unknown"])),
+    maidenName: z.optional(z.union([z.string(), z.null()])),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+    birthDate: z.optional(z.union([z.string(), z.null()])),
+    deathDate: z.optional(z.union([z.string(), z.null()])),
     relations: z.optional(
       z.array(
         z.object({
@@ -643,56 +669,16 @@ export const zMembersControllerUpdateData = z.object({
  */
 export const zMembersControllerUpdateResponse = zMemberSchema;
 
-export const zMembersControllerUpdateUiPreferencesData = z.object({
-  body: z.object({
-    theme: z.optional(z.enum(["dark", "light"])),
-    language: z.optional(z.enum(["en", "fr"])),
-  }),
+export const zMembersControllerGetStatsData = z.object({
+  body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.optional(z.never()),
 });
 
 /**
- * Schema for a member
+ * Schema for members stats
  */
-export const zMembersControllerUpdateUiPreferencesResponse = zMemberSchema;
-
-export const zMembersControllerBanData = z.object({
-  body: z.object({
-    banReason: z.union([z.string(), z.null()]),
-    banExpires: z.union([z.string(), z.null()]),
-  }),
-  path: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a member
- */
-export const zMembersControllerBanResponse = zMemberSchema;
-
-export const zMembersControllerUnbanData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a member
- */
-export const zMembersControllerUnbanResponse = zMemberSchema;
+export const zMembersControllerGetStatsResponse = zMemberStatsSchema;
 
 export const zRelationsControllerCreateData = z.object({
   body: z.object({
@@ -726,6 +712,53 @@ export const zRelationsControllerRemoveData = z.object({
         /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
       ),
   }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerGetUiPreferencesData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a member's ui preferences
+ */
+export const zUsersControllerGetUiPreferencesResponse = zUiPreferencesSchema;
+
+export const zUsersControllerBanData = z.object({
+  body: z.object({
+    banReason: z.union([z.string(), z.null()]),
+    banExpires: z.union([z.string(), z.null()]),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerUnbanData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerUpdateUiPreferencesData = z.object({
+  body: z.object({
+    theme: z.optional(z.enum(["dark", "light"])),
+    language: z.optional(z.enum(["en", "fr"])),
+  }),
+  path: z.optional(z.never()),
   query: z.optional(z.never()),
 });
 

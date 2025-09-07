@@ -8,11 +8,15 @@ export function memberToDto(member: Member, avatarUrl?: string): MemberDto {
     id: member.id,
     firstName: member.firstName,
     lastName: member.lastName,
+    maidenName: member.maidenName,
+    nickname: member.nickname,
+    gender: member.gender,
+    birthDate: member.birthDate,
+    deathDate: member.deathDate,
     authUser: member.authUser
       ? authUserToDto(member.authUser)
       : undefined,
     avatar: avatarUrl,
-    uiPreferences: member.uiPreferences,
     relations: member.relations.map(relationToDto),
     createdAt: member.createdAt,
     updatedAt: member.updatedAt,

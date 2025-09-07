@@ -20,12 +20,35 @@ export type CreateRelationSchema = {
 };
 
 /**
+ * BanAuthUserSchema
+ * Schema for banning a user
+ */
+export type BanAuthUserSchema = {
+  banReason: string | null;
+  banExpires: string | null;
+};
+
+/**
+ * UpdateUserUiPreferencesSchema
+ * Schema for updating a user's ui preferences
+ */
+export type UpdateUserUiPreferencesSchema = {
+  theme?: "dark" | "light";
+  language?: "en" | "fr";
+};
+
+/**
  * CreateMemberSchema
  * Schema for creating a member
  */
 export type CreateMemberSchema = {
   firstName: string;
   lastName: string;
+  gender: "male" | "female" | "other" | "unknown";
+  maidenName: string | null;
+  nickname: string | null;
+  birthDate: string | null;
+  deathDate: string | null;
   relations?: Array<{
     type: "parent" | "spouse" | "partner";
     memberId: string;
@@ -40,29 +63,16 @@ export type CreateMemberSchema = {
 export type UpdateMemberSchema = {
   firstName?: string;
   lastName?: string;
+  gender?: "male" | "female" | "other" | "unknown";
+  maidenName?: string | null;
+  nickname?: string | null;
+  birthDate?: string | null;
+  deathDate?: string | null;
   relations?: Array<{
     type: "parent" | "spouse" | "partner";
     memberId: string;
   }>;
   authUser?: UpdateAuthUser;
-};
-
-/**
- * UpdateMemberUiPreferencesSchema
- * Schema for updating a member's ui preferences
- */
-export type UpdateMemberUiPreferencesSchema = {
-  theme?: "dark" | "light";
-  language?: "en" | "fr";
-};
-
-/**
- * BanAuthUserSchema
- * Schema for banning a user
- */
-export type BanAuthUserSchema = {
-  banReason: string | null;
-  banExpires: string | null;
 };
 
 /**
@@ -137,6 +147,15 @@ export type RelationSchema = {
 };
 
 /**
+ * UiPreferencesSchema
+ * Schema for a member's ui preferences
+ */
+export type UiPreferencesSchema = {
+  theme: "dark" | "light";
+  language: "en" | "fr";
+};
+
+/**
  * MemberPaginatedSchema
  * Schema for a paginated list of members
  */
@@ -158,9 +177,13 @@ export type MemberSchema = {
   id: string;
   firstName: string;
   lastName: string;
+  maidenName: string | null;
+  nickname: string | null;
+  gender: "male" | "female" | "other" | "unknown";
+  birthDate: string | null;
+  deathDate: string | null;
   authUser?: AuthUser;
   avatar?: string;
-  uiPreferences: UiPreferencesSchema;
   relations: Array<RelationSchema>;
   createdAt: string;
   updatedAt: string;
@@ -177,17 +200,25 @@ export type AuthUser = {
   banned: boolean;
   banReason: string | null;
   banExpires: string | null;
+  /**
+   * UiPreferencesSchema
+   * Schema for a member's ui preferences
+   */
+  uiPreferences: {
+    theme: "dark" | "light";
+    language: "en" | "fr";
+  };
   createdAt: string;
   updatedAt: string;
 };
 
 /**
- * UiPreferencesSchema
- * Schema for a member's ui preferences
+ * MemberStatsSchema
+ * Schema for members stats
  */
-export type UiPreferencesSchema = {
-  theme: "dark" | "light";
-  language: "en" | "fr";
+export type MemberStatsSchema = {
+  membersCount: number;
+  generationsCount: number;
 };
 
 /**
@@ -445,6 +476,11 @@ export type MembersControllerCreateData = {
   body: {
     firstName: string;
     lastName: string;
+    gender: "male" | "female" | "other" | "unknown";
+    maidenName: string | null;
+    nickname: string | null;
+    birthDate: string | null;
+    deathDate: string | null;
     relations?: Array<{
       type: "parent" | "spouse" | "partner";
       memberId: string;
@@ -473,23 +509,6 @@ export type MembersControllerCreateResponses = {
 
 export type MembersControllerCreateResponse =
   MembersControllerCreateResponses[keyof MembersControllerCreateResponses];
-
-export type MembersControllerGetMeData = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: "/api/members/me";
-};
-
-export type MembersControllerGetMeResponses = {
-  /**
-   * Schema for a member
-   */
-  200: MemberSchema;
-};
-
-export type MembersControllerGetMeResponse =
-  MembersControllerGetMeResponses[keyof MembersControllerGetMeResponses];
 
 export type MembersControllerRemoveData = {
   body?: never;
@@ -531,6 +550,11 @@ export type MembersControllerUpdateData = {
   body: {
     firstName?: string;
     lastName?: string;
+    gender?: "male" | "female" | "other" | "unknown";
+    maidenName?: string | null;
+    nickname?: string | null;
+    birthDate?: string | null;
+    deathDate?: string | null;
     relations?: Array<{
       type: "parent" | "spouse" | "partner";
       memberId: string;
@@ -561,74 +585,22 @@ export type MembersControllerUpdateResponses = {
 export type MembersControllerUpdateResponse =
   MembersControllerUpdateResponses[keyof MembersControllerUpdateResponses];
 
-export type MembersControllerUpdateUiPreferencesData = {
-  /**
-   * UpdateMemberUiPreferencesSchema
-   * Schema for updating a member's ui preferences
-   */
-  body: {
-    theme?: "dark" | "light";
-    language?: "en" | "fr";
-  };
+export type MembersControllerGetStatsData = {
+  body?: never;
   path?: never;
   query?: never;
-  url: "/api/members/me/ui-preferences";
+  url: "/api/members/stats";
 };
 
-export type MembersControllerUpdateUiPreferencesResponses = {
+export type MembersControllerGetStatsResponses = {
   /**
-   * Schema for a member
+   * Schema for members stats
    */
-  200: MemberSchema;
+  200: MemberStatsSchema;
 };
 
-export type MembersControllerUpdateUiPreferencesResponse =
-  MembersControllerUpdateUiPreferencesResponses[keyof MembersControllerUpdateUiPreferencesResponses];
-
-export type MembersControllerBanData = {
-  /**
-   * BanAuthUserSchema
-   * Schema for banning a user
-   */
-  body: {
-    banReason: string | null;
-    banExpires: string | null;
-  };
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/members/{id}/ban";
-};
-
-export type MembersControllerBanResponses = {
-  /**
-   * Schema for a member
-   */
-  200: MemberSchema;
-};
-
-export type MembersControllerBanResponse =
-  MembersControllerBanResponses[keyof MembersControllerBanResponses];
-
-export type MembersControllerUnbanData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/members/{id}/unban";
-};
-
-export type MembersControllerUnbanResponses = {
-  /**
-   * Schema for a member
-   */
-  200: MemberSchema;
-};
-
-export type MembersControllerUnbanResponse =
-  MembersControllerUnbanResponses[keyof MembersControllerUnbanResponses];
+export type MembersControllerGetStatsResponse =
+  MembersControllerGetStatsResponses[keyof MembersControllerGetStatsResponses];
 
 export type RelationsControllerCreateData = {
   /**
@@ -665,6 +637,74 @@ export type RelationsControllerRemoveData = {
 };
 
 export type RelationsControllerRemoveResponses = {
+  200: unknown;
+};
+
+export type UsersControllerGetUiPreferencesData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/users/me/ui-preferences";
+};
+
+export type UsersControllerGetUiPreferencesResponses = {
+  /**
+   * Schema for a member's ui preferences
+   */
+  200: UiPreferencesSchema;
+};
+
+export type UsersControllerGetUiPreferencesResponse =
+  UsersControllerGetUiPreferencesResponses[keyof UsersControllerGetUiPreferencesResponses];
+
+export type UsersControllerBanData = {
+  /**
+   * BanAuthUserSchema
+   * Schema for banning a user
+   */
+  body: {
+    banReason: string | null;
+    banExpires: string | null;
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/users/{id}/ban";
+};
+
+export type UsersControllerBanResponses = {
+  201: unknown;
+};
+
+export type UsersControllerUnbanData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/users/{id}/unban";
+};
+
+export type UsersControllerUnbanResponses = {
+  201: unknown;
+};
+
+export type UsersControllerUpdateUiPreferencesData = {
+  /**
+   * UpdateUserUiPreferencesSchema
+   * Schema for updating a user's ui preferences
+   */
+  body: {
+    theme?: "dark" | "light";
+    language?: "en" | "fr";
+  };
+  path?: never;
+  query?: never;
+  url: "/api/users/{id}/ui-preferences";
+};
+
+export type UsersControllerUpdateUiPreferencesResponses = {
   200: unknown;
 };
 

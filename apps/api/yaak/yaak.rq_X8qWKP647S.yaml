@@ -2,9 +2,9 @@ type: http_request
 model: http_request
 id: rq_X8qWKP647S
 createdAt: 2025-08-31T18:02:41.738073
-updatedAt: 2025-09-02T22:54:06.471672
+updatedAt: 2025-09-07T21:40:12.516514
 workspaceId: wk_R2mpdheU2k
-folderId: fl_uQYzvgxbQJ
+folderId: fl_Gsb6CfA6it
 authentication: {}
 authenticationType: null
 body: {}
@@ -13,7 +13,7 @@ description: ''
 headers: []
 method: GET
 name: get by id
-sortPriority: 0.0
+sortPriority: 1000.0
 url: ${[ api_url ]}/api/members/:id
 urlParameters:
 - enabled: false

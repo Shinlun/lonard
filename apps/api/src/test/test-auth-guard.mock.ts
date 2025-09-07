@@ -44,6 +44,10 @@ export class MockAuthGuard implements CanActivate {
           name: 'Test User',
           emailVerified: true,
           member: undefined,
+          uiPreferences: {
+            theme: 'dark',
+            language: 'fr',
+          },
           banned: false,
           role: Role.USER,
           banReason: null,
