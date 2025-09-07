@@ -46,7 +46,7 @@ export class AuthService implements OnModuleInit {
       getMember: async (userId: string) => {
         return this.em.findOne(Member, {
           authUser: userId,
-        }, { populate: ['avatar'] })
+        }, { populate: ['avatar', 'authUser'] })
       },
     })
   }

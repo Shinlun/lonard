@@ -14,6 +14,10 @@ export async function createUserData(em: EntityManager, overrides?: Partial<User
     email: overrides?.email ?? `test-${Math.random().toString(36).substring(2, 8)}@lonestone.com`,
     emailVerified: overrides?.emailVerified ?? true,
     role: overrides?.role ?? Role.USER,
+    uiPreferences: overrides?.uiPreferences ?? {
+      theme: 'dark',
+      language: 'fr',
+    },
     banned: overrides?.banned ?? false,
     banReason: overrides?.banReason ?? null,
     banExpires: overrides?.banExpires ?? null,

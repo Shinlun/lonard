@@ -1,0 +1,44 @@
+import { TypedBody, TypedParam, TypedRoute } from '@lonestone/nzoth/server'
+import { Controller, NotFoundException, Session } from '@nestjs/common'
+import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
+import { z } from 'zod'
+import { Admin, CurrentMember } from '../auth/auth.decorator'
+import { UiPreferences } from '../auth/auth.entity'
+import { BanAuthUserDto, banAuthUserSchema, uiPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
+import { UsersService } from './users.service'
+
+@Controller('users')
+export class UsersController {
+  constructor(private readonly usersService: UsersService) {}
+
+  @TypedRoute.Get('me/ui-preferences', uiPreferencesSchema)
+  @CurrentMember()
+  getUiPreferences(@Session() session: LoggedInBetterAuthSession): UiPreferences {
+    if (!session.user.uiPreferences) {
+      throw new NotFoundException('NO_UI_PREFERENCES')
+    }
+
+    return session.user.uiPreferences
+  }
+
+  @TypedRoute.Post(':id/ban')
+  @Admin()
+  async ban(@TypedParam('id', z.uuid()) id: string, @TypedBody(banAuthUserSchema) data: BanAuthUserDto) {
+    return this.usersService.ban(id, data)
+  }
+
+  @TypedRoute.Post(':id/unban')
+  @Admin()
+  async unban(@TypedParam('id', z.uuid()) id: string) {
+    return this.usersService.unban(id)
+  }
+
+  @TypedRoute.Patch(':id/ui-preferences')
+  @CurrentMember()
+  async updateUiPreferences(
+    @Session() session: LoggedInBetterAuthSession,
+    @TypedBody(updateUserUiPreferencesSchema) data: UpdateUserUiPreferencesDto,
+  ) {
+    return this.usersService.updateUiPreferences(session.user.id, data)
+  }
+}

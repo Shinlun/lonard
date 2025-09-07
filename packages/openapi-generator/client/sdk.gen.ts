@@ -8,24 +8,26 @@ import type {
   MembersControllerGetUsersResponses,
   MembersControllerCreateData,
   MembersControllerCreateResponses,
-  MembersControllerGetMeData,
-  MembersControllerGetMeResponses,
   MembersControllerRemoveData,
   MembersControllerRemoveResponses,
   MembersControllerGetByIdData,
   MembersControllerGetByIdResponses,
   MembersControllerUpdateData,
   MembersControllerUpdateResponses,
-  MembersControllerUpdateUiPreferencesData,
-  MembersControllerUpdateUiPreferencesResponses,
-  MembersControllerBanData,
-  MembersControllerBanResponses,
-  MembersControllerUnbanData,
-  MembersControllerUnbanResponses,
+  MembersControllerGetStatsData,
+  MembersControllerGetStatsResponses,
   RelationsControllerCreateData,
   RelationsControllerCreateResponses,
   RelationsControllerRemoveData,
   RelationsControllerRemoveResponses,
+  UsersControllerGetUiPreferencesData,
+  UsersControllerGetUiPreferencesResponses,
+  UsersControllerBanData,
+  UsersControllerBanResponses,
+  UsersControllerUnbanData,
+  UsersControllerUnbanResponses,
+  UsersControllerUpdateUiPreferencesData,
+  UsersControllerUpdateUiPreferencesResponses,
   PostControllerGetUserPostsData,
   PostControllerGetUserPostsResponses,
   PostControllerCreatePostData,
@@ -117,19 +119,6 @@ export const membersControllerCreate = <ThrowOnError extends boolean = false>(
   });
 };
 
-export const membersControllerGetMe = <ThrowOnError extends boolean = false>(
-  options?: Options<MembersControllerGetMeData, ThrowOnError>,
-) => {
-  return (options?.client ?? _heyApiClient).get<
-    MembersControllerGetMeResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/members/me",
-    ...options,
-  });
-};
-
 export const membersControllerRemove = <ThrowOnError extends boolean = false>(
   options: Options<MembersControllerRemoveData, ThrowOnError>,
 ) => {
@@ -173,51 +162,15 @@ export const membersControllerUpdate = <ThrowOnError extends boolean = false>(
   });
 };
 
-export const membersControllerUpdateUiPreferences = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<MembersControllerUpdateUiPreferencesData, ThrowOnError>,
+export const membersControllerGetStats = <ThrowOnError extends boolean = false>(
+  options?: Options<MembersControllerGetStatsData, ThrowOnError>,
 ) => {
-  return (options.client ?? _heyApiClient).patch<
-    MembersControllerUpdateUiPreferencesResponses,
+  return (options?.client ?? _heyApiClient).get<
+    MembersControllerGetStatsResponses,
     unknown,
     ThrowOnError
   >({
-    url: "/api/members/me/ui-preferences",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-};
-
-export const membersControllerBan = <ThrowOnError extends boolean = false>(
-  options: Options<MembersControllerBanData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).post<
-    MembersControllerBanResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/members/{id}/ban",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-};
-
-export const membersControllerUnban = <ThrowOnError extends boolean = false>(
-  options: Options<MembersControllerUnbanData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).post<
-    MembersControllerUnbanResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/members/{id}/unban",
+    url: "/api/members/stats",
     ...options,
   });
 };
@@ -249,6 +202,70 @@ export const relationsControllerRemove = <ThrowOnError extends boolean = false>(
   >({
     url: "/api/relations/{id}",
     ...options,
+  });
+};
+
+export const usersControllerGetUiPreferences = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<UsersControllerGetUiPreferencesData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    UsersControllerGetUiPreferencesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/me/ui-preferences",
+    ...options,
+  });
+};
+
+export const usersControllerBan = <ThrowOnError extends boolean = false>(
+  options: Options<UsersControllerBanData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    UsersControllerBanResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/{id}/ban",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const usersControllerUnban = <ThrowOnError extends boolean = false>(
+  options: Options<UsersControllerUnbanData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    UsersControllerUnbanResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/{id}/unban",
+    ...options,
+  });
+};
+
+export const usersControllerUpdateUiPreferences = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UsersControllerUpdateUiPreferencesData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    UsersControllerUpdateUiPreferencesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/{id}/ui-preferences",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };
 

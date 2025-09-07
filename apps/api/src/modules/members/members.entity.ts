@@ -1,11 +1,13 @@
-import { Collection, Entity, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Collection, Entity, Enum, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
 import { User } from '../auth/auth.entity'
 import { Media } from '../media/media.entity'
 import { Relation } from '../relations/relations.entity'
 
-export interface UiPreferences {
-  theme: 'dark' | 'light'
-  language: 'en' | 'fr'
+export enum MemberGender {
+  MALE = 'male',
+  FEMALE = 'female',
+  OTHER = 'other',
+  UNKNOWN = 'unknown',
 }
 
 @Entity({ tableName: 'member' })
@@ -21,17 +23,22 @@ export class Member {
   @Index()
   lastName!: string
 
-  @Property({
-    type: 'jsonb',
-    default: JSON.stringify({
-      theme: 'dark',
-      language: 'fr',
-    }),
-  })
-  uiPreferences: UiPreferences = {
-    theme: 'dark',
-    language: 'fr',
-  }
+  @Property({ nullable: true })
+  @Index()
+  maidenName: string | null = null
+
+  @Property({ nullable: true })
+  @Index()
+  nickname: string | null = null
+
+  @Property({ nullable: true })
+  birthDate: Date | null = null
+
+  @Property({ nullable: true })
+  deathDate: Date | null = null
+
+  @Enum({ items: () => MemberGender, default: MemberGender.UNKNOWN })
+  gender: MemberGender = MemberGender.UNKNOWN
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()

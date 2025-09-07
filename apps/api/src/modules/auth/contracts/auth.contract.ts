@@ -1,6 +1,14 @@
 import { z } from 'zod'
 import { Role } from '../auth.entity'
 
+export const uiPreferencesSchema = z.object({
+  theme: z.enum(['dark', 'light']),
+  language: z.enum(['en', 'fr']),
+}).meta({
+  title: 'UiPreferencesSchema',
+  description: 'Schema for a member\'s ui preferences',
+})
+
 export const authUserSchema = z.object({
   id: z.string(),
   email: z.email().optional(),
@@ -8,6 +16,7 @@ export const authUserSchema = z.object({
   banned: z.boolean(),
   banReason: z.string().nullable(),
   banExpires: z.date().nullable(),
+  uiPreferences: uiPreferencesSchema,
   createdAt: z.date(),
   updatedAt: z.date(),
 }).meta({
@@ -40,7 +49,13 @@ export const banAuthUserSchema = authUserSchema.pick({
   description: 'Schema for banning a user',
 })
 
+export const updateUserUiPreferencesSchema = uiPreferencesSchema.partial().meta({
+  title: 'UpdateUserUiPreferencesSchema',
+  description: 'Schema for updating a user\'s ui preferences',
+})
+
 export type AuthUserDto = z.infer<typeof authUserSchema>
 export type CreateAuthUserDto = z.infer<typeof createAuthUserSchema>
 export type UpdateAuthUserDto = z.infer<typeof updateAuthUserSchema>
 export type BanAuthUserDto = z.infer<typeof banAuthUserSchema>
+export type UpdateUserUiPreferencesDto = z.infer<typeof updateUserUiPreferencesSchema>

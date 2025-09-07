@@ -13,6 +13,7 @@ import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
 import { PostModule } from './modules/posts/posts.module'
 import { RelationsModule } from './modules/relations/relations.module'
+import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
 interface ExpressRequest extends IncomingMessage {
   originalUrl?: string
@@ -96,6 +97,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
 
     // Entities modules
     MembersModule,
+    UsersModule,
     RelationsModule,
     PostModule,
     CommentsModule,

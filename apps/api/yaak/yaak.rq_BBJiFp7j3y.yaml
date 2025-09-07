@@ -2,9 +2,9 @@ type: http_request
 model: http_request
 id: rq_BBJiFp7j3y
 createdAt: 2025-09-01T22:27:24.876814
-updatedAt: 2025-09-02T22:41:40.269226
+updatedAt: 2025-09-07T21:40:12.518347
 workspaceId: wk_R2mpdheU2k
-folderId: fl_uQYzvgxbQJ
+folderId: fl_Gsb6CfA6it
 authentication: {}
 authenticationType: null
 body:
@@ -32,7 +32,7 @@ headers:
   id: HDU4eEktur
 method: POST
 name: create
-sortPriority: 0.001
+sortPriority: 2000.0
 url: ${[ api_url ]}/api/members
 urlParameters:
 - enabled: true
