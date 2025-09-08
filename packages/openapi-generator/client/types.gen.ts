@@ -156,6 +156,15 @@ export type UiPreferencesSchema = {
 };
 
 /**
+ * MemberStatsSchema
+ * Schema for members stats
+ */
+export type MemberStatsSchema = {
+  membersCount: number;
+  generationsCount: number;
+};
+
+/**
  * MemberPaginatedSchema
  * Schema for a paginated list of members
  */
@@ -210,15 +219,6 @@ export type AuthUser = {
   };
   createdAt: string;
   updatedAt: string;
-};
-
-/**
- * MemberStatsSchema
- * Schema for members stats
- */
-export type MemberStatsSchema = {
-  membersCount: number;
-  generationsCount: number;
 };
 
 /**
@@ -405,6 +405,23 @@ export type AppControllerGetHelloResponses = {
   200: unknown;
 };
 
+export type MembersControllerGetStatsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/members/stats";
+};
+
+export type MembersControllerGetStatsResponses = {
+  /**
+   * Schema for members stats
+   */
+  200: MemberStatsSchema;
+};
+
+export type MembersControllerGetStatsResponse =
+  MembersControllerGetStatsResponses[keyof MembersControllerGetStatsResponses];
+
 export type MembersControllerGetUsersData = {
   body?: never;
   path?: never;
@@ -510,6 +527,47 @@ export type MembersControllerCreateResponses = {
 export type MembersControllerCreateResponse =
   MembersControllerCreateResponses[keyof MembersControllerCreateResponses];
 
+export type MembersControllerSearchData = {
+  body?: never;
+  path?: never;
+  query: {
+    search: string;
+    /**
+     * SortingQueryStringSchema
+     * Schema for sorting items
+     */
+    sort: Array<{
+      property: "firstName" | "lastName" | "email" | "createdAt";
+      direction: "asc" | "desc";
+    }>;
+    /**
+     * PaginationQuerySchema
+     * Schema for pagination query
+     */
+    pagination: {
+      /**
+       * Starting position of the query
+       */
+      offset: number;
+      /**
+       * Number of items to return
+       */
+      pageSize: number;
+    };
+  };
+  url: "/api/members/search";
+};
+
+export type MembersControllerSearchResponses = {
+  /**
+   * Schema for a paginated list of members
+   */
+  200: MemberPaginatedSchema;
+};
+
+export type MembersControllerSearchResponse =
+  MembersControllerSearchResponses[keyof MembersControllerSearchResponses];
+
 export type MembersControllerRemoveData = {
   body?: never;
   path: {
@@ -584,23 +642,6 @@ export type MembersControllerUpdateResponses = {
 
 export type MembersControllerUpdateResponse =
   MembersControllerUpdateResponses[keyof MembersControllerUpdateResponses];
-
-export type MembersControllerGetStatsData = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: "/api/members/stats";
-};
-
-export type MembersControllerGetStatsResponses = {
-  /**
-   * Schema for members stats
-   */
-  200: MemberStatsSchema;
-};
-
-export type MembersControllerGetStatsResponse =
-  MembersControllerGetStatsResponses[keyof MembersControllerGetStatsResponses];
 
 export type RelationsControllerCreateData = {
   /**

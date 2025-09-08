@@ -2,12 +2,13 @@ type: http_request
 model: http_request
 id: rq_yuY3FZf2bi
 createdAt: 2025-08-31T22:50:53.775262
-updatedAt: 2025-09-07T21:40:12.513870
+updatedAt: 2025-09-08T12:24:45.184776
 workspaceId: wk_R2mpdheU2k
 folderId: fl_Gsb6CfA6it
 authentication: {}
 authenticationType: null
-body: {}
+body:
+  text: ''
 bodyType: application/json
 description: ''
 headers:

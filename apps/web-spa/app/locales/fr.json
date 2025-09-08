@@ -37,7 +37,7 @@
     "back-to-home": "Retour à l'accueil"
   },
   "main-layout": {
-    "my-account": "Mon compte",
+    "menu-title": "Menu",
     "settings": "Paramètres",
     "logout": "Déconnexion",
     "open-user-menu": "Ouvrir le menu utilisateur",
