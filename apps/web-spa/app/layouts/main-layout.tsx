@@ -7,7 +7,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@lonestone/ui/components/primitives/dropdown-menu'
@@ -17,13 +16,11 @@ import {
   Calendar,
   ChartGantt,
   House,
-  // LayoutDashboard,
   LogOut,
   MoonStar,
   Settings,
   Sun,
   TreePine,
-  UserIcon,
   Users,
 } from 'lucide-react'
 import { useEffect } from 'react'
@@ -69,7 +66,6 @@ export default function MainLayout() {
               to="/"
               className="flex items-center gap-2 font-bold hover:text-primary"
             >
-              {/* <LayoutDashboard className="h-5 w-5" /> */}
               <span>lonard</span>
             </Link>
           </div>
@@ -102,15 +98,10 @@ export default function MainLayout() {
                 {user?.member?.lastName}
               </p>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel className="flex items-center gap-2">
-                  <UserIcon className="h-4 w-4" />
-                  {t('my-account')}
-                </DropdownMenuLabel>
-
                 <DropdownMenuItem asChild>
                   <Link
                     to="/settings"
-                    className="flex w-full items-center"
+                    className="flex w-full items-center hover:cursor-pointer"
                   >
                     <Settings className="h-4 w-4" />
                     <span>{t('settings')}</span>
@@ -131,7 +122,7 @@ export default function MainLayout() {
                 <DropdownMenuSeparator />
 
                 <DropdownMenuItem
-                  className="flex items-center text-destructive-foreground hover:bg-destructive"
+                  className="flex items-center text-destructive-foreground hover:bg-destructive hover:cursor-pointer"
                   onClick={async () => {
                     await authClient.signOut()
                     navigate('/login')

@@ -276,6 +276,15 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
+ * MemberStatsSchema
+ * Schema for members stats
+ */
+export const zMemberStatsSchema = z.object({
+  membersCount: z.number(),
+  generationsCount: z.number(),
+});
+
+/**
  * Auth User
  * Auth user
  */
@@ -336,15 +345,6 @@ export const zMemberPaginatedSchema = z.object({
     itemCount: z.number(),
     hasMore: z.boolean(),
   }),
-});
-
-/**
- * MemberStatsSchema
- * Schema for members stats
- */
-export const zMemberStatsSchema = z.object({
-  membersCount: z.number(),
-  generationsCount: z.number(),
 });
 
 /**
@@ -504,6 +504,17 @@ export const zAppControllerGetHelloData = z.object({
   query: z.optional(z.never()),
 });
 
+export const zMembersControllerGetStatsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for members stats
+ */
+export const zMembersControllerGetStatsResponse = zMemberStatsSchema;
+
 export const zMembersControllerGetUsersData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
@@ -599,6 +610,34 @@ export const zMembersControllerCreateData = z.object({
  */
 export const zMembersControllerCreateResponse = zMemberSchema;
 
+export const zMembersControllerSearchData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.object({
+    search: z.string(),
+    sort: z.array(
+      z.object({
+        property: z.union([
+          z.literal("firstName"),
+          z.literal("lastName"),
+          z.literal("email"),
+          z.literal("createdAt"),
+        ]),
+        direction: z.enum(["asc", "desc"]),
+      }),
+    ),
+    pagination: z.object({
+      offset: z.int().gte(0).lte(9007199254740991).default(0),
+      pageSize: z.int().gte(1).lte(100).default(20),
+    }),
+  }),
+});
+
+/**
+ * Schema for a paginated list of members
+ */
+export const zMembersControllerSearchResponse = zMemberPaginatedSchema;
+
 export const zMembersControllerRemoveData = z.object({
   body: z.optional(z.never()),
   path: z.object({
@@ -668,17 +707,6 @@ export const zMembersControllerUpdateData = z.object({
  * Schema for a member
  */
 export const zMembersControllerUpdateResponse = zMemberSchema;
-
-export const zMembersControllerGetStatsData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for members stats
- */
-export const zMembersControllerGetStatsResponse = zMemberStatsSchema;
 
 export const zRelationsControllerCreateData = z.object({
   body: z.object({

@@ -4,18 +4,20 @@ import type { Options as ClientOptions, TDataShape, Client } from "./client";
 import type {
   AppControllerGetHelloData,
   AppControllerGetHelloResponses,
+  MembersControllerGetStatsData,
+  MembersControllerGetStatsResponses,
   MembersControllerGetUsersData,
   MembersControllerGetUsersResponses,
   MembersControllerCreateData,
   MembersControllerCreateResponses,
+  MembersControllerSearchData,
+  MembersControllerSearchResponses,
   MembersControllerRemoveData,
   MembersControllerRemoveResponses,
   MembersControllerGetByIdData,
   MembersControllerGetByIdResponses,
   MembersControllerUpdateData,
   MembersControllerUpdateResponses,
-  MembersControllerGetStatsData,
-  MembersControllerGetStatsResponses,
   RelationsControllerCreateData,
   RelationsControllerCreateResponses,
   RelationsControllerRemoveData,
@@ -89,6 +91,19 @@ export const appControllerGetHello = <ThrowOnError extends boolean = false>(
   });
 };
 
+export const membersControllerGetStats = <ThrowOnError extends boolean = false>(
+  options?: Options<MembersControllerGetStatsData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    MembersControllerGetStatsResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/members/stats",
+    ...options,
+  });
+};
+
 export const membersControllerGetUsers = <ThrowOnError extends boolean = false>(
   options: Options<MembersControllerGetUsersData, ThrowOnError>,
 ) => {
@@ -116,6 +131,19 @@ export const membersControllerCreate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const membersControllerSearch = <ThrowOnError extends boolean = false>(
+  options: Options<MembersControllerSearchData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    MembersControllerSearchResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/members/search",
+    ...options,
   });
 };
 
@@ -159,19 +187,6 @@ export const membersControllerUpdate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
-  });
-};
-
-export const membersControllerGetStats = <ThrowOnError extends boolean = false>(
-  options?: Options<MembersControllerGetStatsData, ThrowOnError>,
-) => {
-  return (options?.client ?? _heyApiClient).get<
-    MembersControllerGetStatsResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/members/stats",
-    ...options,
   });
 };
 

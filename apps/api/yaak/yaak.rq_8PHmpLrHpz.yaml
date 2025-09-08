@@ -1,0 +1,27 @@
+type: http_request
+model: http_request
+id: rq_8PHmpLrHpz
+createdAt: 2025-09-08T16:03:37.666260
+updatedAt: 2025-09-08T23:32:18.781820
+workspaceId: wk_R2mpdheU2k
+folderId: fl_Gsb6CfA6it
+authentication: {}
+authenticationType: null
+body:
+  text: ''
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: HEU8Y58MKV
+method: GET
+name: search
+sortPriority: 0.001
+url: ${[ api_url ]}/api/members/search?search=gmail
+urlParameters:
+- enabled: true
+  name: ''
+  value: ''
+  id: mAbpFD5YDs

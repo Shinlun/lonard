@@ -1,15 +1,46 @@
 import { randomUUID } from 'node:crypto'
-import { EntityManager, FilterQuery } from '@mikro-orm/core'
+import { FilterQuery, wrap } from '@mikro-orm/core'
+import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { Account, Session, User } from '../auth/auth.entity'
+import { Account, Session } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
 import { MediaService } from '../media/media.service'
 import { Relation, RelationType } from '../relations/relations.entity'
 import { RelationsService } from '../relations/relations.service'
 import { UsersService } from '../users/users.service'
-import { CreateMemberDto, MemberDto, MemberFiltering, MemberPagination, MemberSorting, MemberStatsDto, PaginatedMemberDTO, UpdateMemberDto } from './contracts/members.contract'
+import {
+  CreateMemberDto,
+  MemberDto,
+  MemberFiltering,
+  MemberPagination,
+  MemberSorting,
+  MemberStatsDto,
+  PaginatedMemberDTO,
+  UpdateMemberDto,
+} from './contracts/members.contract'
 import { memberToDto } from './mappers/users.mapper'
 import { Member } from './members.entity'
+
+const memberFields = [
+  'id',
+  'firstName',
+  'lastName',
+  'maidenName',
+  'nickname',
+  'gender',
+  'birthDate',
+  'deathDate',
+  'authUser',
+  'fullName1',
+  'fullName2',
+  'nicknameFull1',
+  'nicknameFull2',
+  'relations',
+  'avatar',
+  'media',
+  'createdAt',
+  'updatedAt',
+] as const
 
 const memberPopulate = [
   'authUser',
@@ -39,14 +70,14 @@ export class MembersService {
     if (filter?.length) {
       filter.forEach((item) => {
         if (item.property === 'firstName') {
-          where.firstName = { $like: `%${item.value}%` }
+          where.firstName = { $ilike: `%${item.value}%` }
         }
         if (item.property === 'lastName') {
-          where.lastName = { $like: `%${item.value}%` }
+          where.lastName = { $ilike: `%${item.value}%` }
         }
         if (item.property === 'email') {
           where.authUser = {
-            email: { $like: `%${item.value}%` },
+            email: { $ilike: `%${item.value}%` },
           }
         }
       })
@@ -66,22 +97,54 @@ export class MembersService {
       orderBy,
       limit: pagination.pageSize,
       offset: pagination.offset,
-      fields: [
-        'id',
-        'firstName',
-        'lastName',
-        'maidenName',
-        'nickname',
-        'gender',
-        'birthDate',
-        'deathDate',
-        'authUser',
-        'relations',
-        'avatar',
-        'media',
-        'createdAt',
-        'updatedAt',
-      ],
+      fields: memberFields,
+      populate: memberPopulate,
+    })
+
+    return {
+      data: await Promise.all(members.map(async member => memberToDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined))),
+      meta: {
+        offset: pagination.offset,
+        pageSize: pagination.pageSize,
+        itemCount: total,
+        hasMore: members.length === pagination.pageSize,
+      },
+    }
+  }
+
+  async search(pagination: MemberPagination, sort: MemberSorting, search: string): Promise<PaginatedMemberDTO> {
+    const where: FilterQuery<Member> = {}
+    const orderBy: Record<string, 'ASC' | 'DESC'> = { createdAt: 'DESC' }
+
+    if (search) {
+      where.$or = [
+        { fullName1: { $ilike: `%${search}%` } },
+        { fullName2: { $ilike: `%${search}%` } },
+        { nicknameFull1: { $ilike: `%${search}%` } },
+        { nicknameFull2: { $ilike: `%${search}%` } },
+        { authUser: { email: { $ilike: `%${search}%` } } },
+      ]
+    }
+
+    if (sort?.length) {
+      sort.forEach((sortItem) => {
+        if (
+          sortItem.property !== 'firstName'
+          && sortItem.property !== 'lastName'
+          && sortItem.property !== 'email'
+          && sortItem.property !== 'createdAt') {
+          orderBy[sortItem.property] = sortItem.direction.toUpperCase() as
+          | 'ASC'
+          | 'DESC'
+        }
+      })
+    }
+
+    const [members, total] = await this.em.findAndCount(Member, where, {
+      fields: memberFields,
+      orderBy,
+      limit: pagination.pageSize,
+      offset: pagination.offset,
       populate: memberPopulate,
     })
 
@@ -97,9 +160,7 @@ export class MembersService {
   }
 
   async getById(id: string): Promise<MemberDto> {
-    const member = await this.em.findOne(Member, { id }, {
-      populate: memberPopulate,
-    })
+    const member = await this.em.findOne(Member, { id }, { populate: memberPopulate })
 
     if (!member) {
       throw new NotFoundException('Member not found')
@@ -109,10 +170,16 @@ export class MembersService {
   }
 
   async create(data: CreateMemberDto): Promise<Member> {
-    const member = this.em.create(Member, {
+    const member = new Member()
+
+    wrap(member).assign({
       firstName: data.firstName,
       lastName: data.lastName,
       gender: data.gender,
+      maidenName: data.maidenName,
+      nickname: data.nickname,
+      birthDate: data.birthDate,
+      deathDate: data.deathDate,
       createdAt: new Date(),
       updatedAt: new Date(),
     })
@@ -157,7 +224,7 @@ export class MembersService {
   }
 
   async update(id: string, data: UpdateMemberDto): Promise<Member> {
-    const member = await this.em.findOne(Member, { id })
+    const member = await this.em.findOne(Member, { id }, { populate: memberPopulate })
 
     if (!member) {
       throw new NotFoundException('Member not found')

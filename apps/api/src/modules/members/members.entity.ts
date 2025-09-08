@@ -67,4 +67,38 @@ export class Member {
   get relations() {
     return new Collection<Relation>(this, [...this.incomingRelations.getItems(), ...this.outgoingRelations.getItems()])
   }
+
+  // Computed fields for indexed search
+  @Property({ generated: `
+    (COALESCE(first_name, '') || 
+      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END || 
+      CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END) STORED
+    `, type: 'text', nullable: true })
+  @Index()
+  fullName1: string | null = null
+
+  @Property({ generated: `
+    (COALESCE(first_name, '') || 
+      CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END || 
+      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END) STORED
+    `, type: 'text', nullable: true })
+  @Index()
+  fullName2: string | null = null
+
+  @Property({ generated: `
+    (COALESCE(nickname, '') || 
+      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END || 
+      CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END) STORED
+    `, type: 'text', nullable: true })
+  @Property({ generated: '(nickname || \' \' || maiden_name || \' \' || last_name) STORED', type: 'text', nullable: true })
+  @Index()
+  nicknameFull1: string | null = null
+
+  @Property({ generated: `
+    (COALESCE(nickname, '') || 
+      CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END || 
+      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END) STORED
+    `, type: 'text', nullable: true })
+  @Index()
+  nicknameFull2: string | null = null
 }

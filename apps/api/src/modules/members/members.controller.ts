@@ -40,6 +40,15 @@ export class MembersController {
     return this.membersService.find(pagination, sort, filter)
   }
 
+  @TypedRoute.Get('search', memberPaginatedSchema)
+  async search(
+    @TypedQuery('pagination', memberPaginationQuerySchema) pagination: MemberPagination,
+    @TypedQuery('sort', memberSortingSchema) sort: MemberSorting,
+    @TypedQuery('search', z.string()) search: string,
+  ): Promise<PaginatedMemberDTO> {
+    return this.membersService.search(pagination, sort, search)
+  }
+
   @TypedRoute.Get(':id', memberSchema)
   async getById(@TypedParam('id', z.string()) id: string): Promise<MemberDto> {
     return this.membersService.getById(id)
