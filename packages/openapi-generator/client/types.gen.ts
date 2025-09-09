@@ -34,7 +34,7 @@ export type BanAuthUserSchema = {
  */
 export type UpdateUserUiPreferencesSchema = {
   theme?: "dark" | "light";
-  language?: "en" | "fr";
+  language?: "fr" | "en" | "it" | "kr" | "pl" | "system";
 };
 
 /**
@@ -152,7 +152,7 @@ export type RelationSchema = {
  */
 export type UiPreferencesSchema = {
   theme: "dark" | "light";
-  language: "en" | "fr";
+  language: "fr" | "en" | "it" | "kr" | "pl" | "system";
 };
 
 /**
@@ -215,7 +215,7 @@ export type AuthUser = {
    */
   uiPreferences: {
     theme: "dark" | "light";
-    language: "en" | "fr";
+    language: "fr" | "en" | "it" | "kr" | "pl" | "system";
   };
   createdAt: string;
   updatedAt: string;
@@ -738,7 +738,7 @@ export type UsersControllerUpdateUiPreferencesData = {
    */
   body: {
     theme?: "dark" | "light";
-    language?: "en" | "fr";
+    language?: "fr" | "en" | "it" | "kr" | "pl" | "system";
   };
   path?: never;
   query?: never;

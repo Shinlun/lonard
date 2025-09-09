@@ -1,0 +1,73 @@
+{
+  "site-title": "Lonard",
+  "auth-login-page": {
+    "title": "Accesso",
+    "description": "Inserisci la tua email e password per accedere.",
+    "banned-user": "Utente bannato",
+    "bad-credentials": "Credenziali non valide"
+  },
+  "auth-login-form": {
+    "email": "Email",
+    "email-placeholder": "tua@email.com",
+    "password": "Password",
+    "forgot-password": "Password dimenticata?",
+    "sign-in": "Accedi"
+  },
+  "auth-forgot-password-page": {
+    "title": "Password Dimenticata",
+    "description": "Inserisci la tua email per ricevere un link per reimpostare la password.",
+    "success": "Link di reimpostazione inviato alla tua email",
+    "failed-to-send-reset-link": "Impossibile inviare il link di reimpostazione",
+    "back-to-login": "Torna al login"
+  },
+  "auth-forgot-password-form": {
+    "email": "Email",
+    "email-placeholder": "tua@email.com",
+    "send-reset-link": "Invia Link di Reimpostazione"
+  },
+  "error-boundary": {
+    "message": {
+      "default": "Ops!",
+      "error": "Errore",
+      "404": "404"
+    },
+    "details": {
+      "default": "Si è verificato un errore imprevisto.",
+      "404": "Questa pagina non esiste."
+    },
+    "back-to-home": "Torna alla home"
+  },
+  "main-layout": {
+    "header-title": "lonard",
+    "menu-title": "Menu",
+    "settings": "Impostazioni",
+    "logout": "Esci",
+    "open-user-menu": "Apri menu utente",
+    "language": "Lingua",
+    "menu": {
+      "home": "Casa",
+      "timeline": "Notizie",
+      "calendar": "Calendario",
+      "members": "Membri",
+      "genealogy": "Genealogia"
+    }
+  },
+  "home-page": {
+    "title": "Home"
+  },
+  "timeline-page": {
+    "title": "Timeline"
+  },
+  "calendar-page": {
+    "title": "Calendario"
+  },
+  "members-page": {
+    "title": "Membri"
+  },
+  "genealogy-page": {
+    "title": "Genealogia"
+  },
+  "settings-page": {
+    "title": "Impostazioni"
+  }
+}
