@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { InputPassword } from '@lonestone/ui/components/layout/InputPassword'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
@@ -53,7 +54,7 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({ onSubmit, isPendin
                 </Link>
               </div>
               <FormControl>
-                <Input id="password" {...field} autoComplete="current-password" placeholder="••••••••" type="password" tabIndex={20} />
+                <InputPassword id="password" {...field} autoComplete="current-password" placeholder="••••••••" tabIndex={20} />
               </FormControl>
               <FormMessage />
             </FormItem>

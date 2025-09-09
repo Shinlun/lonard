@@ -1,0 +1,73 @@
+{
+  "site-title": "로나르",
+  "auth-login-page": {
+    "title": "로그인",
+    "description": "이메일과 비밀번호를 입력하여 로그인하세요.",
+    "banned-user": "차단된 사용자",
+    "bad-credentials": "잘못된 인증 정보"
+  },
+  "auth-login-form": {
+    "email": "이메일",
+    "email-placeholder": "your@email.com",
+    "password": "비밀번호",
+    "forgot-password": "비밀번호를 잊으셨나요?",
+    "sign-in": "로그인"
+  },
+  "auth-forgot-password-page": {
+    "title": "비밀번호 찾기",
+    "description": "비밀번호 재설정 링크를 받기 위해 이메일을 입력하세요.",
+    "success": "재설정 링크가 이메일로 전송되었습니다",
+    "failed-to-send-reset-link": "재설정 링크 전송에 실패했습니다",
+    "back-to-login": "로그인으로 돌아가기"
+  },
+  "auth-forgot-password-form": {
+    "email": "이메일",
+    "email-placeholder": "your@email.com",
+    "send-reset-link": "재설정 링크 전송"
+  },
+  "error-boundary": {
+    "message": {
+      "default": "앗!",
+      "error": "오류",
+      "404": "404"
+    },
+    "details": {
+      "default": "예상치 못한 오류가 발생했습니다.",
+      "404": "이 페이지는 존재하지 않습니다."
+    },
+    "back-to-home": "홈으로 돌아가기"
+  },
+  "main-layout": {
+    "header-title": "로나르",
+    "menu-title": "메뉴",
+    "settings": "설정",
+    "logout": "로그아웃",
+    "open-user-menu": "사용자 메뉴 열기",
+    "language": "언어",
+    "menu": {
+      "home": "홈",
+      "timeline": "타임라인",
+      "calendar": "캘린더",
+      "members": "멤버",
+      "genealogy": "가족사"
+    }
+  },
+  "home-page": {
+    "title": "홈"
+  },
+  "timeline-page": {
+    "title": "타임라인"
+  },
+  "calendar-page": {
+    "title": "캘린더"
+  },
+  "members-page": {
+    "title": "멤버"
+  },
+  "genealogy-page": {
+    "title": "가족사"
+  },
+  "settings-page": {
+    "title": "설정"
+  }
+}

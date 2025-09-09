@@ -1,7 +1,11 @@
+import { useTranslation } from 'react-i18next'
+
 export default function HomePage() {
+  const { t } = useTranslation('translation', { keyPrefix: 'home-page' })
+
   return (
     <div>
-      <h2 className="text-xl font-bold">Home</h2>
+      <h2 className="text-xl font-bold">{t('title')}</h2>
     </div>
   )
 }

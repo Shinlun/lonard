@@ -1,4 +1,5 @@
 {
+  "site-title": "Lonard",
   "auth-login-page": {
     "title": "Login",
     "description": "Enter your email and password to login.",
@@ -37,10 +38,12 @@
     "back-to-home": "Back to home"
   },
   "main-layout": {
+    "header-title": "lonard",
     "menu-title": "Menu",
     "settings": "Settings",
     "logout": "Log out",
     "open-user-menu": "Open user menu",
+    "language": "Language",
     "menu": {
       "home": "Home",
       "timeline": "Timeline",
@@ -48,5 +51,23 @@
       "members": "Members",
       "genealogy": "Genealogy"
     }
+  },
+  "home-page": {
+    "title": "Home"
+  },
+  "timeline-page": {
+    "title": "Timeline"
+  },
+  "calendar-page": {
+    "title": "Calendar"
+  },
+  "members-page": {
+    "title": "Members"
+  },
+  "genealogy-page": {
+    "title": "Genealogy"
+  },
+  "settings-page": {
+    "title": "Settings"
   }
 }

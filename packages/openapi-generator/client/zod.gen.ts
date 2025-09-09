@@ -50,7 +50,7 @@ export const zBanAuthUserSchema = z.object({
  */
 export const zUpdateUserUiPreferencesSchema = z.object({
   theme: z.optional(z.enum(["dark", "light"])),
-  language: z.optional(z.enum(["en", "fr"])),
+  language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
 });
 
 /**
@@ -272,7 +272,7 @@ export const zRelationSchema = z.object({
  */
 export const zUiPreferencesSchema = z.object({
   theme: z.enum(["dark", "light"]),
-  language: z.enum(["en", "fr"]),
+  language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
 });
 
 /**
@@ -303,7 +303,7 @@ export const zAuthUser = z.object({
   banExpires: z.union([z.string(), z.null()]),
   uiPreferences: z.object({
     theme: z.enum(["dark", "light"]),
-    language: z.enum(["en", "fr"]),
+    language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
   }),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -784,7 +784,7 @@ export const zUsersControllerUnbanData = z.object({
 export const zUsersControllerUpdateUiPreferencesData = z.object({
   body: z.object({
     theme: z.optional(z.enum(["dark", "light"])),
-    language: z.optional(z.enum(["en", "fr"])),
+    language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
   }),
   path: z.optional(z.never()),
   query: z.optional(z.never()),

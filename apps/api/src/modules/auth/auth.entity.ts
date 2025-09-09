@@ -18,7 +18,7 @@ export enum Role {
 
 export interface UiPreferences {
   theme: 'dark' | 'light'
-  language: 'en' | 'fr'
+  language: 'fr' | 'en' | 'it' | 'kr' | 'pl' | 'system'
 }
 
 @Entity({ tableName: 'auth_user' })
@@ -57,7 +57,7 @@ export class User {
   })
   uiPreferences: UiPreferences = {
     theme: 'dark',
-    language: 'fr',
+    language: 'system',
   }
 
   @Property({ fieldName: 'createdAt' })

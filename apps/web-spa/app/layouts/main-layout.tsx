@@ -10,6 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@lonestone/ui/components/primitives/dropdown-menu'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
 import {
   Bell,
@@ -26,7 +27,7 @@ import {
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useNavigate } from 'react-router'
-import useThemeStore from '@/hooks/useThemeStore'
+import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 
@@ -47,15 +48,23 @@ export default function MainLayout() {
   const { data: uiPreferences } = useGetUiPreferences()
 
   const theme = uiPreferences?.theme || 'dark'
+  const language = uiPreferences?.language || 'fr'
 
-  const [, setTheme] = useThemeStore()
+  const { i18n: { language: i18nLanguage } } = useTranslation()
+
+  const [, setStoreTheme] = useThemeStore()
+  const [, setStoreLanguage] = useLanguageStore()
 
   const { mutate: updateUiPreferences } = useUpdateUiPreferences()
 
   useEffect(() => {
     document.body.classList.toggle('dark', theme === 'dark')
-    setTheme(theme)
-  }, [theme, setTheme])
+    setStoreTheme(theme)
+  }, [theme, setStoreTheme])
+
+  useEffect(() => {
+    setStoreLanguage(language)
+  }, [language, setStoreLanguage])
 
   return (
     <>
@@ -66,7 +75,7 @@ export default function MainLayout() {
               to="/"
               className="flex items-center gap-2 font-bold hover:text-primary"
             >
-              <span>lonard</span>
+              <span>{t('header-title')}</span>
             </Link>
           </div>
 
@@ -108,7 +117,7 @@ export default function MainLayout() {
                   </Link>
                 </DropdownMenuItem>
 
-                <DropdownMenuItem asChild onSelect={e => e.preventDefault()}>
+                <DropdownMenuItem asChild onSelect={e => e.preventDefault()} className="hover:!bg-transparent">
                   <div className="flex items-center gap-2">
                     <Sun className={theme === 'dark' ? 'text-foreground/50' : 'text-foreground'} />
                     <Switch
@@ -119,10 +128,49 @@ export default function MainLayout() {
                   </div>
                 </DropdownMenuItem>
 
+                <DropdownMenuItem asChild onSelect={e => e.preventDefault()} className="hover:!bg-transparent">
+                  <div className="flex items-center gap-2">
+                    <Select
+                      value={i18nLanguage}
+                      onValueChange={value => updateUiPreferences({ language: value as 'en' | 'fr' })}
+                    >
+                      <SelectTrigger className="hover:cursor-pointer">
+                        <SelectValue placeholder={t('language')} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem className="hover:cursor-pointer" value="fr">
+                          <span className="text-lg mr-2">🇫🇷</span>
+                          <span>Français</span>
+                        </SelectItem>
+
+                        <SelectItem className="hover:cursor-pointer" value="en">
+                          <span className="mr-2">🇬🇧</span>
+                          <span>English</span>
+                        </SelectItem>
+
+                        <SelectItem className="hover:cursor-pointer" value="it">
+                          <span className="mr-2">🇮🇹</span>
+                          <span>Italiano</span>
+                        </SelectItem>
+
+                        <SelectItem className="hover:cursor-pointer" value="kr">
+                          <span className="mr-2">🇰🇷</span>
+                          <span>한국어</span>
+                        </SelectItem>
+
+                        <SelectItem className="hover:cursor-pointer" value="pl">
+                          <span className="mr-2">🇵🇱</span>
+                          <span>Polski</span>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </DropdownMenuItem>
+
                 <DropdownMenuSeparator />
 
                 <DropdownMenuItem
-                  className="flex items-center text-destructive-foreground hover:bg-destructive hover:cursor-pointer"
+                  className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
                   onClick={async () => {
                     await authClient.signOut()
                     navigate('/login')

@@ -1,4 +1,5 @@
 {
+  "site-title": "Lonard",
   "auth-login-page": {
     "title": "Connexion",
     "description": "Entrez vos identifiants pour vous connecter.",
@@ -37,10 +38,12 @@
     "back-to-home": "Retour à l'accueil"
   },
   "main-layout": {
+    "header-title": "lonard",
     "menu-title": "Menu",
     "settings": "Paramètres",
     "logout": "Déconnexion",
     "open-user-menu": "Ouvrir le menu utilisateur",
+    "language": "Langue",
     "menu": {
       "home": "Accueil",
       "timeline": "Actualités",
@@ -48,5 +51,23 @@
       "members": "Membres",
       "genealogy": "Généalogie"
     }
+  },
+  "home-page": {
+    "title": "Accueil"
+  },
+  "timeline-page": {
+    "title": "Actualités"
+  },
+  "calendar-page": {
+    "title": "Calendrier"
+  },
+  "members-page": {
+    "title": "Membres"
+  },
+  "genealogy-page": {
+    "title": "Généalogie"
+  },
+  "settings-page": {
+    "title": "Paramètres"
   }
 }

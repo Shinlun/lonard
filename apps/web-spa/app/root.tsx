@@ -3,6 +3,7 @@ import { client } from '@lonestone/openapi-generator'
 import { ArrowLeft } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { QueryClientProvider } from '@tanstack/react-query'
+import { changeLanguage } from 'i18next'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -15,10 +16,10 @@ import {
   ScrollRestoration,
 } from 'react-router'
 import { queryClient } from '@/lib/query-client'
-import useThemeStore from './hooks/useThemeStore'
+import { useLanguageStore, useThemeStore } from './hooks/useLocalStore'
+import { browserLanguage, supportedLanguages } from './lib/i18n'
 import '@fontsource/source-sans-pro'
 import '@lonestone/ui/globals.css'
-import './lib/i18n'
 
 client.setConfig({
   baseUrl: import.meta.env.VITE_API_URL,
@@ -40,11 +41,23 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [storeTheme] = useThemeStore()
+  const [storeLanguage] = useLanguageStore()
+
+  const { t } = useTranslation('translation')
+
+  useEffect(() => {
+    if (storeLanguage) {
+      const lng = storeLanguage === 'system'
+        ? supportedLanguages.includes(browserLanguage) ? browserLanguage : 'fr'
+        : storeLanguage
+      changeLanguage(lng)
+    }
+  }, [storeLanguage])
 
   return (
     <html lang="en">
       <head>
-        <title>Lonard</title>
+        <title>{t('site-title')}</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Ronan" />

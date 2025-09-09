@@ -1,0 +1,73 @@
+{
+  "site-title": "Lonard",
+  "auth-login-page": {
+    "title": "Logowanie",
+    "description": "Wprowadź swój email i hasło, aby się zalogować.",
+    "banned-user": "Zablokowany użytkownik",
+    "bad-credentials": "Nieprawidłowe dane logowania"
+  },
+  "auth-login-form": {
+    "email": "Email",
+    "email-placeholder": "twoj@email.com",
+    "password": "Hasło",
+    "forgot-password": "Zapomniałeś hasła?",
+    "sign-in": "Zaloguj się"
+  },
+  "auth-forgot-password-page": {
+    "title": "Zapomniane Hasło",
+    "description": "Wprowadź swój email, aby otrzymać link do resetowania hasła.",
+    "success": "Link do resetowania hasła został wysłany na twój email",
+    "failed-to-send-reset-link": "Nie udało się wysłać linku do resetowania hasła",
+    "back-to-login": "Powrót do logowania"
+  },
+  "auth-forgot-password-form": {
+    "email": "Email",
+    "email-placeholder": "twoj@email.com",
+    "send-reset-link": "Wyślij Link Resetujący"
+  },
+  "error-boundary": {
+    "message": {
+      "default": "Ups!",
+      "error": "Błąd",
+      "404": "404"
+    },
+    "details": {
+      "default": "Wystąpił nieoczekiwany błąd.",
+      "404": "Ta strona nie istnieje."
+    },
+    "back-to-home": "Powrót do strony głównej"
+  },
+  "main-layout": {
+    "header-title": "lonard",
+    "menu-title": "Menu",
+    "settings": "Ustawienia",
+    "logout": "Wyloguj się",
+    "open-user-menu": "Otwórz menu użytkownika",
+    "language": "Język",
+    "menu": {
+      "home": "Strona główna",
+      "timeline": "Oś czasu",
+      "calendar": "Kalendarz",
+      "members": "Członkowie",
+      "genealogy": "Genealogia"
+    }
+  },
+  "home-page": {
+    "title": "Strona główna"
+  },
+  "timeline-page": {
+    "title": "Oś czasu"
+  },
+  "calendar-page": {
+    "title": "Kalendarz"
+  },
+  "members-page": {
+    "title": "Członkowie"
+  },
+  "genealogy-page": {
+    "title": "Genealogia"
+  },
+  "settings-page": {
+    "title": "Ustawienia"
+  }
+}
