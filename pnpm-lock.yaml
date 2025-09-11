@@ -37,8 +37,8 @@ importers:
         specifier: ^10.0.0
         version: 10.0.0
       '@lonestone/nzoth':
-        specifier: ^1.0.0
-        version: 1.0.0(@nestjs/platform-express@11.1.6)(reflect-metadata@0.2.2)
+        specifier: ^1.1.2
+        version: 1.1.2(@nestjs/platform-express@11.1.6)(reflect-metadata@0.2.2)
       '@mikro-orm/cli':
         specifier: 6.4.16
         version: 6.4.16(pg@8.16.3)
@@ -184,6 +184,9 @@ importers:
       '@hookform/resolvers':
         specifier: ^5.2.1
         version: 5.2.1(react-hook-form@7.62.0(react@19.1.1))
+      '@lonestone/nzoth':
+        specifier: 1.1.2
+        version: 1.1.2(@nestjs/platform-express@11.1.6)(reflect-metadata@0.2.2)
       '@lonestone/openapi-generator':
         specifier: workspace:*
         version: link:../../packages/openapi-generator
@@ -202,6 +205,9 @@ importers:
       better-auth:
         specifier: ^1.3.7
         version: 1.3.7(react-dom@19.1.1(react@19.1.1))(react@19.1.1)(zod@4.1.5)
+      date-fns:
+        specifier: ^4.1.0
+        version: 4.1.0
       isbot:
         specifier: ^5.1.30
         version: 5.1.30
@@ -1463,8 +1469,8 @@ packages:
   '@levischuck/tiny-cbor@0.2.11':
     resolution: {integrity: sha512-llBRm4dT4Z89aRsm6u2oEZ8tfwL/2l6BwpZ7JcyieouniDECM5AqNgr/y08zalEIvW3RSK4upYyybDcmjXqAow==}
 
-  '@lonestone/nzoth@1.0.0':
-    resolution: {integrity: sha512-prYf2nWVrXZhOd79YjdkaFWqSnbUljBYc8vwayLXy097tQ7T7vDF2BSLTthVG4IQNy9tf7/1npoH1UNRfTCfKQ==}
+  '@lonestone/nzoth@1.1.2':
+    resolution: {integrity: sha512-q+xomPjrDoIUaifxTFJNZ5MztSC5XPawemkZ64Dd9h/KXmOxpUJccPyyCgkqrCnrYHU6j8V/Stpteu5jXXVMew==}
     engines: {node: '>=20.0.0'}
 
   '@lukeed/csprng@1.1.0':
@@ -8837,7 +8843,7 @@ snapshots:
 
   '@levischuck/tiny-cbor@0.2.11': {}
 
-  '@lonestone/nzoth@1.0.0(@nestjs/platform-express@11.1.6)(reflect-metadata@0.2.2)':
+  '@lonestone/nzoth@1.1.2(@nestjs/platform-express@11.1.6)(reflect-metadata@0.2.2)':
     dependencies:
       '@nestjs/common': 11.1.6(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core': 11.1.6(@nestjs/common@11.1.6(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.6)(reflect-metadata@0.2.2)(rxjs@7.8.2)

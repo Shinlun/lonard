@@ -8,6 +8,7 @@ export function useGetUiPreferences() {
     queryKey: ['ui-preferences'],
     queryFn: async () => {
       const { data: uiPreferences } = await usersControllerGetUiPreferences()
+
       return uiPreferences
     },
   })

@@ -87,7 +87,7 @@ export class InitialFamilySeeder extends Seeder {
 
     const stan = new Member()
     stan.firstName = 'Stan'
-    stan.lastName = 'Scwab'
+    stan.lastName = 'Schwab'
     stan.birthDate = new Date('1986-10-08')
     stan.deathDate = new Date('2024-05-26')
     stan.gender = MemberGender.MALE

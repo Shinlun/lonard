@@ -43,6 +43,9 @@
     "settings": "Settings",
     "logout": "Log out",
     "open-user-menu": "Open user menu",
+    "notifications": "Notifications",
+    "my-account": "My account",
+    "profile": "Profile",
     "language": "Language",
     "menu": {
       "home": "Home",
@@ -62,12 +65,20 @@
     "title": "Calendar"
   },
   "members-page": {
-    "title": "Members"
+    "title": "Members",
+    "next": "Next",
+    "previous": "Previous",
+    "error-members": "Error loading members",
+    "error-stats": "Error loading stats"
   },
   "genealogy-page": {
     "title": "Genealogy"
   },
-  "settings-page": {
-    "title": "Settings"
+  "profile-page": {
+    "title": "Profile"
+  },
+  "members-stats": {
+    "members": "members",
+    "generations": "generations"
   }
 }

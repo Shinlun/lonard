@@ -23,6 +23,8 @@ export const zCreateCommentSchema = z.object({
  */
 export const zCreateRelationSchema = z.object({
   type: z.enum(["parent", "spouse", "partner"]),
+  startedAt: z.optional(z.union([z.string(), z.null()])),
+  endedAt: z.optional(z.union([z.string(), z.null()])),
   member1Id: z
     .uuid()
     .regex(
@@ -244,6 +246,8 @@ export const zRelationSchema = z.object({
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
   type: z.enum(["parent", "spouse", "partner"]),
+  startedAt: z.optional(z.union([z.string(), z.null()])),
+  endedAt: z.optional(z.union([z.string(), z.null()])),
   createdAt: z.string(),
   updatedAt: z.string(),
   member1: z.object({
@@ -282,6 +286,18 @@ export const zUiPreferencesSchema = z.object({
 export const zMemberStatsSchema = z.object({
   membersCount: z.number(),
   generationsCount: z.number(),
+  oldestMember: z.optional(
+    z.object({
+      birthDate: z.string(),
+      name: z.string(),
+    }),
+  ),
+  youngestMember: z.optional(
+    z.object({
+      birthDate: z.string(),
+      name: z.string(),
+    }),
+  ),
 });
 
 /**
@@ -329,6 +345,7 @@ export const zMemberSchema = z.object({
   authUser: z.optional(zAuthUser),
   avatar: z.optional(z.string()),
   relations: z.array(zRelationSchema),
+  generation: z.optional(z.number()),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -462,12 +479,7 @@ export const zPaginationQuerySchema = z.object({
  * SortingQueryStringSchema
  * Schema for sorting items
  */
-export const zSortingQueryStringSchema = z.array(
-  z.object({
-    property: z.union([z.literal("title"), z.literal("createdAt")]),
-    direction: z.enum(["asc", "desc"]),
-  }),
-);
+export const zSortingQueryStringSchema = z.string();
 
 /**
  * FilterQueryStringSchema
@@ -475,26 +487,7 @@ export const zSortingQueryStringSchema = z.array(
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
  * <br> Available properties: title
  */
-export const zFilterQueryStringSchema = z.array(
-  z.object({
-    property: z.literal("title"),
-    rule: z.enum([
-      "eq",
-      "neq",
-      "gt",
-      "gte",
-      "lt",
-      "lte",
-      "like",
-      "nlike",
-      "in",
-      "nin",
-      "isnull",
-      "isnotnull",
-    ]),
-    value: z.optional(z.string()),
-  }),
-);
+export const zFilterQueryStringSchema = z.string();
 
 export const zCommentsControllerPostSlug = z.string();
 
@@ -519,45 +512,10 @@ export const zMembersControllerGetUsersData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
-    filter: z.array(
-      z.object({
-        property: z.union([
-          z.literal("firstName"),
-          z.literal("lastName"),
-          z.literal("email"),
-        ]),
-        rule: z.enum([
-          "eq",
-          "neq",
-          "gt",
-          "gte",
-          "lt",
-          "lte",
-          "like",
-          "nlike",
-          "in",
-          "nin",
-          "isnull",
-          "isnotnull",
-        ]),
-        value: z.optional(z.string()),
-      }),
-    ),
-    sort: z.array(
-      z.object({
-        property: z.union([
-          z.literal("firstName"),
-          z.literal("lastName"),
-          z.literal("email"),
-          z.literal("createdAt"),
-        ]),
-        direction: z.enum(["asc", "desc"]),
-      }),
-    ),
-    pagination: z.object({
-      offset: z.int().gte(0).lte(9007199254740991).default(0),
-      pageSize: z.int().gte(1).lte(100).default(20),
-    }),
+    filter: z.optional(z.string()),
+    sort: z.optional(z.string()),
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
   }),
 });
 
@@ -615,21 +573,9 @@ export const zMembersControllerSearchData = z.object({
   path: z.optional(z.never()),
   query: z.object({
     search: z.string(),
-    sort: z.array(
-      z.object({
-        property: z.union([
-          z.literal("firstName"),
-          z.literal("lastName"),
-          z.literal("email"),
-          z.literal("createdAt"),
-        ]),
-        direction: z.enum(["asc", "desc"]),
-      }),
-    ),
-    pagination: z.object({
-      offset: z.int().gte(0).lte(9007199254740991).default(0),
-      pageSize: z.int().gte(1).lte(100).default(20),
-    }),
+    sort: z.optional(z.string()),
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
   }),
 });
 
@@ -711,6 +657,8 @@ export const zMembersControllerUpdateResponse = zMemberSchema;
 export const zRelationsControllerCreateData = z.object({
   body: z.object({
     type: z.enum(["parent", "spouse", "partner"]),
+    startedAt: z.optional(z.union([z.string(), z.null()])),
+    endedAt: z.optional(z.union([z.string(), z.null()])),
     member1Id: z
       .uuid()
       .regex(
@@ -794,36 +742,8 @@ export const zPostControllerGetUserPostsData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
-    filter: z.optional(
-      z.array(
-        z.object({
-          property: z.literal("title"),
-          rule: z.enum([
-            "eq",
-            "neq",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "like",
-            "nlike",
-            "in",
-            "nin",
-            "isnull",
-            "isnotnull",
-          ]),
-          value: z.optional(z.string()),
-        }),
-      ),
-    ),
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("title"), z.literal("createdAt")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
+    filter: z.optional(z.string()),
+    sort: z.optional(z.string()),
     offset: z.int().gte(0).lte(9007199254740991).default(0),
     pageSize: z.int().gte(1).lte(100).default(20),
   }),
@@ -953,36 +873,8 @@ export const zPublicPostControllerGetPostsData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
-    filter: z.optional(
-      z.array(
-        z.object({
-          property: z.literal("title"),
-          rule: z.enum([
-            "eq",
-            "neq",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "like",
-            "nlike",
-            "in",
-            "nin",
-            "isnull",
-            "isnotnull",
-          ]),
-          value: z.optional(z.string()),
-        }),
-      ),
-    ),
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("title"), z.literal("createdAt")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
+    filter: z.optional(z.string()),
+    sort: z.optional(z.string()),
     offset: z.int().gte(0).lte(9007199254740991).default(0),
     pageSize: z.int().gte(1).lte(100).default(20),
   }),
@@ -999,36 +891,8 @@ export const zCommentsControllerGetCommentsData = z.object({
     postSlug: z.string(),
   }),
   query: z.object({
-    filter: z.optional(
-      z.array(
-        z.object({
-          property: z.literal("content"),
-          rule: z.enum([
-            "eq",
-            "neq",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "like",
-            "nlike",
-            "in",
-            "nin",
-            "isnull",
-            "isnotnull",
-          ]),
-          value: z.optional(z.string()),
-        }),
-      ),
-    ),
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("createdAt"), z.literal("authorName")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
+    filter: z.optional(z.string()),
+    sort: z.optional(z.string()),
     offset: z.int().gte(0).lte(9007199254740991).default(0),
     pageSize: z.int().gte(1).lte(100).default(20),
   }),
@@ -1076,14 +940,7 @@ export const zCommentsControllerGetCommentRepliesData = z.object({
     postSlug: z.string(),
   }),
   query: z.object({
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("createdAt"), z.literal("authorName")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
+    sort: z.optional(z.string()),
     offset: z.int().gte(0).lte(9007199254740991).default(0),
     pageSize: z.int().gte(1).lte(100).default(20),
   }),

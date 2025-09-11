@@ -1,4 +1,5 @@
 import { Collection, Entity, Enum, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { EntityManager } from '@mikro-orm/postgresql'
 import { User } from '../auth/auth.entity'
 import { Media } from '../media/media.entity'
 import { Relation } from '../relations/relations.entity'

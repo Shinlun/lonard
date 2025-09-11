@@ -1,5 +1,5 @@
-import { TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller } from '@nestjs/common'
+import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedQueryObject, TypedRoute } from '@lonestone/nzoth/server'
+import { Controller, Query } from '@nestjs/common'
 import { z } from 'zod'
 import { Admin } from '../auth/auth.decorator'
 import {
@@ -33,17 +33,17 @@ export class MembersController {
 
   @TypedRoute.Get('', memberPaginatedSchema)
   async getUsers(
-    @TypedQuery('pagination', memberPaginationQuerySchema) pagination: MemberPagination,
-    @TypedQuery('sort', memberSortingSchema) sort: MemberSorting,
-    @TypedQuery('filter', memberFilteringSchema) filter: MemberFiltering,
+    @PaginationParams(memberPaginationQuerySchema) pagination: MemberPagination,
+    @SortingParams(memberSortingSchema) sort: MemberSorting,
+    @FilteringParams(memberFilteringSchema) filter: MemberFiltering,
   ): Promise<PaginatedMemberDTO> {
     return this.membersService.find(pagination, sort, filter)
   }
 
   @TypedRoute.Get('search', memberPaginatedSchema)
   async search(
-    @TypedQuery('pagination', memberPaginationQuerySchema) pagination: MemberPagination,
-    @TypedQuery('sort', memberSortingSchema) sort: MemberSorting,
+    @PaginationParams(memberPaginationQuerySchema) pagination: MemberPagination,
+    @SortingParams(memberSortingSchema) sort: MemberSorting,
     @TypedQuery('search', z.string()) search: string,
   ): Promise<PaginatedMemberDTO> {
     return this.membersService.search(pagination, sort, search)

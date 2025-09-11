@@ -25,6 +25,12 @@ export class Relation {
   @Index()
   member2!: Member
 
+  @Property({ fieldName: 'startedAt', nullable: true })
+  startedAt: Date | null = null
+
+  @Property({ fieldName: 'endedAt', nullable: true })
+  endedAt: Date | null = null
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 

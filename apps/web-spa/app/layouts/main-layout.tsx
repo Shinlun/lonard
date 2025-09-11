@@ -7,10 +7,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@lonestone/ui/components/primitives/dropdown-menu'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
 import {
   Bell,
@@ -22,6 +23,7 @@ import {
   Settings,
   Sun,
   TreePine,
+  UserCog,
   Users,
 } from 'lucide-react'
 import { useEffect } from 'react'
@@ -81,9 +83,19 @@ export default function MainLayout() {
 
           <div className="flex items-center gap-2">
             <DropdownMenu>
-              <Button type="button" variant="ghost" size="icon" className="rounded-full">
-                <Bell className="h-4 w-4" />
-              </Button>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="ghost" size="icon" className="rounded-full">
+                  <Bell className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>
+                  <span>{t('notifications')}</span>
+                </DropdownMenuLabel>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   type="button"
@@ -107,15 +119,45 @@ export default function MainLayout() {
                 {user?.member?.lastName}
               </p>
               <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>
+                  <span>{t('my-account')}</span>
+                </DropdownMenuLabel>
+
                 <DropdownMenuItem asChild>
                   <Link
-                    to="/settings"
+                    to="/profile"
                     className="flex w-full items-center hover:cursor-pointer"
                   >
-                    <Settings className="h-4 w-4" />
-                    <span>{t('settings')}</span>
+                    <UserCog className="h-4 w-4" />
+                    <span>{t('profile')}</span>
                   </Link>
                 </DropdownMenuItem>
+
+                <DropdownMenuSeparator />
+
+                <DropdownMenuItem
+                  className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
+                  onClick={async () => {
+                    await authClient.signOut()
+                    navigate('/login')
+                  }}
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>{t('logout')}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="ghost" size="icon" className="rounded-full">
+                  <Settings className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>
+                  <span>{t('settings')}</span>
+                </DropdownMenuLabel>
 
                 <DropdownMenuItem asChild onSelect={e => e.preventDefault()} className="hover:!bg-transparent">
                   <div className="flex items-center gap-2">
@@ -138,46 +180,36 @@ export default function MainLayout() {
                         <SelectValue placeholder={t('language')} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem className="hover:cursor-pointer" value="fr">
-                          <span className="text-lg mr-2">🇫🇷</span>
-                          <span>Français</span>
-                        </SelectItem>
+                        <SelectGroup>
+                          <SelectLabel className="font-normal text-xs text-muted-foreground">{t('language')}</SelectLabel>
+                          <SelectItem className="hover:cursor-pointer" value="fr">
+                            <span className="text-lg mr-2">🇫🇷</span>
+                            <span>Français</span>
+                          </SelectItem>
 
-                        <SelectItem className="hover:cursor-pointer" value="en">
-                          <span className="mr-2">🇬🇧</span>
-                          <span>English</span>
-                        </SelectItem>
+                          <SelectItem className="hover:cursor-pointer" value="en">
+                            <span className="mr-2">🇬🇧</span>
+                            <span>English</span>
+                          </SelectItem>
 
-                        <SelectItem className="hover:cursor-pointer" value="it">
-                          <span className="mr-2">🇮🇹</span>
-                          <span>Italiano</span>
-                        </SelectItem>
+                          <SelectItem className="hover:cursor-pointer" value="it">
+                            <span className="mr-2">🇮🇹</span>
+                            <span>Italiano</span>
+                          </SelectItem>
 
-                        <SelectItem className="hover:cursor-pointer" value="kr">
-                          <span className="mr-2">🇰🇷</span>
-                          <span>한국어</span>
-                        </SelectItem>
+                          <SelectItem className="hover:cursor-pointer" value="kr">
+                            <span className="mr-2">🇰🇷</span>
+                            <span>한국어</span>
+                          </SelectItem>
 
-                        <SelectItem className="hover:cursor-pointer" value="pl">
-                          <span className="mr-2">🇵🇱</span>
-                          <span>Polski</span>
-                        </SelectItem>
+                          <SelectItem className="hover:cursor-pointer" value="pl">
+                            <span className="mr-2">🇵🇱</span>
+                            <span>Polski</span>
+                          </SelectItem>
+                        </SelectGroup>
                       </SelectContent>
                     </Select>
                   </div>
-                </DropdownMenuItem>
-
-                <DropdownMenuSeparator />
-
-                <DropdownMenuItem
-                  className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
-                  onClick={async () => {
-                    await authClient.signOut()
-                    navigate('/login')
-                  }}
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>{t('logout')}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -185,7 +217,7 @@ export default function MainLayout() {
         </div>
       </Header>
 
-      <main className="flex w-full">
+      <main className="flex w-full h-[calc(100vh-var(--header-height))]">
         <Menu className="bg-background">
           <MenuLink to="/">
             <House className="w-4 h-4" />
@@ -209,7 +241,7 @@ export default function MainLayout() {
           </MenuLink>
         </Menu>
 
-        <div className="flex-1 p-4">
+        <div className="flex-1 p-4 overflow-y-auto">
           <Outlet />
         </div>
       </main>

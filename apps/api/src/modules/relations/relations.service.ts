@@ -16,6 +16,8 @@ export class RelationsService {
         ? { member1: data.member1Id, member2: data.member2Id }
         : { member1: data.member2Id, member2: data.member1Id }
       ),
+      startedAt: data.startedAt || null,
+      endedAt: data.endedAt || null,
       createdAt: new Date(),
       updatedAt: new Date(),
     })

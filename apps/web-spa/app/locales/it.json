@@ -35,7 +35,7 @@
       "default": "Si è verificato un errore imprevisto.",
       "404": "Questa pagina non esiste."
     },
-    "back-to-home": "Torna alla home"
+    "back-to-home": "Torna alla casa"
   },
   "main-layout": {
     "header-title": "lonard",
@@ -43,6 +43,9 @@
     "settings": "Impostazioni",
     "logout": "Esci",
     "open-user-menu": "Apri menu utente",
+    "notifications": "Notifiche",
+    "my-account": "Il mio account",
+    "profile": "Profilo",
     "language": "Lingua",
     "menu": {
       "home": "Casa",
@@ -56,18 +59,26 @@
     "title": "Home"
   },
   "timeline-page": {
-    "title": "Timeline"
+    "title": "Notizie"
   },
   "calendar-page": {
     "title": "Calendario"
   },
   "members-page": {
-    "title": "Membri"
+    "title": "Membri",
+    "next": "Successivo",
+    "previous": "Precedente",
+    "error-members": "Errore durante il caricamento dei membri",
+    "error-stats": "Errore durante il caricamento delle statistiche"
   },
   "genealogy-page": {
     "title": "Genealogia"
   },
-  "settings-page": {
-    "title": "Impostazioni"
+  "profile-page": {
+    "title": "Profilo"
+  },
+  "members-stats": {
+    "members": "membri",
+    "generations": "generazioni"
   }
 }
