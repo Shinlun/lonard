@@ -3,7 +3,7 @@ import { relationToDto } from 'src/modules/relations/mappers/relations.mapper'
 import { MemberDto } from '../contracts/members.contract'
 import { Member } from '../members.entity'
 
-export function memberToDto(member: Member, avatarUrl?: string): MemberDto {
+export function memberToDto(member: Member, generation?: number, avatarUrl?: string): MemberDto {
   return {
     id: member.id,
     firstName: member.firstName,
@@ -13,6 +13,7 @@ export function memberToDto(member: Member, avatarUrl?: string): MemberDto {
     gender: member.gender,
     birthDate: member.birthDate,
     deathDate: member.deathDate,
+    generation: generation ?? 0,
     authUser: member.authUser
       ? authUserToDto(member.authUser)
       : undefined,

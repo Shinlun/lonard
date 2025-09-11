@@ -4,6 +4,8 @@ import { RelationType } from '../relations.entity'
 export const relationSchema = z.object({
   id: z.uuid(),
   type: z.enum(RelationType),
+  startedAt: z.date().nullable().optional(),
+  endedAt: z.date().nullable().optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
   member1: z.object({
@@ -23,6 +25,8 @@ export const relationSchema = z.object({
 
 export const createRelationSchema = relationSchema.pick({
   type: true,
+  startedAt: true,
+  endedAt: true,
 }).extend({
   member1Id: z.uuid(),
   member2Id: z.uuid(),

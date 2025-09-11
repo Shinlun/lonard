@@ -43,6 +43,9 @@
     "settings": "Paramètres",
     "logout": "Déconnexion",
     "open-user-menu": "Ouvrir le menu utilisateur",
+    "notifications": "Notifications",
+    "my-account": "Mon compte",
+    "profile": "Profil",
     "language": "Langue",
     "menu": {
       "home": "Accueil",
@@ -62,12 +65,20 @@
     "title": "Calendrier"
   },
   "members-page": {
-    "title": "Membres"
+    "title": "Membres",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "error-members": "Erreur lors du chargement des membres",
+    "error-stats": "Erreur lors du chargement des statistiques"
   },
   "genealogy-page": {
     "title": "Généalogie"
   },
-  "settings-page": {
-    "title": "Paramètres"
+  "profile-page": {
+    "title": "Profil"
+  },
+  "members-stats": {
+    "members": "membres",
+    "generations": "générations"
   }
 }

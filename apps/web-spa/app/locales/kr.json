@@ -43,6 +43,9 @@
     "settings": "설정",
     "logout": "로그아웃",
     "open-user-menu": "사용자 메뉴 열기",
+    "notifications": "알림",
+    "my-account": "내 계정",
+    "profile": "프로필",
     "language": "언어",
     "menu": {
       "home": "홈",
@@ -62,12 +65,20 @@
     "title": "캘린더"
   },
   "members-page": {
-    "title": "멤버"
+    "title": "멤버",
+    "next": "다음",
+    "previous": "이전",
+    "error-members": "멤버 로딩 오류",
+    "error-stats": "통계 로딩 오류"
   },
   "genealogy-page": {
     "title": "가족사"
   },
-  "settings-page": {
-    "title": "설정"
+  "profile-page": {
+    "title": "프로필"
+  },
+  "members-stats": {
+    "members": "멤버",
+    "generations": "세대"
   }
 }

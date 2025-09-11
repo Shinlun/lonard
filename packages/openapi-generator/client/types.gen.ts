@@ -15,6 +15,8 @@ export type CreateCommentSchema = {
  */
 export type CreateRelationSchema = {
   type: "parent" | "spouse" | "partner";
+  startedAt?: string | null;
+  endedAt?: string | null;
   member1Id: string;
   member2Id: string;
 };
@@ -132,6 +134,8 @@ export type CommentsSchema = {
 export type RelationSchema = {
   id: string;
   type: "parent" | "spouse" | "partner";
+  startedAt?: string | null;
+  endedAt?: string | null;
   createdAt: string;
   updatedAt: string;
   member1: {
@@ -162,6 +166,14 @@ export type UiPreferencesSchema = {
 export type MemberStatsSchema = {
   membersCount: number;
   generationsCount: number;
+  oldestMember?: {
+    birthDate: string;
+    name: string;
+  };
+  youngestMember?: {
+    birthDate: string;
+    name: string;
+  };
 };
 
 /**
@@ -194,6 +206,7 @@ export type MemberSchema = {
   authUser?: AuthUser;
   avatar?: string;
   relations: Array<RelationSchema>;
+  generation?: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -344,10 +357,7 @@ export type PaginationQuerySchema = {
  * SortingQueryStringSchema
  * Schema for sorting items
  */
-export type SortingQueryStringSchema = Array<{
-  property: "title" | "createdAt";
-  direction: "asc" | "desc";
-}>;
+export type SortingQueryStringSchema = string;
 
 /**
  * FilterQueryStringSchema
@@ -355,23 +365,7 @@ export type SortingQueryStringSchema = Array<{
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
  * <br> Available properties: title
  */
-export type FilterQueryStringSchema = Array<{
-  property: "title";
-  rule:
-    | "eq"
-    | "neq"
-    | "gt"
-    | "gte"
-    | "lt"
-    | "lte"
-    | "like"
-    | "nlike"
-    | "in"
-    | "nin"
-    | "isnull"
-    | "isnotnull";
-  value?: string;
-}>;
+export type FilterQueryStringSchema = string;
 
 export type CommentsControllerPostSlug = string;
 
@@ -432,45 +426,20 @@ export type MembersControllerGetUsersData = {
      * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
      * <br> Available properties: firstName, lastName, email
      */
-    filter: Array<{
-      property: "firstName" | "lastName" | "email";
-      rule:
-        | "eq"
-        | "neq"
-        | "gt"
-        | "gte"
-        | "lt"
-        | "lte"
-        | "like"
-        | "nlike"
-        | "in"
-        | "nin"
-        | "isnull"
-        | "isnotnull";
-      value?: string;
-    }>;
+    filter?: string;
     /**
      * SortingQueryStringSchema
      * Schema for sorting items
      */
-    sort: Array<{
-      property: "firstName" | "lastName" | "email" | "createdAt";
-      direction: "asc" | "desc";
-    }>;
+    sort?: string;
     /**
-     * PaginationQuerySchema
-     * Schema for pagination query
+     * Starting position of the query
      */
-    pagination: {
-      /**
-       * Starting position of the query
-       */
-      offset: number;
-      /**
-       * Number of items to return
-       */
-      pageSize: number;
-    };
+    offset: number;
+    /**
+     * Number of items to return
+     */
+    pageSize: number;
   };
   url: "/api/members";
 };
@@ -536,24 +505,15 @@ export type MembersControllerSearchData = {
      * SortingQueryStringSchema
      * Schema for sorting items
      */
-    sort: Array<{
-      property: "firstName" | "lastName" | "email" | "createdAt";
-      direction: "asc" | "desc";
-    }>;
+    sort?: string;
     /**
-     * PaginationQuerySchema
-     * Schema for pagination query
+     * Starting position of the query
      */
-    pagination: {
-      /**
-       * Starting position of the query
-       */
-      offset: number;
-      /**
-       * Number of items to return
-       */
-      pageSize: number;
-    };
+    offset: number;
+    /**
+     * Number of items to return
+     */
+    pageSize: number;
   };
   url: "/api/members/search";
 };
@@ -650,6 +610,8 @@ export type RelationsControllerCreateData = {
    */
   body: {
     type: "parent" | "spouse" | "partner";
+    startedAt?: string | null;
+    endedAt?: string | null;
     member1Id: string;
     member2Id: string;
   };
@@ -759,31 +721,12 @@ export type PostControllerGetUserPostsData = {
      * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
      * <br> Available properties: title
      */
-    filter?: Array<{
-      property: "title";
-      rule:
-        | "eq"
-        | "neq"
-        | "gt"
-        | "gte"
-        | "lt"
-        | "lte"
-        | "like"
-        | "nlike"
-        | "in"
-        | "nin"
-        | "isnull"
-        | "isnotnull";
-      value?: string;
-    }>;
+    filter?: string;
     /**
      * SortingQueryStringSchema
      * Schema for sorting items
      */
-    sort?: Array<{
-      property: "title" | "createdAt";
-      direction: "asc" | "desc";
-    }>;
+    sort?: string;
     /**
      * Starting position of the query
      */
@@ -981,31 +924,12 @@ export type PublicPostControllerGetPostsData = {
      * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
      * <br> Available properties: title
      */
-    filter?: Array<{
-      property: "title";
-      rule:
-        | "eq"
-        | "neq"
-        | "gt"
-        | "gte"
-        | "lt"
-        | "lte"
-        | "like"
-        | "nlike"
-        | "in"
-        | "nin"
-        | "isnull"
-        | "isnotnull";
-      value?: string;
-    }>;
+    filter?: string;
     /**
      * SortingQueryStringSchema
      * Schema for sorting items
      */
-    sort?: Array<{
-      property: "title" | "createdAt";
-      direction: "asc" | "desc";
-    }>;
+    sort?: string;
     /**
      * Starting position of the query
      */
@@ -1040,31 +964,12 @@ export type CommentsControllerGetCommentsData = {
      * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
      * <br> Available properties: content
      */
-    filter?: Array<{
-      property: "content";
-      rule:
-        | "eq"
-        | "neq"
-        | "gt"
-        | "gte"
-        | "lt"
-        | "lte"
-        | "like"
-        | "nlike"
-        | "in"
-        | "nin"
-        | "isnull"
-        | "isnotnull";
-      value?: string;
-    }>;
+    filter?: string;
     /**
      * SortingQueryStringSchema
      * Schema for sorting items
      */
-    sort?: Array<{
-      property: "createdAt" | "authorName";
-      direction: "asc" | "desc";
-    }>;
+    sort?: string;
     /**
      * Starting position of the query
      */
@@ -1137,10 +1042,7 @@ export type CommentsControllerGetCommentRepliesData = {
      * SortingQueryStringSchema
      * Schema for sorting items
      */
-    sort?: Array<{
-      property: "createdAt" | "authorName";
-      direction: "asc" | "desc";
-    }>;
+    sort?: string;
     /**
      * Starting position of the query
      */

@@ -16,6 +16,7 @@ export const memberSchema = z.object({
   authUser: authUserSchema.optional(),
   avatar: z.string().optional(),
   relations: z.array(relationSchema),
+  generation: z.number().optional(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
 }).meta({
@@ -84,6 +85,14 @@ export const memberFilteringSchema = createFilterQueryStringSchema(
 export const memberStatsSchema = z.object({
   membersCount: z.number(),
   generationsCount: z.number(),
+  oldestMember: z.object({
+    birthDate: z.coerce.date(),
+    name: z.string(),
+  }).optional(),
+  youngestMember: z.object({
+    birthDate: z.coerce.date(),
+    name: z.string(),
+  }).optional(),
 }).meta({
   title: 'MemberStatsSchema',
   description: 'Schema for members stats',

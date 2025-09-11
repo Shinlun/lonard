@@ -5,6 +5,8 @@ export function relationToDto(relation: Relation): RelationDto {
   return {
     id: relation.id,
     type: relation.type,
+    startedAt: relation.startedAt,
+    endedAt: relation.endedAt,
     createdAt: relation.createdAt,
     updatedAt: relation.updatedAt,
     member1: {

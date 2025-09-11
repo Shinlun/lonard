@@ -102,7 +102,11 @@ export class MembersService {
     })
 
     return {
-      data: await Promise.all(members.map(async member => memberToDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined))),
+      data: await Promise.all(members.map(async member => memberToDto(
+        member,
+        await this.getGeneration(member),
+        member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+      ))),
       meta: {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
@@ -114,7 +118,7 @@ export class MembersService {
 
   async search(pagination: MemberPagination, sort: MemberSorting, search: string): Promise<PaginatedMemberDTO> {
     const where: FilterQuery<Member> = {}
-    const orderBy: Record<string, 'ASC' | 'DESC'> = { createdAt: 'DESC' }
+    const orderBy: Record<string, 'ASC' | 'DESC'> = {}
 
     if (search) {
       where.$or = [
@@ -128,16 +132,13 @@ export class MembersService {
 
     if (sort?.length) {
       sort.forEach((sortItem) => {
-        if (
-          sortItem.property !== 'firstName'
-          && sortItem.property !== 'lastName'
-          && sortItem.property !== 'email'
-          && sortItem.property !== 'createdAt') {
-          orderBy[sortItem.property] = sortItem.direction.toUpperCase() as
-          | 'ASC'
-          | 'DESC'
-        }
+        orderBy[sortItem.property] = sortItem.direction.toUpperCase() as
+        | 'ASC'
+        | 'DESC'
       })
+    }
+    if (!orderBy.createdAt) {
+      orderBy.createdAt = 'DESC'
     }
 
     const [members, total] = await this.em.findAndCount(Member, where, {
@@ -149,7 +150,11 @@ export class MembersService {
     })
 
     return {
-      data: await Promise.all(members.map(async member => memberToDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined))),
+      data: await Promise.all(members.map(async member => memberToDto(
+        member,
+        await this.getGeneration(member),
+        member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+      ))),
       meta: {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
@@ -166,7 +171,11 @@ export class MembersService {
       throw new NotFoundException('Member not found')
     }
 
-    return memberToDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined)
+    return memberToDto(
+      member,
+      await this.getGeneration(member),
+      member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+    )
   }
 
   async create(data: CreateMemberDto): Promise<Member> {
@@ -288,9 +297,25 @@ export class MembersService {
   }
 
   async getStats(): Promise<MemberStatsDto> {
+    const [oldestMember, youngestMember] = await Promise.all([
+      this.em.findOne(Member, { birthDate: { $ne: null } }, { orderBy: { birthDate: 'ASC' } }),
+      this.em.findOne(Member, { birthDate: { $ne: null } }, { orderBy: { birthDate: 'DESC' } }),
+    ])
     return {
       membersCount: await this.em.count(Member),
       generationsCount: await this.countGenerations(),
+      oldestMember: oldestMember
+        ? {
+            birthDate: oldestMember.birthDate!,
+            name: oldestMember.nickname || oldestMember.firstName,
+          }
+        : undefined,
+      youngestMember: youngestMember
+        ? {
+            birthDate: youngestMember.birthDate!,
+            name: youngestMember.nickname || youngestMember.firstName,
+          }
+        : undefined,
     }
   }
 
@@ -320,5 +345,66 @@ export class MembersService {
     }
 
     return parentRelations.reduce((max, relation) => Math.max(max, recursiveCount(relation)), 1)
+  }
+
+  private async getGeneration(member: Member): Promise<number | undefined> {
+    const relations = await this.em.find(Relation, {
+      $or: [
+        { member1: { id: member.id } },
+        { member2: { id: member.id } },
+      ],
+    })
+
+    const parentRelation = relations.find(r => r.type === RelationType.PARENT && r.member2.id === member.id)
+    const partnerRelation = relations.find(r => (r.type === RelationType.SPOUSE || r.type === RelationType.PARTNER) && r.endedAt === null)
+    const childRelation = relations.find(r => r.type === RelationType.PARENT && r.member1.id === member.id)
+
+    // We need to fetch partner's parents to avoid infinite loop at generation 1
+    const partnerId = partnerRelation?.member2.id === member.id ? partnerRelation?.member1.id : partnerRelation?.member2.id
+    const partner = await this.em.findOne(Member, { id: partnerId })
+    const partnerParents = partner
+      ? await this.em.find(Relation, {
+          member2: { id: partner.id },
+          type: RelationType.PARENT,
+        })
+      : []
+
+    // Unknown
+    if (relations.length === 0) {
+      return undefined
+    }
+    else if (!parentRelation && partnerRelation && partnerParents.length === 0) {
+      return 1
+    }
+    // Calculate generation from parent
+    else if (parentRelation) {
+      const parent = await this.em.findOne(Member, { id: parentRelation.member1.id })
+
+      if (!parent) {
+        throw new Error('No member corresponding to the parent relation found')
+      }
+
+      return ((await this.getGeneration(parent)) || 0) + 1
+    }
+    // If no parent, calculate generation from partner
+    else if (partnerRelation) {
+      if (!partner) {
+        throw new Error('No member corresponding to the partner relation found')
+      }
+
+      return (await this.getGeneration(partner)) || 1
+    }
+    // If no parent or partner, calculate generation from child
+    else if (childRelation) {
+      const child = await this.em.findOne(Member, { id: childRelation.member2.id })
+
+      if (!child) {
+        throw new Error('No member corresponding to the child relation found')
+      }
+
+      return ((await this.getGeneration(child)) || 0) - 1
+    }
+
+    return 1
   }
 }

@@ -87,7 +87,7 @@ export class InitialFamilySeeder extends Seeder {
 
     const David = new Member()
     David.firstName = 'David'
-    David.lastName = 'Scwab'
+    David.lastName = 'Wilson'
     David.birthDate = new Date('1982-06-30')
     David.deathDate = new Date('2022-05-26')
     David.gender = MemberGender.MALE
