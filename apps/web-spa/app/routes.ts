@@ -7,6 +7,7 @@ export default [
     route('timeline', 'features/timeline/timeline-page.tsx'),
     route('calendar', 'features/calendar/calendar-page.tsx'),
     route('members', 'features/members/members-page.tsx'),
+    route('members/:id', 'features/members/member-page.tsx'),
     route('genealogy', 'features/genealogy/genealogy-page.tsx'),
     route('profile', 'features/profile/profile-page.tsx'),
   ]),

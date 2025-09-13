@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { InputPassword } from '@lonestone/ui/components/layout/InputPassword'
+import { InputPassword } from '@lonestone/ui/components/layout/inputs/InputPassword'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'

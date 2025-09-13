@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import Calendar from './calendar'
 
 export default function CalendarPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'calendar-page' })
@@ -6,6 +7,7 @@ export default function CalendarPage() {
   return (
     <div>
       <h2 className="text-xl font-bold">{t('title')}</h2>
+      <Calendar />
     </div>
   )
 }
