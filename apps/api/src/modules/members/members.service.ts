@@ -18,29 +18,8 @@ import {
   PaginatedMemberDTO,
   UpdateMemberDto,
 } from './contracts/members.contract'
-import { memberToDto } from './mappers/users.mapper'
+import { memberToDto } from './mappers/members.mapper'
 import { Member } from './members.entity'
-
-const memberFields = [
-  'id',
-  'firstName',
-  'lastName',
-  'maidenName',
-  'nickname',
-  'gender',
-  'birthDate',
-  'deathDate',
-  'authUser',
-  'fullName1',
-  'fullName2',
-  'nicknameFull1',
-  'nicknameFull2',
-  'relations',
-  'avatar',
-  'media',
-  'createdAt',
-  'updatedAt',
-] as const
 
 const memberPopulate = [
   'authUser',
@@ -97,7 +76,6 @@ export class MembersService {
       orderBy,
       limit: pagination.pageSize,
       offset: pagination.offset,
-      fields: memberFields,
       populate: memberPopulate,
     })
 
@@ -142,7 +120,6 @@ export class MembersService {
     }
 
     const [members, total] = await this.em.findAndCount(Member, where, {
-      fields: memberFields,
       orderBy,
       limit: pagination.pageSize,
       offset: pagination.offset,

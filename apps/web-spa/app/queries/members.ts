@@ -1,5 +1,5 @@
 import { SortingToString } from '@lonestone/nzoth/client'
-import { membersControllerGetStats, membersControllerSearch } from '@lonestone/openapi-generator'
+import { membersControllerGetById, membersControllerGetStats, membersControllerSearch } from '@lonestone/openapi-generator'
 import { useQuery } from '@tanstack/react-query'
 
 export function useSearchMembers(search: string, offset: number, pageSize: number) {
@@ -38,6 +38,21 @@ export function useGetMembersStats() {
       }
 
       return stats
+    },
+  })
+}
+
+export function useGetMemberById(id: string) {
+  return useQuery({
+    queryKey: ['members', 'id', id],
+    queryFn: async () => {
+      const { data: member, error } = await membersControllerGetById({ path: { id } })
+
+      if (error) {
+        throw error
+      }
+
+      return member
     },
   })
 }

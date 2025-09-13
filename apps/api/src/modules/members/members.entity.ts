@@ -41,6 +41,18 @@ export class Member {
   @Enum({ items: () => MemberGender, default: MemberGender.UNKNOWN })
   gender: MemberGender = MemberGender.UNKNOWN
 
+  @Property({ type: 'text', nullable: true })
+  address: string | null = null
+
+  @Property({ nullable: true })
+  city: string | null = null
+
+  @Property({ nullable: true })
+  zip: string | null = null
+
+  @Property({ nullable: true })
+  country: string | null = null
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 

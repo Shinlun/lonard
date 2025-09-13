@@ -1,4 +1,5 @@
 import type { MemberSchema } from '@lonestone/openapi-generator'
+import type { CardProps } from '@lonestone/ui/components/primitives/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Card, CardHeader } from '@lonestone/ui/components/primitives/card'
 import { Cake } from '@lonestone/ui/icons'
@@ -7,11 +8,11 @@ import { isToday } from 'date-fns'
 import { useMemo } from 'react'
 import { useColor } from '@/hooks/useColors'
 
-interface MemberCardProps {
+interface MemberCardProps extends CardProps {
   member: MemberSchema
 }
 
-export default function MemberCard({ member }: MemberCardProps) {
+export default function MemberCard({ member, className, ...props }: MemberCardProps) {
   const generationColor = useColor(member.generation || 0)
 
   const isBirthday = useMemo(() => {
@@ -19,10 +20,13 @@ export default function MemberCard({ member }: MemberCardProps) {
   }, [member.birthDate])
 
   return (
-    <Card className={cn(
-      'w-80 relative overflow-hidden',
-      isBirthday && 'border-2 border-orange-300',
-    )}
+    <Card
+      className={cn(
+        'w-80 relative overflow-hidden',
+        isBirthday && 'border-2 border-orange-300',
+        className,
+      )}
+      {...props}
     >
       {member.generation
         && (

@@ -1,9 +1,11 @@
+import { ButtonInput } from '@lonestone/ui/components/layout/inputs/ButtonInput'
 import Pagination from '@lonestone/ui/components/layout/Pagination'
-import { Users } from '@lonestone/ui/icons'
-import { useEffect, useMemo } from 'react'
+import { Search, Users } from '@lonestone/ui/icons'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
+import useDebounce from '@/hooks/useDebounce'
 import { useGetMembersStats, useSearchMembers } from '@/queries/members'
 import MemberCard from './member-card'
 import MemberCardSkeleton from './member-card-skeleton'
@@ -21,7 +23,7 @@ export default function MembersPage() {
   const offset = useMemo(() => (currentPage - 1) * PAGE_SIZE, [currentPage])
 
   const { data: members, isLoading: isLoadingMembers, isError: isErrorMembers } = useSearchMembers(search ?? '', offset, PAGE_SIZE)
-  const { data: stats, isLoading: isLoadingStats, isError: isErrorStats } = useGetMembersStats()
+  const { data: stats, isError: isErrorStats } = useGetMembersStats()
 
   const totalPages = useMemo(() => {
     if (!members?.meta)
@@ -34,6 +36,25 @@ export default function MembersPage() {
     newParams.set('page', newPage.toString())
     setSearchParams(newParams)
   }
+
+  const [searchValue, setSearchValue] = useState('')
+  const debouncedSearchValue = useDebounce(searchValue, 500)
+
+  const handleSearch = useCallback(() => {
+    const newParams = new URLSearchParams(searchParams)
+    if (searchValue) {
+      newParams.set('search', searchValue)
+    }
+    else {
+      newParams.delete('search')
+    }
+    setSearchParams(newParams)
+  }, [searchParams, searchValue, setSearchParams])
+
+  useEffect(() => {
+    handleSearch()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearchValue])
 
   useEffect(() => {
     if (isErrorMembers) {
@@ -54,18 +75,25 @@ export default function MembersPage() {
         {t('title')}
       </h2>
       {stats && <MemberStats stats={stats} />}
-      <div className="inline-flex flex-wrap gap-4 items-center justify-center w-full">
-        {isLoadingMembers && (
-          <>
-            {Array.from({ length: 12 }).map((_, index) => (
+      <div className="flex flex-col gap-4 justify-center w-fit m-auto">
+        <div className="max-w-164 min-w-80">
+          <ButtonInput buttonIcon={Search} handleButtonClick={handleSearch} value={searchValue} onChange={e => setSearchValue(e.target.value)} />
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+          {isLoadingMembers && (
+            <>
+              {Array.from({ length: 12 }).map((_, index) => (
               // eslint-disable-next-line react/no-array-index-key
-              <MemberCardSkeleton key={index} />
-            ))}
-          </>
-        )}
-        {!isLoadingMembers && members?.data.map(member => (
-          <MemberCard key={member.id} member={member} />
-        ))}
+                <MemberCardSkeleton key={index} />
+              ))}
+            </>
+          )}
+          {!isLoadingMembers && members?.data.map(member => (
+            <Link key={member.id} to={`/members/${member.id}`}>
+              <MemberCard member={member} className="hover:outline hover:outline-muted-foreground/40" />
+            </Link>
+          ))}
+        </div>
       </div>
       {totalPages > 1
         && (

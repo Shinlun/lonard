@@ -125,7 +125,7 @@ export default function MainLayout() {
 
                 <DropdownMenuItem asChild>
                   <Link
-                    to="/profile"
+                    to={`/members/${user?.member?.id}`}
                     className="flex w-full items-center hover:cursor-pointer"
                   >
                     <UserCog className="h-4 w-4" />
