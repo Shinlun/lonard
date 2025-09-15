@@ -1,9 +1,6 @@
-import type { ControllerRenderProps } from 'react-hook-form'
+import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
-import { Button } from '@lonestone/ui/components/primitives/button'
-import { Input } from '@lonestone/ui/components/primitives/input'
 import { useMemo } from 'react'
-import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import { authClient } from '@/lib/auth-client'
@@ -22,12 +19,19 @@ export default function MemberPage() {
 
   const isMe = useMemo(() => member?.id === sessionData?.user.member.id, [member, sessionData])
 
-  const { control, handleSubmit } = useForm<{ file: File }>()
-
   const { mutate: uploadFile, isPending: isUploadingFile } = useUploadFile({ purpose: 'avatar', entityId: id })
 
-  const onAvatarUpload = (data: { file: File }) => {
-    uploadFile(data.file)
+  const onAvatarUpload = (file: File) => {
+    uploadFile(file)
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault()
+    const file = e.target.files?.[0]
+
+    if (file) {
+      onAvatarUpload(file)
+    }
   }
 
   return (
@@ -37,32 +41,23 @@ export default function MemberPage() {
       {!isLoadingMember && member && (
         <div className="flex gap-4 border-b border-foreground">
           <div className="flex flex-col gap-4">
-            <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
-              <AvatarImage src={member.avatar} />
-              <AvatarFallback>
-                {member.firstName.charAt(0)}
-                {member.lastName.charAt(0)}
-              </AvatarFallback>
-            </Avatar>
-            {isMe && (
-              <form onSubmit={handleSubmit(onAvatarUpload)}>
-                <Controller
-                  control={control}
-                  name="file"
-                  render={({ field }: { field: ControllerRenderProps<{ file: File }> }) => (
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      onChange={e => field.onChange(e.target.files?.[0])}
-                      onBlur={field.onBlur}
-                      name={field.name}
-                      ref={field.ref}
-                    />
-                  )}
+            <div className="relative">
+              <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
+                <AvatarImage src={member.avatar} />
+                <AvatarFallback>
+                  {member.firstName.charAt(0)}
+                  {member.lastName.charAt(0)}
+                </AvatarFallback>
+              </Avatar>
+              {isMe && (
+                <FileInput
+                  mediaType="image"
+                  onChange={handleFileChange}
+                  className="bg-background border border-foreground rounded-full absolute bottom-0 right-5"
+                  isUploading={isUploadingFile}
                 />
-                <Button type="submit" disabled={isUploadingFile}>Upload</Button>
-              </form>
-            )}
+              )}
+            </div>
             <div className="flex flex-col gap-1">
               <p className="text-lg flex items-center gap-2">
                 {member.firstName}
