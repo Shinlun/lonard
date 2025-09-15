@@ -1,7 +1,7 @@
 import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedQueryObject, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller, Query } from '@nestjs/common'
+import { Controller } from '@nestjs/common'
 import { z } from 'zod'
-import { Admin } from '../auth/auth.decorator'
+import { Admin, Manager } from '../auth/auth.decorator'
 import {
   CreateMemberDto,
   createMemberSchema,
@@ -16,7 +16,7 @@ import {
   memberSortingSchema,
   MemberStatsDto,
   memberStatsSchema,
-  PaginatedMemberDTO,
+  PaginatedMemberDto,
   UpdateMemberDto,
   updateMemberSchema,
 } from './contracts/members.contract'
@@ -36,7 +36,7 @@ export class MembersController {
     @PaginationParams(memberPaginationQuerySchema) pagination: MemberPagination,
     @SortingParams(memberSortingSchema) sort: MemberSorting,
     @FilteringParams(memberFilteringSchema) filter: MemberFiltering,
-  ): Promise<PaginatedMemberDTO> {
+  ): Promise<PaginatedMemberDto> {
     return this.membersService.find(pagination, sort, filter)
   }
 
@@ -45,7 +45,7 @@ export class MembersController {
     @PaginationParams(memberPaginationQuerySchema) pagination: MemberPagination,
     @SortingParams(memberSortingSchema) sort: MemberSorting,
     @TypedQuery('search', z.string()) search: string,
-  ): Promise<PaginatedMemberDTO> {
+  ): Promise<PaginatedMemberDto> {
     return this.membersService.search(pagination, sort, search)
   }
 
@@ -62,6 +62,7 @@ export class MembersController {
   }
 
   @TypedRoute.Patch(':id', memberSchema)
+  @Manager()
   async update(@TypedParam('id', z.string()) id: string, @TypedBody(updateMemberSchema) body: UpdateMemberDto): Promise<MemberDto> {
     const member = await this.membersService.update(id, body)
 

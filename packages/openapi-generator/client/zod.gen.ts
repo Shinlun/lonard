@@ -236,6 +236,24 @@ export const zCommentsSchema = z.object({
 });
 
 /**
+ * MediaSchema
+ * Schema for a media
+ */
+export const zMediaSchema = z.object({
+  id: z.string(),
+  type: z.enum(["image", "video", "audio"]),
+  bucketName: z.string(),
+  fileName: z.string(),
+  uploadedBy: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/**
  * RelationSchema
  * Schema for a relation
  */
@@ -340,6 +358,10 @@ export const zMemberSchema = z.object({
   maidenName: z.union([z.string(), z.null()]),
   nickname: z.union([z.string(), z.null()]),
   gender: z.enum(["male", "female", "other", "unknown"]),
+  address: z.union([z.string(), z.null()]),
+  city: z.union([z.string(), z.null()]),
+  zip: z.union([z.string(), z.null()]),
+  country: z.union([z.string(), z.null()]),
   birthDate: z.union([z.string(), z.null()]),
   deathDate: z.union([z.string(), z.null()]),
   authUser: z.optional(zAuthUser),
@@ -690,6 +712,21 @@ export const zRelationsControllerRemoveData = z.object({
   }),
   query: z.optional(z.never()),
 });
+
+export const zMediaControllerUploadSingleFileData = z.object({
+  body: z.object({
+    file: z.optional(z.string()),
+    purpose: z.optional(z.enum(["avatar", "post", "gallery"])),
+    entityId: z.optional(z.string()),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a media
+ */
+export const zMediaControllerUploadSingleFileResponse = zMediaSchema;
 
 export const zUsersControllerGetUiPreferencesData = z.object({
   body: z.optional(z.never()),

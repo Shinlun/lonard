@@ -128,6 +128,20 @@ export type CommentsSchema = {
 };
 
 /**
+ * MediaSchema
+ * Schema for a media
+ */
+export type MediaSchema = {
+  id: string;
+  type: "image" | "video" | "audio";
+  bucketName: string;
+  fileName: string;
+  uploadedBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/**
  * RelationSchema
  * Schema for a relation
  */
@@ -201,6 +215,10 @@ export type MemberSchema = {
   maidenName: string | null;
   nickname: string | null;
   gender: "male" | "female" | "other" | "unknown";
+  address: string | null;
+  city: string | null;
+  zip: string | null;
+  country: string | null;
   birthDate: string | null;
   deathDate: string | null;
   authUser?: AuthUser;
@@ -642,6 +660,27 @@ export type RelationsControllerRemoveData = {
 export type RelationsControllerRemoveResponses = {
   200: unknown;
 };
+
+export type MediaControllerUploadSingleFileData = {
+  body: {
+    file?: Blob | File;
+    purpose?: "avatar" | "post" | "gallery";
+    entityId?: string;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/media/single";
+};
+
+export type MediaControllerUploadSingleFileResponses = {
+  /**
+   * Schema for a media
+   */
+  200: MediaSchema;
+};
+
+export type MediaControllerUploadSingleFileResponse =
+  MediaControllerUploadSingleFileResponses[keyof MediaControllerUploadSingleFileResponses];
 
 export type UsersControllerGetUiPreferencesData = {
   body?: never;

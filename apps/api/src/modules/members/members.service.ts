@@ -15,7 +15,7 @@ import {
   MemberPagination,
   MemberSorting,
   MemberStatsDto,
-  PaginatedMemberDTO,
+  PaginatedMemberDto,
   UpdateMemberDto,
 } from './contracts/members.contract'
 import { memberToDto } from './mappers/members.mapper'
@@ -42,7 +42,7 @@ export class MembersService {
     private readonly usersService: UsersService,
   ) {}
 
-  async find(pagination: MemberPagination, sort?: MemberSorting, filter?: MemberFiltering): Promise<PaginatedMemberDTO> {
+  async find(pagination: MemberPagination, sort?: MemberSorting, filter?: MemberFiltering): Promise<PaginatedMemberDto> {
     const where: FilterQuery<Member> = {}
     const orderBy: Record<string, 'ASC' | 'DESC'> = { createdAt: 'DESC' }
 
@@ -94,7 +94,7 @@ export class MembersService {
     }
   }
 
-  async search(pagination: MemberPagination, sort: MemberSorting, search: string): Promise<PaginatedMemberDTO> {
+  async search(pagination: MemberPagination, sort: MemberSorting, search: string): Promise<PaginatedMemberDto> {
     const where: FilterQuery<Member> = {}
     const orderBy: Record<string, 'ASC' | 'DESC'> = {}
 

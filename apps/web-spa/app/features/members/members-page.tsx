@@ -7,9 +7,9 @@ import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import useDebounce from '@/hooks/useDebounce'
 import { useGetMembersStats, useSearchMembers } from '@/queries/members'
-import MemberCard from './member-card'
-import MemberCardSkeleton from './member-card-skeleton'
-import MemberStats from './member-stats'
+import MemberCard from './member-card/member-card'
+import MemberCardSkeleton from './member-card/member-card-skeleton'
+import MemberStats from './member-card/member-stats'
 
 const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_MEMBERS || '10')
 

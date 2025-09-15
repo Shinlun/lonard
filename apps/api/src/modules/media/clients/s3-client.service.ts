@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer'
 import { Readable } from 'node:stream'
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common'
 import * as Minio from 'minio'
@@ -26,8 +27,8 @@ export class S3Service implements StorageClient, OnApplicationBootstrap {
     await this.initBucket()
   }
 
-  async uploadFile(filePath: string, fileName: string, bucket: string): Promise<void> {
-    await this.minioClient.fPutObject(bucket, fileName, filePath)
+  async uploadFile(stream: Readable | Buffer | string, fileName: string, bucket: string): Promise<void> {
+    await this.minioClient.putObject(bucket, fileName, stream)
   }
 
   async uploadFileFromUrl(url: string, fileName: string, bucket: string): Promise<void> {
