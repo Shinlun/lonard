@@ -40,12 +40,12 @@
   "main-layout": {
     "header-title": "로나르",
     "menu-title": "메뉴",
+    "profile": "프로필",
     "settings": "설정",
     "logout": "로그아웃",
     "open-user-menu": "사용자 메뉴 열기",
     "notifications": "알림",
     "my-account": "내 계정",
-    "profile": "프로필",
     "language": "언어",
     "menu": {
       "home": "홈",
@@ -74,9 +74,6 @@
   "genealogy-page": {
     "title": "가족사"
   },
-  "profile-page": {
-    "title": "프로필"
-  },
   "members-stats": {
     "members": "멤버",
     "generations": "세대"
@@ -85,7 +82,23 @@
     "error": "멤버 로딩 오류",
     "me": "나",
     "posts": "게시물",
-    "infos": "정보",
+    "about": "정보",
     "media": "미디어"
+  },
+  "member-about": {
+    "infos": "일반 정보",
+    "contact": "연락처",
+    "maiden-name": "메이든 이름",
+    "birthday_male": "생일",
+    "birthday_female": "생일",
+    "deathday_male": "사망일",
+    "deathday_female": "사망일",
+    "age_one": "{{age}} 세",
+    "age_some": "{{age}} 세",
+    "age_many": "{{age}} 세",
+    "address": "주소",
+    "phone-number": "전화번호",
+    "email": "이메일",
+    "family": "가족"
   }
 }

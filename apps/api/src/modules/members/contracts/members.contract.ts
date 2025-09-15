@@ -15,6 +15,7 @@ export const memberSchema = z.object({
   city: z.string().nullable(),
   zip: z.string().nullable(),
   country: z.string().nullable(),
+  phoneNumber: z.string().nullable(),
   birthDate: z.coerce.date().nullable(),
   deathDate: z.coerce.date().nullable(),
   authUser: authUserSchema.optional(),

@@ -73,7 +73,7 @@ export class InitialFamilySeeder extends Seeder {
     const celeste = new Member()
     celeste.firstName = 'Céleste'
     celeste.lastName = 'Letellier'
-    celeste.nickname = 'Celo'
+    celeste.nickname = 'Célo'
     celeste.birthDate = new Date('1990-04-22')
     celeste.gender = MemberGender.FEMALE
     await em.persistAndFlush(celeste)

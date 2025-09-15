@@ -207,6 +207,7 @@ export type MemberSchema = {
   city: string | null;
   zip: string | null;
   country: string | null;
+  phoneNumber: string | null;
   birthDate: string | null;
   deathDate: string | null;
   authUser?: AuthUserSchema;

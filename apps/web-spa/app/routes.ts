@@ -9,7 +9,6 @@ export default [
     route('members', 'features/members/members-page.tsx'),
     route('members/:id', 'features/members/member-page/member-page.tsx'),
     route('genealogy', 'features/genealogy/genealogy-page.tsx'),
-    route('profile', 'features/profile/profile-page.tsx'),
   ]),
   layout('features/auth/components/auth-layout.tsx', [
     route('login', 'features/auth/pages/auth-login-page.tsx'),
