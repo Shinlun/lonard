@@ -2,6 +2,8 @@ import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOption
 import { admin, customSession, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
 import { User as AuthUser, UiPreferences } from 'src/modules/auth/auth.entity'
+import { MemberDto } from 'src/modules/members/contracts/members.contract'
+import { memberToDto } from 'src/modules/members/mappers/members.mapper'
 import { Member } from 'src/modules/members/members.entity'
 
 interface BetterAuthOptionsDynamic {
@@ -20,7 +22,7 @@ interface BetterAuthOptionsDynamic {
   beforeHook?: ((inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<unknown>)
   afterHook?: ((inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<unknown>)
   databaseHooks?: BetterAuthOptions['databaseHooks']
-  getMember?: (userId: string) => Promise<Member | null>
+  getMember?: (userId: string) => Promise<MemberDto | null>
 }
 
 // We should use this, but sadly we do not have our custom fields in the session object (only the plugin added fields)

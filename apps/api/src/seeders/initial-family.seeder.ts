@@ -41,7 +41,7 @@ export class InitialFamilySeeder extends Seeder {
     const patricia = new Member()
     patricia.firstName = 'Patricia'
     patricia.lastName = 'Letellier'
-    patricia.maidenName = 'd\Augustin de Bourguisson'
+    patricia.maidenName = 'd\'Augustin de Bourguisson'
     patricia.nickname = 'Machat'
     patricia.birthDate = new Date('1955-06-10')
     patricia.gender = MemberGender.FEMALE

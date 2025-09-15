@@ -86,19 +86,26 @@ export const memberFilteringSchema = createFilterQueryStringSchema(
   enabledMemberFilteringKeys,
 )
 
-export const memberStatsSchema = z.object({
+export const memberGenderSchema = z.enum(MemberGender).meta({
+  title: 'MemberGenderSchema',
+  description: 'Schema for a member gender',
+})
+
+export const membersStatsSchema = z.object({
   membersCount: z.number(),
   generationsCount: z.number(),
   oldestMember: z.object({
     birthDate: z.coerce.date(),
     name: z.string(),
+    gender: memberGenderSchema.optional(),
   }).optional(),
   youngestMember: z.object({
     birthDate: z.coerce.date(),
     name: z.string(),
+    gender: memberGenderSchema.optional(),
   }).optional(),
 }).meta({
-  title: 'MemberStatsSchema',
+  title: 'MembersStatsSchema',
   description: 'Schema for members stats',
 })
 
@@ -110,4 +117,4 @@ export type MemberDto = z.infer<typeof memberSchema>
 export type CreateMemberDto = z.infer<typeof createMemberSchema>
 export type UpdateMemberDto = z.infer<typeof updateMemberSchema>
 export type PaginatedMemberDto = z.infer<typeof memberPaginatedSchema>
-export type MemberStatsDto = z.infer<typeof memberStatsSchema>
+export type MembersStatsDto = z.infer<typeof membersStatsSchema>

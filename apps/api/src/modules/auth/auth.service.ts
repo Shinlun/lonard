@@ -1,16 +1,19 @@
-import { EntityManager } from '@mikro-orm/postgresql'
-import { Injectable, OnModuleInit } from '@nestjs/common'
+import { forwardRef, Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import { BetterAuthType, createBetterAuth } from '../../config/better-auth.config'
 import { config } from '../../config/env.config'
 import { EmailService } from '../email/email.service'
-import { Member } from '../members/members.entity'
+import { MembersService } from '../members/members.service'
 
 @Injectable()
 export class AuthService implements OnModuleInit {
   private _auth: BetterAuthType | null = null
   private static initPromise: Promise<void> | null = null
 
-  constructor(private emailService: EmailService, private em: EntityManager) { }
+  constructor(
+    private emailService: EmailService,
+    @Inject(forwardRef(() => MembersService))
+    private membersService: MembersService,
+  ) { }
 
   async onModuleInit() {
     if (!AuthService.initPromise) {
@@ -44,9 +47,7 @@ export class AuthService implements OnModuleInit {
         })
       },
       getMember: async (userId: string) => {
-        return this.em.findOne(Member, {
-          authUser: userId,
-        }, { populate: ['avatar', 'authUser'] })
+        return this.membersService.getByAuthUserId(userId)
       },
     })
   }

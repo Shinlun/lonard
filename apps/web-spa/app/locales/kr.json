@@ -83,6 +83,9 @@
   },
   "member-page": {
     "error": "멤버 로딩 오류",
-    "me": "나"
+    "me": "나",
+    "posts": "게시물",
+    "infos": "정보",
+    "media": "미디어"
   }
 }

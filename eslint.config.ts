@@ -28,6 +28,9 @@ export default antfu(
     rules: {
       'ts/consistent-type-imports': 'off',
       'node/prefer-global/process': ['error', 'always'],
+      'react/no-forward-ref': 'off',
+      'react/no-useless-forward-ref': 'off',
+      'react/ensure-forward-ref-using-ref': 'off',
     },
   },
 )

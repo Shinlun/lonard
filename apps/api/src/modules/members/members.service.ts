@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { FilterQuery, wrap } from '@mikro-orm/core'
 import { EntityManager } from '@mikro-orm/postgresql'
-import { Injectable, NotFoundException } from '@nestjs/common'
+import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common'
 import { Account, Session } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
 import { MediaService } from '../media/media.service'
@@ -14,7 +14,7 @@ import {
   MemberFiltering,
   MemberPagination,
   MemberSorting,
-  MemberStatsDto,
+  MembersStatsDto,
   PaginatedMemberDto,
   UpdateMemberDto,
 } from './contracts/members.contract'
@@ -35,8 +35,9 @@ const memberPopulate = [
 @Injectable()
 export class MembersService {
   constructor(
-    private readonly em: EntityManager,
+    @Inject(forwardRef(() => AuthService))
     private readonly authService: AuthService,
+    private readonly em: EntityManager,
     private readonly relationsService: RelationsService,
     private readonly mediaService: MediaService,
     private readonly usersService: UsersService,
@@ -146,6 +147,20 @@ export class MembersService {
 
     if (!member) {
       throw new NotFoundException('Member not found')
+    }
+
+    return memberToDto(
+      member,
+      await this.getGeneration(member),
+      member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+    )
+  }
+
+  async getByAuthUserId(authUserId: string): Promise<MemberDto | null> {
+    const member = await this.em.findOne(Member, { authUser: authUserId }, { populate: memberPopulate })
+
+    if (!member) {
+      return null
     }
 
     return memberToDto(
@@ -273,7 +288,7 @@ export class MembersService {
     })
   }
 
-  async getStats(): Promise<MemberStatsDto> {
+  async getStats(): Promise<MembersStatsDto> {
     const [oldestMember, youngestMember] = await Promise.all([
       this.em.findOne(Member, { birthDate: { $ne: null } }, { orderBy: { birthDate: 'ASC' } }),
       this.em.findOne(Member, { birthDate: { $ne: null } }, { orderBy: { birthDate: 'DESC' } }),
@@ -285,12 +300,14 @@ export class MembersService {
         ? {
             birthDate: oldestMember.birthDate!,
             name: oldestMember.nickname || oldestMember.firstName,
+            gender: oldestMember.gender,
           }
         : undefined,
       youngestMember: youngestMember
         ? {
             birthDate: youngestMember.birthDate!,
             name: youngestMember.nickname || youngestMember.firstName,
+            gender: youngestMember.gender,
           }
         : undefined,
     }

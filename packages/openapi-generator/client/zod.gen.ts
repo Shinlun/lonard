@@ -244,11 +244,14 @@ export const zMediaSchema = z.object({
   type: z.enum(["image", "video", "audio"]),
   bucketName: z.string(),
   fileName: z.string(),
-  uploadedBy: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
+  uploadedBy: z.union([
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    z.null(),
+  ]),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -298,22 +301,35 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
- * MemberStatsSchema
+ * MemberGenderSchema
+ * Schema for a member gender
+ */
+export const zMemberGenderSchema = z.enum([
+  "male",
+  "female",
+  "other",
+  "unknown",
+]);
+
+/**
+ * MembersStatsSchema
  * Schema for members stats
  */
-export const zMemberStatsSchema = z.object({
+export const zMembersStatsSchema = z.object({
   membersCount: z.number(),
   generationsCount: z.number(),
   oldestMember: z.optional(
     z.object({
       birthDate: z.string(),
       name: z.string(),
+      gender: z.optional(zMemberGenderSchema),
     }),
   ),
   youngestMember: z.optional(
     z.object({
       birthDate: z.string(),
       name: z.string(),
+      gender: z.optional(zMemberGenderSchema),
     }),
   ),
 });
@@ -528,7 +544,7 @@ export const zMembersControllerGetStatsData = z.object({
 /**
  * Schema for members stats
  */
-export const zMembersControllerGetStatsResponse = zMemberStatsSchema;
+export const zMembersControllerGetStatsResponse = zMembersStatsSchema;
 
 export const zMembersControllerGetUsersData = z.object({
   body: z.optional(z.never()),
