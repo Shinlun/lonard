@@ -8,7 +8,7 @@ import type {
   MiddlewareOptions,
 } from 'better-auth'
 import { MikroOrmModule } from '@mikro-orm/nestjs'
-import { Global, Inject, Module, OnModuleInit, RequestMethod } from '@nestjs/common'
+import { forwardRef, Global, Inject, Module, OnModuleInit, RequestMethod } from '@nestjs/common'
 import {
   DiscoveryModule,
   DiscoveryService,
@@ -17,6 +17,7 @@ import {
 import { toNodeHandler } from 'better-auth/node'
 import { createAuthMiddleware } from 'better-auth/plugins'
 import { EmailModule } from '../email/email.module'
+import { MembersModule } from '../members/members.module'
 import { AFTER_HOOK_KEY, BEFORE_HOOK_KEY, HOOK_KEY } from './auth.decorator'
 import { Account, Session, User, Verification } from './auth.entity'
 import { AuthGuard } from './auth.guard'
@@ -28,6 +29,7 @@ import { AuthService } from './auth.service'
     DiscoveryModule,
     EmailModule,
     MikroOrmModule.forFeature([User, Session, Account, Verification]),
+    forwardRef(() => MembersModule),
   ],
   providers: [
     AuthService,

@@ -14,8 +14,8 @@ import {
   memberSchema,
   MemberSorting,
   memberSortingSchema,
-  MemberStatsDto,
-  memberStatsSchema,
+  MembersStatsDto,
+  membersStatsSchema,
   PaginatedMemberDto,
   UpdateMemberDto,
   updateMemberSchema,
@@ -26,8 +26,8 @@ import { MembersService } from './members.service'
 export class MembersController {
   constructor(private readonly membersService: MembersService) {}
 
-  @TypedRoute.Get('stats', memberStatsSchema)
-  async getStats(): Promise<MemberStatsDto> {
+  @TypedRoute.Get('stats', membersStatsSchema)
+  async getStats(): Promise<MembersStatsDto> {
     return this.membersService.getStats()
   }
 

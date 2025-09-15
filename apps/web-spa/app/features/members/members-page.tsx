@@ -9,7 +9,7 @@ import useDebounce from '@/hooks/useDebounce'
 import { useGetMembersStats, useSearchMembers } from '@/queries/members'
 import MemberCard from './member-card/member-card'
 import MemberCardSkeleton from './member-card/member-card-skeleton'
-import MemberStats from './member-card/member-stats'
+import MembersStats from './members-stats/members-stats'
 
 const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_MEMBERS || '10')
 
@@ -74,7 +74,7 @@ export default function MembersPage() {
         <Users />
         {t('title')}
       </h2>
-      {stats && <MemberStats stats={stats} />}
+      {stats && <MembersStats stats={stats} />}
       <div className="flex flex-col gap-4 justify-center w-fit m-auto">
         <div className="max-w-164 min-w-80">
           <ButtonInput buttonIcon={Search} handleButtonClick={handleSearch} value={searchValue} onChange={e => setSearchValue(e.target.value)} />

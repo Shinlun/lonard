@@ -83,6 +83,9 @@
   },
   "member-page": {
     "error": "Błąd podczas ładowania członka",
-    "me": "Ja"
+    "me": "Ja",
+    "posts": "Posty",
+    "infos": "Informacje",
+    "media": "Media"
   }
 }

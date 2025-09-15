@@ -83,6 +83,9 @@
   },
   "member-page": {
     "error": "Erreur lors du chargement du membre",
-    "me": "Moi"
+    "me": "Moi",
+    "posts": "Publications",
+    "infos": "À propos",
+    "media": "Médias"
   }
 }

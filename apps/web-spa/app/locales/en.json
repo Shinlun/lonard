@@ -83,6 +83,9 @@
   },
   "member-page": {
     "error": "Error loading member",
-    "me": "Me"
+    "me": "Me",
+    "posts": "Publications",
+    "infos": "About",
+    "media": "Media"
   }
 }

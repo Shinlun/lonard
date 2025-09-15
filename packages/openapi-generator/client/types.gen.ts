@@ -136,7 +136,7 @@ export type MediaSchema = {
   type: "image" | "video" | "audio";
   bucketName: string;
   fileName: string;
-  uploadedBy: string;
+  uploadedBy: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -174,21 +174,41 @@ export type UiPreferencesSchema = {
 };
 
 /**
- * MemberStatsSchema
+ * MembersStatsSchema
  * Schema for members stats
  */
-export type MemberStatsSchema = {
+export type MembersStatsSchema = {
   membersCount: number;
   generationsCount: number;
   oldestMember?: {
     birthDate: string;
     name: string;
+    gender?: MemberGenderSchema;
   };
   youngestMember?: {
     birthDate: string;
     name: string;
+    gender?: MemberGenderSchema;
   };
 };
+
+/**
+ * MemberGenderSchema
+ * Schema for a member gender
+ */
+export const MemberGenderSchema = {
+  MALE: "male",
+  FEMALE: "female",
+  OTHER: "other",
+  UNKNOWN: "unknown",
+} as const;
+
+/**
+ * MemberGenderSchema
+ * Schema for a member gender
+ */
+export type MemberGenderSchema =
+  (typeof MemberGenderSchema)[keyof typeof MemberGenderSchema];
 
 /**
  * MemberPaginatedSchema
@@ -428,7 +448,7 @@ export type MembersControllerGetStatsResponses = {
   /**
    * Schema for members stats
    */
-  200: MemberStatsSchema;
+  200: MembersStatsSchema;
 };
 
 export type MembersControllerGetStatsResponse =

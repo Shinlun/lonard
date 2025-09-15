@@ -1,5 +1,8 @@
 import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
+import TruncatedText from '@lonestone/ui/components/layout/TruncatedText'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@lonestone/ui/components/primitives/tabs'
+import { cn } from '@lonestone/ui/lib/utils'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
@@ -39,9 +42,9 @@ export default function MemberPage() {
       {isLoadingMember && <MemberPageSkeleton />}
       {isErrorMember && <div className="italic grid place-items-center h-full">{t('error')}</div>}
       {!isLoadingMember && member && (
-        <div className="flex gap-4 border-b border-foreground">
+        <div className="flex gap-4">
           <div className="flex flex-col gap-4">
-            <div className="relative">
+            <div className="relative w-fit">
               <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
                 <AvatarImage src={member.avatar} />
                 <AvatarFallback>
@@ -53,16 +56,14 @@ export default function MemberPage() {
                 <FileInput
                   mediaType="image"
                   onChange={handleFileChange}
-                  className="bg-background border border-foreground rounded-full absolute bottom-0 right-5"
+                  className="bg-background border border-muted-foreground rounded-full absolute bottom-0 right-0"
                   isUploading={isUploadingFile}
                 />
               )}
             </div>
             <div className="flex flex-col gap-1">
-              <p className="text-lg flex items-center gap-2">
-                {member.firstName}
-                {' '}
-                {member.lastName}
+              <p className="text-lg flex items-center gap-2 w-40 hover:cursor-pointer">
+                <TruncatedText text={`${member.firstName} ${member.lastName}`} />
                 {isMe && (
                   <span className="text-xs text-muted-foreground">
                     (
@@ -76,6 +77,27 @@ export default function MemberPage() {
               </p>
             </div>
           </div>
+          <Tabs
+            defaultValue={member.authUser ? 'posts' : 'infos'}
+            className={cn(
+              'w-full stretch self-end',
+              member.maidenName ? 'mb-2' : '-mb-4',
+            )}
+          >
+            <TabsList className="border-b border-muted-foreground w-full rounded-none flex justify-start items-center bg-transparent">
+              <TabsTrigger value="infos">{t('infos')}</TabsTrigger>
+              {member.authUser
+                && (
+                  <>
+                    <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
+                    <TabsTrigger value="media">{t('media')}</TabsTrigger>
+                  </>
+                )}
+            </TabsList>
+            <TabsContent value="posts">{t('posts')}</TabsContent>
+            <TabsContent value="infos">{t('infos')}</TabsContent>
+            <TabsContent value="media">{t('media')}</TabsContent>
+          </Tabs>
         </div>
       )}
     </>
