@@ -52,6 +52,9 @@ export class Member {
   @Property({ nullable: true })
   country: string | null = null
 
+  @Property({ nullable: true })
+  phoneNumber: string | null = null
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 

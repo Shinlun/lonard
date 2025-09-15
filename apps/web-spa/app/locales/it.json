@@ -40,12 +40,12 @@
   "main-layout": {
     "header-title": "lonard",
     "menu-title": "Menu",
+    "profile": "Profilo",
     "settings": "Impostazioni",
     "logout": "Esci",
     "open-user-menu": "Apri menu utente",
     "notifications": "Notifiche",
     "my-account": "Il mio account",
-    "profile": "Profilo",
     "language": "Lingua",
     "menu": {
       "home": "Casa",
@@ -74,9 +74,6 @@
   "genealogy-page": {
     "title": "Genealogia"
   },
-  "profile-page": {
-    "title": "Profilo"
-  },
   "members-stats": {
     "members": "membri",
     "generations": "generazioni"
@@ -85,7 +82,23 @@
     "error": "Errore durante il caricamento del membro",
     "me": "Me",
     "posts": "Pubblicazioni",
-    "infos": "Informazioni",
+    "about": "Informazioni",
     "media": "Media"
+  },
+  "member-about": {
+    "infos": "Informazioni generali",
+    "contact": "Contatto",
+    "maiden-name": "Nome di battesimo",
+    "birthday_male": "Nato il",
+    "birthday_female": "Nata il",
+    "deathday_male": "Deceduto il",
+    "deathday_female": "Deceduta il",
+    "age_one": "{{age}} anno",
+    "age_some": "{{age}} anni",
+    "age_many": "{{age}} anni",
+    "address": "Indirizzo",
+    "phone-number": "Numero di telefono",
+    "email": "Email",
+    "family": "Famiglia"
   }
 }

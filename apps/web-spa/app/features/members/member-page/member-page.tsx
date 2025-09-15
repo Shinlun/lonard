@@ -2,14 +2,12 @@ import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
 import TruncatedText from '@lonestone/ui/components/layout/TruncatedText'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@lonestone/ui/components/primitives/tabs'
-import { cn } from '@lonestone/ui/lib/utils'
-import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import useCanEditMember from '@/hooks/useCanEditMember'
-import { authClient } from '@/lib/auth-client'
 import { useUploadFile } from '@/queries/media'
 import { useGetMemberById } from '@/queries/members'
+import MemberAbout from '../member-about/member-about'
 import MemberPageSkeleton from './member-page-skeleton'
 
 export default function MemberPage() {
@@ -77,14 +75,11 @@ export default function MemberPage() {
             </div>
           </div>
           <Tabs
-            defaultValue={member.authUser ? 'posts' : 'infos'}
-            className={cn(
-              'w-full stretch self-end',
-              member.maidenName ? 'mb-2' : '-mb-4',
-            )}
+            defaultValue={member.authUser ? 'posts' : 'about'}
+            className="w-full stretch self-start mt-34"
           >
             <TabsList className="border-b border-muted-foreground w-full rounded-none flex justify-start items-center bg-transparent">
-              <TabsTrigger value="infos">{t('infos')}</TabsTrigger>
+              <TabsTrigger value="about">{t('about')}</TabsTrigger>
               {member.authUser
                 && (
                   <>
@@ -93,9 +88,11 @@ export default function MemberPage() {
                   </>
                 )}
             </TabsList>
-            <TabsContent value="posts">{t('posts')}</TabsContent>
-            <TabsContent value="infos">{t('infos')}</TabsContent>
-            <TabsContent value="media">{t('media')}</TabsContent>
+            <TabsContent value="posts" className="stretch mt-4">{t('posts')}</TabsContent>
+            <TabsContent value="about" className="stretch mt-4">
+              <MemberAbout member={member} />
+            </TabsContent>
+            <TabsContent value="media" className="stretch mt-4">{t('media')}</TabsContent>
           </Tabs>
         </div>
       )}

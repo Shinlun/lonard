@@ -320,6 +320,7 @@ export const zMemberSchema = z.object({
   city: z.union([z.string(), z.null()]),
   zip: z.union([z.string(), z.null()]),
   country: z.union([z.string(), z.null()]),
+  phoneNumber: z.union([z.string(), z.null()]),
   birthDate: z.union([z.string(), z.null()]),
   deathDate: z.union([z.string(), z.null()]),
   authUser: z.optional(zAuthUserSchema),
