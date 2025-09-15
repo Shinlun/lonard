@@ -6,6 +6,7 @@ import { cn } from '@lonestone/ui/lib/utils'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
+import useCanEditMember from '@/hooks/useCanEditMember'
 import { authClient } from '@/lib/auth-client'
 import { useUploadFile } from '@/queries/media'
 import { useGetMemberById } from '@/queries/members'
@@ -17,10 +18,6 @@ export default function MemberPage() {
   const { id } = useParams<{ id: string }>()
 
   const { data: member, isLoading: isLoadingMember, isError: isErrorMember } = useGetMemberById(id!)
-
-  const { data: sessionData } = authClient.useSession()
-
-  const isMe = useMemo(() => member?.id === sessionData?.user.member.id, [member, sessionData])
 
   const { mutate: uploadFile, isPending: isUploadingFile } = useUploadFile({ purpose: 'avatar', entityId: id })
 
@@ -37,6 +34,8 @@ export default function MemberPage() {
     }
   }
 
+  const { isMe, canEdit } = useCanEditMember(member)
+
   return (
     <>
       {isLoadingMember && <MemberPageSkeleton />}
@@ -52,7 +51,7 @@ export default function MemberPage() {
                   {member.lastName.charAt(0)}
                 </AvatarFallback>
               </Avatar>
-              {isMe && (
+              {canEdit && (
                 <FileInput
                   mediaType="image"
                   onChange={handleFileChange}
