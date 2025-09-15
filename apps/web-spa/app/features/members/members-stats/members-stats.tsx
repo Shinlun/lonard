@@ -13,7 +13,7 @@ export default function MembersStats({ stats }: MembersStatsProps) {
   const generationsColors = useColors(stats.generationsCount)
 
   return (
-    <div className="flex gap-8 w-full items-center justify-center">
+    <div className="flex gap-4 w-full items-end justify-center">
       <div className="flex items-center gap-2 bg-muted-foreground/10 rounded-lg p-4 border border-muted-foreground/20">
         <p className="text-4xl text-primary font-bold">
           {stats.membersCount}

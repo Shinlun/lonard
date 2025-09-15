@@ -3,21 +3,6 @@
 import { z } from "zod";
 
 /**
- * CreateCommentSchema
- * Schema for creating a comment
- */
-export const zCreateCommentSchema = z.object({
-  content: z.string().min(1).max(1000),
-  parentId: z.optional(
-    z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  ),
-});
-
-/**
  * CreateRelationSchema
  * Schema for creating a relation
  */
@@ -56,10 +41,10 @@ export const zUpdateUserUiPreferencesSchema = z.object({
 });
 
 /**
- * Create Auth User
+ * CreateAuthUserSchema
  * Pass an auth user create input if the member should also have an account
  */
-export const zCreateAuthUser = z.object({
+export const zCreateAuthUserSchema = z.object({
   email: z.optional(
     z
       .email()
@@ -95,14 +80,14 @@ export const zCreateMemberSchema = z.object({
       }),
     ),
   ),
-  authUser: z.optional(zCreateAuthUser),
+  authUser: z.optional(zCreateAuthUserSchema),
 });
 
 /**
- * Update Auth User
+ * UpdateAuthUserSchema
  * Update auth user
  */
-export const zUpdateAuthUser = z.object({
+export const zUpdateAuthUserSchema = z.object({
   email: z.optional(
     z
       .email()
@@ -137,7 +122,22 @@ export const zUpdateMemberSchema = z.object({
       }),
     ),
   ),
-  authUser: z.optional(zUpdateAuthUser),
+  authUser: z.optional(zUpdateAuthUserSchema),
+});
+
+/**
+ * CreateCommentSchema
+ * Schema for creating a comment
+ */
+export const zCreateCommentSchema = z.object({
+  content: z.string().min(1).max(1000),
+  parentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
 });
 
 /**
@@ -175,64 +175,6 @@ export const zCreatePostSchema = z.object({
 export const zUpdatePostSchema = z.object({
   title: z.optional(z.string().min(1)),
   content: z.optional(z.array(zPostContentSchema)),
-});
-
-/**
- * CommentSchema
- * Schema for a comment
- */
-export const zCommentSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  content: z.string(),
-  authorName: z.union([z.string(), z.null()]),
-  createdAt: z.string(),
-  user: z.union([
-    z.object({
-      id: z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-      name: z.string(),
-    }),
-    z.null(),
-  ]),
-  parentId: z.union([
-    z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-    z.null(),
-  ]),
-  replyIds: z.optional(
-    z.array(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  ),
-  replyCount: z.optional(z.number()),
-});
-
-/**
- * CommentsSchema
- * Schema for a paginated list of comments
- */
-export const zCommentsSchema = z.object({
-  data: z.array(zCommentSchema),
-  meta: z.object({
-    offset: z.number(),
-    pageSize: z.number(),
-    itemCount: z.number(),
-    hasMore: z.boolean(),
-  }),
 });
 
 /**
@@ -335,10 +277,10 @@ export const zMembersStatsSchema = z.object({
 });
 
 /**
- * Auth User
+ * AuthUserSchema
  * Auth user
  */
-export const zAuthUser = z.object({
+export const zAuthUserSchema = z.object({
   id: z.string(),
   email: z.optional(
     z
@@ -380,12 +322,19 @@ export const zMemberSchema = z.object({
   country: z.union([z.string(), z.null()]),
   birthDate: z.union([z.string(), z.null()]),
   deathDate: z.union([z.string(), z.null()]),
-  authUser: z.optional(zAuthUser),
+  authUser: z.optional(zAuthUserSchema),
   avatar: z.optional(z.string()),
   relations: z.array(zRelationSchema),
   generation: z.optional(z.number()),
   createdAt: z.string(),
   updatedAt: z.string(),
+  createdBy: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
 });
 
 /**
@@ -394,6 +343,70 @@ export const zMemberSchema = z.object({
  */
 export const zMemberPaginatedSchema = z.object({
   data: z.array(zMemberSchema),
+  meta: z.object({
+    offset: z.number(),
+    pageSize: z.number(),
+    itemCount: z.number(),
+    hasMore: z.boolean(),
+  }),
+});
+
+/**
+ * AuthUserRoleSchema
+ * Schema for a role
+ */
+export const zAuthUserRoleSchema = z.enum(["user", "admin"]);
+
+/**
+ * CommentSchema
+ * Schema for a comment
+ */
+export const zCommentSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  content: z.string(),
+  authorName: z.union([z.string(), z.null()]),
+  createdAt: z.string(),
+  user: z.union([
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      name: z.string(),
+    }),
+    z.null(),
+  ]),
+  parentId: z.union([
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    z.null(),
+  ]),
+  replyIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+  replyCount: z.optional(z.number()),
+});
+
+/**
+ * CommentsSchema
+ * Schema for a paginated list of comments
+ */
+export const zCommentsSchema = z.object({
+  data: z.array(zCommentSchema),
   meta: z.object({
     offset: z.number(),
     pageSize: z.number(),

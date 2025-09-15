@@ -9,10 +9,15 @@ export const uiPreferencesSchema = z.object({
   description: 'Schema for a member\'s ui preferences',
 })
 
+export const authUserRoleSchema = z.enum(Role).meta({
+  title: 'AuthUserRoleSchema',
+  description: 'Schema for a role',
+})
+
 export const authUserSchema = z.object({
   id: z.string(),
   email: z.email().optional(),
-  role: z.enum(Role),
+  role: authUserRoleSchema,
   banned: z.boolean(),
   banReason: z.string().nullable(),
   banExpires: z.date().nullable(),
@@ -20,7 +25,7 @@ export const authUserSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
 }).meta({
-  title: 'Auth User',
+  title: 'AuthUserSchema',
   description: 'Auth user',
 })
 
@@ -30,14 +35,14 @@ export const createAuthUserSchema = authUserSchema.pick({
 }).extend({
   password: z.string(),
 }).meta({
-  title: 'Create Auth User',
+  title: 'CreateAuthUserSchema',
   description: 'Create auth user',
 })
 
 export const updateAuthUserSchema = createAuthUserSchema.partial().omit({
   password: true,
 }).meta({
-  title: 'Update Auth User',
+  title: 'UpdateAuthUserSchema',
   description: 'Update auth user',
 })
 

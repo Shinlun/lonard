@@ -23,6 +23,7 @@ export const memberSchema = z.object({
   generation: z.number().optional(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
+  createdBy: z.uuid().optional(),
 }).meta({
   title: 'MemberSchema',
   description: 'Schema for a member',

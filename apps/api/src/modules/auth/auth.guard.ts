@@ -62,7 +62,7 @@ export class AuthGuard implements CanActivate {
           throw new UnauthorizedException()
       }
 
-      // Current user is admin, current member of created target member
+      // Current user is admin or created an accountless target member
       const isManager = this.reflector.get('MANAGER', context.getHandler())
 
       if (isManager) {
@@ -74,7 +74,7 @@ export class AuthGuard implements CanActivate {
 
         const targetMember = request.session.user.member
 
-        if (targetMember.createdBy.id !== session.user.id)
+        if (targetMember.authUser || targetMember.createdBy.id !== session.user.id)
           throw new UnauthorizedException()
       }
 

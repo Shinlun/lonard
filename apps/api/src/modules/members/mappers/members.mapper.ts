@@ -25,5 +25,6 @@ export function memberToDto(member: Member, generation?: number, avatarUrl?: str
     relations: member.relations.map(relationToDto),
     createdAt: member.createdAt,
     updatedAt: member.updatedAt,
+    createdBy: member.createdBy?.id,
   }
 }

@@ -22,7 +22,7 @@ export class MediaGuard {
     }
 
     // Check if user is the member's manager
-    if (member.createdBy?.id !== user.id) {
+    if (member.authUser || member.createdBy?.id !== user.id) {
       throw new UnauthorizedException('UNAUTHORIZED_MEMBER_MANAGER')
     }
   }
