@@ -80,5 +80,9 @@
   "members-stats": {
     "members": "members",
     "generations": "generations"
+  },
+  "member-page": {
+    "error": "Error loading member",
+    "me": "Me"
   }
 }

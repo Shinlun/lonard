@@ -1,5 +1,8 @@
+import { Buffer } from 'node:buffer'
+import { Readable } from 'node:stream'
+
 export interface StorageClient {
-  uploadFile: (file: string, fileName: string, bucket: string) => Promise<void>
+  uploadFile: (stream: Readable | Buffer | string, fileName: string, bucket: string) => Promise<void>
   uploadFileFromUrl: (url: string, fileName: string, bucket: string) => Promise<void>
   deleteFile: (fileName: string, bucket: string) => Promise<void>
   getFileUrl: (fileName: string, bucket: string) => Promise<string>

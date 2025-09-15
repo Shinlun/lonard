@@ -80,5 +80,9 @@
   "members-stats": {
     "members": "membres",
     "generations": "générations"
+  },
+  "member-page": {
+    "error": "Erreur lors du chargement du membre",
+    "me": "Moi"
   }
 }

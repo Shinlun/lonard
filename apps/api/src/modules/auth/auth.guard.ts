@@ -62,8 +62,25 @@ export class AuthGuard implements CanActivate {
           throw new UnauthorizedException()
       }
 
+      // Current user is admin, current member of created target member
+      const isManager = this.reflector.get('MANAGER', context.getHandler())
+
+      if (isManager) {
+        if (isCurrentMember)
+          return true
+
+        if (!session)
+          throw new UnauthorizedException()
+
+        const targetMember = request.session.user.member
+
+        if (targetMember.createdBy.id !== session.user.id)
+          throw new UnauthorizedException()
+      }
+
       if (!session)
         throw new UnauthorizedException()
+
       return true
     }
     catch (error) {

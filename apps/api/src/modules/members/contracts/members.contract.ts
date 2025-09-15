@@ -109,5 +109,5 @@ export type MemberFiltering = z.infer<typeof memberFilteringSchema>
 export type MemberDto = z.infer<typeof memberSchema>
 export type CreateMemberDto = z.infer<typeof createMemberSchema>
 export type UpdateMemberDto = z.infer<typeof updateMemberSchema>
-export type PaginatedMemberDTO = z.infer<typeof memberPaginatedSchema>
+export type PaginatedMemberDto = z.infer<typeof memberPaginatedSchema>
 export type MemberStatsDto = z.infer<typeof memberStatsSchema>

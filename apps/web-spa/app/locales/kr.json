@@ -80,5 +80,9 @@
   "members-stats": {
     "members": "멤버",
     "generations": "세대"
+  },
+  "member-page": {
+    "error": "멤버 로딩 오류",
+    "me": "나"
   }
 }

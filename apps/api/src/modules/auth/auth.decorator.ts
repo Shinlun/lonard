@@ -9,6 +9,7 @@ export const Public = () => SetMetadata('PUBLIC', true)
 export const Optional = () => SetMetadata('OPTIONAL', true)
 export const Admin = () => SetMetadata('ADMIN', true)
 export const CurrentMember = () => SetMetadata('CURRENT_MEMBER', true)
+export const Manager = () => SetMetadata('MANAGER', true)
 
 export const Session = createParamDecorator(
   (_data: unknown, context: ExecutionContext) => {
