@@ -39,7 +39,7 @@ export default function MemberPage() {
       {isLoadingMember && <MemberPageSkeleton />}
       {isErrorMember && <div className="italic grid place-items-center h-full">{t('error')}</div>}
       {!isLoadingMember && member && (
-        <div className="flex gap-4">
+        <div className="flex gap-12">
           <div className="flex flex-col gap-4">
             <div className="relative w-fit">
               <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
@@ -76,9 +76,9 @@ export default function MemberPage() {
           </div>
           <Tabs
             defaultValue={member.authUser ? 'posts' : 'about'}
-            className="w-full stretch self-start mt-34"
+            className="w-full stretch self-start"
           >
-            <TabsList className="border-b border-muted-foreground w-full rounded-none flex justify-start items-center bg-transparent">
+            <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent">
               <TabsTrigger value="about">{t('about')}</TabsTrigger>
               {member.authUser
                 && (
