@@ -3,11 +3,17 @@
 import { z } from "zod";
 
 /**
+ * RelationTypeSchema
+ * Schema for a relation type
+ */
+export const zRelationTypeSchema = z.enum(["parent", "spouse", "partner"]);
+
+/**
  * CreateRelationSchema
  * Schema for creating a relation
  */
 export const zCreateRelationSchema = z.object({
-  type: z.enum(["parent", "spouse", "partner"]),
+  type: zRelationTypeSchema,
   startedAt: z.optional(z.union([z.string(), z.null()])),
   endedAt: z.optional(z.union([z.string(), z.null()])),
   member1Id: z
@@ -41,6 +47,17 @@ export const zUpdateUserUiPreferencesSchema = z.object({
 });
 
 /**
+ * MemberGenderSchema
+ * Schema for a member's gender
+ */
+export const zMemberGenderSchema = z.enum([
+  "male",
+  "female",
+  "other",
+  "unknown",
+]);
+
+/**
  * CreateAuthUserSchema
  * Pass an auth user create input if the member should also have an account
  */
@@ -63,7 +80,7 @@ export const zCreateAuthUserSchema = z.object({
 export const zCreateMemberSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
-  gender: z.enum(["male", "female", "other", "unknown"]),
+  gender: zMemberGenderSchema,
   maidenName: z.union([z.string(), z.null()]),
   nickname: z.union([z.string(), z.null()]),
   birthDate: z.union([z.string(), z.null()]),
@@ -71,7 +88,7 @@ export const zCreateMemberSchema = z.object({
   relations: z.optional(
     z.array(
       z.object({
-        type: z.enum(["parent", "spouse", "partner"]),
+        type: zRelationTypeSchema,
         memberId: z
           .uuid()
           .regex(
@@ -105,7 +122,7 @@ export const zUpdateAuthUserSchema = z.object({
 export const zUpdateMemberSchema = z.object({
   firstName: z.optional(z.string()),
   lastName: z.optional(z.string()),
-  gender: z.optional(z.enum(["male", "female", "other", "unknown"])),
+  gender: z.optional(zMemberGenderSchema),
   maidenName: z.optional(z.union([z.string(), z.null()])),
   nickname: z.optional(z.union([z.string(), z.null()])),
   birthDate: z.optional(z.union([z.string(), z.null()])),
@@ -113,7 +130,7 @@ export const zUpdateMemberSchema = z.object({
   relations: z.optional(
     z.array(
       z.object({
-        type: z.enum(["parent", "spouse", "partner"]),
+        type: zRelationTypeSchema,
         memberId: z
           .uuid()
           .regex(
@@ -243,17 +260,6 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
- * MemberGenderSchema
- * Schema for a member gender
- */
-export const zMemberGenderSchema = z.enum([
-  "male",
-  "female",
-  "other",
-  "unknown",
-]);
-
-/**
  * MembersStatsSchema
  * Schema for members stats
  */
@@ -302,6 +308,23 @@ export const zAuthUserSchema = z.object({
 });
 
 /**
+ * MemberLightSchema
+ * Light schema for a member - used for relations
+ */
+export const zMemberLightSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  avatar: z.optional(z.string()),
+  gender: z.enum(["male", "female", "other", "unknown"]),
+  birthDate: z.union([z.string(), z.null()]),
+});
+
+/**
  * MemberSchema
  * Schema for a member
  */
@@ -315,7 +338,7 @@ export const zMemberSchema = z.object({
   lastName: z.string(),
   maidenName: z.union([z.string(), z.null()]),
   nickname: z.union([z.string(), z.null()]),
-  gender: z.enum(["male", "female", "other", "unknown"]),
+  gender: zMemberGenderSchema,
   address: z.union([z.string(), z.null()]),
   city: z.union([z.string(), z.null()]),
   zip: z.union([z.string(), z.null()]),
@@ -326,6 +349,11 @@ export const zMemberSchema = z.object({
   authUser: z.optional(zAuthUserSchema),
   avatar: z.optional(z.string()),
   relations: z.array(zRelationSchema),
+  parents: z.optional(z.array(zMemberLightSchema)),
+  spouse: z.optional(zMemberLightSchema),
+  partner: z.optional(zMemberLightSchema),
+  children: z.optional(z.array(zMemberLightSchema)),
+  siblings: z.optional(z.array(zMemberLightSchema)),
   generation: z.optional(z.number()),
   createdAt: z.string(),
   updatedAt: z.string(),

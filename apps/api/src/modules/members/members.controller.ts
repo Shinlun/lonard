@@ -51,7 +51,7 @@ export class MembersController {
 
   @TypedRoute.Get(':id', memberSchema)
   async getById(@TypedParam('id', z.string()) id: string): Promise<MemberDto> {
-    return this.membersService.getById(id)
+    return this.membersService.getById(id, true)
   }
 
   @TypedRoute.Post('', memberSchema)

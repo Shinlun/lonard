@@ -23,7 +23,7 @@ export default function MemberCard({ member, className, ...props }: MemberCardPr
     <Card
       className={cn(
         'w-80 relative overflow-hidden',
-        isBirthday && 'border-2 border-orange-300',
+        isBirthday && 'border border-orange-300',
         className,
       )}
       {...props}

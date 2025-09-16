@@ -1,9 +1,14 @@
 import { z } from 'zod'
 import { RelationType } from '../relations.entity'
 
+export const relationTypeSchema = z.enum(RelationType).meta({
+  title: 'RelationTypeSchema',
+  description: 'Schema for a relation type',
+})
+
 export const relationSchema = z.object({
   id: z.uuid(),
-  type: z.enum(RelationType),
+  type: relationTypeSchema,
   startedAt: z.date().nullable().optional(),
   endedAt: z.date().nullable().optional(),
   createdAt: z.date(),
