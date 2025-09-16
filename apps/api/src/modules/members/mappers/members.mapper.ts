@@ -1,9 +1,23 @@
 import { authUserToDto } from 'src/modules/auth/mappers/auth.mapper'
 import { relationToDto } from 'src/modules/relations/mappers/relations.mapper'
-import { MemberDto } from '../contracts/members.contract'
+import { MemberDto, MemberLightDto } from '../contracts/members.contract'
 import { Member } from '../members.entity'
 
-export function memberToDto(member: Member, generation?: number, avatarUrl?: string): MemberDto {
+export function memberToDto(member: Member, generation?: number, avatarUrl?: string, relations?: {
+  parents?: MemberLightDto[]
+  spouse?: MemberLightDto
+  partner?: MemberLightDto
+  children?: MemberLightDto[]
+  siblings?: MemberLightDto[]
+}): MemberDto {
+  const { parents, spouse, partner, children, siblings } = relations || {
+    parents: [],
+    spouse: undefined,
+    partner: undefined,
+    children: [],
+    siblings: [],
+  }
+
   return {
     id: member.id,
     firstName: member.firstName,
@@ -24,8 +38,24 @@ export function memberToDto(member: Member, generation?: number, avatarUrl?: str
       : undefined,
     avatar: avatarUrl,
     relations: member.relations.map(relationToDto),
+    parents,
+    spouse,
+    partner,
+    children,
+    siblings,
     createdAt: member.createdAt,
     updatedAt: member.updatedAt,
     createdBy: member.createdBy?.id,
+  }
+}
+
+export function memberToLightDto(member: Member, avatarUrl?: string): MemberLightDto {
+  return {
+    id: member.id,
+    firstName: member.firstName,
+    lastName: member.lastName,
+    gender: member.gender,
+    birthDate: member.birthDate,
+    avatar: avatarUrl,
   }
 }

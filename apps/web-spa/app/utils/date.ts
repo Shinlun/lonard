@@ -16,6 +16,14 @@ function getLocale(locale: string) {
   return fr
 }
 
-export function formatDate(date: Date, locale: string, formatString: string = 'd MMMM yyyy') {
-  return format(date, formatString, { locale: getLocale(locale) })
+function getFormatString(locale: string) {
+  if (locale.startsWith('en'))
+    return 'MMMM d yyyy'
+  if (locale.startsWith('kr'))
+    return 'yyyy MMMM d'
+  return 'd MMMM yyyy'
+}
+
+export function formatDate(date: Date, locale: string, formatString?: string) {
+  return format(date, formatString ?? getFormatString(locale), { locale: getLocale(locale) })
 }

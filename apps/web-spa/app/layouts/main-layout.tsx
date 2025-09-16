@@ -114,9 +114,7 @@ export default function MainLayout() {
                 </Button>
               </DropdownMenuTrigger>
               <p>
-                {user?.member?.firstName}
-                {' '}
-                {user?.member?.lastName}
+                {user?.member?.nickname || user?.member?.firstName || t('user')}
               </p>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
@@ -133,30 +131,20 @@ export default function MainLayout() {
                   </Link>
                 </DropdownMenuItem>
 
+                <DropdownMenuItem asChild>
+                  <Link
+                    to="/settings"
+                    className="flex w-full items-center hover:cursor-pointer"
+                  >
+                    <Settings className="h-4 w-4" />
+                    <span>{t('settings')}</span>
+                  </Link>
+                </DropdownMenuItem>
+
                 <DropdownMenuSeparator />
 
-                <DropdownMenuItem
-                  className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
-                  onClick={async () => {
-                    await authClient.signOut()
-                    navigate('/login')
-                  }}
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>{t('logout')}</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="ghost" size="icon" className="rounded-full">
-                  <Settings className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
-                  <span>{t('settings')}</span>
+                  <span>{t('theme')}</span>
                 </DropdownMenuLabel>
 
                 <DropdownMenuItem asChild onSelect={e => e.preventDefault()} className="hover:!bg-transparent">
@@ -210,6 +198,19 @@ export default function MainLayout() {
                       </SelectContent>
                     </Select>
                   </div>
+                </DropdownMenuItem>
+
+                <DropdownMenuSeparator />
+
+                <DropdownMenuItem
+                  className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
+                  onClick={async () => {
+                    await authClient.signOut()
+                    navigate('/login')
+                  }}
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>{t('logout')}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

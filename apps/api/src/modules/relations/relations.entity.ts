@@ -1,5 +1,4 @@
 import { Entity, Enum, Index, ManyToOne, PrimaryKey, Property, Unique } from '@mikro-orm/core'
-import { User } from '../auth/auth.entity'
 import { Member } from '../members/members.entity'
 
 export enum RelationType {

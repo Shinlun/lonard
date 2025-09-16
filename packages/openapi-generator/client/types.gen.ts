@@ -5,7 +5,7 @@
  * Schema for creating a relation
  */
 export type CreateRelationSchema = {
-  type: "parent" | "spouse" | "partner";
+  type: RelationTypeSchema;
   startedAt?: string | null;
   endedAt?: string | null;
   member1Id: string;
@@ -37,13 +37,13 @@ export type UpdateUserUiPreferencesSchema = {
 export type CreateMemberSchema = {
   firstName: string;
   lastName: string;
-  gender: "male" | "female" | "other" | "unknown";
+  gender: MemberGenderSchema;
   maidenName: string | null;
   nickname: string | null;
   birthDate: string | null;
   deathDate: string | null;
   relations?: Array<{
-    type: "parent" | "spouse" | "partner";
+    type: RelationTypeSchema;
     memberId: string;
   }>;
   authUser?: CreateAuthUserSchema;
@@ -56,13 +56,13 @@ export type CreateMemberSchema = {
 export type UpdateMemberSchema = {
   firstName?: string;
   lastName?: string;
-  gender?: "male" | "female" | "other" | "unknown";
+  gender?: MemberGenderSchema;
   maidenName?: string | null;
   nickname?: string | null;
   birthDate?: string | null;
   deathDate?: string | null;
   relations?: Array<{
-    type: "parent" | "spouse" | "partner";
+    type: RelationTypeSchema;
     memberId: string;
   }>;
   authUser?: UpdateAuthUserSchema;
@@ -115,6 +115,10 @@ export type MediaSchema = {
  */
 export type RelationSchema = {
   id: string;
+  /**
+   * RelationTypeSchema
+   * Schema for a relation type
+   */
   type: "parent" | "spouse" | "partner";
   startedAt?: string | null;
   endedAt?: string | null;
@@ -131,6 +135,23 @@ export type RelationSchema = {
     lastName: string | null;
   };
 };
+
+/**
+ * RelationTypeSchema
+ * Schema for a relation type
+ */
+export const RelationTypeSchema = {
+  PARENT: "parent",
+  SPOUSE: "spouse",
+  PARTNER: "partner",
+} as const;
+
+/**
+ * RelationTypeSchema
+ * Schema for a relation type
+ */
+export type RelationTypeSchema =
+  (typeof RelationTypeSchema)[keyof typeof RelationTypeSchema];
 
 /**
  * UiPreferencesSchema
@@ -162,7 +183,7 @@ export type MembersStatsSchema = {
 
 /**
  * MemberGenderSchema
- * Schema for a member gender
+ * Schema for a member's gender
  */
 export const MemberGenderSchema = {
   MALE: "male",
@@ -173,7 +194,7 @@ export const MemberGenderSchema = {
 
 /**
  * MemberGenderSchema
- * Schema for a member gender
+ * Schema for a member's gender
  */
 export type MemberGenderSchema =
   (typeof MemberGenderSchema)[keyof typeof MemberGenderSchema];
@@ -202,7 +223,7 @@ export type MemberSchema = {
   lastName: string;
   maidenName: string | null;
   nickname: string | null;
-  gender: "male" | "female" | "other" | "unknown";
+  gender: MemberGenderSchema;
   address: string | null;
   city: string | null;
   zip: string | null;
@@ -213,6 +234,11 @@ export type MemberSchema = {
   authUser?: AuthUserSchema;
   avatar?: string;
   relations: Array<RelationSchema>;
+  parents?: Array<MemberLightSchema>;
+  spouse?: MemberLightSchema;
+  partner?: MemberLightSchema;
+  children?: Array<MemberLightSchema>;
+  siblings?: Array<MemberLightSchema>;
   generation?: number;
   createdAt: string;
   updatedAt: string;
@@ -261,6 +287,23 @@ export const AuthUserRoleSchema = {
  */
 export type AuthUserRoleSchema =
   (typeof AuthUserRoleSchema)[keyof typeof AuthUserRoleSchema];
+
+/**
+ * MemberLightSchema
+ * Light schema for a member - used for relations
+ */
+export type MemberLightSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  avatar?: string;
+  /**
+   * MemberGenderSchema
+   * Schema for a member's gender
+   */
+  gender: "male" | "female" | "other" | "unknown";
+  birthDate: string | null;
+};
 
 /**
  * CommentSchema
@@ -530,12 +573,20 @@ export type MembersControllerCreateData = {
   body: {
     firstName: string;
     lastName: string;
+    /**
+     * MemberGenderSchema
+     * Schema for a member's gender
+     */
     gender: "male" | "female" | "other" | "unknown";
     maidenName: string | null;
     nickname: string | null;
     birthDate: string | null;
     deathDate: string | null;
     relations?: Array<{
+      /**
+       * RelationTypeSchema
+       * Schema for a relation type
+       */
       type: "parent" | "spouse" | "partner";
       memberId: string;
     }>;
@@ -640,12 +691,20 @@ export type MembersControllerUpdateData = {
   body: {
     firstName?: string;
     lastName?: string;
+    /**
+     * MemberGenderSchema
+     * Schema for a member's gender
+     */
     gender?: "male" | "female" | "other" | "unknown";
     maidenName?: string | null;
     nickname?: string | null;
     birthDate?: string | null;
     deathDate?: string | null;
     relations?: Array<{
+      /**
+       * RelationTypeSchema
+       * Schema for a relation type
+       */
       type: "parent" | "spouse" | "partner";
       memberId: string;
     }>;
@@ -685,6 +744,10 @@ export type RelationsControllerCreateData = {
    * Schema for creating a relation
    */
   body: {
+    /**
+     * RelationTypeSchema
+     * Schema for a relation type
+     */
     type: "parent" | "spouse" | "partner";
     startedAt?: string | null;
     endedAt?: string | null;

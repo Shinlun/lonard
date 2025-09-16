@@ -42,11 +42,13 @@
     "menu-title": "Menu",
     "profile": "Profil",
     "settings": "Ustawienia",
+    "theme": "Motyw",
     "logout": "Wyloguj się",
     "open-user-menu": "Otwórz menu użytkownika",
     "notifications": "Powiadomienia",
     "my-account": "Moje konto",
     "language": "Język",
+    "user": "Użytkownik",
     "menu": {
       "home": "Strona główna",
       "timeline": "Oś czasu",
@@ -74,6 +76,9 @@
   "genealogy-page": {
     "title": "Genealogia"
   },
+  "settings-page": {
+    "title": "Ustawienia"
+  },
   "members-stats": {
     "members": "członkowie",
     "generations": "generacje"
@@ -99,6 +104,13 @@
     "address": "Adres",
     "phone-number": "Numer telefonu",
     "email": "Email",
-    "family": "Rodzina"
+    "family": "Rodzina",
+    "parents": "Rodzice",
+    "spouse_male": "Mąż",
+    "spouse_female": "Żona",
+    "partner_male": "Partner",
+    "partner_female": "Partnerka",
+    "children": "Dzieci",
+    "siblings": "Rodzeństwo"
   }
 }

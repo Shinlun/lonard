@@ -42,11 +42,13 @@
     "menu-title": "메뉴",
     "profile": "프로필",
     "settings": "설정",
+    "theme": "테마",
     "logout": "로그아웃",
     "open-user-menu": "사용자 메뉴 열기",
     "notifications": "알림",
     "my-account": "내 계정",
     "language": "언어",
+    "user": "사용자",
     "menu": {
       "home": "홈",
       "timeline": "타임라인",
@@ -74,6 +76,9 @@
   "genealogy-page": {
     "title": "가족사"
   },
+  "settings-page": {
+    "title": "설정"
+  },
   "members-stats": {
     "members": "멤버",
     "generations": "세대"
@@ -99,6 +104,13 @@
     "address": "주소",
     "phone-number": "전화번호",
     "email": "이메일",
-    "family": "가족"
+    "family": "가족",
+    "parents": "부모",
+    "spouse_male": "남편",
+    "spouse_female": "아내",
+    "partner_male": "남편",
+    "partner_female": "아내",
+    "children": "자녀",
+    "siblings": "형제자매"
   }
 }
