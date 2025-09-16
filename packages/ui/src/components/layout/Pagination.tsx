@@ -7,6 +7,7 @@ interface PaginationProps {
   onPageChange: (page: number) => void
   nextLabel?: string
   previousLabel?: string
+  className?: string
 }
 
 function Pagination({
@@ -15,6 +16,7 @@ function Pagination({
   onPageChange,
   nextLabel,
   previousLabel = 'Previous',
+  className,
 }: PaginationProps) {
   const isFirstPage = currentPage === 1
   const isLastPage = currentPage === totalPages
@@ -35,7 +37,7 @@ function Pagination({
   }, [currentPage, totalPages])
 
   return (
-    <div>
+    <div className={className}>
       <PaginationPrimitive>
         <PaginationContent>
           {!isFirstPage && (

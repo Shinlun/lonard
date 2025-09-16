@@ -30,7 +30,9 @@ export default function MemberCard({ member, className, ...props }: MemberCardPr
     >
       {member.generation
         && (
-          <p className="absolute right-0 top-0 w-5 h-5 grid place-items-center rounded-bl-sm text-xs" style={{ backgroundColor: generationColor }}>
+          <p className="absolute right-0 top-0 w-12 h-5 grid place-items-center rounded-bl-sm text-xs" style={{ backgroundColor: generationColor }}>
+            Gen
+            {' '}
             {member.generation}
           </p>
         )}

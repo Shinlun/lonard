@@ -23,7 +23,7 @@ export default function MembersPage() {
   const offset = useMemo(() => (currentPage - 1) * PAGE_SIZE, [currentPage])
 
   const { data: members, isLoading: isLoadingMembers, isError: isErrorMembers } = useSearchMembers(search ?? '', offset, PAGE_SIZE)
-  const { data: stats, isError: isErrorStats } = useGetMembersStats()
+  // const { data: stats, isError: isErrorStats } = useGetMembersStats()
 
   const totalPages = useMemo(() => {
     if (!members?.meta)
@@ -62,11 +62,11 @@ export default function MembersPage() {
     }
   }, [isErrorMembers, t])
 
-  useEffect(() => {
-    if (isErrorStats) {
-      toast.error(t('error-stats'))
-    }
-  }, [isErrorStats, t])
+  // useEffect(() => {
+  //   if (isErrorStats) {
+  //     toast.error(t('error-stats'))
+  //   }
+  // }, [isErrorStats, t])
 
   return (
     <div className="space-y-4">
@@ -74,7 +74,7 @@ export default function MembersPage() {
         <Users />
         {t('title')}
       </h2>
-      {stats && <MembersStats stats={stats} />}
+      {/* {stats && <MembersStats stats={stats} />} */}
       <div className="flex flex-col gap-4 justify-center w-fit m-auto">
         <div className="max-w-164 min-w-80">
           <ButtonInput buttonIcon={Search} handleButtonClick={handleSearch} value={searchValue} onChange={e => setSearchValue(e.target.value)} />
@@ -103,6 +103,7 @@ export default function MembersPage() {
             onPageChange={handlePageChange}
             nextLabel={t('next')}
             previousLabel={t('previous')}
+            className="mt-4"
           />
         )}
     </div>
