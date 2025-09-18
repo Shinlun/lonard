@@ -1,0 +1,154 @@
+import type { MemberSchema, UpdateMemberSchema } from '@lonestone/openapi-generator'
+import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
+import { Form, FormControl, FormItem, FormLabel } from '@lonestone/ui/components/primitives/form'
+import { Input } from '@lonestone/ui/components/primitives/input'
+import { Loader2 } from '@lonestone/ui/icons'
+import { Controller, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+import { useUpdateMember } from '@/queries/members'
+
+interface MemberGeneralInfosEditFormProps extends DialogProps {
+  member: MemberSchema
+  onOpenChange: (open: boolean) => void
+}
+
+export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...props }: MemberGeneralInfosEditFormProps) {
+  const { t } = useTranslation('translation', { keyPrefix: 'member-general-infos-edit-form' })
+
+  const form = useForm<UpdateMemberSchema>({
+    defaultValues: {
+      firstName: member.firstName,
+      lastName: member.lastName,
+      birthName: member.birthName,
+      birthDate: member.birthDate,
+      deathDate: member.deathDate,
+    },
+  })
+
+  const { mutate: updateMember, isPending } = useUpdateMember(member.id)
+
+  const handleSubmit = async (data: UpdateMemberSchema) => {
+    try {
+      await updateMember(data)
+      onOpenChange(false)
+      toast.success(t('success'))
+    }
+    catch (error) {
+      toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
+    }
+  }
+
+  return (
+    <Dialog {...props} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            {t('title')}
+          </DialogTitle>
+          <DialogDescription>
+            {t('description', { name: `${member.firstName} ${member.lastName}` })}
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSubmit)}>
+            <div className="space-y-4">
+              <Controller
+                control={form.control}
+                name="firstName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('first-name')}</FormLabel>
+                    <FormControl>
+                      <Input value={field.value} onChange={field.onChange} placeholder={t('first-name-placeholder')} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <Controller
+                control={form.control}
+                name="lastName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('last-name')}</FormLabel>
+                    <FormControl>
+                      <Input value={field.value} onChange={field.onChange} placeholder={t('last-name-placeholder')} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <Controller
+                control={form.control}
+                name="birthName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required={false} optionalText={(t('optional'))}>{t('birth-name')}</FormLabel>
+                    <FormControl>
+                      <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('birth-name-placeholder')} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <Controller
+                control={form.control}
+                name="birthDate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required={false} optionalText={(t('optional'))}>{t('birth-date')}</FormLabel>
+                    <FormControl>
+                      <DatePicker
+                        value={field.value ? new Date(field.value) : undefined}
+                        onChange={date => field.onChange(date ?? null)}
+                        clearable
+                        clearableTooltip={t('clear-date')}
+                        placeholder={t('select-date')}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <Controller
+                control={form.control}
+                name="deathDate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required={false} optionalText={(t('optional'))}>
+                      {t('death-date')}
+                    </FormLabel>
+                    <FormControl>
+                      <DatePicker
+                        value={field.value ? new Date(field.value) : undefined}
+                        onChange={date => field.onChange(date ?? null)}
+                        clearable
+                        clearableTooltip={t('clear-date')}
+                        placeholder={t('select-date')}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <DialogFooter>
+                <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isPending} type="button">
+                  {t('cancel')}
+                </Button>
+                <Button disabled={isPending} type="submit">
+                  {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
+                  {t('save')}
+                </Button>
+              </DialogFooter>
+            </div>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  )
+}

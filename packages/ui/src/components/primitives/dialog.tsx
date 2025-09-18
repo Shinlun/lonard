@@ -4,9 +4,11 @@ import { XIcon } from 'lucide-react'
 
 import * as React from 'react'
 
+export type DialogProps = React.ComponentProps<typeof DialogPrimitive.Root>
+
 function Dialog({
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+}: DialogProps) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 

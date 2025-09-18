@@ -25,7 +25,7 @@ export class Member {
 
   @Property({ nullable: true })
   @Index()
-  maidenName: string | null = null
+  birthName: string | null = null
 
   @Property({ nullable: true })
   @Index()
@@ -86,7 +86,7 @@ export class Member {
   // Computed fields for indexed search
   @Property({ generated: `
     (COALESCE(first_name, '') || 
-      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END || 
+      CASE WHEN birth_name IS NULL THEN '' ELSE ' ' || birth_name END || 
       CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END) STORED
     `, type: 'text', nullable: true })
   @Index()
@@ -95,24 +95,24 @@ export class Member {
   @Property({ generated: `
     (COALESCE(first_name, '') || 
       CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END || 
-      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END) STORED
+      CASE WHEN birth_name IS NULL THEN '' ELSE ' ' || birth_name END) STORED
     `, type: 'text', nullable: true })
   @Index()
   fullName2: string | null = null
 
   @Property({ generated: `
     (COALESCE(nickname, '') || 
-      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END || 
+      CASE WHEN birth_name IS NULL THEN '' ELSE ' ' || birth_name END || 
       CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END) STORED
     `, type: 'text', nullable: true })
-  @Property({ generated: '(nickname || \' \' || maiden_name || \' \' || last_name) STORED', type: 'text', nullable: true })
+  @Property({ generated: '(nickname || \' \' || birth_name || \' \' || last_name) STORED', type: 'text', nullable: true })
   @Index()
   nicknameFull1: string | null = null
 
   @Property({ generated: `
     (COALESCE(nickname, '') || 
       CASE WHEN last_name IS NULL THEN '' ELSE ' ' || last_name END || 
-      CASE WHEN maiden_name IS NULL THEN '' ELSE ' ' || maiden_name END) STORED
+      CASE WHEN birth_name IS NULL THEN '' ELSE ' ' || birth_name END) STORED
     `, type: 'text', nullable: true })
   @Index()
   nicknameFull2: string | null = null

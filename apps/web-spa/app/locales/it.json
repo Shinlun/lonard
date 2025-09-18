@@ -93,7 +93,7 @@
   "member-about": {
     "infos": "Informazioni generali",
     "contact": "Contatto",
-    "maiden-name": "Nome di battesimo",
+    "birth-name": "Nome di battesimo",
     "birthday_male": "Nato il",
     "birthday_female": "Nata il",
     "deathday_male": "Deceduto il",
@@ -111,6 +111,25 @@
     "partner_male": "Coniuge",
     "partner_female": "Coniuge",
     "children": "Figli",
-    "siblings": "Fratelli e sorelle"
+    "siblings": "Fratelli e sorelle",
+    "edit": "Modifica",
+    "add-infos": "Completare"
+  },
+  "member-general-infos-edit-form": {
+    "title": "Informazioni generali",
+    "description": "Modifica le informazioni generali di {{name}}",
+    "cancel": "Annulla",
+    "save": "Modifica",
+    "first-name": "Nome",
+    "first-name-placeholder": "John",
+    "last-name": "Cognome",
+    "last-name-placeholder": "Doe",
+    "birth-name": "Nome di battesimo",
+    "birth-name-placeholder": "Dupont",
+    "birth-date": "Data di nascita",
+    "death-date": "Data di morte",
+    "select-date": "Seleziona data",
+    "clear-date": "Cancella data",
+    "optional": "(opzionale)"
   }
 }

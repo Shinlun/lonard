@@ -32,15 +32,15 @@ export default function MemberPage() {
     }
   }
 
-  const { isMe, canEdit } = useCanEditMember(member)
+  const { isMe, isManager } = useCanEditMember(member)
 
   return (
     <>
       {isLoadingMember && <MemberPageSkeleton />}
       {isErrorMember && <div className="italic grid place-items-center h-full">{t('error')}</div>}
       {!isLoadingMember && member && (
-        <div className="flex gap-12">
-          <div className="flex flex-col gap-4">
+        <div className="flex gap-12 flex-col lg:flex-row">
+          <div className="flex flex-col gap-4 items-center">
             <div className="relative w-fit">
               <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
                 <AvatarImage src={member.avatar} />
@@ -49,7 +49,7 @@ export default function MemberPage() {
                   {member.lastName.charAt(0)}
                 </AvatarFallback>
               </Avatar>
-              {canEdit && (
+              {isManager && (
                 <FileInput
                   mediaType="image"
                   onChange={handleFileChange}

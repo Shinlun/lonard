@@ -1,6 +1,8 @@
+import type { UpdateMemberSchema } from '@lonestone/openapi-generator'
 import { SortingToString } from '@lonestone/nzoth/client'
-import { membersControllerGetById, membersControllerGetStats, membersControllerSearch } from '@lonestone/openapi-generator'
-import { useQuery } from '@tanstack/react-query'
+import { membersControllerGetById, membersControllerGetStats, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { queryClient } from '@/lib/query-client'
 
 export function useSearchMembers(search: string, offset: number, pageSize: number) {
   return useQuery({
@@ -53,6 +55,23 @@ export function useGetMemberById(id: string) {
       }
 
       return member
+    },
+  })
+}
+
+export function useUpdateMember(id: string) {
+  return useMutation({
+    mutationFn: async (data: UpdateMemberSchema) => {
+      const { data: member, error } = await membersControllerUpdate({ path: { id }, body: data })
+
+      if (error) {
+        throw error
+      }
+
+      return member
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })
     },
   })
 }

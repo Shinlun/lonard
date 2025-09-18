@@ -14,7 +14,7 @@ export class InitialFamilySeeder extends Seeder {
     const Nana = new Member()
     Nana.firstName = 'Margaret'
     Nana.lastName = 'Doe'
-    Nana.maidenName = 'Anderson'
+    Nana.birthName = 'Anderson'
     Nana.nickname = 'Nana'
     Nana.birthDate = new Date('1925-01-15')
     Nana.deathDate = new Date('2015-06-20')
@@ -41,7 +41,7 @@ export class InitialFamilySeeder extends Seeder {
     const Barbara = new Member()
     Barbara.firstName = 'Barbara'
     Barbara.lastName = 'Doe'
-    Barbara.maidenName = 'Clark'
+    Barbara.birthName = 'Clark'
     Barbara.nickname = 'Barb'
     Barbara.birthDate = new Date('1952-08-12')
     Barbara.gender = MemberGender.FEMALE
@@ -50,7 +50,7 @@ export class InitialFamilySeeder extends Seeder {
     const Emily = new Member()
     Emily.firstName = 'Emily'
     Emily.lastName = 'Miller'
-    Emily.maidenName = 'Doe'
+    Emily.birthName = 'Doe'
     Emily.birthDate = new Date('1980-02-20')
     Emily.gender = MemberGender.FEMALE
     await em.persistAndFlush(Emily)
@@ -58,7 +58,7 @@ export class InitialFamilySeeder extends Seeder {
     const Laura = new Member()
     Laura.firstName = 'Laura'
     Laura.lastName = 'Wilson'
-    Laura.maidenName = 'Doe'
+    Laura.birthName = 'Doe'
     Laura.birthDate = new Date('1983-07-08')
     Laura.gender = MemberGender.FEMALE
     await em.persistAndFlush(Laura)
@@ -96,7 +96,7 @@ export class InitialFamilySeeder extends Seeder {
     const Anna = new Member()
     Anna.firstName = 'Anna'
     Anna.lastName = 'Doe'
-    Anna.maidenName = 'Taylor'
+    Anna.birthName = 'Taylor'
     Anna.birthDate = new Date('1987-12-11')
     Anna.gender = MemberGender.FEMALE
     await em.persistAndFlush(Anna)

@@ -5,17 +5,28 @@ import * as React from 'react'
 
 function Label({
   className,
+  required = true,
+  optionalText,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+}: React.ComponentProps<typeof LabelPrimitive.Root> & { required?: boolean, optionalText?: string }) {
   return (
     <LabelPrimitive.Root
       data-slot="label"
+      data-required={required}
       className={cn(
         'flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
         className,
       )}
       {...props}
-    />
+    >
+      {props.children}
+      {required && <span className="text-red-500">*</span>}
+      {!required && optionalText && (
+        <span className="italic text-xs font-normal">
+          {optionalText}
+        </span>
+      )}
+    </LabelPrimitive.Root>
   )
 }
 
