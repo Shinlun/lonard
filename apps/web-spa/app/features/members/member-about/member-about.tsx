@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import useCanEditMember from '@/hooks/useCanEditMember'
 import { formatDate } from '@/utils/date'
+import MemberContactInfosEditForm from './member-contact-infos-edit-form'
 import MemberGeneralInfosEditForm from './member-general-infos-edit-form'
 
 interface MemberAboutProps {
@@ -103,7 +104,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const { isManager } = useCanEditMember(member)
 
   const hasGeneralInfos = member.birthName || member.birthDate || member.deathDate
-  const hasContactInfos = member.authUser?.email || member.phoneNumber || member.address || member.city || member.zip || member.country
+  const hasContactInfos = member.email || member.phoneNumber || member.address || member.city || member.zip || member.country
   const hasAddress = member.address || member.city || member.zip || member.country
   const hasFamily = member.parents?.length || member.spouse || member.partner || member.children?.length || member.siblings?.length
 
@@ -215,11 +216,11 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
             />
           )}
 
-          {member.authUser?.email && (
+          {member.email && (
             <InfoItem
               label={t('email')}
               value={(
-                <a href={`mailto:${member.authUser.email}`} className="hover:underline text-primary">{member.authUser.email}</a>
+                <a href={`mailto:${member.email}`} className="hover:underline text-primary">{member.email}</a>
               )}
             />
           )}
@@ -273,6 +274,10 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
 
       {displayGeneralInfosEditForm && (
         <MemberGeneralInfosEditForm member={member} onOpenChange={setDisplayGeneralInfosEditForm} open={displayGeneralInfosEditForm} />
+      )}
+
+      {displayContactInfosEditForm && (
+        <MemberContactInfosEditForm member={member} onOpenChange={setDisplayContactInfosEditForm} open={displayContactInfosEditForm} />
       )}
     </div>
   )

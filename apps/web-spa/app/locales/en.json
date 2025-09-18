@@ -130,6 +130,30 @@
     "death-date": "Death date",
     "select-date": "Select date",
     "clear-date": "Clear date",
-    "optional": "(optional)"
+    "optional": "(optional)",
+    "success": "Changes saved",
+    "error": "Error when modifying"
+  },
+  "member-contact-infos-edit-form": {
+    "title": "Contact information",
+    "description": "Edit the contact information of {{name}}",
+    "cancel": "Cancel",
+    "save": "Edit",
+    "email": "Email",
+    "email-description": "Public email, visible by all. Can be different from the one used to connect to the application.",
+    "email-placeholder": "your@email.com",
+    "phone-number": "Phone number",
+    "phone-number-placeholder": "06 06 06 06 06",
+    "address": "Address",
+    "address-placeholder": "123 Rue de la Paix",
+    "zip": "Zip",
+    "zip-placeholder": "75000",
+    "city": "City",
+    "city-placeholder": "Paris",
+    "country": "Country",
+    "country-placeholder": "France",
+    "optional": "(optional)",
+    "success": "Changes saved",
+    "error": "Error when modifying"
   }
 }

@@ -130,6 +130,30 @@
     "death-date": "Data di morte",
     "select-date": "Seleziona data",
     "clear-date": "Cancella data",
-    "optional": "(opzionale)"
+    "optional": "(opzionale)",
+    "success": "Modifiche salvate",
+    "error": "Errore durante la modifica"
+  },
+  "member-contact-infos-edit-form": {
+    "title": "Informazioni di contatto",
+    "description": "Modifica le informazioni di contatto di {{name}}",
+    "cancel": "Annulla",
+    "save": "Modifica",
+    "email": "Email",
+    "email-description": "Email pubblica, visibile da tutti. Può essere differente da quella utilizzata per accedere all'applicazione.",
+    "email-placeholder": "tua@email.com",
+    "phone-number": "Numero di telefono",
+    "phone-number-placeholder": "06 06 06 06 06",
+    "address": "Indirizzo",
+    "address-placeholder": "123 Rue de la Paix",
+    "zip": "CAP",
+    "zip-placeholder": "75000",
+    "city": "Città",
+    "city-placeholder": "Paris",
+    "country": "Paese",
+    "country-placeholder": "Francia",
+    "optional": "(opzionale)",
+    "success": "Modifiche salvate",
+    "error": "Errore durante la modifica"
   }
 }

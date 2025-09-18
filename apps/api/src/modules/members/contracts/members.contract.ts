@@ -23,8 +23,8 @@ export const memberLightSchema = z.object({
 
 export const memberSchema = z.object({
   id: z.uuid(),
-  firstName: z.string(),
-  lastName: z.string(),
+  firstName: z.string().min(1, 'First name must be at least 1 character'),
+  lastName: z.string().min(1, 'Last name must be at least 1 character'),
   birthName: z.string().nullable(),
   nickname: z.string().nullable(),
   gender: memberGenderSchema,
@@ -33,6 +33,7 @@ export const memberSchema = z.object({
   zip: z.string().nullable(),
   country: z.string().nullable(),
   phoneNumber: z.string().nullable(),
+  email: z.literal('').or(z.email('Invalid email address')).nullable(),
   birthDate: z.coerce.date().nullable(),
   deathDate: z.coerce.date().nullable(),
   authUser: authUserSchema.optional(),
@@ -58,6 +59,12 @@ export const createMemberSchema = memberSchema.pick({
   gender: true,
   birthName: true,
   nickname: true,
+  address: true,
+  city: true,
+  zip: true,
+  country: true,
+  phoneNumber: true,
+  email: true,
   birthDate: true,
   deathDate: true,
 }).extend({

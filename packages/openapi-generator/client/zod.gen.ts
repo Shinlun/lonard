@@ -78,11 +78,27 @@ export const zCreateAuthUserSchema = z.object({
  * Schema for creating a member
  */
 export const zCreateMemberSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
   gender: zMemberGenderSchema,
   birthName: z.union([z.string(), z.null()]),
   nickname: z.union([z.string(), z.null()]),
+  address: z.union([z.string(), z.null()]),
+  city: z.union([z.string(), z.null()]),
+  zip: z.union([z.string(), z.null()]),
+  country: z.union([z.string(), z.null()]),
+  phoneNumber: z.union([z.string(), z.null()]),
+  email: z.union([
+    z.union([
+      z.literal(""),
+      z
+        .email()
+        .regex(
+          /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+        ),
+    ]),
+    z.null(),
+  ]),
   birthDate: z.union([z.string(), z.null()]),
   deathDate: z.union([z.string(), z.null()]),
   relations: z.optional(
@@ -120,11 +136,29 @@ export const zUpdateAuthUserSchema = z.object({
  * Schema for updating a member
  */
 export const zUpdateMemberSchema = z.object({
-  firstName: z.optional(z.string()),
-  lastName: z.optional(z.string()),
+  firstName: z.optional(z.string().min(1)),
+  lastName: z.optional(z.string().min(1)),
   gender: z.optional(zMemberGenderSchema),
   birthName: z.optional(z.union([z.string(), z.null()])),
   nickname: z.optional(z.union([z.string(), z.null()])),
+  address: z.optional(z.union([z.string(), z.null()])),
+  city: z.optional(z.union([z.string(), z.null()])),
+  zip: z.optional(z.union([z.string(), z.null()])),
+  country: z.optional(z.union([z.string(), z.null()])),
+  phoneNumber: z.optional(z.union([z.string(), z.null()])),
+  email: z.optional(
+    z.union([
+      z.union([
+        z.literal(""),
+        z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+      ]),
+      z.null(),
+    ]),
+  ),
   birthDate: z.optional(z.union([z.string(), z.null()])),
   deathDate: z.optional(z.union([z.string(), z.null()])),
   relations: z.optional(
@@ -334,8 +368,8 @@ export const zMemberSchema = z.object({
     .regex(
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
-  firstName: z.string(),
-  lastName: z.string(),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
   birthName: z.union([z.string(), z.null()]),
   nickname: z.union([z.string(), z.null()]),
   gender: zMemberGenderSchema,
@@ -344,6 +378,17 @@ export const zMemberSchema = z.object({
   zip: z.union([z.string(), z.null()]),
   country: z.union([z.string(), z.null()]),
   phoneNumber: z.union([z.string(), z.null()]),
+  email: z.union([
+    z.union([
+      z.literal(""),
+      z
+        .email()
+        .regex(
+          /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+        ),
+    ]),
+    z.null(),
+  ]),
   birthDate: z.union([z.string(), z.null()]),
   deathDate: z.union([z.string(), z.null()]),
   authUser: z.optional(zAuthUserSchema),
@@ -606,11 +651,27 @@ export const zMembersControllerGetUsersResponse = zMemberPaginatedSchema;
 
 export const zMembersControllerCreateData = z.object({
   body: z.object({
-    firstName: z.string(),
-    lastName: z.string(),
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
     gender: z.enum(["male", "female", "other", "unknown"]),
     birthName: z.union([z.string(), z.null()]),
     nickname: z.union([z.string(), z.null()]),
+    address: z.union([z.string(), z.null()]),
+    city: z.union([z.string(), z.null()]),
+    zip: z.union([z.string(), z.null()]),
+    country: z.union([z.string(), z.null()]),
+    phoneNumber: z.union([z.string(), z.null()]),
+    email: z.union([
+      z.union([
+        z.literal(""),
+        z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+      ]),
+      z.null(),
+    ]),
     birthDate: z.union([z.string(), z.null()]),
     deathDate: z.union([z.string(), z.null()]),
     relations: z.optional(
@@ -691,11 +752,29 @@ export const zMembersControllerGetByIdResponse = zMemberSchema;
 
 export const zMembersControllerUpdateData = z.object({
   body: z.object({
-    firstName: z.optional(z.string()),
-    lastName: z.optional(z.string()),
+    firstName: z.optional(z.string().min(1)),
+    lastName: z.optional(z.string().min(1)),
     gender: z.optional(z.enum(["male", "female", "other", "unknown"])),
     birthName: z.optional(z.union([z.string(), z.null()])),
     nickname: z.optional(z.union([z.string(), z.null()])),
+    address: z.optional(z.union([z.string(), z.null()])),
+    city: z.optional(z.union([z.string(), z.null()])),
+    zip: z.optional(z.union([z.string(), z.null()])),
+    country: z.optional(z.union([z.string(), z.null()])),
+    phoneNumber: z.optional(z.union([z.string(), z.null()])),
+    email: z.optional(
+      z.union([
+        z.union([
+          z.literal(""),
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ]),
+        z.null(),
+      ]),
+    ),
     birthDate: z.optional(z.union([z.string(), z.null()])),
     deathDate: z.optional(z.union([z.string(), z.null()])),
     relations: z.optional(

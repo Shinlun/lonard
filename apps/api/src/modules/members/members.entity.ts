@@ -40,6 +40,9 @@ export class Member {
   @Enum({ items: () => MemberGender, default: MemberGender.UNKNOWN })
   gender: MemberGender = MemberGender.UNKNOWN
 
+  @Property({ nullable: true })
+  email: string | null = null
+
   @Property({ type: 'text', nullable: true })
   address: string | null = null
 
