@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@lonestone/ui/components/primitives/dropdown-menu'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
+import { Toaster } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
 import {
   Bell,
@@ -246,6 +247,7 @@ export default function MainLayout() {
           <Outlet />
         </div>
       </main>
+      <Toaster richColors />
     </>
   )
 }

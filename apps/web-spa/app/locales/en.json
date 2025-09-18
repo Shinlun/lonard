@@ -93,7 +93,7 @@
   "member-about": {
     "infos": "General information",
     "contact": "Contact",
-    "maiden-name": "Maiden name",
+    "birth-name": "Birth name",
     "birthday_male": "Born on",
     "birthday_female": "Born on",
     "deathday_male": "Died on",
@@ -111,6 +111,25 @@
     "partner_male": "Partner",
     "partner_female": "Partner",
     "children": "Children",
-    "siblings": "Siblings"
+    "siblings": "Siblings",
+    "edit": "Edit",
+    "add-infos": "Fill out"
+  },
+  "member-general-infos-edit-form": {
+    "title": "General information",
+    "description": "Edit the general information of {{name}}",
+    "cancel": "Cancel",
+    "save": "Edit",
+    "first-name": "First name",
+    "first-name-placeholder": "John",
+    "last-name": "Last name",
+    "last-name-placeholder": "Doe",
+    "birth-name": "Birth name",
+    "birth-name-placeholder": "Dupont",
+    "birth-date": "Birth date",
+    "death-date": "Death date",
+    "select-date": "Select date",
+    "clear-date": "Clear date",
+    "optional": "(optional)"
   }
 }

@@ -1,14 +1,17 @@
 import type { MemberLightSchema, MemberSchema } from '@lonestone/openapi-generator'
 import { MemberGenderSchema } from '@lonestone/openapi-generator'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
+import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { BookOpenText, Cake, Phone, UsersRound } from '@lonestone/ui/icons'
+import { BookOpenText, Cake, Pencil, Phone, Plus, UsersRound } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { differenceInYears, isToday } from 'date-fns'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import useCanEditMember from '@/hooks/useCanEditMember'
 import { formatDate } from '@/utils/date'
+import MemberGeneralInfosEditForm from './member-general-infos-edit-form'
 
 interface MemberAboutProps {
   member: MemberSchema
@@ -58,24 +61,36 @@ function RelationsItem({ label, relations }: { label: string, relations: MemberL
           ))}
         </div>
       )}
-      className="items-center max-w-60"
+      className="items-center"
     />
   )
 }
 
-function Section({ title, children, className, icon }: { title: string, children?: React.ReactNode, className?: string, icon?: React.ReactNode }) {
+function Section({ title, children, className, icon, editable, onEdit }: { title: string, children?: React.ReactNode, className?: string, icon?: React.ReactNode, editable?: boolean, onEdit?: () => void }) {
+  const { t } = useTranslation('translation', { keyPrefix: 'member-about' })
+
   return (
     <div className={cn(
       'flex flex-col gap-2',
       className,
     )}
     >
-      <h2 className="text-lg text-foreground flex items-center gap-2">
-        {icon && (
-          <>{ icon }</>
+      <span className="flex items-center gap-4">
+        <h2 className="text-lg text-foreground flex items-center gap-2">
+          {icon && (
+            <>{ icon }</>
+          )}
+          {title}
+        </h2>
+        {editable && (
+          <Button variant="ghost" className="text-xs text-muted-foreground hover:bg-transparent hover:text-primary" size="sm" onClick={onEdit}>
+            <span className="flex items-center gap-2">
+              {t('edit')}
+              <Pencil className="!w-3 !h-3" />
+            </span>
+          </Button>
         )}
-        {title}
-      </h2>
+      </span>
       <Separator className="mb-4" />
       {children}
     </div>
@@ -85,10 +100,16 @@ function Section({ title, children, className, icon }: { title: string, children
 export default function MemberAbout({ member, className }: MemberAboutProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'member-about' })
 
-  const hasGeneralInfos = member.maidenName || member.birthDate || member.deathDate
+  const { isManager } = useCanEditMember(member)
+
+  const hasGeneralInfos = member.birthName || member.birthDate || member.deathDate
   const hasContactInfos = member.authUser?.email || member.phoneNumber || member.address || member.city || member.zip || member.country
   const hasAddress = member.address || member.city || member.zip || member.country
   const hasFamily = member.parents?.length || member.spouse || member.partner || member.children?.length || member.siblings?.length
+
+  const [displayGeneralInfosEditForm, setDisplayGeneralInfosEditForm] = useState(false)
+  const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
+  const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
 
   const age = useMemo(() => {
     if (member.deathDate && member.birthDate) {
@@ -107,8 +128,14 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
 
   return (
     <div className={cn('flex flex-col gap-16', className)}>
-      {hasGeneralInfos && (
-        <Section title={t('infos')} icon={<BookOpenText className="w-4 h-4" />}>
+      {(hasGeneralInfos || isManager) && (
+        <Section title={t('infos')} icon={<BookOpenText className="w-4 h-4" />} editable={isManager} onEdit={() => setDisplayGeneralInfosEditForm(true)}>
+          {!hasGeneralInfos && (
+            <Button variant="outline"className="w-fit" onClick={() => setDisplayGeneralInfosEditForm(true)}>
+              <Plus className="w-4 h-4" />
+              {t('add-infos')}
+            </Button>
+          )}
           {member.birthDate && (
             <InfoItem
               label={t('birthday', { context: member.gender === MemberGenderSchema.FEMALE ? 'female' : 'male' })}
@@ -148,14 +175,20 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
             />
           )}
 
-          {member.maidenName && (
-            <InfoItem label={t('maiden-name')} value={member.maidenName} />
+          {member.birthName && (
+            <InfoItem label={t('birth-name')} value={member.birthName} />
           )}
         </Section>
       )}
 
-      {hasContactInfos && (
-        <Section title={t('contact')} icon={<Phone className="w-4 h-4" />}>
+      {(hasContactInfos || isManager) && (
+        <Section title={t('contact')} icon={<Phone className="w-4 h-4" />} editable={isManager} onEdit={() => setDisplayContactInfosEditForm(true)}>
+          {!hasContactInfos && (
+            <Button variant="outline" className="w-fit" onClick={() => setDisplayContactInfosEditForm(true)}>
+              <Plus className="w-4 h-4" />
+              {t('add-infos')}
+            </Button>
+          )}
           {hasAddress && (
             <InfoItem
               label={t('address')}
@@ -192,9 +225,15 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
           )}
         </Section>
       )}
-      {hasFamily
+      {(hasFamily || isManager)
         && (
-          <Section title={t('family')} icon={<UsersRound className="w-4 h-4" />}>
+          <Section title={t('family')} icon={<UsersRound className="w-4 h-4" />} editable={isManager}>
+            {!hasFamily && (
+              <Button variant="outline" className="w-fit" onClick={() => setDisplayFamilyEditForm(true)}>
+                <Plus className="w-4 h-4" />
+                {t('add-infos')}
+              </Button>
+            )}
             {member.parents?.length && (
               <RelationsItem
                 label={t('parents')}
@@ -231,6 +270,10 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
             )}
           </Section>
         )}
+
+      {displayGeneralInfosEditForm && (
+        <MemberGeneralInfosEditForm member={member} onOpenChange={setDisplayGeneralInfosEditForm} open={displayGeneralInfosEditForm} />
+      )}
     </div>
   )
 }

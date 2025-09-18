@@ -22,7 +22,7 @@ export function memberToDto(member: Member, generation?: number, avatarUrl?: str
     id: member.id,
     firstName: member.firstName,
     lastName: member.lastName,
-    maidenName: member.maidenName,
+    birthName: member.birthName,
     nickname: member.nickname,
     gender: member.gender,
     address: member.address,

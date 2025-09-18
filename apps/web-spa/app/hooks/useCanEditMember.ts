@@ -18,5 +18,5 @@ export default function useCanEditMember(member?: MemberSchema) {
     }
   }, [member, sessionData])
 
-  return { isMe, isAdmin, isCreatedBy, canEdit: isMe || isAdmin || isCreatedBy }
+  return { isMe, isCreatedBy, isManager: isMe || isCreatedBy, canEdit: isMe || isAdmin || isCreatedBy }
 }

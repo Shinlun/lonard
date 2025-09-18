@@ -14,7 +14,7 @@ export class InitialFamilySeeder extends Seeder {
     const mamita = new Member()
     mamita.firstName = 'Claude'
     mamita.lastName = 'Letellier'
-    mamita.maidenName = 'Carrelet'
+    mamita.birthName = 'Carrelet'
     mamita.nickname = 'Mamita'
     mamita.birthDate = new Date('1922-01-18')
     mamita.deathDate = new Date('2016-03-24')
@@ -41,7 +41,7 @@ export class InitialFamilySeeder extends Seeder {
     const patricia = new Member()
     patricia.firstName = 'Patricia'
     patricia.lastName = 'Letellier'
-    patricia.maidenName = 'd\'Augustin de Bourguisson'
+    patricia.birthName = 'd\'Augustin de Bourguisson'
     patricia.nickname = 'Machat'
     patricia.birthDate = new Date('1955-06-10')
     patricia.gender = MemberGender.FEMALE
@@ -50,7 +50,7 @@ export class InitialFamilySeeder extends Seeder {
     const noemie = new Member()
     noemie.firstName = 'Noémie'
     noemie.lastName = 'Morvan'
-    noemie.maidenName = 'Letellier'
+    noemie.birthName = 'Letellier'
     noemie.birthDate = new Date('1983-12-25')
     noemie.gender = MemberGender.FEMALE
     await em.persistAndFlush(noemie)
@@ -58,7 +58,7 @@ export class InitialFamilySeeder extends Seeder {
     const brune = new Member()
     brune.firstName = 'Brune'
     brune.lastName = 'Schwab'
-    brune.maidenName = 'Letellier'
+    brune.birthName = 'Letellier'
     brune.birthDate = new Date('1986-04-08')
     brune.gender = MemberGender.FEMALE
     await em.persistAndFlush(brune)
@@ -96,7 +96,7 @@ export class InitialFamilySeeder extends Seeder {
     const baekin = new Member()
     baekin.firstName = 'Baekin'
     baekin.lastName = 'Letellier'
-    baekin.maidenName = 'Hong'
+    baekin.birthName = 'Hong'
     baekin.birthDate = new Date('1991-10-09')
     baekin.gender = MemberGender.FEMALE
     await em.persistAndFlush(baekin)

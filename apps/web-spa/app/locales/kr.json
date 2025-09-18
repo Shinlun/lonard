@@ -93,7 +93,7 @@
   "member-about": {
     "infos": "일반 정보",
     "contact": "연락처",
-    "maiden-name": "메이든 이름",
+    "birth-name": "출생 이름",
     "birthday_male": "생일",
     "birthday_female": "생일",
     "deathday_male": "사망일",
@@ -111,6 +111,25 @@
     "partner_male": "남편",
     "partner_female": "아내",
     "children": "자녀",
-    "siblings": "형제자매"
+    "siblings": "형제자매",
+    "edit": "수정",
+    "add-infos": "추가"
+  },
+  "member-general-infos-edit-form": {
+    "title": "일반 정보",
+    "description": "일반 정보를 수정하세요",
+    "cancel": "취소",
+    "save": "수정",
+    "first-name": "이름",
+    "first-name-placeholder": "John",
+    "last-name": "성",
+    "last-name-placeholder": "Doe",
+    "birth-name": "출생 이름",
+    "birth-name-placeholder": "Dupont",
+    "birth-date": "출생일",
+    "death-date": "사망일",
+    "select-date": "출생일 선택",
+    "clear-date": "출생일 지우기",
+    "optional": "(선택사항)"
   }
 }

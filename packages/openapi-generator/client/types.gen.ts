@@ -38,7 +38,7 @@ export type CreateMemberSchema = {
   firstName: string;
   lastName: string;
   gender: MemberGenderSchema;
-  maidenName: string | null;
+  birthName: string | null;
   nickname: string | null;
   birthDate: string | null;
   deathDate: string | null;
@@ -57,7 +57,7 @@ export type UpdateMemberSchema = {
   firstName?: string;
   lastName?: string;
   gender?: MemberGenderSchema;
-  maidenName?: string | null;
+  birthName?: string | null;
   nickname?: string | null;
   birthDate?: string | null;
   deathDate?: string | null;
@@ -221,7 +221,7 @@ export type MemberSchema = {
   id: string;
   firstName: string;
   lastName: string;
-  maidenName: string | null;
+  birthName: string | null;
   nickname: string | null;
   gender: MemberGenderSchema;
   address: string | null;
@@ -578,7 +578,7 @@ export type MembersControllerCreateData = {
      * Schema for a member's gender
      */
     gender: "male" | "female" | "other" | "unknown";
-    maidenName: string | null;
+    birthName: string | null;
     nickname: string | null;
     birthDate: string | null;
     deathDate: string | null;
@@ -696,7 +696,7 @@ export type MembersControllerUpdateData = {
      * Schema for a member's gender
      */
     gender?: "male" | "female" | "other" | "unknown";
-    maidenName?: string | null;
+    birthName?: string | null;
     nickname?: string | null;
     birthDate?: string | null;
     deathDate?: string | null;

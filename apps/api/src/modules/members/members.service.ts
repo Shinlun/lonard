@@ -183,7 +183,7 @@ export class MembersService {
       firstName: data.firstName,
       lastName: data.lastName,
       gender: data.gender,
-      maidenName: data.maidenName,
+      birthName: data.birthName,
       nickname: data.nickname,
       birthDate: data.birthDate,
       deathDate: data.deathDate,
