@@ -133,5 +133,27 @@
     "optional": "(optionnel)",
     "success": "Modifications enregistrées",
     "error": "Erreur lors de la modification"
+  },
+  "member-contact-infos-edit-form": {
+    "title": "Informations de contact",
+    "description": "Modifier les informations de contact de {{name}}",
+    "cancel": "Annuler",
+    "save": "Éditer",
+    "email": "E-mail",
+    "email-description": "E-mail publique, visible par tous. Peut être différent de celui utilisé pour se connecter à l'application.",
+    "email-placeholder": "votre@email.com",
+    "phone-number": "Numéro de téléphone",
+    "phone-number-placeholder": "06 06 06 06 06",
+    "address": "Adresse",
+    "address-placeholder": "123 Rue de la Paix",
+    "zip": "Code postal",
+    "zip-placeholder": "75000",
+    "city": "Ville",
+    "city-placeholder": "Paris",
+    "country": "Pays",
+    "country-placeholder": "France",
+    "optional": "(optionnel)",
+    "success": "Modifications enregistrées",
+    "error": "Erreur lors de la modification"
   }
 }

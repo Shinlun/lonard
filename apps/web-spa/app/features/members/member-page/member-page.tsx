@@ -40,7 +40,7 @@ export default function MemberPage() {
       {isErrorMember && <div className="italic grid place-items-center h-full">{t('error')}</div>}
       {!isLoadingMember && member && (
         <div className="flex gap-12 flex-col lg:flex-row">
-          <div className="flex flex-col gap-4 items-center">
+          <div className="flex flex-col gap-4 items-center lg:items-start">
             <div className="relative w-fit">
               <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
                 <AvatarImage src={member.avatar} />
@@ -59,7 +59,7 @@ export default function MemberPage() {
               )}
             </div>
             <div className="flex flex-col gap-1">
-              <p className="text-lg flex items-center gap-2 w-40 hover:cursor-pointer">
+              <p className="text-lg flex items-center gap-2 lg:w-40 hover:cursor-pointer">
                 <TruncatedText text={`${member.firstName} ${member.lastName}`} />
                 {isMe && (
                   <span className="text-xs text-muted-foreground">

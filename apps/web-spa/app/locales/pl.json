@@ -130,6 +130,30 @@
     "death-date": "Data śmierci",
     "select-date": "Wybierz datę",
     "clear-date": "Wyczyść datę",
-    "optional": "(opcjonalny)"
+    "optional": "(opcjonalny)",
+    "success": "Zmiany zapisane",
+    "error": "Błąd podczas modyfikacji"
+  },
+  "member-contact-infos-edit-form": {
+    "title": "Informacje kontaktowe",
+    "description": "Edytuj informacje kontaktowe {{name}}",
+    "cancel": "Anuluj",
+    "save": "Edytuj",
+    "email": "Email",
+    "email-description": "Email publiczna, widoczna przez wszystkich. Może być różna od tej używanej do logowania do aplikacji.",
+    "email-placeholder": "twoj@email.com",
+    "phone-number": "Numer telefonu",
+    "phone-number-placeholder": "06 06 06 06 06",
+    "address": "Adres",
+    "address-placeholder": "123 Rue de la Paix",
+    "zip": "Kod pocztowy",
+    "zip-placeholder": "75000",
+    "city": "Miasto",
+    "city-placeholder": "Paris",
+    "country": "Państwo",
+    "country-placeholder": "Francja",
+    "optional": "(opcjonalny)",
+    "success": "Zmiany zapisane",
+    "error": "Błąd podczas modyfikacji"
   }
 }

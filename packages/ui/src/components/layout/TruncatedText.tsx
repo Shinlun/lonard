@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '../primitives/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../primitives/tooltip'
 
 export default function TruncatedText({ text }: { text: string }) {
@@ -25,7 +24,7 @@ export default function TruncatedText({ text }: { text: string }) {
   }, [text])
 
   const textEl = (
-    <span className="truncate hover:cursor-default" ref={textRef}>
+    <span className="text-center lg:truncate hover:cursor-default" ref={textRef}>
       {text}
     </span>
   )

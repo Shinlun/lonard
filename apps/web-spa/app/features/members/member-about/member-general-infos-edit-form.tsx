@@ -3,9 +3,10 @@ import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
 import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
-import { Form, FormControl, FormItem, FormLabel } from '@lonestone/ui/components/primitives/form'
+import { Form, FormControl, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
 import { Loader2 } from '@lonestone/ui/icons'
+import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -19,7 +20,7 @@ interface MemberGeneralInfosEditFormProps extends DialogProps {
 export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...props }: MemberGeneralInfosEditFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-general-infos-edit-form' })
 
-  const form = useForm<UpdateMemberSchema>({
+  const form = useForm<Pick<UpdateMemberSchema, 'firstName' | 'lastName' | 'birthName' | 'birthDate' | 'deathDate'>>({
     defaultValues: {
       firstName: member.firstName,
       lastName: member.lastName,
@@ -29,18 +30,21 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
     },
   })
 
-  const { mutate: updateMember, isPending } = useUpdateMember(member.id)
+  const { mutate: updateMember, isPending, isSuccess, isError, error } = useUpdateMember(member.id)
 
   const handleSubmit = async (data: UpdateMemberSchema) => {
-    try {
-      await updateMember(data)
-      onOpenChange(false)
+    await updateMember(data)
+  }
+
+  useEffect(() => {
+    if (isSuccess) {
       toast.success(t('success'))
+      onOpenChange(false)
     }
-    catch (error) {
+    if (isError) {
       toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
     }
-  }
+  }, [isSuccess, isError, error, onOpenChange, t])
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
@@ -64,8 +68,9 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                   <FormItem>
                     <FormLabel>{t('first-name')}</FormLabel>
                     <FormControl>
-                      <Input value={field.value} onChange={field.onChange} placeholder={t('first-name-placeholder')} />
+                      <Input placeholder={t('first-name-placeholder')} {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -77,8 +82,9 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                   <FormItem>
                     <FormLabel>{t('last-name')}</FormLabel>
                     <FormControl>
-                      <Input value={field.value} onChange={field.onChange} placeholder={t('last-name-placeholder')} />
+                      <Input placeholder={t('last-name-placeholder')} {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -92,6 +98,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                     <FormControl>
                       <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('birth-name-placeholder')} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />

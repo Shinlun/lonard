@@ -40,6 +40,12 @@ export type CreateMemberSchema = {
   gender: MemberGenderSchema;
   birthName: string | null;
   nickname: string | null;
+  address: string | null;
+  city: string | null;
+  zip: string | null;
+  country: string | null;
+  phoneNumber: string | null;
+  email: ("" | string) | null;
   birthDate: string | null;
   deathDate: string | null;
   relations?: Array<{
@@ -59,6 +65,12 @@ export type UpdateMemberSchema = {
   gender?: MemberGenderSchema;
   birthName?: string | null;
   nickname?: string | null;
+  address?: string | null;
+  city?: string | null;
+  zip?: string | null;
+  country?: string | null;
+  phoneNumber?: string | null;
+  email?: ("" | string) | null;
   birthDate?: string | null;
   deathDate?: string | null;
   relations?: Array<{
@@ -229,6 +241,7 @@ export type MemberSchema = {
   zip: string | null;
   country: string | null;
   phoneNumber: string | null;
+  email: ("" | string) | null;
   birthDate: string | null;
   deathDate: string | null;
   authUser?: AuthUserSchema;
@@ -580,6 +593,12 @@ export type MembersControllerCreateData = {
     gender: "male" | "female" | "other" | "unknown";
     birthName: string | null;
     nickname: string | null;
+    address: string | null;
+    city: string | null;
+    zip: string | null;
+    country: string | null;
+    phoneNumber: string | null;
+    email: ("" | string) | null;
     birthDate: string | null;
     deathDate: string | null;
     relations?: Array<{
@@ -698,6 +717,12 @@ export type MembersControllerUpdateData = {
     gender?: "male" | "female" | "other" | "unknown";
     birthName?: string | null;
     nickname?: string | null;
+    address?: string | null;
+    city?: string | null;
+    zip?: string | null;
+    country?: string | null;
+    phoneNumber?: string | null;
+    email?: ("" | string) | null;
     birthDate?: string | null;
     deathDate?: string | null;
     relations?: Array<{

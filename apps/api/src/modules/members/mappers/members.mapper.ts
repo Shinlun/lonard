@@ -30,6 +30,7 @@ export function memberToDto(member: Member, generation?: number, avatarUrl?: str
     zip: member.zip,
     country: member.country,
     phoneNumber: member.phoneNumber,
+    email: member.email,
     birthDate: member.birthDate,
     deathDate: member.deathDate,
     generation: generation ?? 0,
