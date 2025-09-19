@@ -779,9 +779,11 @@ export type RelationsControllerCreateData = {
     member1Id: string;
     member2Id: string;
   };
-  path?: never;
+  path: {
+    memberId: string;
+  };
   query?: never;
-  url: "/api/relations";
+  url: "/api/members/{memberId}/relations";
 };
 
 export type RelationsControllerCreateResponses = {
@@ -798,9 +800,10 @@ export type RelationsControllerRemoveData = {
   body?: never;
   path: {
     id: string;
+    memberId: string;
   };
   query?: never;
-  url: "/api/relations/{id}";
+  url: "/api/members/{memberId}/relations/{id}";
 };
 
 export type RelationsControllerRemoveResponses = {

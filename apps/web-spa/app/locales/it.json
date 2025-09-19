@@ -108,8 +108,10 @@
     "parents": "Genitori",
     "spouse_male": "Marito",
     "spouse_female": "Sposa",
+    "spouse_neutral": "Marito / Sposa",
     "partner_male": "Coniuge",
     "partner_female": "Coniuge",
+    "partner_neutral": "Coniuge",
     "children": "Figli",
     "siblings": "Fratelli e sorelle",
     "edit": "Modifica",
@@ -155,5 +157,25 @@
     "optional": "(opzionale)",
     "success": "Modifiche salvate",
     "error": "Errore durante la modifica"
+  },
+  "member-family-infos-edit-form": {
+    "cancel": "Annulla",
+    "save": "Modifica",
+    "parents": "Genitori",
+    "spouse_male": "Coniuge",
+    "spouse_female": "Coniuge",
+    "spouse_neutral": "Coniuge",
+    "partner_male": "Coniuge",
+    "partner_female": "Coniuge",
+    "partner_neutral": "Coniuge",
+    "child": "Figlio·a",
+    "optional": "(opzionale)",
+    "success": "Modifiche salvate",
+    "error": "Errore durante la modifica"
+  },
+  "member-autocomplete": {
+    "no-results": "Nessun membro trovato",
+    "select-member": "Seleziona un membro",
+    "search-placeholder": "Cerca un membro..."
   }
 }

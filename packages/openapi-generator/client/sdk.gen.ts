@@ -205,7 +205,7 @@ export const relationsControllerCreate = <ThrowOnError extends boolean = false>(
     unknown,
     ThrowOnError
   >({
-    url: "/api/relations",
+    url: "/api/members/{memberId}/relations",
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -222,7 +222,7 @@ export const relationsControllerRemove = <ThrowOnError extends boolean = false>(
     unknown,
     ThrowOnError
   >({
-    url: "/api/relations/{id}",
+    url: "/api/members/{memberId}/relations/{id}",
     ...options,
   });
 };
