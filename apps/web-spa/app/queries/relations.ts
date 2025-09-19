@@ -1,0 +1,34 @@
+import type { CreateRelationSchema } from '@lonestone/openapi-generator'
+import { relationsControllerCreate, relationsControllerRemove } from '@lonestone/openapi-generator'
+import { useMutation } from '@tanstack/react-query'
+import { queryClient } from '@/lib/query-client'
+
+export function useCreateRelation(memberId: string) {
+  return useMutation({
+    mutationFn: async (data: CreateRelationSchema) => {
+      const { error } = await relationsControllerCreate({ path: { memberId }, body: data })
+
+      if (error) {
+        throw error
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['members', 'id', memberId] })
+    },
+  })
+}
+
+export function useDeleteRelation(memberId: string) {
+  return useMutation({
+    mutationFn: async (relationId: string) => {
+      const { error } = await relationsControllerRemove({ path: { memberId, id: relationId } })
+
+      if (error) {
+        throw error
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['members', 'id', memberId] })
+    },
+  })
+}

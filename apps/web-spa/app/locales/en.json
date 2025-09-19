@@ -108,8 +108,10 @@
     "parents": "Parents",
     "spouse_male": "Spouse",
     "spouse_female": "Spouse",
+    "spouse_neutral": "Spouse",
     "partner_male": "Partner",
     "partner_female": "Partner",
+    "partner_neutral": "Partner",
     "children": "Children",
     "siblings": "Siblings",
     "edit": "Edit",
@@ -155,5 +157,25 @@
     "optional": "(optional)",
     "success": "Changes saved",
     "error": "Error when modifying"
+  },
+  "member-family-infos-edit-form": {
+    "cancel": "Cancel",
+    "save": "Edit",
+    "parent": "Parent",
+    "spouse_male": "Spouse",
+    "spouse_female": "Spouse",
+    "spouse_neutral": "Spouse",
+    "partner_male": "Partner",
+    "partner_female": "Partner",
+    "partner_neutral": "Partner",
+    "child": "Child",
+    "optional": "(optional)",
+    "success": "Changes saved",
+    "error": "Error when modifying"
+  },
+  "member-autocomplete": {
+    "no-results": "No member found",
+    "select-member": "Select a member",
+    "search-placeholder": "Search a member..."
   }
 }

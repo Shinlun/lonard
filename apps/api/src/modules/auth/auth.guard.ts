@@ -1,9 +1,12 @@
 import type { CanActivate, ExecutionContext } from '@nestjs/common'
+import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { fromNodeHeaders } from 'better-auth/node'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { AuthService } from 'src/modules/auth/auth.service'
+import { Member } from '../members/members.entity'
+import { ManagerSource } from './auth.decorator'
 
 export interface AuthenticatedRequest extends Request {
   session: LoggedInBetterAuthSession
@@ -14,6 +17,7 @@ export class AuthGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly authService: AuthService,
+    private readonly em: EntityManager,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -63,7 +67,7 @@ export class AuthGuard implements CanActivate {
       }
 
       // Current user is admin or created an accountless target member
-      const isManager = this.reflector.get('MANAGER', context.getHandler())
+      const isManager = this.reflector.get<{ source: ManagerSource, key: string }>('MANAGER', context.getHandler())
 
       if (isManager) {
         if (isCurrentMember)
@@ -72,9 +76,13 @@ export class AuthGuard implements CanActivate {
         if (!session)
           throw new UnauthorizedException()
 
-        const targetMember = request.session.user.member
+        const targetMemberId = request[isManager.source][isManager.key]
+        const targetMember = await this.em.findOne(Member, { id: targetMemberId })
 
-        if (targetMember.authUser || targetMember.createdBy.id !== session.user.id)
+        if (!targetMember)
+          throw new UnauthorizedException()
+
+        if (targetMember.authUser || targetMember.createdBy?.id !== session.user.id)
           throw new UnauthorizedException()
       }
 

@@ -6,10 +6,9 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import useDebounce from '@/hooks/useDebounce'
-import { useGetMembersStats, useSearchMembers } from '@/queries/members'
+import { useSearchMembers } from '@/queries/members'
 import MemberCard from './member-card/member-card'
 import MemberCardSkeleton from './member-card/member-card-skeleton'
-import MembersStats from './members-stats/members-stats'
 
 const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_MEMBERS || '10')
 
@@ -23,7 +22,6 @@ export default function MembersPage() {
   const offset = useMemo(() => (currentPage - 1) * PAGE_SIZE, [currentPage])
 
   const { data: members, isLoading: isLoadingMembers, isError: isErrorMembers } = useSearchMembers(search ?? '', offset, PAGE_SIZE)
-  // const { data: stats, isError: isErrorStats } = useGetMembersStats()
 
   const totalPages = useMemo(() => {
     if (!members?.meta)
@@ -61,12 +59,6 @@ export default function MembersPage() {
       toast.error(t('error-members'))
     }
   }, [isErrorMembers, t])
-
-  // useEffect(() => {
-  //   if (isErrorStats) {
-  //     toast.error(t('error-stats'))
-  //   }
-  // }, [isErrorStats, t])
 
   return (
     <div className="space-y-4">

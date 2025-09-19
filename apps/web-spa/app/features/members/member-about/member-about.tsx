@@ -1,18 +1,21 @@
 import type { MemberLightSchema, MemberSchema } from '@lonestone/openapi-generator'
-import { MemberGenderSchema } from '@lonestone/openapi-generator'
+import { MemberGenderSchema, RelationTypeSchema } from '@lonestone/openapi-generator'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { BookOpenText, Cake, Pencil, Phone, Plus, UsersRound } from '@lonestone/ui/icons'
+import { BookOpenText, Cake, Pencil, Phone, Plus, Trash, UsersRound, X } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { differenceInYears, isToday } from 'date-fns'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import useCanEditMember from '@/hooks/useCanEditMember'
+import { useDeleteRelation } from '@/queries/relations'
 import { formatDate } from '@/utils/date'
-import MemberContactInfosEditForm from './member-contact-infos-edit-form'
-import MemberGeneralInfosEditForm from './member-general-infos-edit-form'
+import MemberRelationPlaceholder from '../componetns/member-relation-placeholder'
+import MemberContactInfosEditForm from './forms/member-contact-infos-edit-form'
+import MemberFamilyInfosEditForm from './forms/member-family-infos-edit-form'
+import MemberGeneralInfosEditForm from './forms/member-general-infos-edit-form'
 
 interface MemberAboutProps {
   member: MemberSchema
@@ -51,15 +54,45 @@ function AvatarLink({ relation }: { relation: MemberLightSchema }) {
   )
 }
 
-function RelationsItem({ label, relations }: { label: string, relations: MemberLightSchema[] }) {
+function RelationsItem({
+  label,
+  relations,
+  children,
+  onDelete,
+}: {
+  label: string
+  relations: MemberLightSchema[]
+  children?: React.ReactNode
+  onDelete?: (relationId: string) => void
+}) {
   return (
     <InfoItem
       label={label}
       value={(
         <div className="flex gap-4">
           {relations.map(relation => (
-            <AvatarLink key={relation.id} relation={relation} />
+            <div key={relation.id} className="relative">
+              <AvatarLink relation={relation} />
+              {onDelete && (
+                <Button
+                  variant="ghost"
+                  className={
+                    cn(
+                      'absolute -top-2 -right-2 w-6 h-6',
+                      'bg-background border border-muted-foreground rounded-full',
+                      // 'hover:text-destructive-foreground hover:border-destructive-foreground',
+                      'hover:bg-destructive-foreground',
+                    )
+                  }
+                  size="icon"
+                  onClick={() => onDelete(relation.id)}
+                >
+                  <X className="!w-3 !h-3" />
+                </Button>
+              )}
+            </div>
           ))}
+          {children}
         </div>
       )}
       className="items-center"
@@ -112,6 +145,12 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
   const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
 
+  const [relationType, setRelationType] = useState<RelationTypeSchema | 'child' | null>(null)
+  const addRelation = useCallback((relationType: RelationTypeSchema | 'child') => {
+    setRelationType(relationType)
+    setDisplayFamilyEditForm(true)
+  }, [])
+
   const age = useMemo(() => {
     if (member.deathDate && member.birthDate) {
       return differenceInYears(new Date(member.deathDate), new Date(member.birthDate))
@@ -126,6 +165,11 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const isBirthday = useMemo(() => {
     return member.birthDate && isToday(member.birthDate)
   }, [member.birthDate])
+
+  const { mutate: deleteRelation } = useDeleteRelation(member.id)
+  const onDeleteRelation = useCallback(async (relationId: string) => {
+    await deleteRelation(relationId)
+  }, [deleteRelation])
 
   return (
     <div className={cn('flex flex-col gap-16', className)}>
@@ -228,39 +272,59 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       )}
       {(hasFamily || isManager)
         && (
-          <Section title={t('family')} icon={<UsersRound className="w-4 h-4" />} editable={isManager}>
+          <Section title={t('family')} icon={<UsersRound className="w-4 h-4" />}>
             {!hasFamily && (
               <Button variant="outline" className="w-fit" onClick={() => setDisplayFamilyEditForm(true)}>
                 <Plus className="w-4 h-4" />
                 {t('add-infos')}
               </Button>
             )}
-            {member.parents?.length && (
+            {(member.parents?.length || isManager) && (
               <RelationsItem
                 label={t('parents')}
-                relations={member.parents}
-              />
+                relations={member.parents ?? []}
+                onDelete={isManager ? onDeleteRelation : undefined}
+              >
+                {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.PARENT)} />}
+              </RelationsItem>
             )}
 
-            {member.spouse && (
+            {(member.spouse || (isManager && !member.partner)) && (
               <RelationsItem
-                label={t('spouse', { context: member.spouse.gender === MemberGenderSchema.FEMALE ? 'female' : 'male' })}
-                relations={[member.spouse]}
-              />
+                label={t('spouse', {
+                  context: member.spouse
+                    ? member.spouse.gender === MemberGenderSchema.FEMALE ? 'female' : 'male'
+                    : 'neutral',
+                })}
+                relations={member.spouse ? [member.spouse] : []}
+                onDelete={isManager ? onDeleteRelation : undefined}
+              >
+                {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.SPOUSE)} />}
+              </RelationsItem>
             )}
 
-            {member.partner && (
+            {(member.partner || (isManager && !member.spouse)) && (
               <RelationsItem
-                label={t('partner', { context: member.partner.gender === MemberGenderSchema.FEMALE ? 'female' : 'male' })}
-                relations={[member.partner]}
-              />
+                label={t('partner', {
+                  context: member.partner
+                    ? member.partner.gender === MemberGenderSchema.FEMALE ? 'female' : 'male'
+                    : 'neutral',
+                })}
+                relations={member.partner ? [member.partner] : []}
+                onDelete={isManager ? onDeleteRelation : undefined}
+              >
+                {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.PARTNER)} />}
+              </RelationsItem>
             )}
 
-            {member.children?.length && (
+            {(member.children?.length || isManager) && (
               <RelationsItem
                 label={t('children')}
-                relations={member.children}
-              />
+                relations={member.children ?? []}
+                onDelete={isManager ? onDeleteRelation : undefined}
+              >
+                {isManager && <MemberRelationPlaceholder onClick={() => addRelation('child')} />}
+              </RelationsItem>
             )}
 
             {member.siblings?.length && (
@@ -278,6 +342,10 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
 
       {displayContactInfosEditForm && (
         <MemberContactInfosEditForm member={member} onOpenChange={setDisplayContactInfosEditForm} open={displayContactInfosEditForm} />
+      )}
+
+      {displayFamilyEditForm && relationType && (
+        <MemberFamilyInfosEditForm member={member} relationType={relationType} onOpenChange={setDisplayFamilyEditForm} open={displayFamilyEditForm} />
       )}
     </div>
   )

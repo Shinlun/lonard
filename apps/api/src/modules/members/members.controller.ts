@@ -62,7 +62,7 @@ export class MembersController {
   }
 
   @TypedRoute.Patch(':id', memberSchema)
-  @Manager()
+  @Manager({ source: 'params', key: 'id' })
   async update(@TypedParam('id', z.string()) id: string, @TypedBody(updateMemberSchema) body: UpdateMemberDto): Promise<MemberDto> {
     const member = await this.membersService.update(id, body)
 
