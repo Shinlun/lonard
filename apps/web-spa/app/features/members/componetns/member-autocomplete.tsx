@@ -10,9 +10,10 @@ const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_AUTOCOMPLETE_SEARCH_RESUL
 
 interface MemberAutocompleteProps {
   excludedIds?: string[]
+  onSelect?: (member: MemberSchema | undefined) => void
 }
 
-export default function MemberAutocomplete({ excludedIds }: MemberAutocompleteProps) {
+export default function MemberAutocomplete({ excludedIds, onSelect }: MemberAutocompleteProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-autocomplete' })
 
   const [search, setSearch] = useState('')
@@ -46,7 +47,10 @@ export default function MemberAutocomplete({ excludedIds }: MemberAutocompletePr
       items={items}
       value={selectedMember?.id}
       onSearchChange={value => setSearch(value ?? '')}
-      onSelect={value => setSelectedMember(members?.data.find(member => member.id === value))}
+      onSelect={(value) => {
+        setSelectedMember(members?.data.find(member => member.id === value))
+        onSelect?.(members?.data.find(member => member.id === value))
+      }}
       className="w-full"
       isLoading={isLoadingMembers}
       noResultsMsg={t('no-results')}

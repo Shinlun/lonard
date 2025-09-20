@@ -1,41 +1,39 @@
-import type { MemberSchema, UpdateMemberSchema } from '@lonestone/openapi-generator'
+import type { CreateRelationSchema, MemberSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
 import { RelationTypeSchema } from '@lonestone/openapi-generator'
 import { Button } from '@lonestone/ui/components/primitives/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { useUpdateMember } from '@/queries/members'
+import { useCreateRelation } from '@/queries/relations'
 import MemberAutocomplete from '../../componetns/member-autocomplete'
 
-interface MemberFamilyInfosEditFormProps extends DialogProps {
+interface MemberCreateRelationFormProps extends DialogProps {
   member: MemberSchema
   relationType: RelationTypeSchema | 'child'
   onOpenChange: (open: boolean) => void
 }
 
-export default function MemberFamilyInfosEditForm({ member, onOpenChange, relationType, ...props }: MemberFamilyInfosEditFormProps) {
+export default function MemberCreateRelationForm({ member, onOpenChange, relationType, ...props }: MemberCreateRelationFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-family-infos-edit-form' })
 
-  const form = useForm<Pick<UpdateMemberSchema, 'relations'>>({
+  const form = useForm<Pick<CreateRelationSchema, 'type' | 'startedAt' | 'endedAt' | 'member1Id' | 'member2Id'>>({
     defaultValues: {
-      relations: member.relations.map(relation => ({
-        type: relation.type,
-        startedAt: relation.startedAt,
-        endedAt: relation.endedAt,
-        member1Id: relation.member1.id,
-        member2Id: relation.member2.id,
-      })),
+      type: relationType === 'child' ? RelationTypeSchema.PARENT : relationType,
+      member1Id: relationType === RelationTypeSchema.PARENT ? undefined : member.id,
+      member2Id: relationType === RelationTypeSchema.PARENT ? member.id : undefined,
     },
   })
 
-  const { mutate: updateMember, isPending, isSuccess, isError, error } = useUpdateMember(member.id)
+  const KEY = relationType === RelationTypeSchema.PARENT ? 'member1Id' : 'member2Id'
 
-  const handleSubmit = async (data: UpdateMemberSchema) => {
-    await updateMember(data)
+  const { mutate: createRelation, isPending, isSuccess, isError, error } = useCreateRelation(member.id)
+
+  const handleSubmit = async (data: CreateRelationSchema) => {
+    await createRelation(data)
   }
 
   useEffect(() => {
@@ -78,7 +76,15 @@ export default function MemberFamilyInfosEditForm({ member, onOpenChange, relati
           </DialogTitle>
         </DialogHeader>
 
-        <MemberAutocomplete excludedIds={currentRelationMemberIds} />
+        <MemberAutocomplete
+          excludedIds={currentRelationMemberIds}
+          onSelect={(value) => {
+            if (!value)
+              return
+
+            form.setValue(KEY, value.id)
+          }}
+        />
 
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isPending} type="button">

@@ -31,7 +31,7 @@ export class InitialFamilySeeder extends Seeder {
     await em.persistAndFlush(papito)
 
     const gerard = new Member()
-    gerard.firstName = 'Gerard'
+    gerard.firstName = 'Gérard'
     gerard.lastName = 'Letellier'
     gerard.nickname = 'Paddy'
     gerard.birthDate = new Date('1953-01-06')

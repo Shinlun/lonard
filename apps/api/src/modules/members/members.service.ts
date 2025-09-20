@@ -12,8 +12,8 @@ import {
   CreateMemberDto,
   MemberDto,
   MemberFiltering,
-  MemberLightDto,
   MemberPagination,
+  MemberRelationDto,
   MemberSorting,
   MembersStatsDto,
   PaginatedMemberDto,
@@ -347,11 +347,13 @@ export class MembersService {
     return parentRelations.reduce((max, relation) => Math.max(max, recursiveCount(relation)), 1)
   }
 
-  private async getGeneration(member: Member): Promise<number | undefined> {
+  private async getGeneration(member: Member, inspectedMemberIds: string[] = []): Promise<number | undefined> {
+    inspectedMemberIds.push(member.id)
+
     const relations = await this.em.find(Relation, {
       $or: [
-        { member1: { id: member.id } },
-        { member2: { id: member.id } },
+        { member1: { id: member.id }, member2: { id: { $nin: inspectedMemberIds } } },
+        { member2: { id: member.id }, member1: { id: { $nin: inspectedMemberIds } } },
       ],
     })
 
@@ -384,7 +386,7 @@ export class MembersService {
         throw new Error('No member corresponding to the parent relation found')
       }
 
-      return ((await this.getGeneration(parent)) || 0) + 1
+      return ((await this.getGeneration(parent, inspectedMemberIds)) || 0) + 1
     }
     // If no parent, calculate generation from partner
     else if (partnerRelation) {
@@ -392,7 +394,7 @@ export class MembersService {
         throw new Error('No member corresponding to the partner relation found')
       }
 
-      return (await this.getGeneration(partner)) || 1
+      return (await this.getGeneration(partner, inspectedMemberIds)) || 1
     }
     // If no parent or partner, calculate generation from child
     else if (childRelation) {
@@ -402,18 +404,18 @@ export class MembersService {
         throw new Error('No member corresponding to the child relation found')
       }
 
-      return ((await this.getGeneration(child)) || 0) - 1
+      return ((await this.getGeneration(child, inspectedMemberIds)) || 0) - 1
     }
 
     return 1
   }
 
   private async getExtendedRelations(member: Member): Promise<{
-    parents?: MemberLightDto[]
-    spouse?: MemberLightDto
-    partner?: MemberLightDto
-    children?: MemberLightDto[]
-    siblings?: MemberLightDto[]
+    parents?: MemberRelationDto[]
+    spouse?: MemberRelationDto
+    partner?: MemberRelationDto
+    children?: MemberRelationDto[]
+    siblings?: MemberRelationDto[]
   }> {
     const baseRelations = await this.em.find(Relation, {
       $or: [
@@ -424,70 +426,143 @@ export class MembersService {
 
     const parents = baseRelations
       .filter(relation => relation.type === RelationType.PARENT && relation.member2.id === member.id)
-      .map(relation => relation.member1)
-      .sort((member1, member2) => (member1.birthDate?.getTime() || 0) - (member2.birthDate?.getTime() || 0))
+      .map(relation => ({
+        id: relation.id,
+        startedAt: relation.startedAt,
+        endedAt: relation.endedAt,
+        member: relation.member1,
+      }))
+      .sort((relation1, relation2) => (relation1.member.birthDate?.getTime() || 0) - (relation2.member.birthDate?.getTime() || 0))
 
     const spouseRelation = baseRelations.find(relation => relation.type === RelationType.SPOUSE && relation.endedAt === null)
-    const spouse = spouseRelation?.member1.id === member.id ? spouseRelation?.member2 : spouseRelation?.member1
+    const spouse = spouseRelation?.member1.id === member.id
+      ? {
+          id: spouseRelation.id,
+          startedAt: spouseRelation.startedAt,
+          endedAt: spouseRelation.endedAt,
+          member: spouseRelation.member2,
+        }
+      : spouseRelation
+        ? {
+            id: spouseRelation.id,
+            startedAt: spouseRelation.startedAt,
+            endedAt: spouseRelation.endedAt,
+            member: spouseRelation.member1,
+          }
+        : undefined
     const partnerRelation = baseRelations.find(relation => relation.type === RelationType.PARTNER && relation.endedAt === null)
-    const partner = partnerRelation?.member1.id === member.id ? partnerRelation?.member2 : partnerRelation?.member1
+    const partner = partnerRelation?.member1.id === member.id
+      ? {
+          id: partnerRelation.id,
+          startedAt: partnerRelation.startedAt,
+          endedAt: partnerRelation.endedAt,
+          member: partnerRelation.member2,
+        }
+      : partnerRelation
+        ? {
+            id: partnerRelation.id,
+            startedAt: partnerRelation.startedAt,
+            endedAt: partnerRelation.endedAt,
+            member: partnerRelation.member1,
+          }
+        : undefined
 
     const children = baseRelations
       .filter(relation => relation.type === RelationType.PARENT && relation.member1.id === member.id)
-      .map(relation => relation.member2)
-      .sort((member1, member2) => (member1.birthDate?.getTime() || 0) - (member2.birthDate?.getTime() || 0))
+      .map(relation => ({
+        id: relation.id,
+        startedAt: relation.startedAt,
+        endedAt: relation.endedAt,
+        member: relation.member2,
+      }))
+      .sort((relation1, relation2) => (relation1.member.birthDate?.getTime() || 0) - (relation2.member.birthDate?.getTime() || 0))
 
     const siblingsRelations = await this.em.find(Relation, {
-      member1: { id: { $in: parents.map(parent => parent.id) } },
+      member1: { id: { $in: parents.map(parent => parent.member.id) } },
       member2: { id: { $ne: member.id } },
       type: RelationType.PARENT,
     }, { populate: ['member2', 'member2.avatar'] })
 
     const siblings = siblingsRelations
-      .map(relation => relation.member2)
-      .reduce((acc, sibling) => {
-        if (!acc.some(s => s.id === sibling.id)) {
-          acc.push(sibling)
+      .map(relation => ({
+        id: relation.id,
+        startedAt: relation.startedAt,
+        endedAt: relation.endedAt,
+        member: relation.member2,
+      }))
+      .reduce((acc, siblingRelation) => {
+        if (!acc.some(s => s.member.id === siblingRelation.member.id)) {
+          acc.push(siblingRelation)
         }
         return acc
-      }, [] as Member[])
-      .sort((member1, member2) => (member1.birthDate?.getTime() || 0) - (member2.birthDate?.getTime() || 0))
+      }, [] as {
+        id: string
+        startedAt: Date | null
+        endedAt: Date | null
+        member: Member
+      }[])
+      .sort((relation1, relation2) => (relation1.member.birthDate?.getTime() || 0) - (relation2.member.birthDate?.getTime() || 0))
 
     return {
       parents: parents.length
         ? await Promise.all(
-            parents.map(async parent => memberToLightDto(
-              parent,
-              parent.avatar ? await this.mediaService.getFileUrl(parent.avatar.id) : undefined,
-            )),
+            parents.map(async parentRelation => ({
+              id: parentRelation.id,
+              startedAt: parentRelation.startedAt,
+              endedAt: parentRelation.endedAt,
+              member: memberToLightDto(
+                parentRelation.member,
+                parentRelation.member.avatar ? await this.mediaService.getFileUrl(parentRelation.member.avatar.id) : undefined,
+              ),
+            })),
           )
         : undefined,
       spouse: spouse
-        ? memberToLightDto(
-            spouse,
-            spouse.avatar ? await this.mediaService.getFileUrl(spouse.avatar.id) : undefined,
-          )
+        ? {
+            id: spouse.id,
+            startedAt: spouse.startedAt,
+            endedAt: spouse.endedAt,
+            member: memberToLightDto(
+              spouse.member,
+              spouse.member.avatar ? await this.mediaService.getFileUrl(spouse.member.avatar.id) : undefined,
+            ),
+          }
         : undefined,
       partner: partner
-        ? memberToLightDto(
-            partner,
-            partner.avatar ? await this.mediaService.getFileUrl(partner.avatar.id) : undefined,
-          )
+        ? {
+            id: partner.id,
+            startedAt: partner.startedAt,
+            endedAt: partner.endedAt,
+            member: memberToLightDto(
+              partner.member,
+              partner.member.avatar ? await this.mediaService.getFileUrl(partner.member.avatar.id) : undefined,
+            ),
+          }
         : undefined,
       children: children.length
         ? await Promise.all(
-            children.map(async child => memberToLightDto(
-              child,
-              child.avatar ? await this.mediaService.getFileUrl(child.avatar.id) : undefined,
-            )),
+            children.map(async child => ({
+              id: child.id,
+              startedAt: child.startedAt,
+              endedAt: child.endedAt,
+              member: memberToLightDto(
+                child.member,
+                child.member.avatar ? await this.mediaService.getFileUrl(child.member.avatar.id) : undefined,
+              ),
+            })),
           )
         : undefined,
       siblings: siblings.length
         ? await Promise.all(
-            siblings.map(async sibling => memberToLightDto(
-              sibling,
-              sibling.avatar ? await this.mediaService.getFileUrl(sibling.avatar.id) : undefined,
-            )),
+            siblings.map(async sibling => ({
+              id: sibling.id,
+              startedAt: sibling.startedAt,
+              endedAt: sibling.endedAt,
+              member: memberToLightDto(
+                sibling.member,
+                sibling.member.avatar ? await this.mediaService.getFileUrl(sibling.member.avatar.id) : undefined,
+              ),
+            })),
           )
         : undefined,
     }

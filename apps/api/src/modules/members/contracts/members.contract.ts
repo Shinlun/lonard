@@ -1,7 +1,7 @@
 import { createFilterQueryStringSchema, createPaginationQuerySchema, createSortingQueryStringSchema, paginatedSchema } from '@lonestone/nzoth/server'
 import { authUserSchema, createAuthUserSchema, updateAuthUserSchema } from 'src/modules/auth/contracts/auth.contract'
 import { z } from 'zod'
-import { createRelationSchema, relationSchema } from '../../relations/contracts/relations.contract'
+import { createRelationSchema, relationSchema, relationTypeSchema } from '../../relations/contracts/relations.contract'
 import { MemberGender } from '../members.entity'
 
 export const memberGenderSchema = z.enum(MemberGender).meta({
@@ -19,6 +19,16 @@ export const memberLightSchema = z.object({
 }).meta({
   title: 'MemberLightSchema',
   description: 'Light schema for a member - used for relations',
+})
+
+export const memberRelationSchema = z.object({
+  id: z.uuid(),
+  startedAt: z.coerce.date().nullable(),
+  endedAt: z.coerce.date().nullable(),
+  member: memberLightSchema,
+}).meta({
+  title: 'MemberRelationSchema',
+  description: 'Schema for a member relation',
 })
 
 export const memberSchema = z.object({
@@ -39,11 +49,11 @@ export const memberSchema = z.object({
   authUser: authUserSchema.optional(),
   avatar: z.string().optional(),
   relations: z.array(relationSchema),
-  parents: z.array(memberLightSchema).optional(),
-  spouse: memberLightSchema.optional(),
-  partner: memberLightSchema.optional(),
-  children: z.array(memberLightSchema).optional(),
-  siblings: z.array(memberLightSchema).optional(),
+  parents: z.array(memberRelationSchema).optional(),
+  spouse: memberRelationSchema.optional(),
+  partner: memberRelationSchema.optional(),
+  children: z.array(memberRelationSchema).optional(),
+  siblings: z.array(memberRelationSchema).optional(),
   generation: z.number().optional(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
@@ -141,6 +151,7 @@ export type MemberFiltering = z.infer<typeof memberFilteringSchema>
 
 export type MemberDto = z.infer<typeof memberSchema>
 export type MemberLightDto = z.infer<typeof memberLightSchema>
+export type MemberRelationDto = z.infer<typeof memberRelationSchema>
 export type CreateMemberDto = z.infer<typeof createMemberSchema>
 export type UpdateMemberDto = z.infer<typeof updateMemberSchema>
 export type PaginatedMemberDto = z.infer<typeof memberPaginatedSchema>

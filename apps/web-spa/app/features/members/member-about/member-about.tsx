@@ -1,4 +1,4 @@
-import type { MemberLightSchema, MemberSchema } from '@lonestone/openapi-generator'
+import type { MemberLightSchema, MemberRelationSchema, MemberSchema } from '@lonestone/openapi-generator'
 import { MemberGenderSchema, RelationTypeSchema } from '@lonestone/openapi-generator'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
@@ -14,7 +14,7 @@ import { useDeleteRelation } from '@/queries/relations'
 import { formatDate } from '@/utils/date'
 import MemberRelationPlaceholder from '../componetns/member-relation-placeholder'
 import MemberContactInfosEditForm from './forms/member-contact-infos-edit-form'
-import MemberFamilyInfosEditForm from './forms/member-family-infos-edit-form'
+import MemberCreateRelationForm from './forms/member-create-relation-form'
 import MemberGeneralInfosEditForm from './forms/member-general-infos-edit-form'
 
 interface MemberAboutProps {
@@ -61,7 +61,7 @@ function RelationsItem({
   onDelete,
 }: {
   label: string
-  relations: MemberLightSchema[]
+  relations: MemberRelationSchema[]
   children?: React.ReactNode
   onDelete?: (relationId: string) => void
 }) {
@@ -72,7 +72,7 @@ function RelationsItem({
         <div className="flex gap-4">
           {relations.map(relation => (
             <div key={relation.id} className="relative">
-              <AvatarLink relation={relation} />
+              <AvatarLink relation={relation.member} />
               {onDelete && (
                 <Button
                   variant="ghost"
@@ -140,6 +140,12 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const hasContactInfos = member.email || member.phoneNumber || member.address || member.city || member.zip || member.country
   const hasAddress = member.address || member.city || member.zip || member.country
   const hasFamily = member.parents?.length || member.spouse || member.partner || member.children?.length || member.siblings?.length
+
+  const parents = member.parents
+  const spouse = member.spouse
+  const partner = member.partner
+  const children = member.children
+  const siblings = member.siblings
 
   const [displayGeneralInfosEditForm, setDisplayGeneralInfosEditForm] = useState(false)
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
@@ -279,58 +285,58 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
                 {t('add-infos')}
               </Button>
             )}
-            {(member.parents?.length || isManager) && (
+            {(parents?.length || isManager) && (
               <RelationsItem
                 label={t('parents')}
-                relations={member.parents ?? []}
+                relations={parents ?? []}
                 onDelete={isManager ? onDeleteRelation : undefined}
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.PARENT)} />}
               </RelationsItem>
             )}
 
-            {(member.spouse || (isManager && !member.partner)) && (
+            {(spouse || (isManager && !partner)) && (
               <RelationsItem
                 label={t('spouse', {
-                  context: member.spouse
-                    ? member.spouse.gender === MemberGenderSchema.FEMALE ? 'female' : 'male'
+                  context: spouse
+                    ? spouse.member.gender === MemberGenderSchema.FEMALE ? 'female' : 'male'
                     : 'neutral',
                 })}
-                relations={member.spouse ? [member.spouse] : []}
+                relations={spouse ? [spouse] : []}
                 onDelete={isManager ? onDeleteRelation : undefined}
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.SPOUSE)} />}
               </RelationsItem>
             )}
 
-            {(member.partner || (isManager && !member.spouse)) && (
+            {(partner || (isManager && !spouse)) && (
               <RelationsItem
                 label={t('partner', {
-                  context: member.partner
-                    ? member.partner.gender === MemberGenderSchema.FEMALE ? 'female' : 'male'
+                  context: partner
+                    ? partner.member.gender === MemberGenderSchema.FEMALE ? 'female' : 'male'
                     : 'neutral',
                 })}
-                relations={member.partner ? [member.partner] : []}
+                relations={partner ? [partner] : []}
                 onDelete={isManager ? onDeleteRelation : undefined}
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.PARTNER)} />}
               </RelationsItem>
             )}
 
-            {(member.children?.length || isManager) && (
+            {(children?.length || isManager) && (
               <RelationsItem
                 label={t('children')}
-                relations={member.children ?? []}
+                relations={children ?? []}
                 onDelete={isManager ? onDeleteRelation : undefined}
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation('child')} />}
               </RelationsItem>
             )}
 
-            {member.siblings?.length && (
+            {siblings?.length && (
               <RelationsItem
                 label={t('siblings')}
-                relations={member.siblings}
+                relations={siblings}
               />
             )}
           </Section>
@@ -345,7 +351,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       )}
 
       {displayFamilyEditForm && relationType && (
-        <MemberFamilyInfosEditForm member={member} relationType={relationType} onOpenChange={setDisplayFamilyEditForm} open={displayFamilyEditForm} />
+        <MemberCreateRelationForm member={member} relationType={relationType} onOpenChange={setDisplayFamilyEditForm} open={displayFamilyEditForm} />
       )}
     </div>
   )

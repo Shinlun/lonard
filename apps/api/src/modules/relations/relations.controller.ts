@@ -12,7 +12,7 @@ export class RelationsController {
 
   @TypedRoute.Post('', relationSchema)
   @Manager({ source: 'params', key: 'memberId' })
-  create(
+  async create(
     @TypedParam('memberId', z.uuid()) memberId: string,
     @TypedBody(createRelationSchema) createRelationDto: CreateRelationDto,
   ) {
@@ -20,7 +20,11 @@ export class RelationsController {
       throw new BadRequestException('Member ID does not match the relation')
     }
 
-    return this.relationsService.create(createRelationDto)
+    const relation = await this.relationsService.create(createRelationDto)
+
+    const relationDto = await this.relationsService.getById(relation.id)
+
+    return relationDto
   }
 
   @TypedRoute.Delete(':id')
