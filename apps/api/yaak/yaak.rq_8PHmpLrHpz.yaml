@@ -2,7 +2,7 @@ type: http_request
 model: http_request
 id: rq_8PHmpLrHpz
 createdAt: 2025-09-08T16:03:37.666260
-updatedAt: 2025-09-10T22:20:01.266733
+updatedAt: 2025-09-20T21:35:19.257913
 workspaceId: wk_R2mpdheU2k
 folderId: fl_Gsb6CfA6it
 authentication: {}
@@ -19,7 +19,7 @@ headers:
 method: GET
 name: search
 sortPriority: 0.001
-url: ${[ api_url ]}/api/members/search?search=letellier&pagination.pageSize=2
+url: ${[ api_url ]}/api/members/search?search=James
 urlParameters:
 - enabled: true
   name: ''

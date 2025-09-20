@@ -247,11 +247,11 @@ export type MemberSchema = {
   authUser?: AuthUserSchema;
   avatar?: string;
   relations: Array<RelationSchema>;
-  parents?: Array<MemberLightSchema>;
-  spouse?: MemberLightSchema;
-  partner?: MemberLightSchema;
-  children?: Array<MemberLightSchema>;
-  siblings?: Array<MemberLightSchema>;
+  parents?: Array<MemberRelationSchema>;
+  spouse?: MemberRelationSchema;
+  partner?: MemberRelationSchema;
+  children?: Array<MemberRelationSchema>;
+  siblings?: Array<MemberRelationSchema>;
   generation?: number;
   createdAt: string;
   updatedAt: string;
@@ -302,6 +302,32 @@ export type AuthUserRoleSchema =
   (typeof AuthUserRoleSchema)[keyof typeof AuthUserRoleSchema];
 
 /**
+ * MemberRelationSchema
+ * Schema for a member relation
+ */
+export type MemberRelationSchema = {
+  id: string;
+  startedAt: string | null;
+  endedAt: string | null;
+  /**
+   * MemberLightSchema
+   * Light schema for a member - used for relations
+   */
+  member: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    avatar?: string;
+    /**
+     * MemberGenderSchema
+     * Schema for a member's gender
+     */
+    gender: "male" | "female" | "other" | "unknown";
+    birthDate: string | null;
+  };
+};
+
+/**
  * MemberLightSchema
  * Light schema for a member - used for relations
  */
@@ -310,11 +336,7 @@ export type MemberLightSchema = {
   firstName: string;
   lastName: string;
   avatar?: string;
-  /**
-   * MemberGenderSchema
-   * Schema for a member's gender
-   */
-  gender: "male" | "female" | "other" | "unknown";
+  gender: MemberGenderSchema;
   birthDate: string | null;
 };
 

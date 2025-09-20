@@ -342,20 +342,29 @@ export const zAuthUserSchema = z.object({
 });
 
 /**
- * MemberLightSchema
- * Light schema for a member - used for relations
+ * MemberRelationSchema
+ * Schema for a member relation
  */
-export const zMemberLightSchema = z.object({
+export const zMemberRelationSchema = z.object({
   id: z
     .uuid()
     .regex(
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
-  firstName: z.string(),
-  lastName: z.string(),
-  avatar: z.optional(z.string()),
-  gender: z.enum(["male", "female", "other", "unknown"]),
-  birthDate: z.union([z.string(), z.null()]),
+  startedAt: z.union([z.string(), z.null()]),
+  endedAt: z.union([z.string(), z.null()]),
+  member: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string(),
+    lastName: z.string(),
+    avatar: z.optional(z.string()),
+    gender: z.enum(["male", "female", "other", "unknown"]),
+    birthDate: z.union([z.string(), z.null()]),
+  }),
 });
 
 /**
@@ -394,11 +403,11 @@ export const zMemberSchema = z.object({
   authUser: z.optional(zAuthUserSchema),
   avatar: z.optional(z.string()),
   relations: z.array(zRelationSchema),
-  parents: z.optional(z.array(zMemberLightSchema)),
-  spouse: z.optional(zMemberLightSchema),
-  partner: z.optional(zMemberLightSchema),
-  children: z.optional(z.array(zMemberLightSchema)),
-  siblings: z.optional(z.array(zMemberLightSchema)),
+  parents: z.optional(z.array(zMemberRelationSchema)),
+  spouse: z.optional(zMemberRelationSchema),
+  partner: z.optional(zMemberRelationSchema),
+  children: z.optional(z.array(zMemberRelationSchema)),
+  siblings: z.optional(z.array(zMemberRelationSchema)),
   generation: z.optional(z.number()),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -430,6 +439,23 @@ export const zMemberPaginatedSchema = z.object({
  * Schema for a role
  */
 export const zAuthUserRoleSchema = z.enum(["user", "admin"]);
+
+/**
+ * MemberLightSchema
+ * Light schema for a member - used for relations
+ */
+export const zMemberLightSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  avatar: z.optional(z.string()),
+  gender: zMemberGenderSchema,
+  birthDate: z.union([z.string(), z.null()]),
+});
 
 /**
  * CommentSchema

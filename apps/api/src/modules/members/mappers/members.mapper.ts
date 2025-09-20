@@ -1,14 +1,14 @@
 import { authUserToDto } from 'src/modules/auth/mappers/auth.mapper'
 import { relationToDto } from 'src/modules/relations/mappers/relations.mapper'
-import { MemberDto, MemberLightDto } from '../contracts/members.contract'
+import { MemberDto, MemberLightDto, MemberRelationDto } from '../contracts/members.contract'
 import { Member } from '../members.entity'
 
 export function memberToDto(member: Member, generation?: number, avatarUrl?: string, relations?: {
-  parents?: MemberLightDto[]
-  spouse?: MemberLightDto
-  partner?: MemberLightDto
-  children?: MemberLightDto[]
-  siblings?: MemberLightDto[]
+  parents?: MemberRelationDto[]
+  spouse?: MemberRelationDto
+  partner?: MemberRelationDto
+  children?: MemberRelationDto[]
+  siblings?: MemberRelationDto[]
 }): MemberDto {
   const { parents, spouse, partner, children, siblings } = relations || {
     parents: [],
