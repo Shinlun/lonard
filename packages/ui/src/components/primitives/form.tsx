@@ -88,7 +88,7 @@ function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
 
 function FormLabel({
   className,
-  required = true,
+  required,
   optionalText,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root> & {

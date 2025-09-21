@@ -117,21 +117,6 @@ export const zCreateMemberSchema = z.object({
 });
 
 /**
- * UpdateAuthUserSchema
- * Update auth user
- */
-export const zUpdateAuthUserSchema = z.object({
-  email: z.optional(
-    z
-      .email()
-      .regex(
-        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
-      ),
-  ),
-  role: z.optional(z.enum(["user", "admin"])),
-});
-
-/**
  * UpdateMemberSchema
  * Schema for updating a member
  */
@@ -173,7 +158,31 @@ export const zUpdateMemberSchema = z.object({
       }),
     ),
   ),
-  authUser: z.optional(zUpdateAuthUserSchema),
+  authUser: z.optional(
+    z.union([
+      z.object({
+        email: z.optional(
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ),
+        role: z.enum(["user", "admin"]),
+        password: z.string(),
+      }),
+      z.object({
+        email: z.optional(
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ),
+        role: z.optional(z.enum(["user", "admin"])),
+      }),
+    ]),
+  ),
 });
 
 /**
@@ -816,16 +825,29 @@ export const zMembersControllerUpdateData = z.object({
       ),
     ),
     authUser: z.optional(
-      z.object({
-        email: z.optional(
-          z
-            .email()
-            .regex(
-              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
-            ),
-        ),
-        role: z.optional(z.enum(["user", "admin"])),
-      }),
+      z.union([
+        z.object({
+          email: z.optional(
+            z
+              .email()
+              .regex(
+                /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+              ),
+          ),
+          role: z.enum(["user", "admin"]),
+          password: z.string(),
+        }),
+        z.object({
+          email: z.optional(
+            z
+              .email()
+              .regex(
+                /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+              ),
+          ),
+          role: z.optional(z.enum(["user", "admin"])),
+        }),
+      ]),
     ),
   }),
   path: z.object({

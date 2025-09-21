@@ -70,6 +70,9 @@
     "title": "Members",
     "next": "Next",
     "previous": "Previous",
+    "search-placeholder": "Search by name or email...",
+    "no-members": "No results found for \"{{search}}\"",
+    "create-member": "Add member",
     "error-members": "Error loading members",
     "error-stats": "Error loading stats"
   },
@@ -93,6 +96,11 @@
   "member-about": {
     "infos": "General information",
     "contact": "Contact",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "unknown": "Unknown",
     "birth-name": "Birth name",
     "birthday_male": "Born on",
     "birthday_female": "Born on",

@@ -1,6 +1,7 @@
 import { ButtonInput } from '@lonestone/ui/components/layout/inputs/ButtonInput'
 import Pagination from '@lonestone/ui/components/layout/Pagination'
-import { Search, Users } from '@lonestone/ui/icons'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import { Plus, Search, Users } from '@lonestone/ui/icons'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
@@ -40,6 +41,7 @@ export default function MembersPage() {
 
   const handleSearch = useCallback(() => {
     const newParams = new URLSearchParams(searchParams)
+    newParams.delete('page')
     if (searchValue) {
       newParams.set('search', searchValue)
     }
@@ -68,8 +70,20 @@ export default function MembersPage() {
       </h2>
       {/* {stats && <MembersStats stats={stats} />} */}
       <div className="flex flex-col gap-4 justify-center w-fit m-auto">
-        <div className="max-w-164 min-w-80">
-          <ButtonInput buttonIcon={Search} handleButtonClick={handleSearch} value={searchValue} onChange={e => setSearchValue(e.target.value)} />
+        <div className="w-80 lg:w-164 xl:w-248 flex flex-col lg:flex-row gap-4 justify-between">
+          <ButtonInput
+            buttonIcon={Search}
+            handleButtonClick={handleSearch}
+            value={searchValue}
+            onChange={e => setSearchValue(e.target.value)}
+            className="max-w-164 min-w-80 flex-1"
+            placeholder={t('search-placeholder')}
+          />
+
+          <Button variant="outline">
+            <Plus />
+            {t('create-member')}
+          </Button>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           {isLoadingMembers && (
@@ -80,11 +94,16 @@ export default function MembersPage() {
               ))}
             </>
           )}
-          {!isLoadingMembers && members?.data.map(member => (
+          {!isLoadingMembers && (members?.data.length || 0) > 0 && members?.data.map(member => (
             <Link key={member.id} to={`/members/${member.id}`}>
               <MemberCard member={member} className="hover:outline hover:outline-muted-foreground/40" />
             </Link>
           ))}
+          {!isLoadingMembers && members?.data.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              {t('no-members', { search: searchValue })}
+            </p>
+          )}
         </div>
       </div>
       {totalPages > 1

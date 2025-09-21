@@ -5,7 +5,7 @@ import * as React from 'react'
 
 function Label({
   className,
-  required = true,
+  required,
   optionalText,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root> & { required?: boolean, optionalText?: string }) {
@@ -21,7 +21,7 @@ function Label({
       {...props}
     >
       {props.children}
-      {required && <span className="text-red-500">*</span>}
+      {required === true && <span className="text-red-500">*</span>}
       {!required && optionalText && (
         <span className="italic text-xs font-normal text-muted-foreground/60">
           {optionalText}

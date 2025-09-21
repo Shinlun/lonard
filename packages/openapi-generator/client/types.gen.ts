@@ -77,7 +77,24 @@ export type UpdateMemberSchema = {
     type: RelationTypeSchema;
     memberId: string;
   }>;
-  authUser?: UpdateAuthUserSchema;
+  authUser?:
+    | {
+        email?: string;
+        /**
+         * AuthUserRoleSchema
+         * Schema for a role
+         */
+        role: "user" | "admin";
+        password: string;
+      }
+    | {
+        email?: string;
+        /**
+         * AuthUserRoleSchema
+         * Schema for a role
+         */
+        role?: "user" | "admin";
+      };
 };
 
 /**
@@ -519,19 +536,6 @@ export type CreateAuthUserSchema = {
   password: string;
 };
 
-/**
- * UpdateAuthUserSchema
- * Update auth user
- */
-export type UpdateAuthUserSchema = {
-  email?: string;
-  /**
-   * AuthUserRoleSchema
-   * Schema for a role
-   */
-  role?: "user" | "admin";
-};
-
 export type CommentsControllerPostSlug = string;
 
 export type AppControllerGetHelloData = {
@@ -755,18 +759,24 @@ export type MembersControllerUpdateData = {
       type: "parent" | "spouse" | "partner";
       memberId: string;
     }>;
-    /**
-     * UpdateAuthUserSchema
-     * Update auth user
-     */
-    authUser?: {
-      email?: string;
-      /**
-       * AuthUserRoleSchema
-       * Schema for a role
-       */
-      role?: "user" | "admin";
-    };
+    authUser?:
+      | {
+          email?: string;
+          /**
+           * AuthUserRoleSchema
+           * Schema for a role
+           */
+          role: "user" | "admin";
+          password: string;
+        }
+      | {
+          email?: string;
+          /**
+           * AuthUserRoleSchema
+           * Schema for a role
+           */
+          role?: "user" | "admin";
+        };
   };
   path: {
     id: string;

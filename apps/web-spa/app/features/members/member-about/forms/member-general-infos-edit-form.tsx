@@ -5,7 +5,9 @@ import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Form, FormControl, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
-import { Loader2 } from '@lonestone/ui/icons'
+import { Label } from '@lonestone/ui/components/primitives/label'
+import { RadioGroup, RadioGroupItem } from '@lonestone/ui/components/primitives/radio-group'
+import { Loader2, Mars, NonBinary, Venus, VenusAndMars } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -20,11 +22,12 @@ interface MemberGeneralInfosEditFormProps extends DialogProps {
 export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...props }: MemberGeneralInfosEditFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-general-infos-edit-form' })
 
-  const form = useForm<Pick<UpdateMemberSchema, 'firstName' | 'lastName' | 'birthName' | 'birthDate' | 'deathDate'>>({
+  const form = useForm<Pick<UpdateMemberSchema, 'firstName' | 'lastName' | 'birthName' | 'gender' | 'birthDate' | 'deathDate'>>({
     defaultValues: {
       firstName: member.firstName,
       lastName: member.lastName,
       birthName: member.birthName,
+      gender: member.gender,
       birthDate: member.birthDate,
       deathDate: member.deathDate,
     },
@@ -66,7 +69,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                 name="firstName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('first-name')}</FormLabel>
+                    <FormLabel required>{t('first-name')}</FormLabel>
                     <FormControl>
                       <Input placeholder={t('first-name-placeholder')} {...field} />
                     </FormControl>
@@ -80,7 +83,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                 name="lastName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('last-name')}</FormLabel>
+                    <FormLabel required>{t('last-name')}</FormLabel>
                     <FormControl>
                       <Input placeholder={t('last-name-placeholder')} {...field} />
                     </FormControl>
@@ -97,6 +100,52 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                     <FormLabel required={false} optionalText={(t('optional'))}>{t('birth-name')}</FormLabel>
                     <FormControl>
                       <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('birth-name-placeholder')} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <Controller
+                control={form.control}
+                name="gender"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required={false} optionalText={(t('optional'))}>{t('gender')}</FormLabel>
+                    <FormControl>
+                      <RadioGroup value={field.value} onValueChange={field.onChange} className="flex flex-row gap-4">
+                        <div className="flex flex-row gap-1 items-center">
+                          <RadioGroupItem value="female" id="edit-gender-female" />
+                          <Label htmlFor="edit-gender-female" className="flex items-center gap-1">
+                            <Venus className="w-4 h-4" />
+                            {t('female')}
+                          </Label>
+                        </div>
+
+                        <div className="flex flex-row gap-1 items-center">
+                          <RadioGroupItem value="male" id="edit-gender-male" />
+                          <Label htmlFor="edit-gender-male" className="flex items-center gap-1">
+                            <Mars className="w-4 h-4" />
+                            {t('male')}
+                          </Label>
+                        </div>
+
+                        <div className="flex flex-row gap-1 items-center">
+                          <RadioGroupItem value="other" id="edit-gender-other" />
+                          <Label htmlFor="edit-gender-other" className="flex items-center gap-1">
+                            <NonBinary className="w-4 h-4" />
+                            {t('other')}
+                          </Label>
+                        </div>
+
+                        <div className="flex flex-row gap-1 items-center">
+                          <RadioGroupItem value="unknown" id="edit-gender-unknown" />
+                          <Label htmlFor="edit-gender-unknown" className="flex items-center gap-1">
+                            <VenusAndMars className="w-4 h-4" />
+                            {t('unknown')}
+                          </Label>
+                        </div>
+                      </RadioGroup>
                     </FormControl>
                     <FormMessage />
                   </FormItem>

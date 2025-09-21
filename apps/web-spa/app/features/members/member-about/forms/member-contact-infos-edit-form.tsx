@@ -97,7 +97,7 @@ export default function MemberContactInfosEditForm({ member, onOpenChange, ...pr
                   <FormItem>
                     <FormLabel required={false} optionalText={(t('optional'))}>{t('address')}</FormLabel>
                     <FormControl>
-                      <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('birth-name-placeholder')} />
+                      <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('address-placeholder')} />
                     </FormControl>
                   </FormItem>
                 )}
