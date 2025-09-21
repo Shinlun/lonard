@@ -1,6 +1,6 @@
 import type { UpdateMemberSchema } from '@lonestone/openapi-generator'
 import { SortingToString } from '@lonestone/nzoth/client'
-import { membersControllerGetById, membersControllerGetStats, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
+import { membersControllerGetById, membersControllerGetStats, membersControllerRemove, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
@@ -69,6 +69,17 @@ export function useUpdateMember(id: string) {
       }
 
       return member
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })
+    },
+  })
+}
+
+export function useRemoveMember(id: string) {
+  return useMutation({
+    mutationFn: async () => {
+      await membersControllerRemove({ path: { id } })
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })

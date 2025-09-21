@@ -70,6 +70,9 @@
     "title": "Membri",
     "next": "Successivo",
     "previous": "Precedente",
+    "search-placeholder": "Cerca per nome o email...",
+    "no-members": "Nessun risultato trovato per \"{{search}}\"",
+    "create-member": "Aggiungi un membro",
     "error-members": "Errore durante il caricamento dei membri",
     "error-stats": "Errore durante il caricamento delle statistiche"
   },
@@ -93,6 +96,11 @@
   "member-about": {
     "infos": "Informazioni generali",
     "contact": "Contatto",
+    "gender": "Genere",
+    "male": "Maschio",
+    "female": "Femmina",
+    "other": "Altro",
+    "unknown": "Sconosciuto",
     "birth-name": "Nome di battesimo",
     "birthday_male": "Nato il",
     "birthday_female": "Nata il",

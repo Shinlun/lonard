@@ -92,7 +92,7 @@ export const createMemberSchema = memberSchema.pick({
 })
 
 export const updateMemberSchema = createMemberSchema.partial().extend({
-  authUser: updateAuthUserSchema.optional(),
+  authUser: createAuthUserSchema.or(updateAuthUserSchema).optional(),
 }).meta({
   title: 'UpdateMemberSchema',
   description: 'Schema for updating a member',
