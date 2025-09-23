@@ -22,11 +22,12 @@ interface MemberGeneralInfosEditFormProps extends DialogProps {
 export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...props }: MemberGeneralInfosEditFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-general-infos-edit-form' })
 
-  const form = useForm<Pick<UpdateMemberSchema, 'firstName' | 'lastName' | 'birthName' | 'gender' | 'birthDate' | 'deathDate'>>({
+  const form = useForm<Pick<UpdateMemberSchema, 'firstName' | 'lastName' | 'birthName' | 'nickname' | 'gender' | 'birthDate' | 'deathDate'>>({
     defaultValues: {
       firstName: member.firstName,
       lastName: member.lastName,
       birthName: member.birthName,
+      nickname: member.nickname,
       gender: member.gender,
       birthDate: member.birthDate,
       deathDate: member.deathDate,
@@ -102,6 +103,19 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                       <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('birth-name-placeholder')} />
                     </FormControl>
                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <Controller
+                control={form.control}
+                name="nickname"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required={false} optionalText={(t('optional'))}>{t('nickname')}</FormLabel>
+                    <FormControl>
+                      <Input value={field.value ?? undefined} onChange={field.onChange} placeholder={t('nickname-placeholder')} />
+                    </FormControl>
                   </FormItem>
                 )}
               />

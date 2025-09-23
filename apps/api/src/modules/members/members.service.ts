@@ -197,7 +197,7 @@ export class MembersService {
       const { user } = await this.authService.api.createUser({
         body: {
           name: `${data.firstName} ${data.lastName}`,
-          email: data.authUser.email ?? `${randomUUID()}@lonard.org`,
+          email: data.authUser.email,
           password: data.authUser.password,
           role: data.authUser.role as 'admin' | 'user',
         },
@@ -283,14 +283,16 @@ export class MembersService {
       const sessions = await em.find(Session, { user: { id: member.authUser.id } })
 
       if (sessions.length) {
-        await Promise.all(sessions.map(async session => em.removeAndFlush(session)))
+        Promise.all(sessions.map(em.remove))
       }
 
       if (account) {
-        await em.removeAndFlush(account)
+        em.remove(account)
       }
 
-      await em.removeAndFlush(member)
+      em.remove(member)
+
+      await em.flush()
     })
   }
 

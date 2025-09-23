@@ -131,6 +131,8 @@
     "last-name-placeholder": "Doe",
     "birth-name": "출생 이름",
     "birth-name-placeholder": "Dupont",
+    "nickname": "별명",
+    "nickname-placeholder": "Jojo",
     "gender": "성별",
     "male": "남자",
     "female": "여자",

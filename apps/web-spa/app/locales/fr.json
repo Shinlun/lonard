@@ -131,6 +131,8 @@
     "last-name-placeholder": "Doe",
     "birth-name": "Nom de naissance",
     "birth-name-placeholder": "Dupont",
+    "nickname": "Surnom",
+    "nickname-placeholder": "Jojo",
     "gender": "Genre",
     "male": "Homme",
     "female": "Femme",

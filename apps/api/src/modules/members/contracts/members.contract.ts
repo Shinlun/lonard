@@ -1,7 +1,7 @@
 import { createFilterQueryStringSchema, createPaginationQuerySchema, createSortingQueryStringSchema, paginatedSchema } from '@lonestone/nzoth/server'
 import { authUserSchema, createAuthUserSchema, updateAuthUserSchema } from 'src/modules/auth/contracts/auth.contract'
 import { z } from 'zod'
-import { createRelationSchema, relationSchema, relationTypeSchema } from '../../relations/contracts/relations.contract'
+import { createRelationSchema, relationSchema } from '../../relations/contracts/relations.contract'
 import { MemberGender } from '../members.entity'
 
 export const memberGenderSchema = z.enum(MemberGender).meta({

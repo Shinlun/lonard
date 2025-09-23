@@ -1,86 +1,79 @@
 import { Injectable, Logger } from '@nestjs/common'
-import { createTransport, Transporter } from 'nodemailer'
+import Mailjet from 'node-mailjet'
 import { config } from '../../config/env.config'
 
-export interface EmailOptions {
-  to: string
-  subject: string
-  content: string
-  html?: string
-}
-
-interface SmtpConfig {
-  host: string
-  port: number
-  secure: boolean
-  auth?: {
-    user: string
-    pass: string
+interface MailjetTemplate {
+  id: number
+  name: string
+  data?: {
+    [key: string]: string
   }
 }
+interface Recipient {
+  email: string
+  name?: string
+}
 
+interface EmailOptions {
+  recipient: Recipient
+}
+
+export type RegistrationEmailInput = EmailOptions & {
+  url: string
+}
+
+export type ResetPasswordEmailInput = EmailOptions & {
+  url: string
+}
 @Injectable()
 export class EmailService {
   private readonly logger = new Logger(EmailService.name)
-  private transporter: Transporter
+  private readonly mailjetClient!: Mailjet
 
   constructor() {
-    const transportConfig: SmtpConfig = {
-      host: config.email.host,
-      port: config.email.port,
-      secure: config.email.secure,
-    }
-
-    // Only add auth if user and password are provided
-    if (config.email.user && config.email.password) {
-      transportConfig.auth = {
-        user: config.email.user,
-        pass: config.email.password,
-      }
-    }
-
-    this.transporter = createTransport(transportConfig)
+    this.mailjetClient = new Mailjet({
+      apiKey: config.email.apiKey,
+      apiSecret: config.email.apiSecret,
+    })
   }
 
-  async sendEmail({
-    to,
-    subject,
-    content,
-    html,
-  }: EmailOptions): Promise<void> {
+  async sendEmail(
+    template: MailjetTemplate,
+    variables: { [key: string]: string },
+    recipient: Recipient,
+  ): Promise<void> {
+    if (!config.email.sendEmail) {
+      this.logger.debug(
+        `Email sending is disabled, not sending email "${
+          template.name
+        }" (${template.id}) to ${recipient.email} (variables: ${Object.entries(
+          variables,
+        )
+          .map(([key, value]) => `${key}: ${value}`)
+          .join(', ')})`,
+      )
+      return
+    }
+
     try {
-      // Only log for now
-      this.logger.log(`Sending email to ${to}: ${subject}`)
-      this.logger.log(`Content: ${content}`)
-      this.logger.log(`HTML: ${html}`)
+      this.logger.log(`Sending email ${template.name} to ${recipient.name}: ${recipient.email}`)
+      this.logger.log(`Variables: ${JSON.stringify(variables)}`)
 
-      // const mailOptions = {
-      //   from: config.email.from,
-      //   to,
-      //   subject,
-      //   text: content,
-      //   html: html || content,
-      // }
+      await this.mailjetClient.post('send', { version: 'v3.1' }).request({
+        Messages: [{
+          From: { Email: config.email.fromEmail, Name: config.email.fromName },
+          To: [{ Email: recipient.email, Name: recipient.name }],
+          TemplateID: template.id,
+          TemplateLanguage: true,
+          Variables: variables,
+        }],
+      })
 
-      // const info = await this.transporter.sendMail(mailOptions)
-
-      // this.logger.log(`Email sent successfully to ${to}: ${info.messageId}`)
+      this.logger.log(`Email ${template.name} sent successfully to ${recipient.email}`)
     }
     catch (error) {
-      this.logger.error(`Failed to send email to ${to}:`, error)
+      this.logger.error(`Failed to send email to ${recipient.email}:`, error)
       throw new Error(`Failed to send email: ${error instanceof Error ? error.message : 'Unknown error'}`)
-    }
-  }
-
-  async verifyConnection(): Promise<boolean> {
-    try {
-      await this.transporter.verify()
-      this.logger.log('Email service connection verified successfully')
-      return true
-    }
-    catch (error) {
-      this.logger.error('Email service connection verification failed:', error)
-      return false
     }
   }
 }

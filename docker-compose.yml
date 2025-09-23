@@ -34,12 +34,5 @@ services:
     volumes:
       - ./data:/data
 
-  maildev:
-    container_name: lonestone-maildev
-    image: maildev/maildev:latest
-    ports:
-      - '${SMTP_PORT_WEB}:1080'
-      - '${SMTP_PORT}:1025'
-
 volumes:
   postgres_data:
