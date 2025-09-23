@@ -76,6 +76,28 @@
     "error-members": "Błąd podczas ładowania członków",
     "error-stats": "Błąd podczas ładowania statystyk"
   },
+  "member-create-form": {
+    "title": "Nowy członek",
+    "description": "Dodaj nowego członka do rodziny",
+    "first-name": "Imię",
+    "first-name-placeholder": "John",
+    "last-name": "Nazwisko",
+    "last-name-placeholder": "Doe",
+    "birth-name": "Nazwa urodzenia",
+    "birth-name-placeholder": "Dupont",
+    "nickname": "Pseudonim",
+    "nickname-placeholder": "Jojo",
+    "gender": "Płeć",
+    "male": "Mężczyzna",
+    "female": "Kobieta",
+    "other": "Inna",
+    "unknown": "Nieznana",
+    "optional": "(opcjonalny)",
+    "cancel": "Anuluj",
+    "save": "Dodaj",
+    "success": "Członek dodany pomyślnie",
+    "error": "Błąd podczas dodawania członka"
+  },
   "genealogy-page": {
     "title": "Genealogia"
   },

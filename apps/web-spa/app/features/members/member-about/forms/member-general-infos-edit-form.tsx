@@ -1,5 +1,6 @@
 import type { MemberSchema, UpdateMemberSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import { MemberGenderSchema } from '@lonestone/openapi-generator'
 import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
@@ -129,7 +130,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                     <FormControl>
                       <RadioGroup value={field.value} onValueChange={field.onChange} className="flex flex-row gap-4">
                         <div className="flex flex-row gap-1 items-center">
-                          <RadioGroupItem value="female" id="edit-gender-female" />
+                          <RadioGroupItem value={MemberGenderSchema.FEMALE} id="edit-gender-female" />
                           <Label htmlFor="edit-gender-female" className="flex items-center gap-1">
                             <Venus className="w-4 h-4" />
                             {t('female')}
@@ -137,7 +138,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                         </div>
 
                         <div className="flex flex-row gap-1 items-center">
-                          <RadioGroupItem value="male" id="edit-gender-male" />
+                          <RadioGroupItem value={MemberGenderSchema.MALE} id="edit-gender-male" />
                           <Label htmlFor="edit-gender-male" className="flex items-center gap-1">
                             <Mars className="w-4 h-4" />
                             {t('male')}
@@ -145,7 +146,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                         </div>
 
                         <div className="flex flex-row gap-1 items-center">
-                          <RadioGroupItem value="other" id="edit-gender-other" />
+                          <RadioGroupItem value={MemberGenderSchema.OTHER} id="edit-gender-other" />
                           <Label htmlFor="edit-gender-other" className="flex items-center gap-1">
                             <NonBinary className="w-4 h-4" />
                             {t('other')}
@@ -153,7 +154,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
                         </div>
 
                         <div className="flex flex-row gap-1 items-center">
-                          <RadioGroupItem value="unknown" id="edit-gender-unknown" />
+                          <RadioGroupItem value={MemberGenderSchema.UNKNOWN} id="edit-gender-unknown" />
                           <Label htmlFor="edit-gender-unknown" className="flex items-center gap-1">
                             <VenusAndMars className="w-4 h-4" />
                             {t('unknown')}

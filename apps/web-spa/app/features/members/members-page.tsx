@@ -1,13 +1,15 @@
+import type { MemberSchema } from '@lonestone/openapi-generator'
 import { ButtonInput } from '@lonestone/ui/components/layout/inputs/ButtonInput'
 import Pagination from '@lonestone/ui/components/layout/Pagination'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Plus, Search, Users } from '@lonestone/ui/icons'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import useDebounce from '@/hooks/useDebounce'
 import { useSearchMembers } from '@/queries/members'
+import MemberCreateForm from './forms/member-create-form'
 import MemberCard from './member-card/member-card'
 import MemberCardSkeleton from './member-card/member-card-skeleton'
 
@@ -62,6 +64,13 @@ export default function MembersPage() {
     }
   }, [isErrorMembers, t])
 
+  const [displayCreateMemberForm, setDisplayCreateMemberForm] = useState(false)
+  const navigate = useNavigate()
+
+  const handleCreateMember = (member: MemberSchema) => {
+    navigate(`/members/${member.id}`)
+  }
+
   return (
     <div className="space-y-4">
       <h2 className="flex gap-2 text-xl font-bold">
@@ -80,7 +89,7 @@ export default function MembersPage() {
             placeholder={t('search-placeholder')}
           />
 
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => setDisplayCreateMemberForm(true)}>
             <Plus />
             {t('create-member')}
           </Button>
@@ -117,6 +126,13 @@ export default function MembersPage() {
             className="mt-4"
           />
         )}
+      {displayCreateMemberForm && (
+        <MemberCreateForm
+          open={displayCreateMemberForm}
+          onOpenChange={setDisplayCreateMemberForm}
+          onMemberCreate={handleCreateMember}
+        />
+      )}
     </div>
   )
 }

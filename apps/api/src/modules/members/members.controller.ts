@@ -1,5 +1,6 @@
 import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedQueryObject, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller } from '@nestjs/common'
+import { Controller, Session } from '@nestjs/common'
+import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Admin, Manager } from '../auth/auth.decorator'
 import {
@@ -55,8 +56,14 @@ export class MembersController {
   }
 
   @TypedRoute.Post('', memberSchema)
-  async create(@TypedBody(createMemberSchema) body: CreateMemberDto): Promise<MemberDto> {
-    const member = await this.membersService.create(body)
+  async create(
+    @TypedBody(createMemberSchema) body: CreateMemberDto,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<MemberDto> {
+    const member = await this.membersService.create({
+      ...body,
+      createdBy: session.user.id,
+    })
 
     return this.membersService.getById(member.id)
   }

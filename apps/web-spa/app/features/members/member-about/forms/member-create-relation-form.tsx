@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useCreateRelation } from '@/queries/relations'
-import MemberAutocomplete from '../../componetns/member-autocomplete'
+import MemberAutocomplete from '../../components/member-autocomplete'
 
 interface MemberCreateRelationFormProps extends DialogProps {
   member: MemberSchema
