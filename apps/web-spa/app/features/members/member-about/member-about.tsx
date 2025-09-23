@@ -10,6 +10,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import useCanEditMember from '@/hooks/useCanEditMember'
+import { useGenderColors } from '@/hooks/useColors'
 import { useDeleteRelation } from '@/queries/relations'
 import { formatDate } from '@/utils/date'
 import MemberRelationPlaceholder from '../componetns/member-relation-placeholder'
@@ -36,19 +37,14 @@ function InfoItem({ label, value, className }: { label: string, value: React.Rea
 }
 
 function AvatarLink({ relation }: { relation: MemberLightSchema }) {
-  const border = {
-    [MemberGenderSchema.FEMALE]: 'border border-pink-300',
-    [MemberGenderSchema.MALE]: 'border border-blue-300',
-    [MemberGenderSchema.OTHER]: 'border border-purple-400',
-    [MemberGenderSchema.UNKNOWN]: '',
-  }
+  const genderColors = useGenderColors()
 
   return (
     <Link to={`/members/${relation.id}`}>
       <div className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary">
         <Avatar className={cn(
           'h-14 w-14',
-          border[relation.gender],
+          `border border-${genderColors[relation.gender]}`,
         )}
         >
           <AvatarImage src={relation.avatar} />

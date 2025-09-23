@@ -1,3 +1,4 @@
+import { MemberGenderSchema } from '@lonestone/openapi-generator'
 import { useMemo } from 'react'
 
 function useColor(index: number): string {
@@ -14,4 +15,13 @@ function useColors(colorsCount: number): string[] {
   }, [colorsCount])
 }
 
-export { useColor, useColors }
+function useGenderColors() {
+  return useMemo(() => ({
+    [MemberGenderSchema.FEMALE]: 'pink-300',
+    [MemberGenderSchema.MALE]: 'blue-300',
+    [MemberGenderSchema.OTHER]: 'purple-400',
+    [MemberGenderSchema.UNKNOWN]: 'muted-foreground',
+  }), [])
+}
+
+export { useColor, useColors, useGenderColors }
