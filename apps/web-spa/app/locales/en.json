@@ -136,6 +136,8 @@
     "last-name-placeholder": "Doe",
     "birth-name": "Birth name",
     "birth-name-placeholder": "Dupont",
+    "nickname": "Nickname",
+    "nickname-placeholder": "Jojo",
     "birth-date": "Birth date",
     "death-date": "Death date",
     "select-date": "Select date",

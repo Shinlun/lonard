@@ -70,7 +70,7 @@ export default function MembersPage() {
       </h2>
       {/* {stats && <MembersStats stats={stats} />} */}
       <div className="flex flex-col gap-4 justify-center w-fit m-auto">
-        <div className="w-80 lg:w-164 xl:w-248 flex flex-col lg:flex-row gap-4 justify-between">
+        <div className="w-80 lg:w-164 xl:w-248 2xl:w-336 flex flex-col lg:flex-row gap-4 justify-between">
           <ButtonInput
             buttonIcon={Search}
             handleButtonClick={handleSearch}

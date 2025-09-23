@@ -32,19 +32,36 @@ export class AuthService implements OnModuleInit {
       connectionStringUrl: config.database.connectionStringUrl,
       sendResetPassword: async (data) => {
         const url = `${config.clients.webApp.url}/reset-password?token=${data.token}`
-        return this.emailService.sendEmail({
-          to: data.user.email,
-          subject: 'Reset your password',
-          content: `Hello ${data.user.name}, please reset your password by clicking on the link below: <a href="${url}">${url}</a>`,
-        })
+
+        return this.emailService.sendEmail(
+          {
+            id: config.email.templates.resetPassword,
+            name: 'RESET_PASSWORD',
+          },
+          { url },
+          {
+            email: data.user.email,
+            name: data.user.name,
+          },
+        )
       },
       sendVerificationEmail: async (data) => {
         const url = `${config.clients.webApp.url}/verify-email?token=${data.token}`
-        return this.emailService.sendEmail({
-          to: data.user.email,
-          subject: 'Verify your email',
-          content: `Hello ${data.user.name}, please verify your email by clicking on the link below: <a href="${url}">${url}</a>`,
-        })
+
+        return this.emailService.sendEmail(
+          {
+            id: config.email.templates.registration,
+            name: 'EMAIL_VERIFICATION',
+          },
+          {
+            url,
+            name: data.user.name,
+          },
+          {
+            email: data.user.email,
+            name: data.user.name,
+          },
+        )
       },
       getMember: async (userId: string) => {
         return this.membersService.getByAuthUserId(userId)
