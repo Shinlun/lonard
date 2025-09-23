@@ -76,6 +76,28 @@
     "error-members": "멤버 로딩 오류",
     "error-stats": "통계 로딩 오류"
   },
+  "member-create-form": {
+    "title": "새로운 멤버",
+    "description": "가족에 새로운 멤버를 추가하세요",
+    "first-name": "이름",
+    "first-name-placeholder": "John",
+    "last-name": "성",
+    "last-name-placeholder": "Doe",
+    "birth-name": "출생 이름",
+    "birth-name-placeholder": "Dupont",
+    "nickname": "별명",
+    "nickname-placeholder": "Jojo",
+    "gender": "성별",
+    "male": "남자",
+    "female": "여자",
+    "other": "기타",
+    "unknown": "미지정",
+    "optional": "(선택사항)",
+    "cancel": "취소",
+    "save": "추가",
+    "success": "멤버 추가 성공",
+    "error": "멤버 추가 오류"
+  },
   "genealogy-page": {
     "title": "가족사"
   },

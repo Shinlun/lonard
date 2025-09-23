@@ -76,6 +76,28 @@
     "error-members": "Error loading members",
     "error-stats": "Error loading stats"
   },
+  "member-create-form": {
+    "title": "New member",
+    "description": "Add a new member to the family",
+    "first-name": "First name",
+    "first-name-placeholder": "John",
+    "last-name": "Last name",
+    "last-name-placeholder": "Doe",
+    "birth-name": "Birth name",
+    "birth-name-placeholder": "Dupont",
+    "nickname": "Nickname",
+    "nickname-placeholder": "Jojo",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "unknown": "Unknown",
+    "optional": "(optional)",
+    "cancel": "Cancel",
+    "save": "Add",
+    "success": "Member added successfully",
+    "error": "Error adding member"
+  },
   "genealogy-page": {
     "title": "Genealogy"
   },

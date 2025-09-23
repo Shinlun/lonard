@@ -176,7 +176,7 @@ export class MembersService {
     )
   }
 
-  async create(data: CreateMemberDto): Promise<Member> {
+  async create(data: CreateMemberDto & { createdBy: string | undefined }): Promise<Member> {
     const member = new Member()
 
     wrap(member).assign({
@@ -189,7 +189,8 @@ export class MembersService {
       deathDate: data.deathDate,
       createdAt: new Date(),
       updatedAt: new Date(),
-    })
+      createdBy: data.createdBy,
+    }, { em: this.em })
 
     await this.em.persistAndFlush(member)
 

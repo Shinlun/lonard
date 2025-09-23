@@ -38,16 +38,16 @@ export type CreateMemberSchema = {
   firstName: string;
   lastName: string;
   gender: MemberGenderSchema;
-  birthName: string | null;
-  nickname: string | null;
-  address: string | null;
-  city: string | null;
-  zip: string | null;
-  country: string | null;
-  phoneNumber: string | null;
-  email: ("" | string) | null;
-  birthDate: string | null;
-  deathDate: string | null;
+  birthName?: string | null;
+  nickname?: string | null;
+  address?: string | null;
+  city?: string | null;
+  zip?: string | null;
+  country?: string | null;
+  phoneNumber?: string | null;
+  email?: ("" | string) | null;
+  birthDate?: string | null;
+  deathDate?: string | null;
   relations?: Array<{
     type: RelationTypeSchema;
     memberId: string;
@@ -79,7 +79,7 @@ export type UpdateMemberSchema = {
   }>;
   authUser?:
     | {
-        email?: string;
+        email: string;
         /**
          * AuthUserRoleSchema
          * Schema for a role
@@ -250,17 +250,17 @@ export type MemberSchema = {
   id: string;
   firstName: string;
   lastName: string;
-  birthName: string | null;
-  nickname: string | null;
+  birthName?: string | null;
+  nickname?: string | null;
   gender: MemberGenderSchema;
-  address: string | null;
-  city: string | null;
-  zip: string | null;
-  country: string | null;
-  phoneNumber: string | null;
-  email: ("" | string) | null;
-  birthDate: string | null;
-  deathDate: string | null;
+  address?: string | null;
+  city?: string | null;
+  zip?: string | null;
+  country?: string | null;
+  phoneNumber?: string | null;
+  email?: ("" | string) | null;
+  birthDate?: string | null;
+  deathDate?: string | null;
   authUser?: AuthUserSchema;
   avatar?: string;
   relations: Array<RelationSchema>;
@@ -281,7 +281,7 @@ export type MemberSchema = {
  */
 export type AuthUserSchema = {
   id: string;
-  email?: string;
+  email: string;
   /**
    * AuthUserRoleSchema
    * Schema for a role
@@ -527,7 +527,7 @@ export type FilterQueryStringSchema = string;
  * Pass an auth user create input if the member should also have an account
  */
 export type CreateAuthUserSchema = {
-  email?: string;
+  email: string;
   /**
    * AuthUserRoleSchema
    * Schema for a role
@@ -617,16 +617,16 @@ export type MembersControllerCreateData = {
      * Schema for a member's gender
      */
     gender: "male" | "female" | "other" | "unknown";
-    birthName: string | null;
-    nickname: string | null;
-    address: string | null;
-    city: string | null;
-    zip: string | null;
-    country: string | null;
-    phoneNumber: string | null;
-    email: ("" | string) | null;
-    birthDate: string | null;
-    deathDate: string | null;
+    birthName?: string | null;
+    nickname?: string | null;
+    address?: string | null;
+    city?: string | null;
+    zip?: string | null;
+    country?: string | null;
+    phoneNumber?: string | null;
+    email?: ("" | string) | null;
+    birthDate?: string | null;
+    deathDate?: string | null;
     relations?: Array<{
       /**
        * RelationTypeSchema
@@ -640,7 +640,7 @@ export type MembersControllerCreateData = {
      * Pass an auth user create input if the member should also have an account
      */
     authUser?: {
-      email?: string;
+      email: string;
       /**
        * AuthUserRoleSchema
        * Schema for a role
@@ -761,7 +761,7 @@ export type MembersControllerUpdateData = {
     }>;
     authUser?:
       | {
-          email?: string;
+          email: string;
           /**
            * AuthUserRoleSchema
            * Schema for a role
