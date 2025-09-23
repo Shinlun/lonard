@@ -13,7 +13,8 @@ export function useCreateRelation(memberId: string) {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['members', 'id', memberId] })
+      // We need to invalidate all members details queries because we don't have both members ids in this callback
+      queryClient.invalidateQueries({ queryKey: ['members', 'id'] })
     },
   })
 }
@@ -28,7 +29,8 @@ export function useDeleteRelation(memberId: string) {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['members', 'id', memberId] })
+      // We need to invalidate all members details queries because we don't have both members ids in this callback
+      queryClient.invalidateQueries({ queryKey: ['members', 'id'] })
     },
   })
 }
