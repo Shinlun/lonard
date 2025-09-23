@@ -6,7 +6,7 @@ import { Cake } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { isToday } from 'date-fns'
 import { useMemo } from 'react'
-import { useColor } from '@/hooks/useColors'
+import { useColor, useGenderColors } from '@/hooks/useColors'
 
 interface MemberCardProps extends CardProps {
   member: MemberSchema
@@ -14,6 +14,7 @@ interface MemberCardProps extends CardProps {
 
 export default function MemberCard({ member, className, ...props }: MemberCardProps) {
   const generationColor = useColor(member.generation || 0)
+  const genderColors = useGenderColors()
 
   const isBirthday = useMemo(() => {
     return member.birthDate && isToday(member.birthDate)
@@ -39,7 +40,11 @@ export default function MemberCard({ member, className, ...props }: MemberCardPr
 
       <CardHeader>
         <div className="flex items-center gap-2">
-          <Avatar className="h-18 w-18" style={{ border: `1px solid ${generationColor}` }}>
+          <Avatar className={cn(
+            'h-18 w-18',
+            `border border-${genderColors[member.gender]}`,
+          )}
+          >
             <AvatarImage src={member.avatar} />
             <AvatarFallback>
               {member.firstName.charAt(0)}
