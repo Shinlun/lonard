@@ -15,13 +15,11 @@ function useColors(colorsCount: number): string[] {
   }, [colorsCount])
 }
 
-function useGenderColors() {
-  return useMemo(() => ({
-    [MemberGenderSchema.FEMALE]: 'pink-300',
-    [MemberGenderSchema.MALE]: 'blue-300',
-    [MemberGenderSchema.OTHER]: 'purple-400',
-    [MemberGenderSchema.UNKNOWN]: 'muted-foreground',
-  }), [])
+const genderColors = {
+  [MemberGenderSchema.FEMALE]: 'pink-300',
+  [MemberGenderSchema.MALE]: 'blue-300',
+  [MemberGenderSchema.OTHER]: 'purple-400',
+  [MemberGenderSchema.UNKNOWN]: 'muted-foreground',
 }
 
-export { useColor, useColors, useGenderColors }
+export { genderColors, useColor, useColors }

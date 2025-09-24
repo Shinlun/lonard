@@ -6,7 +6,7 @@ import { Cake } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { isToday } from 'date-fns'
 import { useMemo } from 'react'
-import { useColor, useGenderColors } from '@/hooks/useColors'
+import { genderColors, useColor } from '@/hooks/useColors'
 
 interface MemberCardProps extends CardProps {
   member: MemberSchema
@@ -14,7 +14,6 @@ interface MemberCardProps extends CardProps {
 
 export default function MemberCard({ member, className, ...props }: MemberCardProps) {
   const generationColor = useColor(member.generation || 0)
-  const genderColors = useGenderColors()
 
   const isBirthday = useMemo(() => {
     return member.birthDate && isToday(member.birthDate)
