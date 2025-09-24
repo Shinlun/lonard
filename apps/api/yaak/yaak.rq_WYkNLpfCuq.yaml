@@ -16,7 +16,7 @@ name: get stats
 sortPriority: 3000.0
 url: ${[ api_url ]}/api/members/stats
 urlParameters:
-- enabled: true
-  name: ''
-  value: ''
-  id: 8DYbR5iIZS
+  - enabled: true
+    name: ''
+    value: ''
+    id: 8DYbR5iIZS

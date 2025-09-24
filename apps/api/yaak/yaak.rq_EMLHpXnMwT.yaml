@@ -11,10 +11,10 @@ body: {}
 bodyType: application/json
 description: ''
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: HEU8Y58MKV
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HEU8Y58MKV
 method: GET
 name: get ui preferences
 sortPriority: 0.0

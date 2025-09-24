@@ -1,10 +1,7 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
 import { admin, customSession, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
-import { User as AuthUser, UiPreferences } from 'src/modules/auth/auth.entity'
 import { MemberDto } from 'src/modules/members/contracts/members.contract'
-import { memberToDto } from 'src/modules/members/mappers/members.mapper'
-import { Member } from 'src/modules/members/members.entity'
 
 interface BetterAuthOptionsDynamic {
   secret: string

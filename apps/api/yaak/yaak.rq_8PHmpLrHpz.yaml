@@ -12,16 +12,16 @@ body:
 bodyType: application/json
 description: ''
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: HEU8Y58MKV
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HEU8Y58MKV
 method: GET
 name: search
 sortPriority: 0.001
 url: ${[ api_url ]}/api/members/search?search=James
 urlParameters:
-- enabled: true
-  name: ''
-  value: ''
-  id: mAbpFD5YDs
+  - enabled: true
+    name: ''
+    value: ''
+    id: mAbpFD5YDs

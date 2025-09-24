@@ -156,8 +156,8 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const [displayGeneralInfosEditForm, setDisplayGeneralInfosEditForm] = useState(false)
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
   const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
-  const [displayAddAccountForm, setDisplayAddAccountForm] = useState(false)
-  const [displayDeleteMemberForm, setDisplayDeleteMemberForm] = useState(false)
+  const [/* displayAddAccountForm */, setDisplayAddAccountForm] = useState(false)
+  const [/* displayDeleteMemberForm */, setDisplayDeleteMemberForm] = useState(false)
 
   const [relationType, setRelationType] = useState<RelationTypeSchema | 'child' | null>(null)
   const addRelation = useCallback((relationType: RelationTypeSchema | 'child') => {

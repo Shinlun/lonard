@@ -26,20 +26,20 @@ body:
 bodyType: application/json
 description: ''
 headers:
-- enabled: true
-  name: Content-Type
-  value: application/json
-  id: HDU4eEktur
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HDU4eEktur
 method: POST
 name: create
 sortPriority: 2000.0
 url: ${[ api_url ]}/api/members
 urlParameters:
-- enabled: true
-  name: :id
-  value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
-  id: Gq6EHSZcTp
-- enabled: true
-  name: ''
-  value: ''
-  id: FFDsvJG7qD
+  - enabled: true
+    name: :id
+    value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
+    id: Gq6EHSZcTp
+  - enabled: true
+    name: ''
+    value: ''
+    id: FFDsvJG7qD
