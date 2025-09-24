@@ -118,11 +118,6 @@
   "member-about": {
     "infos": "General information",
     "contact": "Contact",
-    "gender": "Gender",
-    "male": "Male",
-    "female": "Female",
-    "other": "Other",
-    "unknown": "Unknown",
     "birth-name": "Birth name",
     "birthday_male": "Born on",
     "birthday_female": "Born on",
@@ -145,7 +140,17 @@
     "children": "Children",
     "siblings": "Siblings",
     "edit": "Edit",
-    "add-infos": "Fill out"
+    "add-infos": "Fill out",
+    "danger-zone": "Danger zone",
+    "add-account-title": "Create a Lonard account",
+    "add-account-description": "Once the account is created, {{name}} will be able to connect to the application and you will no longer be able to modify their profile.",
+    "add-account-button": "Create account",
+    "delete-member-title_me": "Delete my account",
+    "delete-member-title_other": "Delete member",
+    "delete-member-description_me": "Delete account permanently. You will be disconnected and will no longer be able to access the application.",
+    "delete-member-description_other": "Delete {{name}} permanently. This action is irreversible.",
+    "delete-member-button_me": "Delete my account",
+    "delete-member-button_other": "Delete member"
   },
   "member-general-infos-edit-form": {
     "title": "General information",

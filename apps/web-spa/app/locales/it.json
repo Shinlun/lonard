@@ -118,11 +118,6 @@
   "member-about": {
     "infos": "Informazioni generali",
     "contact": "Contatto",
-    "gender": "Genere",
-    "male": "Maschio",
-    "female": "Femmina",
-    "other": "Altro",
-    "unknown": "Sconosciuto",
     "birth-name": "Nome di battesimo",
     "birthday_male": "Nato il",
     "birthday_female": "Nata il",
@@ -145,7 +140,17 @@
     "children": "Figli",
     "siblings": "Fratelli e sorelle",
     "edit": "Modifica",
-    "add-infos": "Completare"
+    "add-infos": "Completare",
+    "danger-zone": "Zona pericolosa",
+    "add-account-title": "Creare un account Lonard",
+    "add-account-description": "Una volta creato l'account, {{name}} potrà accedere all'applicazione e non potrai più modificarne il profilo.",
+    "add-account-button": "Creare un account",
+    "delete-member-title_me": "Eliminare il mio account",
+    "delete-member-title_other": "Eliminare il membro",
+    "delete-member-description_me": "Eliminare il mio account definitivamente. Non potrai più accedere all'applicazione.",
+    "delete-member-description_other": "Eliminare {{name}} definitivamente. Questa azione è irreversibile.",
+    "delete-member-button_me": "Eliminare il mio account",
+    "delete-member-button_other": "Eliminare il membro"
   },
   "member-general-infos-edit-form": {
     "title": "Informazioni generali",

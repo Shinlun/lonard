@@ -140,7 +140,17 @@
     "children": "Dzieci",
     "siblings": "Rodzeństwo",
     "edit": "Edytuj",
-    "add-infos": "Dodaj"
+    "add-infos": "Dodaj",
+    "danger-zone": "Zona niebezpieczna",
+    "add-account-title": "Stwórz konto Lonard",
+    "add-account-description": "Po utworzeniu konta, {{name}} będzie mógł się zalogować do aplikacji i nie będziesz mógł ich modyfikować.",
+    "add-account-button": "Stwórz konto",
+    "delete-member-title_me": "Usuń mój konto",
+    "delete-member-title_other": "Usuń członka",
+    "delete-member-description_me": "Usuń konto na zawsze. Nie będziesz mógł go znaleźć.",
+    "delete-member-description_other": "Usuń {{name}} na zawsze. Ta akcja jest nieodwracalna.",
+    "delete-member-button_me": "Usuń mój konto",
+    "delete-member-button_other": "Usuń członka"
   },
   "member-general-infos-edit-form": {
     "title": "Informacje ogólne",

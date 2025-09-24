@@ -140,7 +140,17 @@
     "children": "자녀",
     "siblings": "형제자매",
     "edit": "수정",
-    "add-infos": "추가"
+    "add-infos": "추가",
+    "danger-zone": "위험 지역",
+    "add-account-title": "로나르 계정 생성",
+    "add-account-description": "계정이 생성되면 {{name}}이 애플리케이션에 로그인할 수 있고 더 이상 수정할 수 없습니다.",
+    "add-account-button": "계정 생성",
+    "delete-member-title_me": "내 계정 삭제",
+    "delete-member-title_other": "멤버 삭제",
+    "delete-member-description_me": "계정을 영구적으로 삭제합니다. 더 이상 애플리케이션에 접근할 수 없습니다.",
+    "delete-member-description_other": "{{name}}을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
+    "delete-member-button_me": "내 계정 삭제",
+    "delete-member-button_other": "멤버 삭제"
   },
   "member-general-infos-edit-form": {
     "title": "일반 정보",

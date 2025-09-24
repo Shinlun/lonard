@@ -3,14 +3,14 @@ import { MemberGenderSchema, RelationTypeSchema } from '@lonestone/openapi-gener
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { BookOpenText, Cake, Pencil, Phone, Plus, Trash, UsersRound, X } from '@lonestone/ui/icons'
+import { BookOpenText, Cake, KeyRound, OctagonAlert, Pencil, Phone, Plus, Trash, UsersRound, X } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { differenceInYears, isToday } from 'date-fns'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import useCanEditMember from '@/hooks/useCanEditMember'
-import { useGenderColors } from '@/hooks/useColors'
+import { genderColors } from '@/hooks/useColors'
 import { useDeleteRelation } from '@/queries/relations'
 import { formatDate } from '@/utils/date'
 import MemberRelationPlaceholder from '../components/member-relation-placeholder'
@@ -37,15 +37,14 @@ function InfoItem({ label, value, className }: { label: string, value: React.Rea
 }
 
 function AvatarLink({ relation }: { relation: MemberLightSchema }) {
-  const genderColors = useGenderColors()
-
   return (
     <Link to={`/members/${relation.id}`}>
       <div className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary">
-        <Avatar className={cn(
-          'h-14 w-14',
-          `border border-${genderColors[relation.gender]}`,
-        )}
+        <Avatar
+          className={cn(
+            'h-14 w-14',
+            `border border-${genderColors[relation.gender]}`,
+          )}
         >
           <AvatarImage src={relation.avatar} />
           <AvatarFallback className="text-foreground">
@@ -112,12 +111,12 @@ function Section({ title, children, className, icon, editable, onEdit }: { title
 
   return (
     <div className={cn(
-      'flex flex-col gap-2',
+      'flex flex-col gap-2 text-foreground',
       className,
     )}
     >
       <span className="flex items-center gap-4">
-        <h2 className="text-lg text-foreground flex items-center gap-2">
+        <h2 className="text-lg flex items-center gap-2">
           {icon && (
             <>{ icon }</>
           )}
@@ -141,7 +140,7 @@ function Section({ title, children, className, icon, editable, onEdit }: { title
 export default function MemberAbout({ member, className }: MemberAboutProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'member-about' })
 
-  const { isManager } = useCanEditMember(member)
+  const { isManager, isMe } = useCanEditMember(member)
 
   const hasGeneralInfos = member.birthName || member.birthDate || member.deathDate
   const hasContactInfos = member.email || member.phoneNumber || member.address || member.city || member.zip || member.country
@@ -157,6 +156,8 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const [displayGeneralInfosEditForm, setDisplayGeneralInfosEditForm] = useState(false)
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
   const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
+  const [displayAddAccountForm, setDisplayAddAccountForm] = useState(false)
+  const [displayDeleteMemberForm, setDisplayDeleteMemberForm] = useState(false)
 
   const [relationType, setRelationType] = useState<RelationTypeSchema | 'child' | null>(null)
   const addRelation = useCallback((relationType: RelationTypeSchema | 'child') => {
@@ -349,6 +350,38 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
           </Section>
         )}
 
+      {isManager && (
+        <Section title={t('danger-zone')} icon={<OctagonAlert className="w-4 h-4" />} className="text-destructive">
+          {!member.authUser && (
+            <div className="flex justify-between items-center text-foreground p-4 border border-primary rounded-md mb-2">
+              <div className="flex flex-col gap-1">
+                <h3>{t('add-account-title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('add-account-description', { name: member.firstName })}</p>
+              </div>
+              <Button variant="default" className="w-fit" onClick={() => setDisplayAddAccountForm(true)}>
+                <KeyRound className="w-4 h-4" />
+                {t('add-account-button')}
+              </Button>
+            </div>
+          )}
+          <div className="flex justify-between items-center text-foreground p-4 border border-destructive-foreground rounded-md">
+            <div className="flex flex-col gap-1">
+              <h3>{t('delete-member-title', { context: isMe ? 'me' : 'other' })}</h3>
+              <p className="text-sm text-muted-foreground">
+                {t('delete-member-description', {
+                  context: isMe ? 'me' : 'other',
+                  name: member.firstName,
+                })}
+              </p>
+            </div>
+            <Button variant="destructive" className="w-fit" onClick={() => setDisplayDeleteMemberForm(true)}>
+              <Trash className="w-4 h-4" />
+              {t('delete-member-button', { context: isMe ? 'me' : 'other' })}
+            </Button>
+          </div>
+        </Section>
+      )}
+
       {displayGeneralInfosEditForm && (
         <MemberGeneralInfosEditForm member={member} onOpenChange={setDisplayGeneralInfosEditForm} open={displayGeneralInfosEditForm} />
       )}
@@ -360,6 +393,14 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       {displayFamilyEditForm && relationType && (
         <MemberCreateRelationForm member={member} relationType={relationType} onOpenChange={setDisplayFamilyEditForm} open={displayFamilyEditForm} />
       )}
+
+      {/* {displayAddAccountForm && (
+        <MemberAddAccountForm member={member} onOpenChange={setDisplayAddAccountForm} open={displayAddAccountForm} />
+      )}
+
+      {displayDeleteMemberForm && (
+        <MemberDeleteMemberForm member={member} onOpenChange={setDisplayDeleteMemberForm} open={displayDeleteMemberForm} />
+      )} */}
     </div>
   )
 }

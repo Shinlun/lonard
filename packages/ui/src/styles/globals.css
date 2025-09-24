@@ -7,6 +7,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Safelisting */
+@source inline('border-{pink-300,blue-300,purple-400,muted-foreground}');
+
 :root {
   --header-height: 3rem;
 
