@@ -1,4 +1,4 @@
-import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedQueryObject, TypedRoute } from '@lonestone/nzoth/server'
+import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
 import { Controller, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
