@@ -14,6 +14,7 @@ import { genderColors } from '@/hooks/useColors'
 import { useDeleteRelation } from '@/queries/relations'
 import { formatDate } from '@/utils/date'
 import MemberRelationPlaceholder from '../components/member-relation-placeholder'
+import MemberAddAccountForm from './forms/member-add-account-form'
 import MemberContactInfosEditForm from './forms/member-contact-infos-edit-form'
 import MemberCreateRelationForm from './forms/member-create-relation-form'
 import MemberGeneralInfosEditForm from './forms/member-general-infos-edit-form'
@@ -156,7 +157,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const [displayGeneralInfosEditForm, setDisplayGeneralInfosEditForm] = useState(false)
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
   const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
-  const [/* displayAddAccountForm */, setDisplayAddAccountForm] = useState(false)
+  const [displayAddAccountForm, setDisplayAddAccountForm] = useState(false)
   const [/* displayDeleteMemberForm */, setDisplayDeleteMemberForm] = useState(false)
 
   const [relationType, setRelationType] = useState<RelationTypeSchema | 'child' | null>(null)
@@ -347,7 +348,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       {isManager && (
         <Section title={t('danger-zone')} icon={<OctagonAlert className="w-4 h-4" />} className="text-destructive">
           {!member.authUser && (
-            <div className="flex justify-between items-center text-foreground p-4 border border-primary rounded-md mb-2">
+            <div className="flex gap-4 justify-between items-center text-foreground p-4 border border-primary rounded-md mb-2">
               <div className="flex flex-col gap-1">
                 <h3>{t('add-account-title')}</h3>
                 <p className="text-sm text-muted-foreground">{t('add-account-description', { name: member.firstName })}</p>
@@ -358,7 +359,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
               </Button>
             </div>
           )}
-          <div className="flex justify-between items-center text-foreground p-4 border border-destructive-foreground rounded-md">
+          <div className="flex gap-4 justify-between items-center text-foreground p-4 border border-destructive-foreground rounded-md">
             <div className="flex flex-col gap-1">
               <h3>{t('delete-member-title', { context: isMe ? 'me' : 'other' })}</h3>
               <p className="text-sm text-muted-foreground">
@@ -388,11 +389,11 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
         <MemberCreateRelationForm member={member} relationType={relationType} onOpenChange={setDisplayFamilyEditForm} open={displayFamilyEditForm} />
       )}
 
-      {/* {displayAddAccountForm && (
+      {displayAddAccountForm && (
         <MemberAddAccountForm member={member} onOpenChange={setDisplayAddAccountForm} open={displayAddAccountForm} />
       )}
 
-      {displayDeleteMemberForm && (
+      {/* {displayDeleteMemberForm && (
         <MemberDeleteMemberForm member={member} onOpenChange={setDisplayDeleteMemberForm} open={displayDeleteMemberForm} />
       )} */}
     </div>

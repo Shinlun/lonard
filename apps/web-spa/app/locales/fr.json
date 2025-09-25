@@ -219,5 +219,19 @@
     "no-results": "Aucun membre trouvé",
     "select-member": "Sélectionner un membre",
     "search-placeholder": "Rechercher un membre..."
+  },
+  "member-add-account-form": {
+    "title": "Créer un compte Lonard",
+    "description": "La création d'un compte Lonard transfère la gestion du compte à {{name}}.",
+    "cancel": "Annuler",
+    "save": "Créer",
+    "success": "Compte créé avec succès, email envoyé à {{email}}",
+    "error": "Erreur lors de la création du compte",
+    "email": "Email",
+    "email-placeholder": "votre@email.com",
+    "password": "Mot de passe",
+    "password-placeholder": "••••••••",
+    "confirm-password": "Confirmer le mot de passe",
+    "confirm-password-placeholder": "••••••••"
   }
 }
