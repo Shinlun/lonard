@@ -95,7 +95,7 @@
     "optional": "(optionnel)",
     "cancel": "Annuler",
     "save": "Ajouter",
-    "success": "Membre ajouté avec succès",
+    "success": "Membre ajouté",
     "error": "Erreur lors de l'ajout du membre"
   },
   "genealogy-page": {
@@ -225,7 +225,7 @@
     "description": "La création d'un compte Lonard transfère la gestion du compte à {{name}}.",
     "cancel": "Annuler",
     "save": "Créer",
-    "success": "Compte créé avec succès, email envoyé à {{email}}",
+    "success": "Compte créé, email envoyé à {{email}}",
     "error": "Erreur lors de la création du compte",
     "email": "Email",
     "email-placeholder": "votre@email.com",
@@ -233,5 +233,13 @@
     "password-placeholder": "••••••••",
     "confirm-password": "Confirmer le mot de passe",
     "confirm-password-placeholder": "••••••••"
+  },
+  "member-delete-form": {
+    "title": "Supprimer le membre",
+    "description": "Supprimer définitivement <b>{{name}}</b>. Cette action est irréversible.",
+    "cancel": "Annuler",
+    "save": "Supprimer définitivement",
+    "success": "Membre supprimé",
+    "error": "Erreur lors de la suppression du compte"
   }
 }

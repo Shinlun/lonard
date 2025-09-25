@@ -5,11 +5,11 @@ import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Form, FormControl, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
+import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect, useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { useUpdateMember } from '@/queries/members'
 
 interface MemberAddAccountFormProps extends DialogProps {

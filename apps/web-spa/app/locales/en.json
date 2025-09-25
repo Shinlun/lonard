@@ -95,7 +95,7 @@
     "optional": "(optional)",
     "cancel": "Cancel",
     "save": "Add",
-    "success": "Member added successfully",
+    "success": "Member added",
     "error": "Error adding member"
   },
   "genealogy-page": {
@@ -165,6 +165,11 @@
     "birth-name-placeholder": "Dupont",
     "nickname": "Nickname",
     "nickname-placeholder": "Jojo",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "unknown": "Unknown",
     "birth-date": "Birth date",
     "death-date": "Death date",
     "select-date": "Select date",
@@ -214,5 +219,27 @@
     "no-results": "No member found",
     "select-member": "Select a member",
     "search-placeholder": "Search a member..."
+  },
+  "member-add-account-form": {
+    "title": "Create a Lonard account",
+    "description": "Lonard account creation transfers the account management to {{name}}.",
+    "cancel": "Cancel",
+    "save": "Create",
+    "success": "Account created, email sent to {{email}}",
+    "error": "Error creating account",
+    "email": "Email",
+    "email-placeholder": "your@email.com",
+    "password": "Password",
+    "password-placeholder": "••••••••",
+    "confirm-password": "Confirm password",
+    "confirm-password-placeholder": "••••••••"
+  },
+  "member-delete-form": {
+    "title": "Delete member",
+    "description": "Delete {{name}} permanently. This action is irreversible.",
+    "cancel": "Cancel",
+    "save": "Delete",
+    "success": "Member deleted",
+    "error": "Error deleting account"
   }
 }

@@ -219,5 +219,27 @@
     "no-results": "멤버를 찾을 수 없습니다",
     "select-member": "멤버 선택",
     "search-placeholder": "멤버 검색..."
+  },
+  "member-add-account-form": {
+    "title": "로나르 계정 생성",
+    "description": "로나르 계정을 생성하면 {{name}}이 애플리케이션에 로그인할 수 있고 더 이상 수정할 수 없습니다.",
+    "cancel": "취소",
+    "save": "생성",
+    "success": "계정 생성 성공, 이메일이 {{email}}로 전송되었습니다",
+    "error": "계정 생성 오류",
+    "email": "이메일",
+    "email-placeholder": "your@email.com",
+    "password": "비밀번호",
+    "password-placeholder": "••••••••",
+    "confirm-password": "비밀번호 확인",
+    "confirm-password-placeholder": "••••••••"
+  },
+  "member-delete-form": {
+    "title": "멤버 삭제",
+    "description": "멤버를 영구적으로 삭제합니다. 더 이상 애플리케이션에 접근할 수 없습니다.",
+    "cancel": "취소",
+    "save": "삭제",
+    "success": "멤버 삭제",
+    "error": "멤버 삭제 오류"
   }
 }

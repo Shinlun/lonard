@@ -17,6 +17,7 @@ import MemberRelationPlaceholder from '../components/member-relation-placeholder
 import MemberAddAccountForm from './forms/member-add-account-form'
 import MemberContactInfosEditForm from './forms/member-contact-infos-edit-form'
 import MemberCreateRelationForm from './forms/member-create-relation-form'
+import MemberDeleteForm from './forms/member-delete-form'
 import MemberGeneralInfosEditForm from './forms/member-general-infos-edit-form'
 
 interface MemberAboutProps {
@@ -158,7 +159,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
   const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
   const [displayAddAccountForm, setDisplayAddAccountForm] = useState(false)
-  const [/* displayDeleteMemberForm */, setDisplayDeleteMemberForm] = useState(false)
+  const [displayDeleteMemberForm, setDisplayDeleteMemberForm] = useState(false)
 
   const [relationType, setRelationType] = useState<RelationTypeSchema | 'child' | null>(null)
   const addRelation = useCallback((relationType: RelationTypeSchema | 'child') => {
@@ -393,9 +394,9 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
         <MemberAddAccountForm member={member} onOpenChange={setDisplayAddAccountForm} open={displayAddAccountForm} />
       )}
 
-      {/* {displayDeleteMemberForm && (
-        <MemberDeleteMemberForm member={member} onOpenChange={setDisplayDeleteMemberForm} open={displayDeleteMemberForm} />
-      )} */}
+      {displayDeleteMemberForm && (
+        <MemberDeleteForm member={member} onOpenChange={setDisplayDeleteMemberForm} open={displayDeleteMemberForm} />
+      )}
     </div>
   )
 }

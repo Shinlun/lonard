@@ -8,11 +8,11 @@ import { Form, FormControl, FormItem, FormLabel, FormMessage } from '@lonestone/
 import { Input } from '@lonestone/ui/components/primitives/input'
 import { Label } from '@lonestone/ui/components/primitives/label'
 import { RadioGroup, RadioGroupItem } from '@lonestone/ui/components/primitives/radio-group'
+import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Loader2, Mars, NonBinary, Venus, VenusAndMars } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { useUpdateMember } from '@/queries/members'
 
 interface MemberGeneralInfosEditFormProps extends DialogProps {

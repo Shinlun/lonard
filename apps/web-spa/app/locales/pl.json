@@ -95,7 +95,7 @@
     "optional": "(opcjonalny)",
     "cancel": "Anuluj",
     "save": "Dodaj",
-    "success": "Członek dodany pomyślnie",
+    "success": "Członek dodany",
     "error": "Błąd podczas dodawania członka"
   },
   "genealogy-page": {
@@ -211,8 +211,6 @@
     "partner_female": "Partnerka",
     "partner_neutral": "Partner / Partnerka",
     "child": "Dziecko",
-    "spouse": "Partner",
-    "partner": "Partner",
     "optional": "(opcjonalny)",
     "success": "Zmiany zapisane",
     "error": "Błąd podczas modyfikacji"
@@ -221,5 +219,27 @@
     "no-results": "Nie znaleziono członka",
     "select-member": "Wybierz członka",
     "search-placeholder": "Wyszukaj członka..."
+  },
+  "member-add-account-form": {
+    "title": "Stwórz konto Lonard",
+    "description": "Stwórz konto Lonard dla {{name}}",
+    "cancel": "Anuluj",
+    "save": "Stwórz",
+    "success": "Konto stworzone, email wysłany do {{email}}",
+    "error": "Błąd podczas tworzenia konta",
+    "email": "Email",
+    "email-placeholder": "twoj@email.com",
+    "password": "Hasło",
+    "password-placeholder": "••••••••",
+    "confirm-password": "Potwierdź hasło",
+    "confirm-password-placeholder": "••••••••"
+  },
+  "member-delete-form": {
+    "title": "Usuń członka",
+    "description": "Usuń {{name}} na zawsze. Ta akcja jest nieodwracalna.",
+    "cancel": "Anuluj",
+    "save": "Usuń",
+    "success": "Członek usunięty",
+    "error": "Błąd usuwania konta"
   }
 }
