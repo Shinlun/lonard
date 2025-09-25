@@ -287,12 +287,6 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       {(hasFamily || isManager)
         && (
           <Section title={t('family')} icon={<UsersRound className="w-4 h-4" />}>
-            {!hasFamily && (
-              <Button variant="outline" className="w-fit" onClick={() => setDisplayFamilyEditForm(true)}>
-                <Plus className="w-4 h-4" />
-                {t('add-infos')}
-              </Button>
-            )}
             {(parents?.length || isManager) && (
               <RelationsItem
                 label={t('parents')}
