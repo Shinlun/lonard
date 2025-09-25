@@ -95,7 +95,7 @@
     "optional": "(opzionale)",
     "cancel": "Annulla",
     "save": "Aggiungi",
-    "success": "Membro aggiunto con successo",
+    "success": "Membro aggiunto",
     "error": "Errore durante l'aggiunta del membro"
   },
   "genealogy-page": {
@@ -165,6 +165,11 @@
     "birth-name-placeholder": "Dupont",
     "nickname": "Soprannome",
     "nickname-placeholder": "Jojo",
+    "gender": "Genere",
+    "male": "Maschio",
+    "female": "Femmina",
+    "other": "Altro",
+    "unknown": "Sconosciuto",
     "birth-date": "Data di nascita",
     "death-date": "Data di morte",
     "select-date": "Seleziona data",
@@ -214,5 +219,27 @@
     "no-results": "Nessun membro trovato",
     "select-member": "Seleziona un membro",
     "search-placeholder": "Cerca un membro..."
+  },
+  "member-add-account-form": {
+    "title": "Creare un account Lonard",
+    "description": "Creare un account Lonard per {{name}}",
+    "cancel": "Annulla",
+    "save": "Creare",
+    "success": "Account creato, email inviata a {{email}}",
+    "error": "Errore durante la creazione dell'account",
+    "email": "Email",
+    "email-placeholder": "tua@email.com",
+    "password": "Password",
+    "password-placeholder": "••••••••",
+    "confirm-password": "Conferma password",
+    "confirm-password-placeholder": "••••••••"
+  },
+  "member-delete-form": {
+    "title": "Eliminare il membro",
+    "description": "Eliminare {{name}} definitivamente. Questa azione è irreversibile.",
+    "cancel": "Annulla",
+    "save": "Eliminare",
+    "success": "Membro eliminato",
+    "error": "Errore eliminando l'account"
   }
 }
