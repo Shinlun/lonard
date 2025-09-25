@@ -8,7 +8,10 @@ export const HOOK_KEY = Symbol('HOOK')
 export const Public = () => SetMetadata('PUBLIC', true)
 export const Optional = () => SetMetadata('OPTIONAL', true)
 export const Admin = () => SetMetadata('ADMIN', true)
-export const CurrentMember = () => SetMetadata('CURRENT_MEMBER', true)
+
+export type CurrentMemberSource = 'headers' | 'params' | 'body'
+
+export const CurrentMember = ({ source, key }: { source: CurrentMemberSource, key: string }) => SetMetadata('CURRENT_MEMBER', { source, key })
 
 export type ManagerSource = 'headers' | 'params' | 'body'
 

@@ -98,7 +98,11 @@ export function useUpdateMember(id: string) {
 export function useRemoveMember(id: string) {
   return useMutation({
     mutationFn: async () => {
-      await membersControllerRemove({ path: { id } })
+      const { error } = await membersControllerRemove({ path: { id } })
+
+      if (error) {
+        throw error
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })

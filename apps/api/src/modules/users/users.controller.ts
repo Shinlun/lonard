@@ -12,7 +12,6 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @TypedRoute.Get('me/ui-preferences', uiPreferencesSchema)
-  @CurrentMember()
   getUiPreferences(@Session() session: LoggedInBetterAuthSession): UiPreferences {
     if (!session.user.uiPreferences) {
       throw new NotFoundException('NO_UI_PREFERENCES')
@@ -34,7 +33,7 @@ export class UsersController {
   }
 
   @TypedRoute.Patch(':id/ui-preferences')
-  @CurrentMember()
+  @CurrentMember({ source: 'params', key: 'id' })
   async updateUiPreferences(
     @Session() session: LoggedInBetterAuthSession,
     @TypedBody(updateUserUiPreferencesSchema) data: UpdateUserUiPreferencesDto,

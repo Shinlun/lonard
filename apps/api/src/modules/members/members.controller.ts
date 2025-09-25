@@ -70,14 +70,14 @@ export class MembersController {
 
   @TypedRoute.Patch(':id', memberSchema)
   @Manager({ source: 'params', key: 'id' })
-  async update(@TypedParam('id', z.string()) id: string, @TypedBody(updateMemberSchema) body: UpdateMemberDto): Promise<MemberDto> {
+  async update(@TypedParam('id', z.uuid()) id: string, @TypedBody(updateMemberSchema) body: UpdateMemberDto): Promise<MemberDto> {
     const member = await this.membersService.update(id, body)
 
     return this.membersService.getById(member.id)
   }
 
   @TypedRoute.Delete(':id')
-  @Admin()
+  @Manager({ source: 'params', key: 'id' })
   remove(@TypedParam('id', z.uuid()) id: string) {
     return this.membersService.remove(id)
   }

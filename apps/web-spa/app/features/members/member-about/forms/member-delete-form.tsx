@@ -7,6 +7,8 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
+import useCanEditMember from '@/hooks/useCanEditMember'
+import { authClient } from '@/lib/auth-client'
 import { useRemoveMember } from '@/queries/members'
 
 interface MemberDeleteFormProps extends DialogProps {
@@ -23,18 +25,25 @@ export default function MemberDeleteForm({ member, onOpenChange, ...props }: Mem
     await deleteMember()
   }
 
+  const { isMe } = useCanEditMember(member)
+
   const navigate = useNavigate()
 
   useEffect(() => {
     if (isSuccess) {
       toast.success(t('success'))
       onOpenChange(false)
+      if (isMe) {
+        authClient.signOut()
+        navigate('/login')
+        return
+      }
       navigate('/members')
     }
     if (isError) {
       toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
     }
-  }, [isSuccess, isError, error, onOpenChange, t, navigate])
+  }, [isSuccess, isError, error, onOpenChange, t, navigate, isMe])
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
