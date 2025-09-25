@@ -84,7 +84,7 @@ export type UpdateMemberSchema = {
          * AuthUserRoleSchema
          * Schema for a role
          */
-        role: "user" | "admin";
+        role?: "user" | "admin";
         password: string;
       }
     | {
@@ -532,7 +532,7 @@ export type CreateAuthUserSchema = {
    * AuthUserRoleSchema
    * Schema for a role
    */
-  role: "user" | "admin";
+  role?: "user" | "admin";
   password: string;
 };
 
@@ -645,7 +645,7 @@ export type MembersControllerCreateData = {
        * AuthUserRoleSchema
        * Schema for a role
        */
-      role: "user" | "admin";
+      role?: "user" | "admin";
       password: string;
     };
   };
@@ -766,7 +766,7 @@ export type MembersControllerUpdateData = {
            * AuthUserRoleSchema
            * Schema for a role
            */
-          role: "user" | "admin";
+          role?: "user" | "admin";
           password: string;
         }
       | {

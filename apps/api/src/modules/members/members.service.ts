@@ -1,7 +1,8 @@
+import type { CreateAuthUserDto } from '../auth/contracts/auth.contract'
 import { FilterQuery, wrap } from '@mikro-orm/core'
 import { EntityManager } from '@mikro-orm/postgresql'
 import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common'
-import { Account, Session } from '../auth/auth.entity'
+import { Account, Role, Session } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
 import { MediaService } from '../media/media.service'
 import { Relation, RelationType } from '../relations/relations.entity'
@@ -194,13 +195,11 @@ export class MembersService {
     await this.em.persistAndFlush(member)
 
     if (data.authUser) {
-      const { user } = await this.authService.api.createUser({
-        body: {
-          name: `${data.firstName} ${data.lastName}`,
-          email: data.authUser.email,
-          password: data.authUser.password,
-          role: data.authUser.role as 'admin' | 'user',
-        },
+      const user = await this.authService.createUser({
+        name: `${data.firstName} ${data.lastName}`,
+        email: data.authUser.email,
+        password: data.authUser.password,
+        role: data.authUser.role as Role,
       })
 
       this.usersService.updateUiPreferences(user.id, {
@@ -253,11 +252,30 @@ export class MembersService {
       })
     }
 
-    if (authUser) {
+    if (authUser && member.authUser) {
       await this.authService.api.updateUser({
         body: {
           ...authUser,
         },
+      })
+    }
+    if (authUser && !member.authUser) {
+      const payload = authUser as CreateAuthUserDto
+
+      const user = await this.authService.createUser({
+        name: `${member.firstName} ${member.lastName}`,
+        email: payload.email,
+        password: payload.password,
+        role: payload.role as Role,
+      })
+
+      this.usersService.updateUiPreferences(user.id, {
+        theme: 'dark',
+        language: 'fr',
+      })
+
+      this.em.assign(member, {
+        authUser: user.id,
       })
     }
 

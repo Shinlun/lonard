@@ -44,6 +44,7 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
     trustedOrigins: options.trustedOrigins,
     emailAndPassword: {
       enabled: true,
+      requireEmailVerification: true,
       autoSignIn: false,
       sendResetPassword: async (data, request) => {
         if (!options?.sendResetPassword)

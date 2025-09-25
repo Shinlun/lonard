@@ -1,8 +1,10 @@
 import { forwardRef, Inject, Injectable, OnModuleInit } from '@nestjs/common'
+import { User } from 'better-auth'
 import { BetterAuthType, createBetterAuth } from '../../config/better-auth.config'
 import { config } from '../../config/env.config'
 import { EmailService } from '../email/email.service'
 import { MembersService } from '../members/members.service'
+import { CreateAuthUserDto } from './contracts/auth.contract'
 
 @Injectable()
 export class AuthService implements OnModuleInit {
@@ -67,6 +69,22 @@ export class AuthService implements OnModuleInit {
         return this.membersService.getByAuthUserId(userId)
       },
     })
+  }
+
+  async createUser(data: CreateAuthUserDto & { name: string }): Promise<User> {
+    const { user } = await this.auth.api.createUser({
+      body: {
+        ...data,
+      },
+    })
+
+    await this.auth.api.sendVerificationEmail({
+      body: {
+        email: data.email,
+      },
+    })
+
+    return user
   }
 
   get auth(): BetterAuthType {

@@ -67,7 +67,7 @@ export const zCreateAuthUserSchema = z.object({
     .regex(
       /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
     ),
-  role: z.enum(["user", "admin"]),
+  role: z.optional(z.enum(["user", "admin"])),
   password: z.string(),
 });
 
@@ -166,7 +166,7 @@ export const zUpdateMemberSchema = z.object({
           .regex(
             /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
           ),
-        role: z.enum(["user", "admin"]),
+        role: z.optional(z.enum(["user", "admin"])),
         password: z.string(),
       }),
       z.object({
@@ -728,7 +728,7 @@ export const zMembersControllerCreateData = z.object({
           .regex(
             /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
           ),
-        role: z.enum(["user", "admin"]),
+        role: z.optional(z.enum(["user", "admin"])),
         password: z.string(),
       }),
     ),
@@ -830,7 +830,7 @@ export const zMembersControllerUpdateData = z.object({
             .regex(
               /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
             ),
-          role: z.enum(["user", "admin"]),
+          role: z.optional(z.enum(["user", "admin"])),
           password: z.string(),
         }),
         z.object({

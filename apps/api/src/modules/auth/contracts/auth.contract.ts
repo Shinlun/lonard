@@ -17,7 +17,7 @@ export const authUserRoleSchema = z.enum(Role).meta({
 export const authUserSchema = z.object({
   id: z.string(),
   email: z.email(),
-  role: authUserRoleSchema,
+  role: authUserRoleSchema.default(Role.USER),
   banned: z.boolean(),
   banReason: z.string().nullable(),
   banExpires: z.date().nullable(),
@@ -31,8 +31,8 @@ export const authUserSchema = z.object({
 
 export const createAuthUserSchema = authUserSchema.pick({
   email: true,
-  role: true,
 }).extend({
+  role: authUserRoleSchema.default(Role.USER).optional(),
   password: z.string(),
 }).meta({
   title: 'CreateAuthUserSchema',
