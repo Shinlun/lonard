@@ -6,7 +6,7 @@ import { fromNodeHeaders } from 'better-auth/node'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { AuthService } from 'src/modules/auth/auth.service'
 import { Member } from '../members/members.entity'
-import { ManagerSource } from './auth.decorator'
+import { CurrentMemberSource, ManagerSource } from './auth.decorator'
 
 export interface AuthenticatedRequest extends Request {
   session: LoggedInBetterAuthSession
@@ -56,13 +56,13 @@ export class AuthGuard implements CanActivate {
       if (isOptional && !session)
         return true
 
-      const isCurrentMember = this.reflector.get('CURRENT_MEMBER', context.getHandler())
+      const isCurrentMember = this.reflector.get<{ source: CurrentMemberSource, key: string }>('CURRENT_MEMBER', context.getHandler())
 
       if (isCurrentMember) {
         if (!session)
           throw new UnauthorizedException()
 
-        if (session.user.id !== request.session.user.id)
+        if (session.user.id !== request[isCurrentMember.source][isCurrentMember.key])
           throw new UnauthorizedException()
       }
 
@@ -70,9 +70,6 @@ export class AuthGuard implements CanActivate {
       const isManager = this.reflector.get<{ source: ManagerSource, key: string }>('MANAGER', context.getHandler())
 
       if (isManager) {
-        if (isCurrentMember)
-          return true
-
         if (!session)
           throw new UnauthorizedException()
 
@@ -82,7 +79,10 @@ export class AuthGuard implements CanActivate {
         if (!targetMember)
           throw new UnauthorizedException()
 
-        if (targetMember.authUser || targetMember.createdBy?.id !== session.user.id)
+        const isMe = targetMember.authUser?.id === session.user.id
+        const isCreatedBy = targetMember.createdBy?.id === session.user.id
+
+        if (!isMe && !isCreatedBy)
           throw new UnauthorizedException()
       }
 

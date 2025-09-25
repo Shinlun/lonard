@@ -301,7 +301,7 @@ export class MembersService {
       const sessions = await em.find(Session, { user: { id: member.authUser.id } })
 
       if (sessions.length) {
-        Promise.all(sessions.map(em.remove))
+        em.remove(sessions)
       }
 
       if (account) {
