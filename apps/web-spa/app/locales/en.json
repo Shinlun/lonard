@@ -241,5 +241,9 @@
     "save": "Delete",
     "success": "Member deleted",
     "error": "Error deleting account"
+  },
+  "post-card": {
+    "readMore": "Read more",
+    "deleted-user": "Deleted user"
   }
 }

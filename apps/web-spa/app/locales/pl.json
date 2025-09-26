@@ -241,5 +241,9 @@
     "save": "Usuń",
     "success": "Członek usunięty",
     "error": "Błąd usuwania konta"
+  },
+  "post-card": {
+    "readMore": "Czytaj więcej",
+    "deleted-user": "Użytkownik usunięty"
   }
 }

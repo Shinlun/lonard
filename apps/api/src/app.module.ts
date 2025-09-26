@@ -6,12 +6,10 @@ import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
 import { AuthGuard } from './modules/auth/auth.guard'
 import { AuthModule } from './modules/auth/auth.module'
-import { CommentsModule } from './modules/comments/comments.module'
 import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
 import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
-import { PostModule } from './modules/posts/posts.module'
 import { RelationsModule } from './modules/relations/relations.module'
 import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
@@ -99,8 +97,6 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     MembersModule,
     UsersModule,
     RelationsModule,
-    PostModule,
-    CommentsModule,
     MediaModule,
   ],
   controllers: [AppController],
