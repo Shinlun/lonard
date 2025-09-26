@@ -241,5 +241,9 @@
     "save": "Supprimer définitivement",
     "success": "Membre supprimé",
     "error": "Erreur lors de la suppression du compte"
+  },
+  "post-card": {
+    "readMore": "Lire la suite",
+    "deleted-user": "Utilisateur supprimé"
   }
 }

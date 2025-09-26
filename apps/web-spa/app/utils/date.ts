@@ -24,6 +24,18 @@ function getFormatString(locale: string) {
   return 'd MMMM yyyy'
 }
 
+function getFormatStringWithTime(locale: string) {
+  if (locale.startsWith('en'))
+    return 'MMM d yyyy HH:mm'
+  if (locale.startsWith('kr'))
+    return 'yyyy MMM d HH:mm'
+  return 'd MMM yyyy HH:mm'
+}
+
 export function formatDate(date: Date, locale: string, formatString?: string) {
   return format(date, formatString ?? getFormatString(locale), { locale: getLocale(locale) })
+}
+
+export function formatDateWithTime(date: Date, locale: string, formatString?: string) {
+  return format(date, formatString ?? getFormatStringWithTime(locale), { locale: getLocale(locale) })
 }

@@ -241,5 +241,9 @@
     "save": "삭제",
     "success": "멤버 삭제",
     "error": "멤버 삭제 오류"
+  },
+  "post-card": {
+    "readMore": "더 보기",
+    "deleted-user": "삭제된 사용자"
   }
 }
