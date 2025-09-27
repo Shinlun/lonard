@@ -1,6 +1,6 @@
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
-import { Heart, MessageSquare, ThumbsUp } from '@lonestone/ui/icons'
+import { Frown, Heart, MessageSquare, Smile, ThumbsUp } from '@lonestone/ui/icons'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -55,12 +55,21 @@ export default function PostCard({ post }: { post: any }) {
         )}
       </div>
 
-      <div className="flex items-center gap-4 bg-muted/50 rounded-b-md p-1">
-        <CounterButton count={post.stats.likes} icon={ThumbsUp} onClick={() => {}} className="hover:text-primary" />
+      <div className="flex items-center bg-muted/50 rounded-b-md p-1">
+        <CounterButton
+          count={post.stats.likes}
+          icon={ThumbsUp}
+          onClick={() => {}}
+          color="blue-400"
+        />
 
-        <CounterButton count={post.stats.loves} icon={Heart} onClick={() => {}} className="hover:text-pink-400" />
+        <CounterButton count={post.stats.loves} icon={Heart} onClick={() => {}} color="pink-400" />
 
-        <CounterButton count={post.stats.comments} icon={MessageSquare} onClick={() => {}} className="hover:text-muted-foreground" />
+        <CounterButton count={17} icon={Smile} onClick={() => {}} color="yellow-300" />
+
+        <CounterButton count={17} icon={Frown} onClick={() => {}} color="yellow-300" />
+
+        <CounterButton count={post.stats.comments} icon={MessageSquare} onClick={() => {}} color="primary" />
       </div>
     </TimelineItemCard>
   )

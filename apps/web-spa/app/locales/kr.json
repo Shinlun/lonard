@@ -61,7 +61,8 @@
     "title": "홈"
   },
   "timeline-page": {
-    "title": "타임라인"
+    "title": "타임라인",
+    "publish-event": "이벤트 <eventIcon /> 사진 <imageIcon /> 비디오 <videoIcon /> 등 <musicIcon />"
   },
   "calendar-page": {
     "title": "캘린더"
@@ -245,5 +246,8 @@
   "post-card": {
     "readMore": "더 보기",
     "deleted-user": "삭제된 사용자"
+  },
+  "post-create-form": {
+    "title": "공유"
   }
 }

@@ -33,3 +33,37 @@ export function useUploadFile(options?: { purpose?: 'avatar' | 'post' | 'gallery
     },
   })
 }
+
+export function useUploadFiles(options?: { purpose?: 'post' | 'gallery', postId?: string }) {
+  return useMutation({
+    mutationFn: async (files: File[]) => {
+      const formData = new FormData()
+      files.forEach(file => formData.append('files', file))
+
+      if (options?.purpose) {
+        formData.append('purpose', options.purpose)
+      }
+      if (options?.postId) {
+        formData.append('postId', options.postId)
+      }
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/media/multiple`, {
+        method: 'POST',
+        body: formData,
+        credentials: 'include',
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to upload files')
+      }
+
+      return (await response.json()) as MediaSchema[]
+    },
+    onSuccess: (data) => {
+      data.forEach((media) => {
+        queryClient.invalidateQueries({ queryKey: ['media', media.id] })
+      })
+      queryClient.invalidateQueries({ queryKey: ['posts', 'id', options?.postId] })
+    },
+  })
+}
