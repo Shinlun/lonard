@@ -1,0 +1,35 @@
+import { Collection, Entity, ManyToMany, ManyToOne, OneToMany, PrimaryKey, Property } from '@mikro-orm/core'
+import { Media } from '../../media/media.entity'
+import { Member } from '../../members/members.entity'
+import { Comment } from './comments.entity'
+import { Reaction } from './reactions.entity'
+
+@Entity({ tableName: 'post' })
+export class Post {
+  @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
+  id!: string
+
+  @Property({ nullable: true })
+  title: string | null = null
+
+  @Property({ type: 'text', nullable: true })
+  content: string | null = null
+
+  @Property({ fieldName: 'createdAt' })
+  createdAt: Date = new Date()
+
+  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
+  updatedAt: Date = new Date()
+
+  @ManyToOne(() => Member, { fieldName: 'authorId', deleteRule: 'set null', nullable: true })
+  author!: Member
+
+  @ManyToMany(() => Media)
+  medias = new Collection<Media>(this)
+
+  @OneToMany(() => Comment, comment => comment.post)
+  comments = new Collection<Comment>(this)
+
+  @OneToMany(() => Reaction, reaction => reaction.post)
+  reactions = new Collection<Reaction>(this)
+}

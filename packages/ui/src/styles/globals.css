@@ -9,6 +9,8 @@
 
 /* Safelisting */
 @source inline('border-{pink-300,blue-300,purple-400,muted-foreground}');
+@source inline('text-{primary,blue-400,pink-400,yellow-300,muted-foreground}');
+@source inline('hover:text-{primary,blue-400,pink-400,yellow-300,muted-foreground}');
 
 :root {
   --header-height: 3rem;

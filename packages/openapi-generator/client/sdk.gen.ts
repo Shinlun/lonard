@@ -29,6 +29,8 @@ import type {
   RelationsControllerRemoveResponses,
   MediaControllerUploadSingleFileData,
   MediaControllerUploadSingleFileResponses,
+  MediaControllerUploadMultipleFilesData,
+  MediaControllerUploadMultipleFilesResponses,
   UsersControllerGetUiPreferencesData,
   UsersControllerGetUiPreferencesResponses,
   UsersControllerBanData,
@@ -37,34 +39,12 @@ import type {
   UsersControllerUnbanResponses,
   UsersControllerUpdateUiPreferencesData,
   UsersControllerUpdateUiPreferencesResponses,
-  PostControllerGetUserPostsData,
-  PostControllerGetUserPostsResponses,
-  PostControllerCreatePostData,
-  PostControllerCreatePostResponses,
-  PostControllerGetUserPostData,
-  PostControllerGetUserPostResponses,
-  PostControllerUpdatePostData,
-  PostControllerUpdatePostResponses,
-  PostControllerPublishPostData,
-  PostControllerPublishPostResponses,
-  PostControllerUnpublishPostData,
-  PostControllerUnpublishPostResponses,
-  PublicPostControllerGetRandomPostData,
-  PublicPostControllerGetRandomPostResponses,
-  PublicPostControllerGetPostData,
-  PublicPostControllerGetPostResponses,
-  PublicPostControllerGetPostsData,
-  PublicPostControllerGetPostsResponses,
-  CommentsControllerGetCommentsData,
-  CommentsControllerGetCommentsResponses,
-  CommentsControllerCreateCommentData,
-  CommentsControllerCreateCommentResponses,
-  CommentsControllerGetCommentCountData,
-  CommentsControllerGetCommentCountResponses,
-  CommentsControllerGetCommentRepliesData,
-  CommentsControllerGetCommentRepliesResponses,
-  CommentsControllerDeleteCommentData,
-  CommentsControllerDeleteCommentResponses,
+  PostsControllerSearchData,
+  PostsControllerSearchResponses,
+  PostsControllerCreateData,
+  PostsControllerCreateResponses,
+  PostsControllerUpdateData,
+  PostsControllerUpdateResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -247,6 +227,26 @@ export const mediaControllerUploadSingleFile = <
   });
 };
 
+export const mediaControllerUploadMultipleFiles = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<MediaControllerUploadMultipleFilesData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    MediaControllerUploadMultipleFilesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    ...formDataBodySerializer,
+    url: "/api/media/muliple",
+    ...options,
+    headers: {
+      "Content-Type": null,
+      ...options.headers,
+    },
+  });
+};
+
 export const usersControllerGetUiPreferences = <
   ThrowOnError extends boolean = false,
 >(
@@ -311,30 +311,28 @@ export const usersControllerUpdateUiPreferences = <
   });
 };
 
-export const postControllerGetUserPosts = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<PostControllerGetUserPostsData, ThrowOnError>,
+export const postsControllerSearch = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerSearchData, ThrowOnError>,
 ) => {
   return (options.client ?? _heyApiClient).get<
-    PostControllerGetUserPostsResponses,
+    PostsControllerSearchResponses,
     unknown,
     ThrowOnError
   >({
-    url: "/api/admin/posts",
+    url: "/api/posts/search",
     ...options,
   });
 };
 
-export const postControllerCreatePost = <ThrowOnError extends boolean = false>(
-  options: Options<PostControllerCreatePostData, ThrowOnError>,
+export const postsControllerCreate = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerCreateData, ThrowOnError>,
 ) => {
   return (options.client ?? _heyApiClient).post<
-    PostControllerCreatePostResponses,
+    PostsControllerCreateResponses,
     unknown,
     ThrowOnError
   >({
-    url: "/api/admin/posts",
+    url: "/api/posts",
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -343,184 +341,19 @@ export const postControllerCreatePost = <ThrowOnError extends boolean = false>(
   });
 };
 
-export const postControllerGetUserPost = <ThrowOnError extends boolean = false>(
-  options: Options<PostControllerGetUserPostData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    PostControllerGetUserPostResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/admin/posts/{id}",
-    ...options,
-  });
-};
-
-export const postControllerUpdatePost = <ThrowOnError extends boolean = false>(
-  options: Options<PostControllerUpdatePostData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).put<
-    PostControllerUpdatePostResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/admin/posts/{id}",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-};
-
-export const postControllerPublishPost = <ThrowOnError extends boolean = false>(
-  options: Options<PostControllerPublishPostData, ThrowOnError>,
+export const postsControllerUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerUpdateData, ThrowOnError>,
 ) => {
   return (options.client ?? _heyApiClient).patch<
-    PostControllerPublishPostResponses,
+    PostsControllerUpdateResponses,
     unknown,
     ThrowOnError
   >({
-    url: "/api/admin/posts/{id}/publish",
-    ...options,
-  });
-};
-
-export const postControllerUnpublishPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<PostControllerUnpublishPostData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).patch<
-    PostControllerUnpublishPostResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/admin/posts/{id}/unpublish",
-    ...options,
-  });
-};
-
-export const publicPostControllerGetRandomPost = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<PublicPostControllerGetRandomPostData, ThrowOnError>,
-) => {
-  return (options?.client ?? _heyApiClient).get<
-    PublicPostControllerGetRandomPostResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/public/posts/random",
-    ...options,
-  });
-};
-
-export const publicPostControllerGetPost = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<PublicPostControllerGetPostData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    PublicPostControllerGetPostResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/public/posts/{slug}",
-    ...options,
-  });
-};
-
-export const publicPostControllerGetPosts = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<PublicPostControllerGetPostsData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    PublicPostControllerGetPostsResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/public/posts",
-    ...options,
-  });
-};
-
-export const commentsControllerGetComments = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CommentsControllerGetCommentsData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    CommentsControllerGetCommentsResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/posts/{postSlug}/comments",
-    ...options,
-  });
-};
-
-export const commentsControllerCreateComment = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CommentsControllerCreateCommentData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).post<
-    CommentsControllerCreateCommentResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/posts/{postSlug}/comments",
+    url: "/api/posts/{id}",
     ...options,
     headers: {
       "Content-Type": "application/json",
       ...options.headers,
     },
-  });
-};
-
-export const commentsControllerGetCommentCount = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CommentsControllerGetCommentCountData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    CommentsControllerGetCommentCountResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/posts/{postSlug}/comments/count",
-    ...options,
-  });
-};
-
-export const commentsControllerGetCommentReplies = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CommentsControllerGetCommentRepliesData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    CommentsControllerGetCommentRepliesResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/posts/{postSlug}/comments/{commentId}/replies",
-    ...options,
-  });
-};
-
-export const commentsControllerDeleteComment = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<CommentsControllerDeleteCommentData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).delete<
-    CommentsControllerDeleteCommentResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/posts/{postSlug}/comments/{commentId}",
-    ...options,
   });
 };

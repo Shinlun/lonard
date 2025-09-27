@@ -2,7 +2,7 @@ import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam
 import { Controller, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
-import { Admin, Manager } from '../auth/auth.decorator'
+import { Manager } from '../auth/auth.decorator'
 import {
   CreateMemberDto,
   createMemberSchema,

@@ -98,21 +98,13 @@ export type UpdateMemberSchema = {
 };
 
 /**
- * CreateCommentSchema
- * Schema for creating a comment
- */
-export type CreateCommentSchema = {
-  content: string;
-  parentId?: string;
-};
-
-/**
  * CreatePostSchema
- * Schema for creating/updating a post
+ * Schema for creating a post
  */
 export type CreatePostSchema = {
-  title: string;
-  content: Array<PostContentSchema>;
+  title?: string;
+  content?: string;
+  mediaIds?: Array<string>;
 };
 
 /**
@@ -121,7 +113,8 @@ export type CreatePostSchema = {
  */
 export type UpdatePostSchema = {
   title?: string;
-  content?: Array<PostContentSchema>;
+  content?: string;
+  mediaIds?: Array<string>;
 };
 
 /**
@@ -130,13 +123,35 @@ export type UpdatePostSchema = {
  */
 export type MediaSchema = {
   id: string;
+  /**
+   * MediaTypeSchema
+   * Schema for a media type
+   */
   type: "image" | "video" | "audio";
-  bucketName: string;
-  fileName: string;
+  url: string;
   uploadedBy: string | null;
   createdAt: string;
   updatedAt: string;
 };
+
+/**
+ * MediaTypeSchema
+ * Schema for a media type
+ */
+export const MediaTypeSchema = {
+  IMAGE: "image",
+  VIDEO: "video",
+  AUDIO: "audio",
+} as const;
+
+/**
+ * MediaTypeSchema
+ * Schema for a media type
+ */
+export type MediaTypeSchema =
+  (typeof MediaTypeSchema)[keyof typeof MediaTypeSchema];
+
+export type PostMuliple = Array<MediaSchema>;
 
 /**
  * RelationSchema
@@ -358,139 +373,179 @@ export type MemberLightSchema = {
 };
 
 /**
- * CommentSchema
- * Schema for a comment
+ * PostPaginatedSchema
+ * Schema for a paginated list of posts
  */
-export type CommentSchema = {
+export type PostPaginatedSchema = {
+  data: Array<PostSchema>;
+  meta: {
+    offset: number;
+    pageSize: number;
+    itemCount: number;
+    hasMore: boolean;
+  };
+};
+
+/**
+ * PostSchema
+ * Schema for a post
+ */
+export type PostSchema = {
+  id: string;
+  title: string | null;
+  content: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+  author: PostAuthorSchema;
+  comments: Array<PostCommentSchema>;
+  reactions: Array<PostReactionSchema>;
+  medias: Array<PostMediaSchema>;
+};
+
+/**
+ * PostAuthorSchema
+ * Schema for a post author
+ */
+export type PostAuthorSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+  avatar?: string;
+};
+
+/**
+ * PostCommentSchema
+ * Schema for a post comment
+ */
+export type PostCommentSchema = {
   id: string;
   content: string;
-  authorName: string | null;
   createdAt: string;
-  user: {
-    id: string;
-    name: string;
-  } | null;
-  parentId: string | null;
-  replyIds?: Array<string>;
-  replyCount?: number;
-};
-
-/**
- * CommentsSchema
- * Schema for a paginated list of comments
- */
-export type CommentsSchema = {
-  data: Array<CommentSchema>;
-  meta: {
-    offset: number;
-    pageSize: number;
-    itemCount: number;
-    hasMore: boolean;
-  };
-};
-
-/**
- * UserPostSchema
- * Schema for a user's post
- */
-export type UserPostSchema = {
-  id: string;
-  slug?: string | null;
-  title: string;
-  content: Array<PostContentSchema>;
-  versions: Array<PostVersionSchema>;
-  publishedAt?: string | null;
-  type: "published" | "draft";
-  commentCount?: number;
-};
-
-/**
- * PostContentSchema
- * Schema for content items (text, image, video)
- */
-export type PostContentSchema =
-  | {
-      type: "text";
-      data: string;
-    }
-  | {
-      type: "image";
-      data: string;
-    }
-  | {
-      type: "video";
-      data: string;
-    };
-
-/**
- * PostVersionSchema
- * Schema for a post version
- */
-export type PostVersionSchema = {
-  id: string;
-  title: string;
-  createdAt: string;
-};
-
-/**
- * UserPostsSchema
- * Schema for a list of user's posts
- */
-export type UserPostsSchema = {
-  data: Array<{
-    id: string;
-    slug?: string | null;
-    title: string;
-    versions: Array<PostVersionSchema>;
-    publishedAt?: string | null;
-    type: "published" | "draft";
-    commentCount?: number;
-    contentPreview: PostContentSchema;
-  }>;
-  meta: {
-    offset: number;
-    pageSize: number;
-    itemCount: number;
-    hasMore: boolean;
-  };
-};
-
-/**
- * PublicPostSchema
- * A public post
- */
-export type PublicPostSchema = {
-  title: string;
+  updatedAt: string | null;
+  /**
+   * CommentAuthorSchema
+   * Schema for a comment author
+   */
   author: {
-    name: string;
+    id: string;
+    firstName: string;
+    lastName: string;
+    nickname?: string | null;
+    avatar?: string;
   };
-  content: Array<PostContentSchema>;
-  publishedAt: string;
-  slug?: string;
-  commentCount?: number;
+  reactions: Array<{
+    id: string;
+    /**
+     * ReactionTypeSchema
+     * Schema for a reaction type
+     */
+    type: "like" | "love" | "smile" | "frown";
+    createdAt: string;
+    updatedAt: string | null;
+    /**
+     * ReactionMemberSchema
+     * Schema for a reaction member
+     */
+    member: {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname?: string | null;
+    };
+  }>;
 };
 
 /**
- * PublicPostsSchema
- * A list of public posts
+ * CommentAuthorSchema
+ * Schema for a comment author
  */
-export type PublicPostsSchema = {
-  data: Array<{
-    title: string;
-    author: {
-      name: string;
-    };
-    publishedAt: string;
-    slug?: string;
-    commentCount?: number;
-    contentPreview: PostContentSchema;
-  }>;
-  meta: {
-    offset: number;
-    pageSize: number;
-    itemCount: number;
-    hasMore: boolean;
+export type CommentAuthorSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+  avatar?: string;
+};
+
+/**
+ * CommentReactionSchema
+ * Schema for a comment reaction
+ */
+export type CommentReactionSchema = {
+  id: string;
+  type: ReactionTypeSchema;
+  createdAt: string;
+  updatedAt: string | null;
+  member: ReactionMemberSchema;
+};
+
+/**
+ * ReactionTypeSchema
+ * Schema for a reaction type
+ */
+export const ReactionTypeSchema = {
+  LIKE: "like",
+  LOVE: "love",
+  SMILE: "smile",
+  FROWN: "frown",
+} as const;
+
+/**
+ * ReactionTypeSchema
+ * Schema for a reaction type
+ */
+export type ReactionTypeSchema =
+  (typeof ReactionTypeSchema)[keyof typeof ReactionTypeSchema];
+
+/**
+ * ReactionMemberSchema
+ * Schema for a reaction member
+ */
+export type ReactionMemberSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+};
+
+/**
+ * PostReactionSchema
+ * Schema for a post reaction
+ */
+export type PostReactionSchema = {
+  id: string;
+  /**
+   * ReactionTypeSchema
+   * Schema for a reaction type
+   */
+  type: "like" | "love" | "smile" | "frown";
+  createdAt: string;
+  updatedAt: string | null;
+  /**
+   * ReactionMemberSchema
+   * Schema for a reaction member
+   */
+  member: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    nickname?: string | null;
   };
+};
+
+/**
+ * PostMediaSchema
+ * Schema for a post media
+ */
+export type PostMediaSchema = {
+  id: string;
+  /**
+   * MediaTypeSchema
+   * Schema for a media type
+   */
+  type: "image" | "video" | "audio";
+  url: string;
 };
 
 /**
@@ -518,7 +573,7 @@ export type SortingQueryStringSchema = string;
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * <br> Available properties: title
+ * <br> Available properties: firstName, lastName, email
  */
 export type FilterQueryStringSchema = string;
 
@@ -535,8 +590,6 @@ export type CreateAuthUserSchema = {
   role?: "user" | "admin";
   password: string;
 };
-
-export type CommentsControllerPostSlug = string;
 
 export type AppControllerGetHelloData = {
   body?: never;
@@ -863,6 +916,27 @@ export type MediaControllerUploadSingleFileResponses = {
 export type MediaControllerUploadSingleFileResponse =
   MediaControllerUploadSingleFileResponses[keyof MediaControllerUploadSingleFileResponses];
 
+export type MediaControllerUploadMultipleFilesData = {
+  body: {
+    files?: Array<Blob | File>;
+    purpose?: "post" | "gallery";
+    postId?: string;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/media/muliple";
+};
+
+export type MediaControllerUploadMultipleFilesResponses = {
+  /**
+   * Successful response
+   */
+  200: PostMuliple;
+};
+
+export type MediaControllerUploadMultipleFilesResponse =
+  MediaControllerUploadMultipleFilesResponses[keyof MediaControllerUploadMultipleFilesResponses];
+
 export type UsersControllerGetUiPreferencesData = {
   body?: never;
   path?: never;
@@ -931,17 +1005,11 @@ export type UsersControllerUpdateUiPreferencesResponses = {
   200: unknown;
 };
 
-export type PostControllerGetUserPostsData = {
+export type PostsControllerSearchData = {
   body?: never;
   path?: never;
   query: {
-    /**
-     * FilterQueryStringSchema
-     * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
-     * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
-     * <br> Available properties: title
-     */
-    filter?: string;
+    search: string;
     /**
      * SortingQueryStringSchema
      * Schema for sorting items
@@ -956,348 +1024,70 @@ export type PostControllerGetUserPostsData = {
      */
     pageSize: number;
   };
-  url: "/api/admin/posts";
+  url: "/api/posts/search";
 };
 
-export type PostControllerGetUserPostsResponses = {
+export type PostsControllerSearchResponses = {
   /**
-   * Schema for a list of user's posts
+   * Schema for a paginated list of posts
    */
-  200: UserPostsSchema;
+  200: PostPaginatedSchema;
 };
 
-export type PostControllerGetUserPostsResponse =
-  PostControllerGetUserPostsResponses[keyof PostControllerGetUserPostsResponses];
+export type PostsControllerSearchResponse =
+  PostsControllerSearchResponses[keyof PostsControllerSearchResponses];
 
-export type PostControllerCreatePostData = {
+export type PostsControllerCreateData = {
   /**
    * CreatePostSchema
-   * Schema for creating/updating a post
+   * Schema for creating a post
    */
   body: {
-    title: string;
-    /**
-     * PostContentSchema
-     * Schema for content items (text, image, video)
-     */
-    content: Array<
-      | {
-          type: "text";
-          data: string;
-        }
-      | {
-          type: "image";
-          data: string;
-        }
-      | {
-          type: "video";
-          data: string;
-        }
-    >;
+    title?: string;
+    content?: string;
+    mediaIds?: Array<string>;
   };
   path?: never;
   query?: never;
-  url: "/api/admin/posts";
+  url: "/api/posts";
 };
 
-export type PostControllerCreatePostResponses = {
+export type PostsControllerCreateResponses = {
   /**
-   * Schema for a user's post
+   * Schema for a post
    */
-  200: UserPostSchema;
+  200: PostSchema;
 };
 
-export type PostControllerCreatePostResponse =
-  PostControllerCreatePostResponses[keyof PostControllerCreatePostResponses];
+export type PostsControllerCreateResponse =
+  PostsControllerCreateResponses[keyof PostsControllerCreateResponses];
 
-export type PostControllerGetUserPostData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/admin/posts/{id}";
-};
-
-export type PostControllerGetUserPostResponses = {
-  /**
-   * Schema for a user's post
-   */
-  200: UserPostSchema;
-};
-
-export type PostControllerGetUserPostResponse =
-  PostControllerGetUserPostResponses[keyof PostControllerGetUserPostResponses];
-
-export type PostControllerUpdatePostData = {
+export type PostsControllerUpdateData = {
   /**
    * UpdatePostSchema
    * Schema for updating a post
    */
   body: {
     title?: string;
-    /**
-     * PostContentSchema
-     * Schema for content items (text, image, video)
-     */
-    content?: Array<
-      | {
-          type: "text";
-          data: string;
-        }
-      | {
-          type: "image";
-          data: string;
-        }
-      | {
-          type: "video";
-          data: string;
-        }
-    >;
+    content?: string;
+    mediaIds?: Array<string>;
   };
   path: {
     id: string;
   };
   query?: never;
-  url: "/api/admin/posts/{id}";
+  url: "/api/posts/{id}";
 };
 
-export type PostControllerUpdatePostResponses = {
+export type PostsControllerUpdateResponses = {
   /**
-   * Schema for a user's post
+   * Schema for a post
    */
-  200: UserPostSchema;
+  200: PostSchema;
 };
 
-export type PostControllerUpdatePostResponse =
-  PostControllerUpdatePostResponses[keyof PostControllerUpdatePostResponses];
-
-export type PostControllerPublishPostData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/admin/posts/{id}/publish";
-};
-
-export type PostControllerPublishPostResponses = {
-  200: unknown;
-};
-
-export type PostControllerUnpublishPostData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/admin/posts/{id}/unpublish";
-};
-
-export type PostControllerUnpublishPostResponses = {
-  200: unknown;
-};
-
-export type PublicPostControllerGetRandomPostData = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: "/api/public/posts/random";
-};
-
-export type PublicPostControllerGetRandomPostResponses = {
-  /**
-   * A public post
-   */
-  200: PublicPostSchema;
-};
-
-export type PublicPostControllerGetRandomPostResponse =
-  PublicPostControllerGetRandomPostResponses[keyof PublicPostControllerGetRandomPostResponses];
-
-export type PublicPostControllerGetPostData = {
-  body?: never;
-  path: {
-    slug: string;
-  };
-  query?: never;
-  url: "/api/public/posts/{slug}";
-};
-
-export type PublicPostControllerGetPostResponses = {
-  /**
-   * A public post
-   */
-  200: PublicPostSchema;
-};
-
-export type PublicPostControllerGetPostResponse =
-  PublicPostControllerGetPostResponses[keyof PublicPostControllerGetPostResponses];
-
-export type PublicPostControllerGetPostsData = {
-  body?: never;
-  path?: never;
-  query: {
-    /**
-     * FilterQueryStringSchema
-     * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
-     * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
-     * <br> Available properties: title
-     */
-    filter?: string;
-    /**
-     * SortingQueryStringSchema
-     * Schema for sorting items
-     */
-    sort?: string;
-    /**
-     * Starting position of the query
-     */
-    offset: number;
-    /**
-     * Number of items to return
-     */
-    pageSize: number;
-  };
-  url: "/api/public/posts";
-};
-
-export type PublicPostControllerGetPostsResponses = {
-  /**
-   * A list of public posts
-   */
-  200: PublicPostsSchema;
-};
-
-export type PublicPostControllerGetPostsResponse =
-  PublicPostControllerGetPostsResponses[keyof PublicPostControllerGetPostsResponses];
-
-export type CommentsControllerGetCommentsData = {
-  body?: never;
-  path: {
-    postSlug: string;
-  };
-  query: {
-    /**
-     * FilterQueryStringSchema
-     * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
-     * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
-     * <br> Available properties: content
-     */
-    filter?: string;
-    /**
-     * SortingQueryStringSchema
-     * Schema for sorting items
-     */
-    sort?: string;
-    /**
-     * Starting position of the query
-     */
-    offset: number;
-    /**
-     * Number of items to return
-     */
-    pageSize: number;
-  };
-  url: "/api/posts/{postSlug}/comments";
-};
-
-export type CommentsControllerGetCommentsResponses = {
-  /**
-   * Schema for a paginated list of comments
-   */
-  200: CommentsSchema;
-};
-
-export type CommentsControllerGetCommentsResponse =
-  CommentsControllerGetCommentsResponses[keyof CommentsControllerGetCommentsResponses];
-
-export type CommentsControllerCreateCommentData = {
-  /**
-   * CreateCommentSchema
-   * Schema for creating a comment
-   */
-  body: {
-    content: string;
-    parentId?: string;
-  };
-  path: {
-    postSlug: string;
-  };
-  query?: never;
-  url: "/api/posts/{postSlug}/comments";
-};
-
-export type CommentsControllerCreateCommentResponses = {
-  /**
-   * Schema for a comment
-   */
-  200: CommentSchema;
-};
-
-export type CommentsControllerCreateCommentResponse =
-  CommentsControllerCreateCommentResponses[keyof CommentsControllerCreateCommentResponses];
-
-export type CommentsControllerGetCommentCountData = {
-  body?: never;
-  path: {
-    postSlug: string;
-  };
-  query?: never;
-  url: "/api/posts/{postSlug}/comments/count";
-};
-
-export type CommentsControllerGetCommentCountResponses = {
-  200: unknown;
-};
-
-export type CommentsControllerGetCommentRepliesData = {
-  body?: never;
-  path: {
-    commentId: string;
-    postSlug: string;
-  };
-  query: {
-    /**
-     * SortingQueryStringSchema
-     * Schema for sorting items
-     */
-    sort?: string;
-    /**
-     * Starting position of the query
-     */
-    offset: number;
-    /**
-     * Number of items to return
-     */
-    pageSize: number;
-  };
-  url: "/api/posts/{postSlug}/comments/{commentId}/replies";
-};
-
-export type CommentsControllerGetCommentRepliesResponses = {
-  /**
-   * Schema for a paginated list of comments
-   */
-  200: CommentsSchema;
-};
-
-export type CommentsControllerGetCommentRepliesResponse =
-  CommentsControllerGetCommentRepliesResponses[keyof CommentsControllerGetCommentRepliesResponses];
-
-export type CommentsControllerDeleteCommentData = {
-  body?: never;
-  path: {
-    commentId: string;
-    postSlug: string;
-  };
-  query?: never;
-  url: "/api/posts/{postSlug}/comments/{commentId}";
-};
-
-export type CommentsControllerDeleteCommentResponses = {
-  200: unknown;
-};
+export type PostsControllerUpdateResponse =
+  PostsControllerUpdateResponses[keyof PostsControllerUpdateResponses];
 
 export type ClientOptions = {
   baseUrl: string;

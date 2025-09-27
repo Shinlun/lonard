@@ -61,7 +61,8 @@
     "title": "Strona główna"
   },
   "timeline-page": {
-    "title": "Oś czasu"
+    "title": "Oś czasu",
+    "publish-event": "Udostępnij wydarzenie <eventIcon /> zdjęcia <imageIcon /> wideo <videoIcon /> itp. <musicIcon />"
   },
   "calendar-page": {
     "title": "Kalendarz"
@@ -245,5 +246,8 @@
   "post-card": {
     "readMore": "Czytaj więcej",
     "deleted-user": "Użytkownik usunięty"
+  },
+  "post-create-form": {
+    "title": "Udostępnij"
   }
 }

@@ -1,8 +1,9 @@
 import { TypedRoute } from '@lonestone/nzoth/server'
-import { BadRequestException, Body, Controller, FileTypeValidator, MaxFileSizeValidator, ParseFilePipe, Session, UploadedFile, UseInterceptors } from '@nestjs/common'
-import { FileInterceptor } from '@nestjs/platform-express'
+import { BadRequestException, Body, Controller, FileTypeValidator, MaxFileSizeValidator, ParseFilePipe, Session, UploadedFile, UploadedFiles, UseInterceptors } from '@nestjs/common'
+import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express'
 import { ApiBody, ApiConsumes } from '@nestjs/swagger'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
+import { z } from 'zod'
 import { mediaSchema } from './contracts/media.contract'
 import { MediaGuard } from './media.guards'
 import { MediaService } from './media.service'
@@ -34,7 +35,7 @@ export class MediaController {
   async uploadSingleFile(
     @UploadedFile(new ParseFilePipe({
       validators: [
-        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 5 }),
+        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 1024 * 5 }),
         new FileTypeValidator({ fileType: ALLOWED_MIME_TYPES_REGEXP }),
       ],
     })) file: Express.Multer.File,
@@ -54,5 +55,38 @@ export class MediaController {
     const media = await this.mediaService.uploadFile(file, session.user.member!.id, purpose, entityId)
 
     return this.mediaService.getById(media.id)
+  }
+
+  @TypedRoute.Post('muliple', z.array(mediaSchema))
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FilesInterceptor('files'))
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        files: { type: 'array', items: { type: 'string', format: 'binary' } },
+        purpose: { type: 'string', enum: ['post', 'gallery'], default: 'gallery' },
+        postId: { type: 'string', nullable: true },
+      },
+    },
+  })
+  async uploadMultipleFiles(
+    @UploadedFiles(new ParseFilePipe({
+      validators: [
+        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 1024 * 5 }),
+        new FileTypeValidator({ fileType: ALLOWED_MIME_TYPES_REGEXP }),
+      ],
+    })) files: Express.Multer.File[],
+    @Body('purpose') purpose: 'post' | 'gallery',
+    @Body('postId') postId: string,
+    @Session() session: LoggedInBetterAuthSession,
+  ) {
+    if (purpose === 'post' && !postId) {
+      throw new BadRequestException('Post ID is required')
+    }
+
+    const medias = await Promise.all(files.map(file => this.mediaService.uploadFile(file, session.user.member!.id, purpose, postId)))
+
+    return medias
   }
 }

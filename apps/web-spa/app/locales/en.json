@@ -61,7 +61,8 @@
     "title": "Home"
   },
   "timeline-page": {
-    "title": "Timeline"
+    "title": "Timeline",
+    "publish-event": "Share an event <eventIcon /> photos <imageIcon /> videos <videoIcon /> etc. <musicIcon />"
   },
   "calendar-page": {
     "title": "Calendar"
@@ -245,5 +246,8 @@
   "post-card": {
     "readMore": "Read more",
     "deleted-user": "Deleted user"
+  },
+  "post-create-form": {
+    "title": "Share"
   }
 }

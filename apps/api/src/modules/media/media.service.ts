@@ -1,5 +1,5 @@
 import { EntityManager } from '@mikro-orm/postgresql'
-import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common'
+import { Inject, Injectable, Logger, NotFoundException, Post } from '@nestjs/common'
 import { config } from 'src/config/env.config'
 import { Member } from '../members/members.entity'
 import { STORAGE_CLIENT, StorageClient } from './clients/storage-client.interface'
@@ -19,7 +19,7 @@ export class MediaService {
       throw new NotFoundException('Media not found')
     }
 
-    return mediaToDto(media)
+    return mediaToDto(media, await this.getFileUrl(media.id))
   }
 
   async uploadFile(
@@ -51,8 +51,13 @@ export class MediaService {
       }
     }
 
-    // TODO: Add post logic
-    // else if (purpose === 'post') {}
+    else if (purpose === 'post') {
+      const post = await this.em.findOne(Post, { id: entityId ?? uploadedById })
+      if (post) {
+        post.medias.add(media)
+        await this.em.persistAndFlush(post)
+      }
+    }
 
     await this.em.persistAndFlush(media)
 

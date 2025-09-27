@@ -184,46 +184,21 @@ export const zUpdateMemberSchema = z.object({
 });
 
 /**
- * CreateCommentSchema
- * Schema for creating a comment
- */
-export const zCreateCommentSchema = z.object({
-  content: z.string().min(1).max(1000),
-  parentId: z.optional(
-    z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  ),
-});
-
-/**
- * PostContentSchema
- * Schema for content items (text, image, video)
- */
-export const zPostContentSchema = z.union([
-  z.object({
-    type: z.literal("text"),
-    data: z.string(),
-  }),
-  z.object({
-    type: z.literal("image"),
-    data: z.string(),
-  }),
-  z.object({
-    type: z.literal("video"),
-    data: z.string(),
-  }),
-]);
-
-/**
  * CreatePostSchema
- * Schema for creating/updating a post
+ * Schema for creating a post
  */
 export const zCreatePostSchema = z.object({
-  title: z.string().min(1),
-  content: z.array(zPostContentSchema),
+  title: z.optional(z.string()),
+  content: z.optional(z.string()),
+  mediaIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
 });
 
 /**
@@ -231,8 +206,17 @@ export const zCreatePostSchema = z.object({
  * Schema for updating a post
  */
 export const zUpdatePostSchema = z.object({
-  title: z.optional(z.string().min(1)),
-  content: z.optional(z.array(zPostContentSchema)),
+  title: z.optional(z.string()),
+  content: z.optional(z.string()),
+  mediaIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
 });
 
 /**
@@ -242,8 +226,7 @@ export const zUpdatePostSchema = z.object({
 export const zMediaSchema = z.object({
   id: z.string(),
   type: z.enum(["image", "video", "audio"]),
-  bucketName: z.string(),
-  fileName: z.string(),
+  url: z.string(),
   uploadedBy: z.union([
     z
       .uuid()
@@ -255,6 +238,14 @@ export const zMediaSchema = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
 });
+
+/**
+ * MediaTypeSchema
+ * Schema for a media type
+ */
+export const zMediaTypeSchema = z.enum(["image", "video", "audio"]);
+
+export const zPostMuliple = z.array(zMediaSchema);
 
 /**
  * RelationSchema
@@ -465,163 +456,189 @@ export const zMemberLightSchema = z.object({
 });
 
 /**
- * CommentSchema
- * Schema for a comment
+ * PostAuthorSchema
+ * Schema for a post author
  */
-export const zCommentSchema = z.object({
+export const zPostAuthorSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
+});
+
+/**
+ * PostCommentSchema
+ * Schema for a post comment
+ */
+export const zPostCommentSchema = z.object({
   id: z
     .uuid()
     .regex(
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
   content: z.string(),
-  authorName: z.union([z.string(), z.null()]),
   createdAt: z.string(),
-  user: z.union([
-    z.object({
-      id: z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-      name: z.string(),
-    }),
-    z.null(),
-  ]),
-  parentId: z.union([
-    z
+  updatedAt: z.union([z.string(), z.null()]),
+  author: z.object({
+    id: z
       .uuid()
       .regex(
         /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
       ),
-    z.null(),
-  ]),
-  replyIds: z.optional(
-    z.array(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  ),
-  replyCount: z.optional(z.number()),
-});
-
-/**
- * CommentsSchema
- * Schema for a paginated list of comments
- */
-export const zCommentsSchema = z.object({
-  data: z.array(zCommentSchema),
-  meta: z.object({
-    offset: z.number(),
-    pageSize: z.number(),
-    itemCount: z.number(),
-    hasMore: z.boolean(),
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+    avatar: z.optional(z.string()),
   }),
-});
-
-/**
- * PostVersionSchema
- * Schema for a post version
- */
-export const zPostVersionSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  title: z.string(),
-  createdAt: z.string(),
-});
-
-/**
- * UserPostSchema
- * Schema for a user's post
- */
-export const zUserPostSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  slug: z.optional(z.union([z.string(), z.null()])),
-  title: z.string(),
-  content: z.array(zPostContentSchema),
-  versions: z.array(zPostVersionSchema),
-  publishedAt: z.optional(z.union([z.string(), z.null()])),
-  type: z.enum(["published", "draft"]),
-  commentCount: z.optional(z.number()),
-});
-
-/**
- * UserPostsSchema
- * Schema for a list of user's posts
- */
-export const zUserPostsSchema = z.object({
-  data: z.array(
+  reactions: z.array(
     z.object({
       id: z
         .uuid()
         .regex(
           /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
         ),
-      slug: z.optional(z.union([z.string(), z.null()])),
-      title: z.string(),
-      versions: z.array(zPostVersionSchema),
-      publishedAt: z.optional(z.union([z.string(), z.null()])),
-      type: z.enum(["published", "draft"]),
-      commentCount: z.optional(z.number()),
-      contentPreview: zPostContentSchema,
-    }),
-  ),
-  meta: z.object({
-    offset: z.number(),
-    pageSize: z.number(),
-    itemCount: z.number(),
-    hasMore: z.boolean(),
-  }),
-});
-
-/**
- * PublicPostSchema
- * A public post
- */
-export const zPublicPostSchema = z.object({
-  title: z.string(),
-  author: z.object({
-    name: z.string(),
-  }),
-  content: z.array(zPostContentSchema),
-  publishedAt: z.string(),
-  slug: z.optional(z.string()),
-  commentCount: z.optional(z.number()),
-});
-
-/**
- * PublicPostsSchema
- * A list of public posts
- */
-export const zPublicPostsSchema = z.object({
-  data: z.array(
-    z.object({
-      title: z.string(),
-      author: z.object({
-        name: z.string(),
+      type: z.enum(["like", "love", "smile", "frown"]),
+      createdAt: z.string(),
+      updatedAt: z.union([z.string(), z.null()]),
+      member: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        firstName: z.string().min(1),
+        lastName: z.string().min(1),
+        nickname: z.optional(z.union([z.string(), z.null()])),
       }),
-      publishedAt: z.string(),
-      slug: z.optional(z.string()),
-      commentCount: z.optional(z.number()),
-      contentPreview: zPostContentSchema,
     }),
   ),
+});
+
+/**
+ * PostReactionSchema
+ * Schema for a post reaction
+ */
+export const zPostReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: z.enum(["like", "love", "smile", "frown"]),
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  member: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+  }),
+});
+
+/**
+ * PostMediaSchema
+ * Schema for a post media
+ */
+export const zPostMediaSchema = z.object({
+  id: z.string(),
+  type: z.enum(["image", "video", "audio"]),
+  url: z.string(),
+});
+
+/**
+ * PostSchema
+ * Schema for a post
+ */
+export const zPostSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  title: z.union([z.string(), z.null()]),
+  content: z.union([z.string(), z.null()]),
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  author: zPostAuthorSchema,
+  comments: z.array(zPostCommentSchema),
+  reactions: z.array(zPostReactionSchema),
+  medias: z.array(zPostMediaSchema),
+});
+
+/**
+ * PostPaginatedSchema
+ * Schema for a paginated list of posts
+ */
+export const zPostPaginatedSchema = z.object({
+  data: z.array(zPostSchema),
   meta: z.object({
     offset: z.number(),
     pageSize: z.number(),
     itemCount: z.number(),
     hasMore: z.boolean(),
   }),
+});
+
+/**
+ * CommentAuthorSchema
+ * Schema for a comment author
+ */
+export const zCommentAuthorSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
+});
+
+/**
+ * ReactionTypeSchema
+ * Schema for a reaction type
+ */
+export const zReactionTypeSchema = z.enum(["like", "love", "smile", "frown"]);
+
+/**
+ * ReactionMemberSchema
+ * Schema for a reaction member
+ */
+export const zReactionMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+});
+
+/**
+ * CommentReactionSchema
+ * Schema for a comment reaction
+ */
+export const zCommentReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: zReactionTypeSchema,
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  member: zReactionMemberSchema,
 });
 
 /**
@@ -643,11 +660,9 @@ export const zSortingQueryStringSchema = z.string();
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
- * <br> Available properties: title
+ * <br> Available properties: firstName, lastName, email
  */
 export const zFilterQueryStringSchema = z.string();
-
-export const zCommentsControllerPostSlug = z.string();
 
 export const zAppControllerGetHelloData = z.object({
   body: z.optional(z.never()),
@@ -847,7 +862,11 @@ export const zMembersControllerUpdateData = z.object({
     ),
   }),
   path: z.object({
-    id: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
   }),
   query: z.optional(z.never()),
 });
@@ -916,6 +935,21 @@ export const zMediaControllerUploadSingleFileData = z.object({
  */
 export const zMediaControllerUploadSingleFileResponse = zMediaSchema;
 
+export const zMediaControllerUploadMultipleFilesData = z.object({
+  body: z.object({
+    files: z.optional(z.array(z.string())),
+    purpose: z.optional(z.enum(["post", "gallery"])),
+    postId: z.optional(z.string()),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Successful response
+ */
+export const zMediaControllerUploadMultipleFilesResponse = zPostMuliple;
+
 export const zUsersControllerGetUiPreferencesData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
@@ -963,11 +997,11 @@ export const zUsersControllerUpdateUiPreferencesData = z.object({
   query: z.optional(z.never()),
 });
 
-export const zPostControllerGetUserPostsData = z.object({
+export const zPostsControllerSearchData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
-    filter: z.optional(z.string()),
+    search: z.string(),
     sort: z.optional(z.string()),
     offset: z.int().gte(0).lte(9007199254740991).default(0),
     pageSize: z.int().gte(1).lte(100).default(20),
@@ -975,28 +1009,22 @@ export const zPostControllerGetUserPostsData = z.object({
 });
 
 /**
- * Schema for a list of user's posts
+ * Schema for a paginated list of posts
  */
-export const zPostControllerGetUserPostsResponse = zUserPostsSchema;
+export const zPostsControllerSearchResponse = zPostPaginatedSchema;
 
-export const zPostControllerCreatePostData = z.object({
+export const zPostsControllerCreateData = z.object({
   body: z.object({
-    title: z.string().min(1),
-    content: z.array(
-      z.union([
-        z.object({
-          type: z.literal("text"),
-          data: z.string(),
-        }),
-        z.object({
-          type: z.literal("image"),
-          data: z.string(),
-        }),
-        z.object({
-          type: z.literal("video"),
-          data: z.string(),
-        }),
-      ]),
+    title: z.optional(z.string()),
+    content: z.optional(z.string()),
+    mediaIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
     ),
   }),
   path: z.optional(z.never()),
@@ -1004,183 +1032,35 @@ export const zPostControllerCreatePostData = z.object({
 });
 
 /**
- * Schema for a user's post
+ * Schema for a post
  */
-export const zPostControllerCreatePostResponse = zUserPostSchema;
+export const zPostsControllerCreateResponse = zPostSchema;
 
-export const zPostControllerGetUserPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a user's post
- */
-export const zPostControllerGetUserPostResponse = zUserPostSchema;
-
-export const zPostControllerUpdatePostData = z.object({
+export const zPostsControllerUpdateData = z.object({
   body: z.object({
-    title: z.optional(z.string().min(1)),
-    content: z.optional(
+    title: z.optional(z.string()),
+    content: z.optional(z.string()),
+    mediaIds: z.optional(
       z.array(
-        z.union([
-          z.object({
-            type: z.literal("text"),
-            data: z.string(),
-          }),
-          z.object({
-            type: z.literal("image"),
-            data: z.string(),
-          }),
-          z.object({
-            type: z.literal("video"),
-            data: z.string(),
-          }),
-        ]),
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
       ),
     ),
   }),
   path: z.object({
-    id: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
   }),
   query: z.optional(z.never()),
 });
 
 /**
- * Schema for a user's post
+ * Schema for a post
  */
-export const zPostControllerUpdatePostResponse = zUserPostSchema;
-
-export const zPostControllerPublishPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zPostControllerUnpublishPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zPublicPostControllerGetRandomPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * A public post
- */
-export const zPublicPostControllerGetRandomPostResponse = zPublicPostSchema;
-
-export const zPublicPostControllerGetPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    slug: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * A public post
- */
-export const zPublicPostControllerGetPostResponse = zPublicPostSchema;
-
-export const zPublicPostControllerGetPostsData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.object({
-    filter: z.optional(z.string()),
-    sort: z.optional(z.string()),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
-  }),
-});
-
-/**
- * A list of public posts
- */
-export const zPublicPostControllerGetPostsResponse = zPublicPostsSchema;
-
-export const zCommentsControllerGetCommentsData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    postSlug: z.string(),
-  }),
-  query: z.object({
-    filter: z.optional(z.string()),
-    sort: z.optional(z.string()),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
-  }),
-});
-
-/**
- * Schema for a paginated list of comments
- */
-export const zCommentsControllerGetCommentsResponse = zCommentsSchema;
-
-export const zCommentsControllerCreateCommentData = z.object({
-  body: z.object({
-    content: z.string().min(1).max(1000),
-    parentId: z.optional(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  }),
-  path: z.object({
-    postSlug: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a comment
- */
-export const zCommentsControllerCreateCommentResponse = zCommentSchema;
-
-export const zCommentsControllerGetCommentCountData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    postSlug: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zCommentsControllerGetCommentRepliesData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    commentId: z.string(),
-    postSlug: z.string(),
-  }),
-  query: z.object({
-    sort: z.optional(z.string()),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
-  }),
-});
-
-/**
- * Schema for a paginated list of comments
- */
-export const zCommentsControllerGetCommentRepliesResponse = zCommentsSchema;
-
-export const zCommentsControllerDeleteCommentData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    commentId: z.string(),
-    postSlug: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
+export const zPostsControllerUpdateResponse = zPostSchema;

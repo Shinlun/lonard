@@ -10,6 +10,7 @@ import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
 import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
+import { PostModule } from './modules/posts/posts.module'
 import { RelationsModule } from './modules/relations/relations.module'
 import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
@@ -98,6 +99,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     UsersModule,
     RelationsModule,
     MediaModule,
+    PostModule,
   ],
   controllers: [AppController],
   providers: [

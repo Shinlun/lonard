@@ -61,7 +61,8 @@
     "title": "Home"
   },
   "timeline-page": {
-    "title": "Notizie"
+    "title": "Notizie",
+    "publish-event": "Condividere un evento <eventIcon /> foto <imageIcon /> video <videoIcon /> ecc. <musicIcon />"
   },
   "calendar-page": {
     "title": "Calendario"
@@ -245,5 +246,8 @@
   "post-card": {
     "readMore": "Leggi di più",
     "deleted-user": "Utente eliminato"
+  },
+  "post-create-form": {
+    "title": "Condividere"
   }
 }

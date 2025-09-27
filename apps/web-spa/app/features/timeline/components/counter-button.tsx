@@ -4,14 +4,14 @@ import { CountingNumber } from '@lonestone/ui/components/primitives/counting-num
 import { cn } from '@lonestone/ui/lib/utils'
 import React from 'react'
 
-interface CounterButtonProps {
+interface CounterButtonProps extends React.ComponentProps<typeof Button> {
   count: number
   icon: React.ForwardRefExoticComponent<Omit<LucideProps, 'ref'> & React.RefAttributes<SVGSVGElement>>
-  onClick: () => void
-  className?: string
+  isActive?: boolean
+  color?: string
 }
 
-export default function CounterButton({ count, icon, onClick, className }: CounterButtonProps) {
+export default function CounterButton({ count, icon, className, isActive, color, ...props }: CounterButtonProps) {
   const Icon = React.createElement(icon, { className: 'size-5' })
 
   return (
@@ -20,10 +20,12 @@ export default function CounterButton({ count, icon, onClick, className }: Count
       className={
         cn(
           'hover:bg-transparent flex items-center gap-2',
+          isActive && `text-${color}`,
+          color && `hover:text-${color}`,
           className,
         )
       }
-      onClick={onClick}
+      {...props}
     >
       {Icon}
       <CountingNumber number={count} className="text-foreground" />
