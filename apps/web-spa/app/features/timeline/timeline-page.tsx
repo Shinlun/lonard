@@ -1,5 +1,4 @@
 import { Button } from '@lonestone/ui/components/primitives/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Clapperboard, Image, Music, PencilLine, Plus } from '@lonestone/ui/icons'
 import { Fragment, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -21,7 +20,7 @@ export default function TimelinePage() {
     <div className="space-y-4">
       <h2 className="text-xl font-bold">{t('title')}</h2>
 
-      <div className="flex">
+      <div className="flex max-w-336 mx-auto">
         <Button variant="ghost" className="h-10 flex-1 bg-muted-foreground/10 ml-44" onClick={() => setDisplayPostForm(true)}>
           <Plus />
           <Trans

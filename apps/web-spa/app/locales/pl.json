@@ -248,6 +248,9 @@
     "deleted-user": "Użytkownik usunięty"
   },
   "post-create-form": {
-    "title": "Udostępnij"
+    "title": "Nowy post",
+    "post-title": "Tytuł",
+    "post-title-placeholder": "Tytuł posta",
+    "optional": "(opcjonalny)"
   }
 }

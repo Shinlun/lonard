@@ -248,6 +248,9 @@
     "deleted-user": "Deleted user"
   },
   "post-create-form": {
-    "title": "Share"
+    "title": "New post",
+    "post-title": "Title",
+    "post-title-placeholder": "Title of the post",
+    "optional": "(optional)"
   }
 }
