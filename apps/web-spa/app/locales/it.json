@@ -248,6 +248,8 @@
     "deleted-user": "Utente eliminato"
   },
   "post-create-form": {
-    "title": "Condividere"
+    "title": "Nuova pubblicazione",
+    "post-title": "Titolo",
+    "post-title-placeholder": "Titolo della pubblicazione"
   }
 }

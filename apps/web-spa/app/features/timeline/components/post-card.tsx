@@ -6,6 +6,80 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import CounterButton from './counter-button'
 import TimelineItemCard from './timeline-item-card'
+import type { MediaSchema } from '@lonestone/openapi-generator'
+import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
+
+const medias = [{
+  id: '1',
+  type: 'image',
+  url: 'https://picsum.photos/100/50',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}, {
+  id: '2',
+  type: 'image',
+  url: 'https://picsum.photos/200/300',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}, {
+  id: '3',
+  type: 'video',
+  url: 'https://www.w3schools.com/html/mov_bbb.mp4',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01'),
+  uploadedBy: '1',
+}, {
+  id: '4',
+  type: 'audio',
+  url: 'https://www.w3schools.com/html/horse.mp3',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}, {
+  id: '5',
+  type: 'audio',
+  url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}, {
+  id: '6',
+  type: 'image',
+  url: 'https://picsum.photos/500/1300',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}, {
+  id: '7',
+  type: 'image',
+  url: 'https://dummyimage.com/500x300/cccccc/000000&text=Test+Image',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01'),
+  uploadedBy: '1',
+}, {
+  id: '8',
+  type: 'video',
+  url: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}, {
+  id: '9',
+  type: 'video',
+  url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01'),
+  uploadedBy: '1',
+}, {
+  id: '10',
+  type: 'audio',
+  url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  createdAt: new Date('2021-01-01').toISOString(),
+  updatedAt: new Date('2021-01-01').toISOString(),
+  uploadedBy: '1',
+}] as MediaSchema[]
 
 export default function PostCard({ post }: { post: any }) {
   const { t } = useTranslation('translation', { keyPrefix: 'post-card' })
@@ -47,12 +121,14 @@ export default function PostCard({ post }: { post: any }) {
         </p>
 
         {isTruncated && (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-primary">
             <Link to={`/posts/${post.id}`}>
               {t('readMore')}
             </Link>
           </p>
         )}
+
+        <MediaPreview medias={medias.slice(0, 6)} className="m-auto rounded-none" />
       </div>
 
       <div className="flex items-center bg-muted/50 rounded-b-md p-1">

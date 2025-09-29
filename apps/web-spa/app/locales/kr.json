@@ -248,6 +248,9 @@
     "deleted-user": "삭제된 사용자"
   },
   "post-create-form": {
-    "title": "공유"
+    "title": "새로운 게시물",
+    "post-title": "제목",
+    "post-title-placeholder": "게시물 제목",
+    "optional": "(선택)"
   }
 }

@@ -248,6 +248,9 @@
     "deleted-user": "Utilisateur supprimé"
   },
   "post-create-form": {
-    "title": "Partager"
+    "title": "Nouvelle publication",
+    "post-title": "Titre",
+    "post-title-placeholder": "Titre de la publication",
+    "optional": "(optionnel)"
   }
 }
