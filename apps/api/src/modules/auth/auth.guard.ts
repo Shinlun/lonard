@@ -6,7 +6,10 @@ import { fromNodeHeaders } from 'better-auth/node'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { AuthService } from 'src/modules/auth/auth.service'
 import { Member } from '../members/members.entity'
-import { CurrentMemberSource, ManagerSource } from './auth.decorator'
+import { Comment } from '../posts/entities/comments.entity'
+import { Post } from '../posts/entities/posts.entity'
+import { Reaction } from '../posts/entities/reactions.entity'
+import { AuthorSource, AuthorTarget, CurrentMemberSource, ManagerSource } from './auth.decorator'
 
 export interface AuthenticatedRequest extends Request {
   session: LoggedInBetterAuthSession
@@ -84,6 +87,43 @@ export class AuthGuard implements CanActivate {
 
         if (!isMe && !isCreatedBy)
           throw new UnauthorizedException()
+      }
+
+      // Current user is author of post / comment / reaction
+      const isAuthor = this.reflector.get<{ source: AuthorSource, target: AuthorTarget, key: string }>('AUTHOR', context.getHandler())
+
+      if (isAuthor) {
+        if (!session)
+          throw new UnauthorizedException()
+
+        const targetId = request[isAuthor.source][isAuthor.key]
+        const targetEntity = request[isAuthor.target]
+        let target: Post | Comment | Reaction | null = null
+
+        switch (targetEntity) {
+          case 'post':
+            target = await this.em.findOne(Post, { id: targetId }, { populate: ['author'] })
+            break
+          case 'comment':
+            target = await this.em.findOne(Comment, { id: targetId }, { populate: ['author'] })
+            break
+          case 'reaction':
+            target = await this.em.findOne(Reaction, { id: targetId }, { populate: ['member'] })
+            break
+          default:
+            throw new UnauthorizedException()
+        }
+
+        if (!target)
+          throw new UnauthorizedException()
+
+        if (
+          (target instanceof Post && target.author?.id !== session.user.id)
+          || (target instanceof Comment && target.author?.id !== session.user.id)
+          || (target instanceof Reaction && target.member?.id !== session.user.id)
+        ) {
+          throw new UnauthorizedException()
+        }
       }
 
       if (!session)

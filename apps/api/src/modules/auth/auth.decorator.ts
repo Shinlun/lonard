@@ -17,6 +17,14 @@ export type ManagerSource = 'headers' | 'params' | 'body'
 
 export const Manager = ({ source, key }: { source: ManagerSource, key: string }) => SetMetadata('MANAGER', { source, key })
 
+export type AuthorSource = 'headers' | 'params' | 'body' | 'query'
+export type AuthorTarget = 'post' | 'comment' | 'reaction'
+
+export const Author = ({ source, target, key }: { source: AuthorSource, target: AuthorTarget, key: string }) => SetMetadata('AUTHOR', { source, target, key })
+export const PostAuthor = ({ source, key }: { source: AuthorSource, key: string }) => SetMetadata('AUTHOR', { source, target: 'post', key })
+export const CommentAuthor = ({ source, key }: { source: AuthorSource, key: string }) => SetMetadata('AUTHOR', { source, target: 'comment', key })
+export const ReactionAuthor = ({ source, key }: { source: AuthorSource, key: string }) => SetMetadata('AUTHOR', { source, target: 'reaction', key })
+
 export const Session = createParamDecorator(
   (_data: unknown, context: ExecutionContext) => {
     const request = context.switchToHttp().getRequest()

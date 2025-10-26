@@ -1,5 +1,5 @@
 import { EntityManager, FilterQuery, wrap } from '@mikro-orm/core'
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common'
 import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { CreatePostDto, PaginatedPostDto, PostDto, PostPagination, PostSorting, UpdatePostDto } from './contracts/posts.contracts'
@@ -21,21 +21,38 @@ const postPopulate = [
 
 @Injectable()
 export class PostsService {
+  private readonly logger = new Logger(PostsService.name)
+
   constructor(
     private readonly em: EntityManager,
     private readonly mediaService: MediaService,
   ) {}
 
-  async getById(id: string): Promise<PostDto> {
-    const post = await this.em.findOne(Post, { id }, { populate: postPopulate })
+  async getById(id: string, authorId?: string): Promise<PostDto> {
+    const post = await this.em.findOne(Post, {
+      id,
+      $or: [
+        { publishedAt: { $ne: null } },
+        { author: { id: authorId } },
+      ],
+    }, { populate: postPopulate })
     if (!post) {
       throw new NotFoundException('Post not found')
     }
     return this.getPostDto(post)
   }
 
+  async getDraft(authorId: string): Promise<PostDto | null> {
+    const post = await this.em.findOne(Post, {
+      author: { id: authorId },
+      publishedAt: null,
+    }, { populate: postPopulate })
+
+    return post ? this.getPostDto(post) : null
+  }
+
   async search(pagination: PostPagination, sort: PostSorting, search: string): Promise<PaginatedPostDto> {
-    const where: FilterQuery<Post> = {}
+    const where: FilterQuery<Post> = { publishedAt: { $ne: null } }
     const orderBy: Record<string, 'ASC' | 'DESC'> = {}
 
     if (search) {
@@ -58,6 +75,9 @@ export class PostsService {
         | 'ASC'
         | 'DESC'
       })
+    }
+    if (!orderBy.publishedAt) {
+      orderBy.publishedAt = 'DESC'
     }
     if (!orderBy.createdAt) {
       orderBy.createdAt = 'DESC'
@@ -95,6 +115,7 @@ export class PostsService {
       medias: data.mediaIds || [],
       createdAt: new Date(),
       updatedAt: new Date(),
+      publishedAt: data.draft ? null : new Date(),
     }, { em: this.em })
 
     await this.em.persistAndFlush(post)
@@ -109,9 +130,12 @@ export class PostsService {
       throw new NotFoundException('Post not found')
     }
 
-    const { mediaIds, ...payload } = data
+    const { mediaIds, draft, ...payload } = data
 
-    this.em.assign(post, payload)
+    this.em.assign(post, {
+      ...payload,
+      publishedAt: draft ? null : new Date(),
+    })
 
     if (mediaIds?.length) {
       this.em.assign(post, { medias: mediaIds })
@@ -120,6 +144,55 @@ export class PostsService {
     await this.em.flush()
 
     return post
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.em.transactional(async (em) => {
+      const post = await em.findOne(Post, { id }, { populate: postPopulate })
+
+      if (!post) {
+        throw new NotFoundException('Post not found')
+      }
+
+      if (post.comments) {
+        for (const comment of post.comments) {
+          em.remove(comment)
+        }
+      }
+
+      if (post.reactions) {
+        for (const reaction of post.reactions) {
+          em.remove(reaction)
+        }
+      }
+
+      if (post.medias) {
+        for (const media of post.medias) {
+          try {
+            await this.mediaService.deleteFile(media.id)
+          }
+          catch (error) {
+            this.logger.error(`Failed to delete media ${media.id} when deleting post ${post.id}`, error)
+          }
+        }
+      }
+
+      await em.removeAndFlush(post)
+    })
+  }
+
+  async publish(id: string): Promise<PostDto> {
+    const post = await this.em.findOne(Post, { id }, { populate: postPopulate })
+
+    if (!post) {
+      throw new NotFoundException('Post not found')
+    }
+
+    post.publishedAt = new Date()
+
+    await this.em.flush()
+
+    return this.getPostDto(post)
   }
 
   private async getPostDto(post: Post): Promise<PostDto> {

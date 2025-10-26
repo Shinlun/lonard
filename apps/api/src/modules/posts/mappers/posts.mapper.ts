@@ -1,7 +1,6 @@
 import { MediaDto } from 'src/modules/media/contracts/media.contract'
 import { CommentDto } from '../contracts/comments.contract'
 import { PostDto } from '../contracts/posts.contracts'
-import { ReactionDto } from '../contracts/reactions.contract'
 import { Post } from '../entities/posts.entity'
 import { reactionToDto } from './reactions.mapper'
 
@@ -15,6 +14,7 @@ export function postToDto(
     id: post.id,
     title: post.title,
     content: post.content,
+    publishedAt: post.publishedAt,
     createdAt: post.createdAt,
     updatedAt: post.updatedAt,
     author: {

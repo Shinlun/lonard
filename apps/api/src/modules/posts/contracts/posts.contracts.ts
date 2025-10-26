@@ -52,6 +52,7 @@ export const postSchema = z.object({
   id: z.uuid(),
   title: z.string().nullable(),
   content: z.string().nullable(),
+  publishedAt: z.coerce.date().nullable(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date().nullable(),
   author: postAuthorSchema,
@@ -67,6 +68,7 @@ export const createPostSchema = z.object({
   title: z.string().optional(),
   content: z.string().optional(),
   mediaIds: z.array(z.uuid()).optional(),
+  draft: z.boolean().optional(),
 }).meta({
   title: 'CreatePostSchema',
   description: 'Schema for creating a post',
@@ -76,6 +78,7 @@ export const updatePostSchema = createPostSchema.pick({
   title: true,
   content: true,
   mediaIds: true,
+  draft: true,
 }).meta({
   title: 'UpdatePostSchema',
   description: 'Schema for updating a post',

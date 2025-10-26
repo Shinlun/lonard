@@ -39,3 +39,22 @@ export function formatDate(date: Date, locale: string, formatString?: string) {
 export function formatDateWithTime(date: Date, locale: string, formatString?: string) {
   return format(date, formatString ?? getFormatStringWithTime(locale), { locale: getLocale(locale) })
 }
+
+export function formatDuration(durationInSeconds: number) {
+  const duration = Math.round(durationInSeconds ?? 0)
+
+  const hours = Math.floor(duration / 3600)
+  const minutes = Math.floor((duration % 3600) / 60)
+  const seconds = duration % 60
+
+  let durationStr = ''
+
+  if (hours > 0) {
+    durationStr += `${hours.toString().padStart(2, '0')}:`
+  }
+
+  durationStr += `${minutes.toString().padStart(2, '0')}:`
+  durationStr += `${seconds.toString().padStart(2, '0')}`
+
+  return durationStr
+}

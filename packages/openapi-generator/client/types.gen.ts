@@ -105,6 +105,7 @@ export type CreatePostSchema = {
   title?: string;
   content?: string;
   mediaIds?: Array<string>;
+  draft?: boolean;
 };
 
 /**
@@ -115,6 +116,7 @@ export type UpdatePostSchema = {
   title?: string;
   content?: string;
   mediaIds?: Array<string>;
+  draft?: boolean;
 };
 
 /**
@@ -373,20 +375,6 @@ export type MemberLightSchema = {
 };
 
 /**
- * PostPaginatedSchema
- * Schema for a paginated list of posts
- */
-export type PostPaginatedSchema = {
-  data: Array<PostSchema>;
-  meta: {
-    offset: number;
-    pageSize: number;
-    itemCount: number;
-    hasMore: boolean;
-  };
-};
-
-/**
  * PostSchema
  * Schema for a post
  */
@@ -394,6 +382,7 @@ export type PostSchema = {
   id: string;
   title: string | null;
   content: string | null;
+  publishedAt: string | null;
   createdAt: string;
   updatedAt: string | null;
   author: PostAuthorSchema;
@@ -546,6 +535,20 @@ export type PostMediaSchema = {
    */
   type: "image" | "video" | "audio";
   url: string;
+};
+
+/**
+ * PostPaginatedSchema
+ * Schema for a paginated list of posts
+ */
+export type PostPaginatedSchema = {
+  data: Array<PostSchema>;
+  meta: {
+    offset: number;
+    pageSize: number;
+    itemCount: number;
+    hasMore: boolean;
+  };
 };
 
 /**
@@ -1005,6 +1008,23 @@ export type UsersControllerUpdateUiPreferencesResponses = {
   200: unknown;
 };
 
+export type PostsControllerGetDraftData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/posts/draft";
+};
+
+export type PostsControllerGetDraftResponses = {
+  /**
+   * Schema for a post
+   */
+  200: PostSchema;
+};
+
+export type PostsControllerGetDraftResponse =
+  PostsControllerGetDraftResponses[keyof PostsControllerGetDraftResponses];
+
 export type PostsControllerSearchData = {
   body?: never;
   path?: never;
@@ -1046,6 +1066,7 @@ export type PostsControllerCreateData = {
     title?: string;
     content?: string;
     mediaIds?: Array<string>;
+    draft?: boolean;
   };
   path?: never;
   query?: never;
@@ -1062,6 +1083,19 @@ export type PostsControllerCreateResponses = {
 export type PostsControllerCreateResponse =
   PostsControllerCreateResponses[keyof PostsControllerCreateResponses];
 
+export type PostsControllerRemoveData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/posts/{id}";
+};
+
+export type PostsControllerRemoveResponses = {
+  200: unknown;
+};
+
 export type PostsControllerUpdateData = {
   /**
    * UpdatePostSchema
@@ -1071,6 +1105,7 @@ export type PostsControllerUpdateData = {
     title?: string;
     content?: string;
     mediaIds?: Array<string>;
+    draft?: boolean;
   };
   path: {
     id: string;
@@ -1088,6 +1123,25 @@ export type PostsControllerUpdateResponses = {
 
 export type PostsControllerUpdateResponse =
   PostsControllerUpdateResponses[keyof PostsControllerUpdateResponses];
+
+export type PostsControllerPublishData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/posts/{id}/publish";
+};
+
+export type PostsControllerPublishResponses = {
+  /**
+   * Schema for a post
+   */
+  200: PostSchema;
+};
+
+export type PostsControllerPublishResponse =
+  PostsControllerPublishResponses[keyof PostsControllerPublishResponses];
 
 export type ClientOptions = {
   baseUrl: string;

@@ -1,12 +1,31 @@
 import type { MediaSchema } from '@lonestone/openapi-generator'
 import { cn } from '@lonestone/ui/lib/utils'
-import { Music, Pause, Play } from 'lucide-react'
-import { useMemo, useRef, useState } from 'react'
-import { Fragment } from 'react/jsx-runtime'
+import { Music, Pause, Play, Plus } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '../primitives/button'
+import { CarouselOverlay } from './CarouselOverlay'
+
+function formatDuration(durationInSeconds: number) {
+  const duration = Math.round(durationInSeconds ?? 0)
+
+  const hours = Math.floor(duration / 3600)
+  const minutes = Math.floor((duration % 3600) / 60)
+  const seconds = duration % 60
+
+  let durationStr = ''
+
+  if (hours > 0) {
+    durationStr += `${hours.toString().padStart(2, '0')}:`
+  }
+
+  durationStr += `${minutes.toString().padStart(2, '0')}:`
+  durationStr += `${seconds.toString().padStart(2, '0')}`
+
+  return durationStr
+}
 
 interface MediaPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
-  medias?: MediaSchema[]
+  medias: MediaSchema[]
 }
 
 function MediaPreviewWrapper({ children, className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -26,9 +45,9 @@ function MediaPreviewWrapper({ children, className, ...props }: React.HTMLAttrib
   )
 }
 
-function ImagePreview({ src }: { src: string }) {
+export function ImagePreview({ src, ...props }: { src: string } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <MediaPreviewWrapper>
+    <MediaPreviewWrapper {...props}>
       <img
         src={src}
         alt="Image"
@@ -38,13 +57,27 @@ function ImagePreview({ src }: { src: string }) {
   )
 }
 
-function VideoPreview({ src }: { src: string }) {
+export function VideoPreview({
+  src,
+  activeControls = true,
+  size = 'default',
+  className,
+  ...props
+}: {
+  src: string
+  activeControls?: boolean
+  size?: 'default' | 'large'
+} & React.HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
   const [displayControls, setDisplayControls] = useState(false)
 
   const handlePlay = () => {
+    if (!activeControls) {
+      return
+    }
+
     if (isPlaying) {
       ref.current?.pause()
       setIsPlaying(false)
@@ -55,37 +88,113 @@ function VideoPreview({ src }: { src: string }) {
     }
   }
 
+  const [remainingTime, setRemainingTime] = useState(0)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video)
+      return
+
+    const updateDuration = () => {
+      const d = video.duration - (video.currentTime ?? 0)
+      if (!Number.isNaN(d) && d > 0) {
+        // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+        setRemainingTime(d)
+      }
+    }
+
+    video.addEventListener('loadedmetadata', updateDuration)
+    video.addEventListener('durationchange', updateDuration)
+    video.addEventListener('timeupdate', updateDuration)
+
+    updateDuration()
+
+    return () => {
+      video.removeEventListener('loadedmetadata', updateDuration)
+      video.removeEventListener('durationchange', updateDuration)
+      video.removeEventListener('timeupdate', updateDuration)
+    }
+  }, [])
+
   return (
     <MediaPreviewWrapper
-      className="relative"
+      className={
+        cn(
+          'relative',
+          size === 'large' && 'w-180 h-210',
+          className,
+        )
+      }
       onMouseEnter={() => setDisplayControls(false)}
       onMouseLeave={() => setDisplayControls(true)}
+      {...props}
     >
-      <video src={src} className="w-full h-full" ref={ref} onEnded={() => setIsPlaying(false)} />
-      <Button
-        variant="ghost"
-        onClick={handlePlay}
-        className={cn(
-          'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
-          'bg-background rounded-full p-2 w-15 h-15',
-          'opacity-80 hover:opacity-100 hover:bg-background',
-          'text-foreground',
-          (displayControls && isPlaying) && 'hidden',
-        )}
-      >
-        {isPlaying
-          ? <Pause className="!w-8 !h-8" />
-          : <Play className="!w-8 !h-8" />}
-      </Button>
+      <div className="relative w-full h-full">
+        <div className="flex flex-col items-center justify-center w-full h-full gap-2">
+          <video
+            src={src}
+            className="w-full h-fit bg-muted-foreground"
+            ref={ref}
+            preload="metadata"
+            onEnded={() => setIsPlaying(false)}
+            onLoadedMetadata={() => setRemainingTime(ref.current?.duration ?? 0)}
+          />
+          <p className="text-xs text-foreground">{formatDuration(remainingTime)}</p>
+        </div>
+        <Button
+          variant="ghost"
+          onClick={handlePlay}
+          className={cn(
+            'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+            'bg-background rounded-full p-2 w-15 h-15',
+            'opacity-80  hover:bg-background',
+            activeControls && 'hover:opacity-100',
+            size === 'large' && 'w-20 h-20',
+            'text-foreground',
+            (displayControls && isPlaying) && 'hidden',
+          )}
+        >
+          {isPlaying
+            ? (
+                <Pause className={
+                  cn(
+                    '!w-8 !h-8',
+                    size === 'large' && '!w-12 !h-12',
+                  )
+                }
+                />
+              )
+            : (
+                <Play className={
+                  cn(
+                    '!w-8 !h-8',
+                    size === 'large' && '!w-12 !h-12',
+                  )
+                }
+                />
+              )}
+        </Button>
+      </div>
     </MediaPreviewWrapper>
   )
 }
 
-function AudioPreview({ src }: { src: string }) {
+export function AudioPreview({
+  src,
+  activeControls = true,
+  ...props
+}: {
+  src: string
+  activeControls?: boolean
+} & React.HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLAudioElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
   const handlePlay = () => {
+    if (!activeControls) {
+      return
+    }
+
     if (isPlaying) {
       ref.current?.pause()
       setIsPlaying(false)
@@ -96,27 +205,82 @@ function AudioPreview({ src }: { src: string }) {
     }
   }
 
+  const [remainingTime, setRemainingTime] = useState(0)
+
+  useEffect(() => {
+    const audio = ref.current
+    if (!audio)
+      return
+
+    const updateDuration = () => {
+      const d = audio.duration - (audio.currentTime ?? 0)
+      if (!Number.isNaN(d) && d > 0) {
+        // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+        setRemainingTime(d)
+      }
+    }
+
+    audio.addEventListener('loadedmetadata', updateDuration)
+    audio.addEventListener('durationchange', updateDuration)
+    audio.addEventListener('timeupdate', updateDuration)
+
+    updateDuration()
+
+    return () => {
+      audio.removeEventListener('loadedmetadata', updateDuration)
+      audio.removeEventListener('durationchange', updateDuration)
+      audio.removeEventListener('timeupdate', updateDuration)
+    }
+  }, [])
+
   return (
-    <MediaPreviewWrapper>
-      <Music className="w-25 h-25" />
-      <audio src={src} className="hidden" ref={ref} onEnded={() => setIsPlaying(false)} />
-      <Button variant="ghost" onClick={handlePlay} className="w-15 h-15 p-2 rounded-full">
-        {isPlaying
-          ? <Pause className="!w-10 !h-10" />
-          : <Play className="!w-10 !h-10" />}
-      </Button>
+    <MediaPreviewWrapper {...props}>
+      <audio
+        src={src}
+        className="hidden"
+        ref={ref}
+        preload="metadata"
+        onEnded={() => setIsPlaying(false)}
+        onLoadedMetadata={() => setRemainingTime(ref.current?.duration ?? 0)}
+      />
+      <div className="flex flex-col items-center justify-center w-full h-full gap-2">
+        <Music className="w-25 h-25" />
+        <Button
+          variant="ghost"
+          onClick={handlePlay}
+          className={
+            cn(
+              'w-15 h-15 p-2 rounded-full',
+              !activeControls && 'hover:bg-transparent',
+            )
+          }
+        >
+          {isPlaying
+            ? <Pause className="!w-10 !h-10" />
+            : <Play className="!w-10 !h-10" />}
+        </Button>
+        <p className="text-xs text-foreground">{formatDuration(remainingTime)}</p>
+      </div>
     </MediaPreviewWrapper>
   )
 }
 
 export default function MediaPreview({ medias, className, ...props }: MediaPreviewProps) {
   const displayedMedias = useMemo(() => {
-    return (medias || []).slice(0, 6)
+    return medias.slice(0, 6)
   }, [medias])
 
   const remainingMediasCount = useMemo(() => {
-    return (medias || []).length - displayedMedias.length
+    return medias.length - displayedMedias.length
   }, [medias, displayedMedias])
+
+  const [isCarouselOpen, setIsCarouselOpen] = useState(false)
+  const [selectedMediaId, setSelectedMediaId] = useState<string | undefined>(undefined)
+
+  const handleMediaClick = useCallback((mediaId: string) => {
+    setSelectedMediaId(mediaId)
+    setIsCarouselOpen(true)
+  }, [])
 
   return (
     <div
@@ -133,13 +297,32 @@ export default function MediaPreview({ medias, className, ...props }: MediaPrevi
       }
       {...props}
     >
-      {(displayedMedias || []).map(media => (
-        <Fragment key={media.id}>
-          {media.type === 'image' && <ImagePreview src={media.url} />}
-          {media.type === 'video' && <VideoPreview src={media.url} />}
-          {media.type === 'audio' && <AudioPreview src={media.url} />}
-        </Fragment>
+      {(displayedMedias || []).map((media, index) => (
+        <div key={media.id} className="relative">
+          {remainingMediasCount > 0 && index === 5 && (
+            <button
+              type="button"
+              className={
+                cn(
+                  'absolute top-0 left-0',
+                  'flex items-center justify-center',
+                  'w-full h-full',
+                  'bg-background/90 text-5xl hover:text-primary hover:cursor-pointer',
+                )
+              }
+              onClick={() => handleMediaClick(media.id)}
+            >
+              <Plus className="w-10 h-10" />
+              {remainingMediasCount}
+            </button>
+          )}
+          {media.type === 'image' && <ImagePreview src={media.url} onClick={() => handleMediaClick(media.id)} />}
+          {media.type === 'video' && <VideoPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} />}
+          {media.type === 'audio' && <AudioPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} />}
+        </div>
       ))}
+
+      {isCarouselOpen && <CarouselOverlay medias={medias} onClose={() => setIsCarouselOpen(false)} displayedMediaId={selectedMediaId} />}
     </div>
   )
 }

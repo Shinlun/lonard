@@ -249,8 +249,22 @@
   },
   "post-create-form": {
     "title": "New post",
+    "draft-title": "Draft",
     "post-title": "Title",
     "post-title-placeholder": "Title of the post",
-    "optional": "(optional)"
+    "post-content": "Content",
+    "post-content-placeholder": "Write here...",
+    "post-media": "Media",
+    "post-media-subtitle": "Share images <imageIcon />, videos <videoIcon />, audio files <musicIcon />",
+    "optional": "(optional)",
+    "cancel": "Cancel",
+    "save": "Publish",
+    "discard": "Discard draft",
+    "success": "Post saved",
+    "create-success": "Post created",
+    "update-success": "Post updated",
+    "upload-success": "Media added",
+    "discard-success": "Draft discarded",
+    "error": "An error occurred"
   }
 }

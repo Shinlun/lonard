@@ -39,12 +39,18 @@ import type {
   UsersControllerUnbanResponses,
   UsersControllerUpdateUiPreferencesData,
   UsersControllerUpdateUiPreferencesResponses,
+  PostsControllerGetDraftData,
+  PostsControllerGetDraftResponses,
   PostsControllerSearchData,
   PostsControllerSearchResponses,
   PostsControllerCreateData,
   PostsControllerCreateResponses,
+  PostsControllerRemoveData,
+  PostsControllerRemoveResponses,
   PostsControllerUpdateData,
   PostsControllerUpdateResponses,
+  PostsControllerPublishData,
+  PostsControllerPublishResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -311,6 +317,19 @@ export const usersControllerUpdateUiPreferences = <
   });
 };
 
+export const postsControllerGetDraft = <ThrowOnError extends boolean = false>(
+  options?: Options<PostsControllerGetDraftData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    PostsControllerGetDraftResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/draft",
+    ...options,
+  });
+};
+
 export const postsControllerSearch = <ThrowOnError extends boolean = false>(
   options: Options<PostsControllerSearchData, ThrowOnError>,
 ) => {
@@ -341,6 +360,19 @@ export const postsControllerCreate = <ThrowOnError extends boolean = false>(
   });
 };
 
+export const postsControllerRemove = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerRemoveData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).delete<
+    PostsControllerRemoveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{id}",
+    ...options,
+  });
+};
+
 export const postsControllerUpdate = <ThrowOnError extends boolean = false>(
   options: Options<PostsControllerUpdateData, ThrowOnError>,
 ) => {
@@ -355,5 +387,18 @@ export const postsControllerUpdate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const postsControllerPublish = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerPublishData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    PostsControllerPublishResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{id}/publish",
+    ...options,
   });
 };

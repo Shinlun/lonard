@@ -249,7 +249,22 @@
   },
   "post-create-form": {
     "title": "Nuova pubblicazione",
+    "draft-title": "Bozza",
     "post-title": "Titolo",
-    "post-title-placeholder": "Titolo della pubblicazione"
+    "post-title-placeholder": "Titolo della pubblicazione",
+    "post-content": "Contenuto",
+    "post-content-placeholder": "Scrivi qui...",
+    "post-media": "Media",
+    "post-media-subtitle": "Condividi immagini <imageIcon />, video <videoIcon />, file audio <musicIcon />",
+    "optional": "(opzionale)",
+    "cancel": "Annulla",
+    "save": "Pubblicare",
+    "discard": "Eliminare la bozza",
+    "success": "Pubblicazione salvata",
+    "create-success": "Pubblicazione creata",
+    "update-success": "Pubblicazione modificata",
+    "upload-success": "Media aggiunti",
+    "discard-success": "Bozza eliminata",
+    "error": "Errore durante la pubblicazione"
   }
 }

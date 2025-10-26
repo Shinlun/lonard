@@ -249,8 +249,22 @@
   },
   "post-create-form": {
     "title": "Nowy post",
+    "draft-title": "Wersja robocza",
     "post-title": "Tytuł",
     "post-title-placeholder": "Tytuł posta",
-    "optional": "(opcjonalny)"
+    "post-content": "Treść",
+    "post-content-placeholder": "Napisz tutaj...",
+    "post-media": "Media",
+    "post-media-subtitle": "Udostępnij zdjęcia <imageIcon />, wideo <videoIcon />, pliki audio <musicIcon />",
+    "optional": "(opcjonalny)",
+    "cancel": "Anuluj",
+    "save": "Publikuj",
+    "discard": "Usuń wersję roboczą",
+    "success": "Post zapisany",
+    "create-success": "Post utworzony",
+    "update-success": "Post zaktualizowany",
+    "upload-success": "Media dodane",
+    "discard-success": "Wersja robocza usunięta",
+    "error": "Błąd podczas zapisywania posta"
   }
 }
