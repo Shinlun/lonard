@@ -1,7 +1,9 @@
+import type { PostSchema } from '@lonestone/openapi-generator'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Clapperboard, Image, Music, PencilLine, Plus } from '@lonestone/ui/icons'
 import { Fragment, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import EventCard from './components/event-card'
 import PostCard from './components/post-card'
 import data from './data.json'
@@ -10,11 +12,17 @@ import PostCreateForm from './forms/post-create-form'
 export default function TimelinePage() {
   const { t } = useTranslation('translation', { keyPrefix: 'timeline-page' })
 
+  const navigate = useNavigate()
+
   const { items } = data
 
   const sortedItems = items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
   const [displayPostForm, setDisplayPostForm] = useState(false)
+
+  const handlePostCreate = (post: PostSchema) => {
+    navigate(`/posts/${post.id}`)
+  }
 
   return (
     <div className="space-y-4">
@@ -44,7 +52,7 @@ export default function TimelinePage() {
         ))}
       </div>
 
-      {displayPostForm && <PostCreateForm onOpenChange={setDisplayPostForm} open={displayPostForm} />}
+      {displayPostForm && <PostCreateForm onOpenChange={setDisplayPostForm} onPostCreate={handlePostCreate} open={displayPostForm} />}
     </div>
   )
 }

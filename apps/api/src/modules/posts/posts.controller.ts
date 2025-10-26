@@ -1,7 +1,9 @@
 import { PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller, Session } from '@nestjs/common'
+import { Controller, NotFoundException, Session, UnauthorizedException } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import z from 'zod'
+import { Author, CurrentMember, PostAuthor } from '../auth/auth.decorator'
+import { Member } from '../members/members.entity'
 import {
   CreatePostDto,
   createPostSchema,
@@ -21,6 +23,23 @@ import { PostsService } from './posts.service'
 @Controller('posts')
 export class PostsController {
   constructor(private readonly postsService: PostsService) {}
+
+  @TypedRoute.Get('draft', postSchema)
+  async getDraft(
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PostDto | null> {
+    if (!session.user.member) {
+      throw new NotFoundException('MEMBER_NOT_FOUND')
+    }
+
+    const draft = await this.postsService.getDraft(session.user.member.id)
+
+    if (!draft) {
+      throw new NotFoundException('POST_NOT_FOUND')
+    }
+
+    return draft
+  }
 
   @TypedRoute.Get('search', postPaginatedSchema)
   async search(
@@ -52,5 +71,26 @@ export class PostsController {
     const post = await this.postsService.update(id, body)
 
     return this.postsService.getById(post.id)
+  }
+
+  @TypedRoute.Patch(':id/publish', postSchema)
+  @PostAuthor({ source: 'params', key: 'id' })
+  async publish(
+    @TypedParam('id', z.uuid()) id: string,
+  ): Promise<PostDto> {
+    return this.postsService.publish(id)
+  }
+
+  @TypedRoute.Delete(':id')
+  @PostAuthor({ source: 'params', key: 'id' })
+  async remove(
+    @TypedParam('id', z.uuid()) id: string,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<void> {
+    if (!session.user.member) {
+      throw new NotFoundException('MEMBER_NOT_FOUND')
+    }
+
+    return this.postsService.remove(id)
   }
 }

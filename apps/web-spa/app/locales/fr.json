@@ -249,8 +249,22 @@
   },
   "post-create-form": {
     "title": "Nouvelle publication",
+    "draft-title": "Brouillon",
     "post-title": "Titre",
     "post-title-placeholder": "Titre de la publication",
-    "optional": "(optionnel)"
+    "post-content": "Contenu",
+    "post-content-placeholder": "Écrivez ici...",
+    "post-media": "Médias",
+    "post-media-subtitle": "Partager des images <imageIcon />, vidéos <videoIcon />, fichiers audio <musicIcon />",
+    "optional": "(optionnel)",
+    "cancel": "Annuler",
+    "save": "Publier",
+    "discard": "Supprimer le brouillon",
+    "success": "Publication sauvegardée",
+    "create-success": "Publication créée",
+    "update-success": "Publication modifiée",
+    "upload-success": "Médias ajoutés",
+    "discard-success": "Brouillon supprimé",
+    "error": "Une erreur est survenue"
   }
 }

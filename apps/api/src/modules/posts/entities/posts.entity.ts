@@ -15,6 +15,9 @@ export class Post {
   @Property({ type: 'text', nullable: true })
   content: string | null = null
 
+  @Property({ fieldName: 'publishedAt', nullable: true })
+  publishedAt: Date | null = null
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 

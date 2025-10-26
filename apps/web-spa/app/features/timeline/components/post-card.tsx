@@ -1,4 +1,6 @@
+import type { MediaSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
+import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Frown, Heart, MessageSquare, Smile, ThumbsUp } from '@lonestone/ui/icons'
 import { useMemo } from 'react'
@@ -6,74 +8,72 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import CounterButton from './counter-button'
 import TimelineItemCard from './timeline-item-card'
-import type { MediaSchema } from '@lonestone/openapi-generator'
-import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 
 const medias = [{
-  id: '1',
+  id: '12345',
   type: 'image',
   url: 'https://picsum.photos/100/50',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01').toISOString(),
   uploadedBy: '1',
 }, {
-  id: '2',
+  id: '23456',
   type: 'image',
   url: 'https://picsum.photos/200/300',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01').toISOString(),
   uploadedBy: '1',
 }, {
-  id: '3',
+  id: '34567',
   type: 'video',
   url: 'https://www.w3schools.com/html/mov_bbb.mp4',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01'),
   uploadedBy: '1',
 }, {
-  id: '4',
+  id: '45678',
   type: 'audio',
   url: 'https://www.w3schools.com/html/horse.mp3',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01').toISOString(),
   uploadedBy: '1',
 }, {
-  id: '5',
+  id: '56789',
   type: 'audio',
   url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01').toISOString(),
   uploadedBy: '1',
 }, {
-  id: '6',
+  id: '67890',
   type: 'image',
   url: 'https://picsum.photos/500/1300',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01').toISOString(),
   uploadedBy: '1',
 }, {
-  id: '7',
+  id: '78901',
   type: 'image',
   url: 'https://dummyimage.com/500x300/cccccc/000000&text=Test+Image',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01'),
   uploadedBy: '1',
 }, {
-  id: '8',
+  id: '89012',
   type: 'video',
   url: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01').toISOString(),
   uploadedBy: '1',
 }, {
-  id: '9',
+  id: '90123',
   type: 'video',
   url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
   createdAt: new Date('2021-01-01').toISOString(),
   updatedAt: new Date('2021-01-01'),
   uploadedBy: '1',
 }, {
-  id: '10',
+  id: '10123',
   type: 'audio',
   url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
   createdAt: new Date('2021-01-01').toISOString(),
@@ -116,9 +116,9 @@ export default function PostCard({ post }: { post: any }) {
           </Link>
         </div>
 
-        <p className="text-justify">
+        <div className="text-justify">
           <MarkdownViewer markdown={`${post.title ? `# ${post.title}\n` : ''}${content}`} />
-        </p>
+        </div>
 
         {isTruncated && (
           <p className="text-sm text-primary">
@@ -128,7 +128,7 @@ export default function PostCard({ post }: { post: any }) {
           </p>
         )}
 
-        <MediaPreview medias={medias.slice(0, 6)} className="m-auto rounded-none" />
+        {post.id === '3' && <MediaPreview medias={medias.slice(0, 8)} className="m-auto" />}
       </div>
 
       <div className="flex items-center bg-muted/50 rounded-b-md p-1">

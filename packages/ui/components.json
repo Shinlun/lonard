@@ -9,6 +9,7 @@
     "cssVariables": true,
     "prefix": ""
   },
+  "iconLibrary": "lucide",
   "aliases": {
     "components": "@lonestone/ui/components",
     "utils": "@lonestone/ui/lib/utils",
@@ -16,5 +17,7 @@
     "lib": "@lonestone/ui/lib",
     "hooks": "@lonestone/ui/hooks"
   },
-  "iconLibrary": "lucide"
+  "registries": {
+    "@shadcn-editor": "https://shadcn-editor.vercel.app/r/{name}.json"
+  }
 }

@@ -73,7 +73,7 @@ export class MediaController {
   async uploadMultipleFiles(
     @UploadedFiles(new ParseFilePipe({
       validators: [
-        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 1024 * 5 }),
+        new MaxFileSizeValidator({ maxSize: 1024 * 1024 * 1024 * 5 }), // 5GB
         new FileTypeValidator({ fileType: ALLOWED_MIME_TYPES_REGEXP }),
       ],
     })) files: Express.Multer.File[],

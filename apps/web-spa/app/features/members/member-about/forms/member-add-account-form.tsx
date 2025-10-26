@@ -105,7 +105,7 @@ export default function MemberAddAccountForm({ member, onOpenChange, ...props }:
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('confirm-password')}</FormLabel>
+                    <FormLabel required>{t('confirm-password')}</FormLabel>
                     <FormControl>
                       <InputPassword {...field} placeholder={t('confirm-password-placeholder')} />
                     </FormControl>

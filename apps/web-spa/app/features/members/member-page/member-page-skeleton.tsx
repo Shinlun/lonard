@@ -17,9 +17,6 @@ export default function MemberPageSkeleton() {
 
         <Skeleton className="w-80 h-10 mt-4" />
         <Skeleton className="w-full h-50" />
-
-        <Skeleton className="w-50 h-10 mt-4" />
-        <Skeleton className="w-full h-80" />
       </div>
     </div>
   )
