@@ -255,7 +255,7 @@
     "post-content": "Content",
     "post-content-placeholder": "Write here...",
     "post-media": "Media",
-    "post-media-subtitle": "Share images <imageIcon />, videos <videoIcon />, audio files <musicIcon />",
+    "post-media-subtitle": "Share photos <imageIcon /> videos <videoIcon /> audio files <musicIcon />",
     "optional": "(optional)",
     "cancel": "Cancel",
     "save": "Publish",
@@ -265,6 +265,7 @@
     "update-success": "Post updated",
     "upload-success": "Media added",
     "discard-success": "Draft discarded",
+    "publish-success": "Post published",
     "error": "An error occurred"
   }
 }

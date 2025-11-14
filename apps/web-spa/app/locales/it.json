@@ -255,7 +255,7 @@
     "post-content": "Contenuto",
     "post-content-placeholder": "Scrivi qui...",
     "post-media": "Media",
-    "post-media-subtitle": "Condividi immagini <imageIcon />, video <videoIcon />, file audio <musicIcon />",
+    "post-media-subtitle": "Condividi foto <imageIcon /> video <videoIcon /> file audio <musicIcon />",
     "optional": "(opzionale)",
     "cancel": "Annulla",
     "save": "Pubblicare",
@@ -265,6 +265,7 @@
     "update-success": "Pubblicazione modificata",
     "upload-success": "Media aggiunti",
     "discard-success": "Bozza eliminata",
+    "publish-success": "Pubblicazione salvata",
     "error": "Errore durante la pubblicazione"
   }
 }

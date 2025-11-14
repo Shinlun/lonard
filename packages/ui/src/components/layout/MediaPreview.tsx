@@ -1,4 +1,4 @@
-import type { MediaSchema } from '@lonestone/openapi-generator'
+import type { MediaSchema, PostMediaSchema } from '@lonestone/openapi-generator'
 import { cn } from '@lonestone/ui/lib/utils'
 import { Music, Pause, Play, Plus } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -25,7 +25,7 @@ function formatDuration(durationInSeconds: number) {
 }
 
 interface MediaPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
-  medias: MediaSchema[]
+  medias: MediaSchema[] | PostMediaSchema[]
 }
 
 function MediaPreviewWrapper({ children, className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -282,6 +282,9 @@ export default function MediaPreview({ medias, className, ...props }: MediaPrevi
     setIsCarouselOpen(true)
   }, [])
 
+  const nbLines = Math.ceil(displayedMedias.length / 3)
+  const xlGridCols = Math.ceil(displayedMedias.length / nbLines)
+
   return (
     <div
       className={
@@ -291,7 +294,7 @@ export default function MediaPreview({ medias, className, ...props }: MediaPrevi
           'border border-foreground bg-foreground',
           'overflow-hidden',
           `lg:grid-cols-${Math.min(displayedMedias.length, 2)}`,
-          `xl:grid-cols-${Math.min(displayedMedias.length, 3)}`,
+          `xl:grid-cols-${Math.min(xlGridCols, 3)}`,
           className,
         )
       }

@@ -1,7 +1,8 @@
 import { EntityManager } from '@mikro-orm/postgresql'
-import { Inject, Injectable, Logger, NotFoundException, Post } from '@nestjs/common'
+import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common'
 import { config } from 'src/config/env.config'
 import { Member } from '../members/members.entity'
+import { Post } from '../posts/entities/posts.entity'
 import { STORAGE_CLIENT, StorageClient } from './clients/storage-client.interface'
 import { mediaToDto } from './mappers/media.mapper'
 import { Media, MediaType } from './media.entity'
@@ -34,34 +35,40 @@ export class MediaService {
 
     await this.storageClient.uploadFile(file.buffer, fileName, bucket)
 
-    const media = this.em.create(Media, {
-      fileName,
-      bucketName: bucket,
-      type,
-      uploadedBy: uploadedById,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    })
+    try {
+      const media = this.em.create(Media, {
+        fileName,
+        bucketName: bucket,
+        type,
+        uploadedBy: uploadedById,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
 
-    if (purpose === 'avatar') {
-      const member = await this.em.findOne(Member, { id: entityId ?? uploadedById })
-      if (member) {
-        member.avatar = media
-        await this.em.persistAndFlush(member)
+      if (purpose === 'avatar') {
+        const member = await this.em.findOne(Member, { id: entityId ?? uploadedById })
+        if (member) {
+          member.avatar = media
+          await this.em.persistAndFlush(member)
+        }
       }
-    }
 
-    else if (purpose === 'post') {
-      const post = await this.em.findOne(Post, { id: entityId ?? uploadedById })
-      if (post) {
-        post.medias.add(media)
-        await this.em.persistAndFlush(post)
+      else if (purpose === 'post') {
+        const post = await this.em.findOne(Post, { id: entityId })
+        if (post) {
+          post.medias.add(media)
+          await this.em.persistAndFlush(post)
+        }
       }
+
+      await this.em.persistAndFlush(media)
+
+      return media
     }
-
-    await this.em.persistAndFlush(media)
-
-    return media
+    catch (error) {
+      await this.storageClient.deleteFile(fileName, bucket)
+      throw error
+    }
   }
 
   async uploadFileFromUrl(

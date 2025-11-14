@@ -1,9 +1,8 @@
 import { PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller, NotFoundException, Session, UnauthorizedException } from '@nestjs/common'
+import { Controller, NotFoundException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import z from 'zod'
-import { Author, CurrentMember, PostAuthor } from '../auth/auth.decorator'
-import { Member } from '../members/members.entity'
+import { PostAuthor } from '../auth/auth.decorator'
 import {
   CreatePostDto,
   createPostSchema,
@@ -60,17 +59,19 @@ export class PostsController {
       authorId: session.user.member!.id,
     })
 
-    return this.postsService.getById(post.id)
+    return this.postsService.getById(post.id, session.user.member!.id)
   }
 
   @TypedRoute.Patch(':id', postSchema)
+  @PostAuthor({ source: 'params', key: 'id' })
   async update(
     @TypedParam('id', z.uuid()) id: string,
     @TypedBody(updatePostSchema) body: UpdatePostDto,
+    @Session() session: LoggedInBetterAuthSession,
   ): Promise<PostDto> {
     const post = await this.postsService.update(id, body)
 
-    return this.postsService.getById(post.id)
+    return this.postsService.getById(post.id, session.user.member!.id)
   }
 
   @TypedRoute.Patch(':id/publish', postSchema)

@@ -51,7 +51,7 @@ export default function MemberPage() {
               </Avatar>
               {isManager && (
                 <FileInput
-                  mediaType="image"
+                  mediaTypes={['image']}
                   onChange={handleFileChange}
                   className="bg-background border border-muted-foreground rounded-full absolute bottom-0 right-0"
                   isUploading={isUploadingFile}

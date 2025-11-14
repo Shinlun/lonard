@@ -255,7 +255,7 @@
     "post-content": "Contenu",
     "post-content-placeholder": "Écrivez ici...",
     "post-media": "Médias",
-    "post-media-subtitle": "Partager des images <imageIcon />, vidéos <videoIcon />, fichiers audio <musicIcon />",
+    "post-media-subtitle": "Partager des photos <imageIcon /> vidéos <videoIcon /> fichiers audio <musicIcon />",
     "optional": "(optionnel)",
     "cancel": "Annuler",
     "save": "Publier",
@@ -265,6 +265,7 @@
     "update-success": "Publication modifiée",
     "upload-success": "Médias ajoutés",
     "discard-success": "Brouillon supprimé",
+    "publish-success": "Publication enregistrée",
     "error": "Une erreur est survenue"
   }
 }

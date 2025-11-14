@@ -1,4 +1,4 @@
-import type { MediaSchema } from '@lonestone/openapi-generator'
+import type { MediaSchema, PostMediaSchema } from '@lonestone/openapi-generator'
 import { ArrowLeft, ArrowRight, X } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { useCallback, useEffect, useState } from 'react'
@@ -6,7 +6,7 @@ import { Button } from '../primitives/button'
 import { AudioPreview, VideoPreview } from './MediaPreview'
 
 interface CarouselOverlayProps extends React.HTMLAttributes<HTMLDivElement> {
-  medias: MediaSchema[]
+  medias: MediaSchema[] | PostMediaSchema[]
   onClose: () => void
   displayedMediaId?: string
 }

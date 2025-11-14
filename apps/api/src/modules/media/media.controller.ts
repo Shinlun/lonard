@@ -57,7 +57,7 @@ export class MediaController {
     return this.mediaService.getById(media.id)
   }
 
-  @TypedRoute.Post('muliple', z.array(mediaSchema))
+  @TypedRoute.Post('multiple', z.array(mediaSchema))
   @ApiConsumes('multipart/form-data')
   @UseInterceptors(FilesInterceptor('files'))
   @ApiBody({
@@ -87,6 +87,6 @@ export class MediaController {
 
     const medias = await Promise.all(files.map(file => this.mediaService.uploadFile(file, session.user.member!.id, purpose, postId)))
 
-    return medias
+    return Promise.all(medias.map(media => this.mediaService.getById(media.id)))
   }
 }

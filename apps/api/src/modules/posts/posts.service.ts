@@ -29,6 +29,7 @@ export class PostsService {
   ) {}
 
   async getById(id: string, authorId?: string): Promise<PostDto> {
+    console.log('author: ', authorId)
     const post = await this.em.findOne(Post, {
       id,
       $or: [
@@ -36,6 +37,7 @@ export class PostsService {
         { author: { id: authorId } },
       ],
     }, { populate: postPopulate })
+
     if (!post) {
       throw new NotFoundException('Post not found')
     }
@@ -102,10 +104,6 @@ export class PostsService {
   }
 
   async create(data: CreatePostDto & { authorId: string }): Promise<Post> {
-    if (!data.content && !data.mediaIds?.length) {
-      throw new BadRequestException('POST_CANNOT_BE_EMPTY')
-    }
-
     const post = new Post()
 
     wrap(post).assign({
