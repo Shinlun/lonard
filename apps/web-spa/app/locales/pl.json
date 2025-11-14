@@ -255,7 +255,7 @@
     "post-content": "Treść",
     "post-content-placeholder": "Napisz tutaj...",
     "post-media": "Media",
-    "post-media-subtitle": "Udostępnij zdjęcia <imageIcon />, wideo <videoIcon />, pliki audio <musicIcon />",
+    "post-media-subtitle": "Udostępnij zdjęcia <imageIcon /> wideo <videoIcon /> pliki audio <musicIcon />",
     "optional": "(opcjonalny)",
     "cancel": "Anuluj",
     "save": "Publikuj",
@@ -265,6 +265,7 @@
     "update-success": "Post zaktualizowany",
     "upload-success": "Media dodane",
     "discard-success": "Wersja robocza usunięta",
+    "publish-success": "Post opublikowany",
     "error": "Błąd podczas zapisywania posta"
   }
 }

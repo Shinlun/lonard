@@ -153,7 +153,7 @@ export const MediaTypeSchema = {
 export type MediaTypeSchema =
   (typeof MediaTypeSchema)[keyof typeof MediaTypeSchema];
 
-export type PostMuliple = Array<MediaSchema>;
+export type PostMultiple = Array<MediaSchema>;
 
 /**
  * RelationSchema
@@ -927,14 +927,14 @@ export type MediaControllerUploadMultipleFilesData = {
   };
   path?: never;
   query?: never;
-  url: "/api/media/muliple";
+  url: "/api/media/multiple";
 };
 
 export type MediaControllerUploadMultipleFilesResponses = {
   /**
    * Successful response
    */
-  200: PostMuliple;
+  200: PostMultiple;
 };
 
 export type MediaControllerUploadMultipleFilesResponse =

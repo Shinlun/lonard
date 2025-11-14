@@ -247,7 +247,7 @@ export const zMediaSchema = z.object({
  */
 export const zMediaTypeSchema = z.enum(["image", "video", "audio"]);
 
-export const zPostMuliple = z.array(zMediaSchema);
+export const zPostMultiple = z.array(zMediaSchema);
 
 /**
  * RelationSchema
@@ -951,7 +951,7 @@ export const zMediaControllerUploadMultipleFilesData = z.object({
 /**
  * Successful response
  */
-export const zMediaControllerUploadMultipleFilesResponse = zPostMuliple;
+export const zMediaControllerUploadMultipleFilesResponse = zPostMultiple;
 
 export const zUsersControllerGetUiPreferencesData = z.object({
   body: z.optional(z.never()),

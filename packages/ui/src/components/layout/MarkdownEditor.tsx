@@ -34,7 +34,7 @@ import { editorTheme } from '@lonestone/ui/components/editor/themes/editor-theme
 import { TooltipProvider } from '@lonestone/ui/components/primitives/tooltip'
 import { ParagraphNode, TextNode } from 'lexical'
 
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import TurndownService from 'turndown'
 import { AutoLinkPlugin } from '../editor/plugins/auto-link-plugin'
 import { FloatingLinkEditorPlugin } from '../editor/plugins/floating-link-editor-plugin'
@@ -78,18 +78,27 @@ const editorConfig: InitialConfigType = {
 
 interface MarkdownEditorProps {
   placeholder: string
-  defaultValue?: string
+  value?: string
   onChange: (value: string) => void
   language?: 'fr' | 'en' | 'it' | 'kr' | 'pl'
 }
 
-export function MarkdownEditor({ placeholder, defaultValue, onChange, language = 'fr' }: MarkdownEditorProps) {
+export function MarkdownEditor({ value, placeholder, onChange, language = 'fr' }: MarkdownEditorProps) {
+  const [defaultValue, setDefaultValue] = useState<string>(value ?? '')
+
+  useEffect(() => {
+    if (value !== defaultValue) {
+      // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+      setDefaultValue(value ?? '')
+    }
+  }, [value, defaultValue])
+
+  const initialConfig = useMemo(() => editorConfig, [])
+
   return (
     <div className="bg-background w-full overflow-hidden">
       <LexicalComposer
-        initialConfig={{
-          ...editorConfig,
-        }}
+        initialConfig={initialConfig}
       >
         <TooltipProvider>
           <Plugins placeholder={placeholder} onChange={onChange} language={language} defaultValue={defaultValue} />
@@ -120,6 +129,16 @@ export function Plugins({
   }
 
   const [isLinkEditMode, setIsLinkEditMode] = useState<boolean>(false)
+
+  const hasLoaded = useRef(false)
+
+  useEffect(() => {
+    if (hasLoaded.current) {
+      return
+    }
+
+    hasLoaded.current = true
+  }, [defaultValue])
 
   return (
     <div className="border rounded-md overflow-hidden">
@@ -164,7 +183,7 @@ export function Plugins({
         }}
         />
 
-        {defaultValue && <LoadMarkdownPlugin markdown={defaultValue} />}
+        {defaultValue && !hasLoaded.current && <LoadMarkdownPlugin markdown={defaultValue} />}
 
         <MarkdownShortcutPlugin
           transformers={[

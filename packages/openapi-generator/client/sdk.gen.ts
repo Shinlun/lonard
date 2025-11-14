@@ -244,7 +244,7 @@ export const mediaControllerUploadMultipleFiles = <
     ThrowOnError
   >({
     ...formDataBodySerializer,
-    url: "/api/media/muliple",
+    url: "/api/media/multiple",
     ...options,
     headers: {
       "Content-Type": null,

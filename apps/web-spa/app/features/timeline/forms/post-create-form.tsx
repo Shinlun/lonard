@@ -1,17 +1,20 @@
 import type { CreatePostSchema, PostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
 import { MarkdownEditor } from '@lonestone/ui/components/layout/MarkdownEditor'
+import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
-import { Loader2, Trash2 } from '@lonestone/ui/icons'
-import { useEffect } from 'react'
+import { Clapperboard, Image, Loader2, Music, Trash2 } from '@lonestone/ui/icons'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
+import useDebounce from '@/hooks/useDebounce'
 import { useUploadFiles } from '@/queries/media'
-import { useCreatePost, useDeletePost, useGetDraft, useUpdatePost } from '@/queries/posts'
+import { useCreatePost, useDeletePost, useGetDraft, usePublishPost, useUpdatePost } from '@/queries/posts'
 
 interface PostCreateFormProps extends DialogProps {
   onOpenChange: (open: boolean) => void
@@ -21,7 +24,7 @@ interface PostCreateFormProps extends DialogProps {
 export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }: PostCreateFormProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'post-create-form' })
 
-  const { data: draftPost } = useGetDraft()
+  const { data: draftPost, isLoading: isLoadingDraftPost } = useGetDraft()
 
   const form = useForm<CreatePostSchema | UpdatePostSchema>({
     defaultValues: {
@@ -31,15 +34,35 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
     },
   })
 
+  const isFirstRender = useRef(true)
+  const lastSavedState = useRef<string>(JSON.stringify({
+    title: form.getValues('title'),
+    content: form.getValues('content'),
+    mediaIds: form.getValues('mediaIds'),
+    draft: true,
+  }))
+
+  const [formLoaded, setFormLoaded] = useState(false)
   useEffect(() => {
-    if (draftPost) {
+    if (isLoadingDraftPost) {
+      return
+    }
+
+    if (draftPost && lastSavedState.current !== JSON.stringify({
+      title: draftPost?.title ?? '',
+      content: draftPost?.content ?? '',
+      mediaIds: draftPost?.medias.map(media => media.id) ?? [],
+      draft: true,
+    })) {
       form.reset({
         title: draftPost?.title ?? '',
         content: draftPost?.content ?? '',
         mediaIds: draftPost?.medias.map(media => media.id) ?? [],
       })
     }
-  }, [draftPost, form])
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+    setFormLoaded(true)
+  }, [draftPost, form, isLoadingDraftPost])
 
   const {
     mutate: createPost,
@@ -47,7 +70,6 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
     isSuccess: isCreatingPostSuccess,
     isError: isCreatingPostError,
     error: creatingPostError,
-    data: newPost,
   } = useCreatePost()
 
   const {
@@ -56,7 +78,6 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
     isSuccess: isUpdatingPostSuccess,
     isError: isUpdatingPostError,
     error: updatingPostError,
-    data: updatedPost,
   } = useUpdatePost(draftPost?.id ?? '')
 
   const {
@@ -65,10 +86,19 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
     isSuccess: isUploadingMultipleFilesSuccess,
     isError: isUploadingMultipleFilesError,
     error: uploadMultipleFilesError,
+    data: uploadedFiles,
   } = useUploadFiles({
     purpose: draftPost ? 'post' : 'gallery',
     postId: draftPost?.id,
   })
+
+  const {
+    mutate: publishPost,
+    isPending: isPublishingPost,
+    isSuccess: isPublishingPostSuccess,
+    isError: isPublishingPostError,
+    error: publishingPostError,
+  } = usePublishPost(draftPost?.id ?? '')
 
   const {
     mutate: deletePost,
@@ -78,21 +108,87 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
     error: deletingPostError,
   } = useDeletePost(draftPost?.id ?? '')
 
-  const handleSubmit = async (data: CreatePostSchema) => {
-    // eslint-disable-next-line no-console
-    console.log(data)
-    // await createPost(data)
-  }
+  const handleSubmit = useCallback(async (data: CreatePostSchema | UpdatePostSchema) => {
+    if (!draftPost) {
+      await createPost(data as CreatePostSchema)
+    }
+
+    await publishPost()
+    form.reset({
+      title: '',
+      content: '',
+      mediaIds: [],
+    })
+    setTimeout(() => {
+      onOpenChange(false)
+    }, 100)
+  }, [draftPost, createPost, publishPost, form, onOpenChange])
+
+  const handleAutoSave = useCallback(async (data: CreatePostSchema | UpdatePostSchema) => {
+    if (draftPost) {
+      await updatePost(data as UpdatePostSchema)
+    }
+    else {
+      await createPost(data as CreatePostSchema)
+    }
+  }, [draftPost, updatePost, createPost])
 
   const handleDiscardDraft = async () => {
     await deletePost()
+    form.reset({
+      title: '',
+      content: '',
+      mediaIds: [],
+    })
+    setTimeout(() => {
+      onOpenChange(false)
+    }, 100)
   }
 
-  const loading = isCreatingPost || isUploadingMultipleFiles || isUpdatingPost || isDeletingPost
+  const handleUploadFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault()
+    const files = e.target.files
 
-  const isError = isCreatingPostError || isUploadingMultipleFilesError || isUpdatingPostError || isDeletingPostError
-  const isSuccess = isCreatingPostSuccess || isUploadingMultipleFilesSuccess || isUpdatingPostSuccess || isDeletingPostSuccess
-  const error = creatingPostError || uploadMultipleFilesError || updatingPostError || deletingPostError
+    if (!files) {
+      return
+    }
+
+    if (!draftPost) {
+      await createPost({
+        title: form.getValues('title'),
+        content: form.getValues('content'),
+        mediaIds: uploadedFiles?.map(file => file.id) ?? [],
+        draft: true,
+      })
+    }
+
+    await uploadMultipleFiles(Array.from(files))
+  }
+
+  useEffect(() => {
+    if (uploadedFiles) {
+      form.setValue('mediaIds', [
+        ...new Set([
+          ...(draftPost?.medias.map(media => media.id) ?? []),
+          ...uploadedFiles.map(file => file.id),
+        ]),
+      ])
+    }
+  }, [uploadedFiles, form, draftPost])
+
+  const postMedias = useMemo(() => {
+    if (!draftPost) {
+      return []
+    }
+
+    return draftPost.medias
+  }, [draftPost])
+
+  const loading = isCreatingPost || isUploadingMultipleFiles || isUpdatingPost || isDeletingPost || isPublishingPost
+
+  const isError = isCreatingPostError || isUploadingMultipleFilesError || isUpdatingPostError || isDeletingPostError || isPublishingPostError
+  const isSuccess = isCreatingPostSuccess || isUploadingMultipleFilesSuccess || isUpdatingPostSuccess || isDeletingPostSuccess || isPublishingPostSuccess
+  const error = creatingPostError || uploadMultipleFilesError || updatingPostError || deletingPostError || publishingPostError
 
   useEffect(() => {
     if (isSuccess) {
@@ -110,14 +206,11 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
       if (isDeletingPostSuccess) {
         messageKey = 'discard-success'
       }
+      if (isPublishingPostSuccess) {
+        messageKey = 'publish-success'
+      }
 
       toast.success(t(messageKey))
-      onOpenChange(false)
-      form.reset({
-        title: '',
-        content: '',
-        mediaIds: [],
-      })
     }
     if (isError) {
       toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
@@ -128,78 +221,131 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
     isUpdatingPostSuccess,
     isUploadingMultipleFilesSuccess,
     isDeletingPostSuccess,
+    isPublishingPostSuccess,
     isError,
     error,
-    onOpenChange,
     t,
-    form,
   ])
+
+  const debouncedTitle = useDebounce(form.watch('title'), 1500)
+  const debouncedContent = useDebounce(form.watch('content'), 1500)
+  const debouncedMediaIds = useDebounce(form.watch('mediaIds'), 1500)
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+
+    const payload = {
+      title: debouncedTitle,
+      content: debouncedContent,
+      mediaIds: debouncedMediaIds,
+      draft: true,
+    }
+
+    if (lastSavedState.current === JSON.stringify(payload)) {
+      return
+    }
+
+    lastSavedState.current = JSON.stringify(payload)
+
+    if (debouncedContent || debouncedMediaIds?.length) {
+      handleAutoSave(payload)
+    }
+  }, [debouncedTitle, debouncedContent, debouncedMediaIds, handleAutoSave])
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
       <DialogContent className="min-w-3/4">
-        <DialogHeader>
-          <DialogTitle>{draftPost ? t('draft-title') : t('title')}</DialogTitle>
-        </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleSubmit)}>
-            <div className="space-y-4">
-              <FormField
-                control={form.control}
-                name="title"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel required={false} optionalText={t('optional')}>{t('post-title')}</FormLabel>
-                    <FormControl>
-                      <Input {...field} value={field.value ?? undefined} placeholder={t('post-title-placeholder')} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+        {!formLoaded && <Loader2 className="w-4 h-4 animate-spin" />}
+        {formLoaded && (
+          <>
+            <DialogHeader>
+              <DialogTitle>{draftPost ? t('draft-title') : t('title')}</DialogTitle>
+            </DialogHeader>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(handleSubmit)}>
+                <div className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="title"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel required={false} optionalText={t('optional')}>{t('post-title')}</FormLabel>
+                        <FormControl>
+                          <Input {...field} value={field.value ?? undefined} placeholder={t('post-title-placeholder')} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-              <FormField
-                control={form.control}
-                name="content"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel required={false} optionalText={t('optional')}>{t('post-content')}</FormLabel>
-                    <FormControl>
-                      <MarkdownEditor
-                        onChange={field.onChange}
-                        placeholder={t('post-content-placeholder')}
-                        defaultValue={draftPost?.content ?? undefined}
-                        language={i18n.language as 'fr' | 'en' | 'it' | 'kr' | 'pl' || 'fr'}
+                  <FormField
+                    control={form.control}
+                    name="content"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel required={false} optionalText={t('optional')}>{t('post-content')}</FormLabel>
+                        <FormControl>
+                          <MarkdownEditor
+                            onChange={field.onChange}
+                            placeholder={t('post-content-placeholder')}
+                            value={field.value}
+                            language={i18n.language as 'fr' | 'en' | 'it' | 'kr' | 'pl' || 'fr'}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FileInput
+                    mediaTypes={['image', 'video', 'audio']}
+                    onChange={handleUploadFiles}
+                    className="w-fit p-3 bg-muted-foreground/10"
+                    multiple
+                  >
+                    <span className="text-sm flex items-center gap-2">
+                      <Trans
+                        i18nKey="post-create-form.post-media-subtitle"
+                        components={{
+                          imageIcon: <Image className="w-4 h-4" />,
+                          videoIcon: <Clapperboard className="w-4 h-4" />,
+                          musicIcon: <Music className="w-4 h-4" />,
+                        }}
                       />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-          </form>
-        </Form>
+                    </span>
+                  </FileInput>
 
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={loading} type="button">
-            {t('cancel')}
-          </Button>
+                  {postMedias.length > 0 && (
+                    <MediaPreview medias={postMedias} className="mx-auto" />
+                  )}
+                  <DialogFooter>
+                    <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={loading} type="button">
+                      {t('cancel')}
+                    </Button>
 
-          <div className="flex flex-row gap-2">
-            {draftPost && (
-              <Button variant="destructive" onClick={handleDiscardDraft} disabled={loading} type="button">
-                {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-                {!loading && <Trash2 className="w-4 h-4" />}
-                {t('discard')}
-              </Button>
-            )}
+                    <div className="flex flex-row gap-2">
+                      {draftPost && (
+                        <Button variant="destructive" onClick={handleDiscardDraft} disabled={loading} type="button">
+                          {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+                          {!loading && <Trash2 className="w-4 h-4" />}
+                          {t('discard')}
+                        </Button>
+                      )}
 
-            <Button disabled={loading} type="submit">
-              {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-              {t('save')}
-            </Button>
-          </div>
-        </DialogFooter>
+                      <Button disabled={loading} type="submit">
+                        {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+                        {t('save')}
+                      </Button>
+                    </div>
+                  </DialogFooter>
+                </div>
+              </form>
+            </Form>
+          </>
+        )}
       </DialogContent>
     </Dialog>
   )
