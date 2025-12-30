@@ -62,7 +62,10 @@
   },
   "timeline-page": {
     "title": "Actualités",
-    "publish-event": "Partager un évènement <eventIcon /> des photos <imageIcon /> des vidéos <videoIcon /> etc. <musicIcon />"
+    "publish-event": "Partager un évènement <eventIcon /> des photos <imageIcon /> des vidéos <videoIcon /> etc. <musicIcon />",
+    "no-posts": "Aucune publication",
+    "no-results": "Aucune publication trouvée pour \"{{search}}\"",
+    "load-more": "Voir plus"
   },
   "calendar-page": {
     "title": "Calendrier"

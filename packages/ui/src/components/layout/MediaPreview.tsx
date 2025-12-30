@@ -61,19 +61,21 @@ export function VideoPreview({
   src,
   activeControls = true,
   size = 'default',
+  isOverlay = false,
   className,
   ...props
 }: {
   src: string
   activeControls?: boolean
   size?: 'default' | 'large'
+  isOverlay?: boolean
 } & React.HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
   const [displayControls, setDisplayControls] = useState(false)
 
-  const handlePlay = () => {
+  const handlePlay = useCallback(() => {
     if (!activeControls) {
       return
     }
@@ -86,7 +88,13 @@ export function VideoPreview({
       ref.current?.play()
       setIsPlaying(true)
     }
-  }
+  }, [activeControls, isPlaying])
+
+  const handleKeyDown = useCallback((event: KeyboardEvent) => {
+    if (event.code === 'Space') {
+      handlePlay()
+    }
+  }, [handlePlay])
 
   const [remainingTime, setRemainingTime] = useState(0)
 
@@ -107,14 +115,18 @@ export function VideoPreview({
     video.addEventListener('durationchange', updateDuration)
     video.addEventListener('timeupdate', updateDuration)
 
+    document.addEventListener('keydown', handleKeyDown)
+
     updateDuration()
 
     return () => {
       video.removeEventListener('loadedmetadata', updateDuration)
       video.removeEventListener('durationchange', updateDuration)
       video.removeEventListener('timeupdate', updateDuration)
+
+      document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [])
+  }, [handleKeyDown])
 
   return (
     <MediaPreviewWrapper
@@ -133,13 +145,18 @@ export function VideoPreview({
         <div className="flex flex-col items-center justify-center w-full h-full gap-2">
           <video
             src={src}
-            className="w-full h-fit bg-muted-foreground"
+            className={
+              cn(
+                'w-full h-fi',
+                size === 'large' ? 'max-h-[90vh]' : 'max-h-50',
+                isOverlay ? 'bg-transparent' : 'bg-muted-foreground/10',
+              )
+            }
             ref={ref}
             preload="metadata"
             onEnded={() => setIsPlaying(false)}
             onLoadedMetadata={() => setRemainingTime(ref.current?.duration ?? 0)}
           />
-          <p className="text-xs text-foreground">{formatDuration(remainingTime)}</p>
         </div>
         <Button
           variant="ghost"
@@ -175,6 +192,14 @@ export function VideoPreview({
               )}
         </Button>
       </div>
+      <p
+        className={cn(
+          'absolute bottom-2 left-1/2 -translate-x-1/2',
+          isOverlay ? 'text-white text-sm' : 'text-foreground text-xs ',
+        )}
+      >
+        {formatDuration(remainingTime)}
+      </p>
     </MediaPreviewWrapper>
   )
 }
@@ -307,7 +332,7 @@ export default function MediaPreview({ medias, className, ...props }: MediaPrevi
               type="button"
               className={
                 cn(
-                  'absolute top-0 left-0',
+                  'absolute top-0 left-0 z-10',
                   'flex items-center justify-center',
                   'w-full h-full',
                   'bg-background/90 text-5xl hover:text-primary hover:cursor-pointer',

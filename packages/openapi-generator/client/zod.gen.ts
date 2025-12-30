@@ -557,6 +557,18 @@ export const zPostMediaSchema = z.object({
 });
 
 /**
+ * PostStatsSchema
+ * Schema for a post stats
+ */
+export const zPostStatsSchema = z.object({
+  likes: z.number().default(0),
+  loves: z.number().default(0),
+  smiles: z.number().default(0),
+  frowns: z.number().default(0),
+  comments: z.number().default(0),
+});
+
+/**
  * PostSchema
  * Schema for a post
  */
@@ -575,6 +587,7 @@ export const zPostSchema = z.object({
   comments: z.array(zPostCommentSchema),
   reactions: z.array(zPostReactionSchema),
   medias: z.array(zPostMediaSchema),
+  stats: zPostStatsSchema,
 });
 
 /**

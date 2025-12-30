@@ -1,5 +1,5 @@
 import { EntityManager, FilterQuery, wrap } from '@mikro-orm/core'
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common'
+import { Injectable, Logger, NotFoundException } from '@nestjs/common'
 import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { CreatePostDto, PaginatedPostDto, PostDto, PostPagination, PostSorting, UpdatePostDto } from './contracts/posts.contracts'
@@ -29,7 +29,6 @@ export class PostsService {
   ) {}
 
   async getById(id: string, authorId?: string): Promise<PostDto> {
-    console.log('author: ', authorId)
     const post = await this.em.findOne(Post, {
       id,
       $or: [
@@ -98,7 +97,7 @@ export class PostsService {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
         itemCount: total,
-        hasMore: posts.length === pagination.pageSize,
+        hasMore: total > (pagination.offset + 1) * pagination.pageSize,
       },
     }
   }
@@ -214,6 +213,6 @@ export class PostsService {
   }
 
   private async getPostsDtos(posts: Post[]): Promise<PostDto[]> {
-    return Promise.all(posts.map(this.getPostDto))
+    return Promise.all(posts.map(this.getPostDto.bind(this)))
   }
 }

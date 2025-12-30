@@ -48,6 +48,17 @@ export const postMediaSchema = mediaSchema.pick({
   description: 'Schema for a post media',
 })
 
+export const postStatsSchema = z.object({
+  likes: z.number().default(0),
+  loves: z.number().default(0),
+  smiles: z.number().default(0),
+  frowns: z.number().default(0),
+  comments: z.number().default(0),
+}).meta({
+  title: 'PostStatsSchema',
+  description: 'Schema for a post stats',
+})
+
 export const postSchema = z.object({
   id: z.uuid(),
   title: z.string().nullable(),
@@ -59,6 +70,7 @@ export const postSchema = z.object({
   comments: z.array(postCommentSchema),
   reactions: z.array(postReactionSchema),
   medias: z.array(postMediaSchema),
+  stats: postStatsSchema,
 }).meta({
   title: 'PostSchema',
   description: 'Schema for a post',

@@ -85,7 +85,7 @@ export function CarouselOverlay({ medias, onClose, displayedMediaId, className, 
       </Button>
 
       {selectedMedia.type === 'image' && <img src={selectedMedia.url} key={selectedMedia.id} />}
-      {selectedMedia.type === 'video' && <VideoPreview src={selectedMedia.url} key={selectedMedia.id} size="large" className="bg-transparent" />}
+      {selectedMedia.type === 'video' && <VideoPreview src={selectedMedia.url} key={selectedMedia.id} size="large" className="bg-transparent" isOverlay />}
       {selectedMedia.type === 'audio' && <AudioPreview src={selectedMedia.url} key={selectedMedia.id} className="border border-primary rounded-md" />}
 
       <Button

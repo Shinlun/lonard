@@ -62,7 +62,10 @@
   },
   "timeline-page": {
     "title": "Oś czasu",
-    "publish-event": "Udostępnij wydarzenie <eventIcon /> zdjęcia <imageIcon /> wideo <videoIcon /> itp. <musicIcon />"
+    "publish-event": "Udostępnij wydarzenie <eventIcon /> zdjęcia <imageIcon /> wideo <videoIcon /> itp. <musicIcon />",
+    "no-posts": "Nie znaleziono postów",
+    "no-results": "Nie znaleziono postów dla \"{{search}}\"",
+    "load-more": "Załaduj więcej"
   },
   "calendar-page": {
     "title": "Kalendarz"

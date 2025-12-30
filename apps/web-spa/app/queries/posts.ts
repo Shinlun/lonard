@@ -1,8 +1,23 @@
 import type { CreatePostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
 import type { ApiError } from '@/types/errors'
-import { postsControllerCreate, postsControllerGetDraft, postsControllerPublish, postsControllerRemove, postsControllerUpdate } from '@lonestone/openapi-generator'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { postsControllerCreate, postsControllerGetDraft, postsControllerPublish, postsControllerRemove, postsControllerSearch, postsControllerUpdate } from '@lonestone/openapi-generator'
+import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
+
+export function useSearchPosts(search: string, offset: number, pageSize: number) {
+  return useInfiniteQuery({
+    queryKey: ['posts', 'search', search],
+    queryFn: async ({ pageParam }) => {
+      const { data: posts, error } = await postsControllerSearch({ query: { offset: pageParam?.offset, pageSize: pageParam?.pageSize, search } })
+      if (error) {
+        throw error
+      }
+      return posts
+    },
+    initialPageParam: { offset, pageSize },
+    getNextPageParam: lastPage => lastPage?.meta && lastPage.meta.hasMore ? { offset: lastPage?.meta.offset + lastPage?.meta.pageSize, pageSize: lastPage?.meta.pageSize } : undefined,
+  })
+}
 
 export function useCreatePost() {
   return useMutation({
