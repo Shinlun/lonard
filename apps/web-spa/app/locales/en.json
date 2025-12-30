@@ -62,7 +62,10 @@
   },
   "timeline-page": {
     "title": "Timeline",
-    "publish-event": "Share an event <eventIcon /> photos <imageIcon /> videos <videoIcon /> etc. <musicIcon />"
+    "publish-event": "Share an event <eventIcon /> photos <imageIcon /> videos <videoIcon /> etc. <musicIcon />",
+    "no-posts": "No posts",
+    "no-results": "No posts found for \"{{search}}\"",
+    "load-more": "Load more"
   },
   "calendar-page": {
     "title": "Calendar"

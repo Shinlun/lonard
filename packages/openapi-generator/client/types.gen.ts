@@ -389,6 +389,7 @@ export type PostSchema = {
   comments: Array<PostCommentSchema>;
   reactions: Array<PostReactionSchema>;
   medias: Array<PostMediaSchema>;
+  stats: PostStatsSchema;
 };
 
 /**
@@ -535,6 +536,18 @@ export type PostMediaSchema = {
    */
   type: "image" | "video" | "audio";
   url: string;
+};
+
+/**
+ * PostStatsSchema
+ * Schema for a post stats
+ */
+export type PostStatsSchema = {
+  likes: number;
+  loves: number;
+  smiles: number;
+  frowns: number;
+  comments: number;
 };
 
 /**

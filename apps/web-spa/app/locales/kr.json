@@ -62,7 +62,10 @@
   },
   "timeline-page": {
     "title": "타임라인",
-    "publish-event": "이벤트 <eventIcon /> 사진 <imageIcon /> 비디오 <videoIcon /> 등 <musicIcon />"
+    "publish-event": "이벤트 <eventIcon /> 사진 <imageIcon /> 비디오 <videoIcon /> 등 <musicIcon />",
+    "no-posts": "게시물이 없습니다",
+    "no-results": "게시물이 없습니다 \"{{search}}\"",
+    "load-more": "더 보기"
   },
   "calendar-page": {
     "title": "캘린더"
