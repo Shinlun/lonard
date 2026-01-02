@@ -120,6 +120,26 @@ export type UpdatePostSchema = {
 };
 
 /**
+ * CreateReactionSchema
+ * Schema for creating a reaction
+ */
+export type CreateReactionSchema = {
+  type: ReactionTypeSchema;
+  postId?: string;
+  commentId?: string;
+};
+
+/**
+ * RemoveReactionSchema
+ * Schema for removing a reaction
+ */
+export type RemoveReactionSchema = {
+  postId?: string;
+  commentId?: string;
+  type: ReactionTypeSchema;
+};
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -548,6 +568,11 @@ export type PostStatsSchema = {
   smiles: number;
   frowns: number;
   comments: number;
+  hasLiked: boolean;
+  hasLoved: boolean;
+  hasSmiled: boolean;
+  hasFrowned: boolean;
+  hasCommented: boolean;
 };
 
 /**
@@ -562,6 +587,20 @@ export type PostPaginatedSchema = {
     itemCount: number;
     hasMore: boolean;
   };
+};
+
+/**
+ * ReactionSchema
+ * Schema for a reaction
+ */
+export type ReactionSchema = {
+  id: string;
+  type: ReactionTypeSchema;
+  commentId?: string;
+  postId?: string;
+  member: ReactionMemberSchema;
+  createdAt: string;
+  updatedAt: string | null;
 };
 
 /**
@@ -884,7 +923,7 @@ export type RelationsControllerCreateData = {
     memberId: string;
   };
   query?: never;
-  url: "/api/members/{memberId}/relations";
+  url: "/api/relations";
 };
 
 export type RelationsControllerCreateResponses = {
@@ -904,7 +943,7 @@ export type RelationsControllerRemoveData = {
     memberId: string;
   };
   query?: never;
-  url: "/api/members/{memberId}/relations/{id}";
+  url: "/api/relations/{id}";
 };
 
 export type RelationsControllerRemoveResponses = {
@@ -1155,6 +1194,58 @@ export type PostsControllerPublishResponses = {
 
 export type PostsControllerPublishResponse =
   PostsControllerPublishResponses[keyof PostsControllerPublishResponses];
+
+export type ReactionsControllerRemoveData = {
+  /**
+   * RemoveReactionSchema
+   * Schema for removing a reaction
+   */
+  body: {
+    postId?: string;
+    commentId?: string;
+    /**
+     * ReactionTypeSchema
+     * Schema for a reaction type
+     */
+    type: "like" | "love" | "smile" | "frown";
+  };
+  path?: never;
+  query?: never;
+  url: "/api/reactions";
+};
+
+export type ReactionsControllerRemoveResponses = {
+  200: unknown;
+};
+
+export type ReactionsControllerCreateData = {
+  /**
+   * CreateReactionSchema
+   * Schema for creating a reaction
+   */
+  body: {
+    /**
+     * ReactionTypeSchema
+     * Schema for a reaction type
+     */
+    type: "like" | "love" | "smile" | "frown";
+    postId?: string;
+    commentId?: string;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/reactions";
+};
+
+export type ReactionsControllerCreateResponses = {
+  /**
+   * Schema for a reaction
+   */
+  200: ReactionSchema;
+};
+
+export type ReactionsControllerCreateResponse =
+  ReactionsControllerCreateResponses[keyof ReactionsControllerCreateResponses];
 
 export type ClientOptions = {
   baseUrl: string;

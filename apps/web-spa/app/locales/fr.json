@@ -65,7 +65,8 @@
     "publish-event": "Partager un évènement <eventIcon /> des photos <imageIcon /> des vidéos <videoIcon /> etc. <musicIcon />",
     "no-posts": "Aucune publication",
     "no-results": "Aucune publication trouvée pour \"{{search}}\"",
-    "load-more": "Voir plus"
+    "load-more": "Voir plus",
+    "search-placeholder": "Rechercher par titre, contenu, auteur..."
   },
   "calendar-page": {
     "title": "Calendrier"

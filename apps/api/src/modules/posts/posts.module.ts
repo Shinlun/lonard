@@ -11,4 +11,4 @@ import { PostsService } from './posts.service'
   providers: [PostsService],
   exports: [PostsService],
 })
-export class PostModule {}
+export class PostsModule {}

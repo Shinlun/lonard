@@ -31,7 +31,7 @@ export class PostsController {
       throw new NotFoundException('MEMBER_NOT_FOUND')
     }
 
-    const draft = await this.postsService.getDraft(session.user.member.id)
+    const draft = await this.postsService.getDraft(session.user.member.id, session.user.member.id)
 
     if (!draft) {
       throw new NotFoundException('POST_NOT_FOUND')
@@ -45,8 +45,9 @@ export class PostsController {
     @PaginationParams(postPaginationQuerySchema) pagination: PostPagination,
     @SortingParams(postSortingSchema) sort: PostSorting,
     @TypedQuery('search', z.string()) search: string,
+    @Session() session: LoggedInBetterAuthSession,
   ): Promise<PaginatedPostDto> {
-    return this.postsService.search(pagination, sort, search)
+    return this.postsService.search(pagination, sort, search, session.user.member!.id)
   }
 
   @TypedRoute.Post('', postSchema)
@@ -59,7 +60,7 @@ export class PostsController {
       authorId: session.user.member!.id,
     })
 
-    return this.postsService.getById(post.id, session.user.member!.id)
+    return this.postsService.getById(post.id, session.user.member!.id, session.user.member!.id)
   }
 
   @TypedRoute.Patch(':id', postSchema)
@@ -71,7 +72,7 @@ export class PostsController {
   ): Promise<PostDto> {
     const post = await this.postsService.update(id, body)
 
-    return this.postsService.getById(post.id, session.user.member!.id)
+    return this.postsService.getById(post.id, session.user.member!.id, session.user.member!.id)
   }
 
   @TypedRoute.Patch(':id/publish', postSchema)

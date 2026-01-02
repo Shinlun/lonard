@@ -222,6 +222,56 @@ export const zUpdatePostSchema = z.object({
 });
 
 /**
+ * ReactionTypeSchema
+ * Schema for a reaction type
+ */
+export const zReactionTypeSchema = z.enum(["like", "love", "smile", "frown"]);
+
+/**
+ * CreateReactionSchema
+ * Schema for creating a reaction
+ */
+export const zCreateReactionSchema = z.object({
+  type: zReactionTypeSchema,
+  postId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  commentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+});
+
+/**
+ * RemoveReactionSchema
+ * Schema for removing a reaction
+ */
+export const zRemoveReactionSchema = z.object({
+  postId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  commentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  type: zReactionTypeSchema,
+});
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -566,6 +616,11 @@ export const zPostStatsSchema = z.object({
   smiles: z.number().default(0),
   frowns: z.number().default(0),
   comments: z.number().default(0),
+  hasLiked: z.boolean().default(false),
+  hasLoved: z.boolean().default(false),
+  hasSmiled: z.boolean().default(false),
+  hasFrowned: z.boolean().default(false),
+  hasCommented: z.boolean().default(false),
 });
 
 /**
@@ -605,12 +660,6 @@ export const zCommentAuthorSchema = z.object({
   nickname: z.optional(z.union([z.string(), z.null()])),
   avatar: z.optional(z.string()),
 });
-
-/**
- * ReactionTypeSchema
- * Schema for a reaction type
- */
-export const zReactionTypeSchema = z.enum(["like", "love", "smile", "frown"]);
 
 /**
  * ReactionMemberSchema
@@ -655,6 +704,36 @@ export const zPostPaginatedSchema = z.object({
     itemCount: z.number(),
     hasMore: z.boolean(),
   }),
+});
+
+/**
+ * ReactionSchema
+ * Schema for a reaction
+ */
+export const zReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: zReactionTypeSchema,
+  commentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  postId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  member: zReactionMemberSchema,
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
 });
 
 /**
@@ -1122,3 +1201,52 @@ export const zPostsControllerPublishData = z.object({
  * Schema for a post
  */
 export const zPostsControllerPublishResponse = zPostSchema;
+
+export const zReactionsControllerRemoveData = z.object({
+  body: z.object({
+    postId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    commentId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    type: z.enum(["like", "love", "smile", "frown"]),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zReactionsControllerCreateData = z.object({
+  body: z.object({
+    type: z.enum(["like", "love", "smile", "frown"]),
+    postId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    commentId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a reaction
+ */
+export const zReactionsControllerCreateResponse = zReactionSchema;

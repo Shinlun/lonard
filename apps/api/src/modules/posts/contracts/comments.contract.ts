@@ -1,7 +1,7 @@
 import { createPaginationQuerySchema, paginatedSchema } from '@lonestone/nzoth/server'
 import { z } from 'zod'
 import { memberSchema } from '../../members/contracts/members.contract'
-import { reactionSchema } from './reactions.contract'
+import { reactionSchema } from '../../reactions/contracts/reactions.contract'
 
 export const commentAuthorSchema = memberSchema.pick({
   id: true,

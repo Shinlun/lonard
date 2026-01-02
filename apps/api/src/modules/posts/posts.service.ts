@@ -28,7 +28,7 @@ export class PostsService {
     private readonly mediaService: MediaService,
   ) {}
 
-  async getById(id: string, authorId?: string): Promise<PostDto> {
+  async getById(id: string, authorId?: string, memberId?: string): Promise<PostDto> {
     const post = await this.em.findOne(Post, {
       id,
       $or: [
@@ -40,19 +40,19 @@ export class PostsService {
     if (!post) {
       throw new NotFoundException('Post not found')
     }
-    return this.getPostDto(post)
+    return this.getPostDto(post, memberId)
   }
 
-  async getDraft(authorId: string): Promise<PostDto | null> {
+  async getDraft(authorId: string, memberId?: string): Promise<PostDto | null> {
     const post = await this.em.findOne(Post, {
       author: { id: authorId },
       publishedAt: null,
     }, { populate: postPopulate })
 
-    return post ? this.getPostDto(post) : null
+    return post ? this.getPostDto(post, memberId) : null
   }
 
-  async search(pagination: PostPagination, sort: PostSorting, search: string): Promise<PaginatedPostDto> {
+  async search(pagination: PostPagination, sort: PostSorting, search: string, memberId?: string): Promise<PaginatedPostDto> {
     const where: FilterQuery<Post> = { publishedAt: { $ne: null } }
     const orderBy: Record<string, 'ASC' | 'DESC'> = {}
 
@@ -92,7 +92,7 @@ export class PostsService {
     })
 
     return {
-      data: await this.getPostsDtos(posts),
+      data: await this.getPostsDtos(posts, memberId),
       meta: {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
@@ -192,7 +192,7 @@ export class PostsService {
     return this.getPostDto(post)
   }
 
-  private async getPostDto(post: Post): Promise<PostDto> {
+  private async getPostDto(post: Post, memberId?: string): Promise<PostDto> {
     const commentDtos = []
     for (const comment of post.comments) {
       const authorAvatarUrl = comment?.author?.avatar ? await this.mediaService.getFileUrl(comment.author.avatar.id) : undefined
@@ -209,10 +209,10 @@ export class PostsService {
 
     const authorAvatarUrl = post?.author?.avatar ? await this.mediaService.getFileUrl(post.author.avatar.id) : undefined
 
-    return postToDto(post, commentDtos, mediaDtos, authorAvatarUrl)
+    return postToDto(post, commentDtos, mediaDtos, memberId, authorAvatarUrl)
   }
 
-  private async getPostsDtos(posts: Post[]): Promise<PostDto[]> {
-    return Promise.all(posts.map(this.getPostDto.bind(this)))
+  private async getPostsDtos(posts: Post[], memberId?: string): Promise<PostDto[]> {
+    return Promise.all(posts.map(post => this.getPostDto(post, memberId)))
   }
 }

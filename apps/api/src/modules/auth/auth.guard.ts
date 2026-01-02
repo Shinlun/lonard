@@ -8,7 +8,7 @@ import { AuthService } from 'src/modules/auth/auth.service'
 import { Member } from '../members/members.entity'
 import { Comment } from '../posts/entities/comments.entity'
 import { Post } from '../posts/entities/posts.entity'
-import { Reaction } from '../posts/entities/reactions.entity'
+import { Reaction } from '../reactions/entities/reactions.entity'
 import { AuthorSource, AuthorTarget, CurrentMemberSource, ManagerSource } from './auth.decorator'
 
 export interface AuthenticatedRequest extends Request {

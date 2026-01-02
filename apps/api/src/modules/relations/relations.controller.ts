@@ -6,7 +6,7 @@ import { Manager } from '../auth/auth.decorator'
 import { CreateRelationDto, createRelationSchema, relationSchema } from './contracts/relations.contract'
 import { RelationsService } from './relations.service'
 
-@Controller('members/:memberId/relations')
+@Controller('relations')
 export class RelationsController {
   constructor(private readonly relationsService: RelationsService) {}
 
