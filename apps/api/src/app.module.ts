@@ -1,7 +1,7 @@
 import { IncomingMessage, ServerResponse } from 'node:http'
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
-import { APP_GUARD } from '@nestjs/core'
+import { APP_GUARD, RouterModule } from '@nestjs/core'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
 import { AuthGuard } from './modules/auth/auth.guard'
@@ -10,7 +10,8 @@ import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
 import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
-import { PostModule } from './modules/posts/posts.module'
+import { PostsModule } from './modules/posts/posts.module'
+import { ReactionsModule } from './modules/reactions/reactions.module'
 import { RelationsModule } from './modules/relations/relations.module'
 import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
@@ -95,11 +96,12 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     NestConfigModule,
 
     // Entities modules
+    PostsModule,
     MembersModule,
     UsersModule,
-    RelationsModule,
     MediaModule,
-    PostModule,
+    RelationsModule,
+    ReactionsModule,
   ],
   controllers: [AppController],
   providers: [

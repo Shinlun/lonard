@@ -32,11 +32,23 @@ export const reactionSchema = z.object({
 
 export const createReactionSchema = z.object({
   type: reactionTypeSchema,
+  postId: z.uuid().optional(),
+  commentId: z.uuid().optional(),
 }).meta({
   title: 'CreateReactionSchema',
   description: 'Schema for creating a reaction',
 })
 
+export const removeReactionSchema = z.object({
+  postId: z.uuid().optional(),
+  commentId: z.uuid().optional(),
+  type: reactionTypeSchema,
+}).meta({
+  title: 'RemoveReactionSchema',
+  description: 'Schema for removing a reaction',
+})
+
 export type ReactionDto = z.infer<typeof reactionSchema>
 export type ReactionMemberDto = z.infer<typeof reactionMemberSchema>
 export type CreateReactionDto = z.infer<typeof createReactionSchema>
+export type RemoveReactionDto = z.infer<typeof removeReactionSchema>

@@ -6,80 +6,9 @@ import { Frown, Heart, MessageSquare, Smile, ThumbsUp } from '@lonestone/ui/icon
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { useFrownPost, useLikePost, useLovePost, useSmilePost, useUnFrownPost, useUnlikePost, useUnLovePost, useUnSmilePost } from '@/queries/reactions'
 import CounterButton from './counter-button'
 import TimelineItemCard from './timeline-item-card'
-
-// const medias = [{
-//   id: '12345',
-//   type: 'image',
-//   url: 'https://picsum.photos/100/50',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }, {
-//   id: '23456',
-//   type: 'image',
-//   url: 'https://picsum.photos/200/300',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }, {
-//   id: '34567',
-//   type: 'video',
-//   url: 'https://www.w3schools.com/html/mov_bbb.mp4',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01'),
-//   uploadedBy: '1',
-// }, {
-//   id: '45678',
-//   type: 'audio',
-//   url: 'https://www.w3schools.com/html/horse.mp3',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }, {
-//   id: '56789',
-//   type: 'audio',
-//   url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }, {
-//   id: '67890',
-//   type: 'image',
-//   url: 'https://picsum.photos/500/1300',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }, {
-//   id: '78901',
-//   type: 'image',
-//   url: 'https://dummyimage.com/500x300/cccccc/000000&text=Test+Image',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01'),
-//   uploadedBy: '1',
-// }, {
-//   id: '89012',
-//   type: 'video',
-//   url: 'https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_1mb.mp4',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }, {
-//   id: '90123',
-//   type: 'video',
-//   url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01'),
-//   uploadedBy: '1',
-// }, {
-//   id: '10123',
-//   type: 'audio',
-//   url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-//   createdAt: new Date('2021-01-01').toISOString(),
-//   updatedAt: new Date('2021-01-01').toISOString(),
-//   uploadedBy: '1',
-// }] as MediaSchema[]
 
 export default function PostCard({ post }: { post: PostSchema }) {
   const { t } = useTranslation('translation', { keyPrefix: 'post-card' })
@@ -87,6 +16,18 @@ export default function PostCard({ post }: { post: PostSchema }) {
   const content = useMemo(() => `${post.content?.slice(0, 1000)}${(post.content?.length || 0) > 1000 ? '...' : ''}`, [post.content])
 
   const isTruncated = useMemo(() => (post.content?.length || 0) > 1000, [post.content])
+
+  const { mutate: likePost } = useLikePost(post.id)
+  const { mutate: unlikePost } = useUnlikePost(post.id)
+
+  const { mutate: lovePost } = useLovePost(post.id)
+  const { mutate: unLovePost } = useUnLovePost(post.id)
+
+  const { mutate: smilePost } = useSmilePost(post.id)
+  const { mutate: unSmilePost } = useUnSmilePost(post.id)
+
+  const { mutate: frownPost } = useFrownPost(post.id)
+  const { mutate: unFrownPost } = useUnFrownPost(post.id)
 
   return post.publishedAt && (
     <TimelineItemCard date={new Date(post.publishedAt)} datePinClassName="mt-7">
@@ -140,15 +81,34 @@ export default function PostCard({ post }: { post: PostSchema }) {
         <CounterButton
           count={post.stats.likes}
           icon={ThumbsUp}
-          onClick={() => {}}
+          onClick={() => post.stats.hasLiked ? unlikePost() : likePost()}
           color="blue-400"
+          isActive={post.stats.hasLiked}
         />
 
-        <CounterButton count={post.stats.loves} icon={Heart} onClick={() => {}} color="pink-400" />
+        <CounterButton
+          count={post.stats.loves}
+          icon={Heart}
+          onClick={() => post.stats.hasLoved ? unLovePost() : lovePost()}
+          isActive={post.stats.hasLoved}
+          color="pink-400"
+        />
 
-        <CounterButton count={post.stats.smiles} icon={Smile} onClick={() => {}} color="yellow-300" />
+        <CounterButton
+          count={post.stats.smiles}
+          icon={Smile}
+          onClick={() => post.stats.hasSmiled ? unSmilePost() : smilePost()}
+          isActive={post.stats.hasSmiled}
+          color="yellow-300"
+        />
 
-        <CounterButton count={post.stats.frowns} icon={Frown} onClick={() => {}} color="yellow-300" />
+        <CounterButton
+          count={post.stats.frowns}
+          icon={Frown}
+          onClick={() => post.stats.hasFrowned ? unFrownPost() : frownPost()}
+          isActive={post.stats.hasFrowned}
+          color="yellow-300"
+        />
 
         <CounterButton count={post.stats.comments} icon={MessageSquare} onClick={() => {}} color="primary" />
       </div>

@@ -1,7 +1,8 @@
 import type { PostSchema } from '@lonestone/openapi-generator'
+import { ButtonInput } from '@lonestone/ui/components/layout/inputs/ButtonInput'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
-import { Clapperboard, Image, Loader2, Music, PencilLine, Plus } from '@lonestone/ui/icons'
+import { Clapperboard, Image, Loader2, Music, PencilLine, Plus, Search } from '@lonestone/ui/icons'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
@@ -10,10 +11,11 @@ import { useScrollBottomObserver } from '@/hooks/useScrollBottomObserver'
 import { useSearchPosts } from '@/queries/posts'
 import EventCard from './components/event-card'
 import PostCard from './components/post-card'
+import TimelineItemCardSkeleton from './components/timeline-item-card-skeleton'
 import PostCreateForm from './forms/post-create-form'
 
 // const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_TIMELINE || '10')
-const PAGE_SIZE = 2
+const PAGE_SIZE = 1
 
 interface PostItem {
   type: 'post'
@@ -106,8 +108,8 @@ export default function TimelinePage() {
     <div className="space-y-4">
       <h2 className="text-xl font-bold">{t('title')}</h2>
 
-      <div className="flex max-w-336 mx-auto">
-        <Button variant="ghost" className="h-10 flex-1 bg-muted-foreground/10 ml-44" onClick={() => setDisplayPostForm(true)}>
+      <div className="flex flex-col xl:ml-44 max-w-336 mx-auto gap-4">
+        <Button variant="ghost" className="h-10 flex-1 bg-muted-foreground/10" onClick={() => setDisplayPostForm(true)}>
           <Plus />
           <Trans
             i18nKey="timeline-page.publish-event"
@@ -119,17 +121,25 @@ export default function TimelinePage() {
             }}
           />
         </Button>
+
+        <ButtonInput
+          buttonIcon={Search}
+          handleButtonClick={handleSearch}
+          value={searchValue}
+          onChange={e => setSearchValue(e.target.value)}
+          className="max-w-164 min-w-80 flex-1"
+          placeholder={t('search-placeholder')}
+        />
       </div>
 
       <div className="flex flex-col gap-8 max-w-336 m-auto relative">
         {isLoadingPosts && (
-          <>
-            {Array.from({ length: 12 }).map((_, index) => (
-              // <TimelineItemCardSkeleton key={index} />
+          <div className="xl:ml-44 flex flex-col gap-8">
+            {Array.from({ length: 3 }).map((_, index) => (
               // eslint-disable-next-line react/no-array-index-key
-              <div key={index} className="h-20 w-full bg-muted-foreground/10 animate-pulse" />
+              <TimelineItemCardSkeleton key={index} />
             ))}
-          </>
+          </div>
         )}
         <div className="absolute left-[9.45rem] top-10 bottom-0 w-px bg-primary/30 hidden xl:block" />
         {!isLoadingPosts && items.length > 0 && items.map(item => (
@@ -149,15 +159,18 @@ export default function TimelinePage() {
 
       {hasNextPage && (
         <div className="flex justify-center">
-          <Button
-            variant="outline"
-            onClick={() => fetchNextPage()}
-            disabled={!hasNextPage || isFetchingPosts}
-            className="mt-4"
-          >
-            {isFetchingPosts && <Loader2 className="size-4 animate-spin" />}
-            {!isFetchingPosts && t('load-more')}
-          </Button>
+          {!isFetchingPosts
+            && (
+              <Button
+                variant="outline"
+                onClick={() => fetchNextPage()}
+                disabled={!hasNextPage || isFetchingPosts}
+                className="mt-4"
+              >
+                t('load-more')
+              </Button>
+            )}
+          {isFetchingPosts && <Loader2 className="size-4 animate-spin" />}
         </div>
       )}
 

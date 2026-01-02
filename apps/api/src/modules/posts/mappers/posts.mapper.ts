@@ -1,16 +1,23 @@
 import { MediaDto } from 'src/modules/media/contracts/media.contract'
+import { ReactionType } from '../../reactions/entities/reactions.entity'
+import { reactionToDto } from '../../reactions/mappers/reactions.mapper'
 import { CommentDto } from '../contracts/comments.contract'
 import { PostDto } from '../contracts/posts.contracts'
 import { Post } from '../entities/posts.entity'
-import { ReactionType } from '../entities/reactions.entity'
-import { reactionToDto } from './reactions.mapper'
 
 export function postToDto(
   post: Post,
   comments: CommentDto[],
   medias: MediaDto[],
+  memberId?: string,
   authorAvatarUrl?: string,
 ): PostDto {
+  const hasLiked = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.LIKE)
+  const hasLoved = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.LOVE)
+  const hasSmiled = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.SMILE)
+  const hasFrowned = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.FROWN)
+  const hasCommented = comments.some(comment => comment.author.id === memberId)
+
   return {
     id: post.id,
     title: post.title,
@@ -34,6 +41,11 @@ export function postToDto(
       smiles: post.reactions.filter(reaction => reaction.type === ReactionType.SMILE).length,
       frowns: post.reactions.filter(reaction => reaction.type === ReactionType.FROWN).length,
       comments: post.comments.length,
+      hasLiked,
+      hasLoved,
+      hasSmiled,
+      hasFrowned,
+      hasCommented,
     },
   }
 }

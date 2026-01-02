@@ -2,8 +2,8 @@ import { createFilterQueryStringSchema, createPaginationQuerySchema, createSorti
 import { z } from 'zod'
 import { mediaSchema } from '../../media/contracts/media.contract'
 import { memberSchema } from '../../members/contracts/members.contract'
+import { reactionSchema } from '../../reactions/contracts/reactions.contract'
 import { commentSchema } from './comments.contract'
-import { reactionSchema } from './reactions.contract'
 
 export const postAuthorSchema = memberSchema.pick({
   id: true,
@@ -54,6 +54,11 @@ export const postStatsSchema = z.object({
   smiles: z.number().default(0),
   frowns: z.number().default(0),
   comments: z.number().default(0),
+  hasLiked: z.boolean().default(false),
+  hasLoved: z.boolean().default(false),
+  hasSmiled: z.boolean().default(false),
+  hasFrowned: z.boolean().default(false),
+  hasCommented: z.boolean().default(false),
 }).meta({
   title: 'PostStatsSchema',
   description: 'Schema for a post stats',

@@ -51,6 +51,10 @@ import type {
   PostsControllerUpdateResponses,
   PostsControllerPublishData,
   PostsControllerPublishResponses,
+  ReactionsControllerRemoveData,
+  ReactionsControllerRemoveResponses,
+  ReactionsControllerCreateData,
+  ReactionsControllerCreateResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -191,7 +195,7 @@ export const relationsControllerCreate = <ThrowOnError extends boolean = false>(
     unknown,
     ThrowOnError
   >({
-    url: "/api/members/{memberId}/relations",
+    url: "/api/relations",
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -208,7 +212,7 @@ export const relationsControllerRemove = <ThrowOnError extends boolean = false>(
     unknown,
     ThrowOnError
   >({
-    url: "/api/members/{memberId}/relations/{id}",
+    url: "/api/relations/{id}",
     ...options,
   });
 };
@@ -400,5 +404,39 @@ export const postsControllerPublish = <ThrowOnError extends boolean = false>(
   >({
     url: "/api/posts/{id}/publish",
     ...options,
+  });
+};
+
+export const reactionsControllerRemove = <ThrowOnError extends boolean = false>(
+  options: Options<ReactionsControllerRemoveData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).delete<
+    ReactionsControllerRemoveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/reactions",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const reactionsControllerCreate = <ThrowOnError extends boolean = false>(
+  options: Options<ReactionsControllerCreateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    ReactionsControllerCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/reactions",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };

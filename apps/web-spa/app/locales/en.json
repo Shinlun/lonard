@@ -65,7 +65,8 @@
     "publish-event": "Share an event <eventIcon /> photos <imageIcon /> videos <videoIcon /> etc. <musicIcon />",
     "no-posts": "No posts",
     "no-results": "No posts found for \"{{search}}\"",
-    "load-more": "Load more"
+    "load-more": "Load more",
+    "search-placeholder": "Search by title, content, author..."
   },
   "calendar-page": {
     "title": "Calendar"

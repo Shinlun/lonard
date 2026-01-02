@@ -1,6 +1,6 @@
 import { CommentDto } from '../contracts/comments.contract'
 import { Comment } from '../entities/comments.entity'
-import { reactionToDto } from './reactions.mapper'
+import { reactionToDto } from '../../reactions/mappers/reactions.mapper'
 
 export function commentToDto(comment: Comment, authorAvatarUrl?: string): CommentDto {
   return {

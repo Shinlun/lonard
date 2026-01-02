@@ -2,7 +2,7 @@ import { Collection, Entity, ManyToMany, ManyToOne, OneToMany, PrimaryKey, Prope
 import { Media } from '../../media/media.entity'
 import { Member } from '../../members/members.entity'
 import { Comment } from './comments.entity'
-import { Reaction } from './reactions.entity'
+import { Reaction } from '../../reactions/entities/reactions.entity'
 
 @Entity({ tableName: 'post' })
 export class Post {
