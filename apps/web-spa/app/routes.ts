@@ -5,6 +5,7 @@ export default [
   route('/', 'layouts/main-layout.tsx', [
     index('features/home/home-page.tsx'),
     route('timeline', 'features/timeline/timeline-page.tsx'),
+    route('posts/:id', 'features/posts/post-page.tsx'),
     route('calendar', 'features/calendar/calendar-page.tsx'),
     route('members', 'features/members/members-page.tsx'),
     route('members/:id', 'features/members/member-page/member-page.tsx'),

@@ -68,6 +68,12 @@
     "load-more": "Voir plus",
     "search-placeholder": "Rechercher par titre, contenu, auteur..."
   },
+  "post-page": {
+    "deleted-user": "Utilisateur supprimé",
+    "post-not-found": "Publication introuvable",
+    "back-to-timeline": "Retour aux actualités",
+    "published-at": "Publié le {{date}}"
+  },
   "calendar-page": {
     "title": "Calendrier"
   },
@@ -248,7 +254,7 @@
     "error": "Erreur lors de la suppression du compte"
   },
   "post-card": {
-    "readMore": "Lire la suite",
+    "read-more": "Lire la suite",
     "deleted-user": "Utilisateur supprimé"
   },
   "post-create-form": {
