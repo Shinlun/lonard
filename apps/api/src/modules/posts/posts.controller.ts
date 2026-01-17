@@ -50,6 +50,14 @@ export class PostsController {
     return this.postsService.search(pagination, sort, search, session.user.member!.id)
   }
 
+  @TypedRoute.Get(':id', postSchema)
+  async getById(
+    @TypedParam('id', z.uuid()) id: string,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PostDto> {
+    return this.postsService.getById(id, session.user.member!.id, session.user.member!.id)
+  }
+
   @TypedRoute.Post('', postSchema)
   async create(
     @TypedBody(createPostSchema) body: CreatePostDto,

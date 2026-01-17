@@ -1109,32 +1109,6 @@ export type PostsControllerSearchResponses = {
 export type PostsControllerSearchResponse =
   PostsControllerSearchResponses[keyof PostsControllerSearchResponses];
 
-export type PostsControllerCreateData = {
-  /**
-   * CreatePostSchema
-   * Schema for creating a post
-   */
-  body: {
-    title?: string;
-    content?: string;
-    mediaIds?: Array<string>;
-    draft?: boolean;
-  };
-  path?: never;
-  query?: never;
-  url: "/api/posts";
-};
-
-export type PostsControllerCreateResponses = {
-  /**
-   * Schema for a post
-   */
-  200: PostSchema;
-};
-
-export type PostsControllerCreateResponse =
-  PostsControllerCreateResponses[keyof PostsControllerCreateResponses];
-
 export type PostsControllerRemoveData = {
   body?: never;
   path: {
@@ -1147,6 +1121,25 @@ export type PostsControllerRemoveData = {
 export type PostsControllerRemoveResponses = {
   200: unknown;
 };
+
+export type PostsControllerGetByIdData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/posts/{id}";
+};
+
+export type PostsControllerGetByIdResponses = {
+  /**
+   * Schema for a post
+   */
+  200: PostSchema;
+};
+
+export type PostsControllerGetByIdResponse =
+  PostsControllerGetByIdResponses[keyof PostsControllerGetByIdResponses];
 
 export type PostsControllerUpdateData = {
   /**
@@ -1175,6 +1168,32 @@ export type PostsControllerUpdateResponses = {
 
 export type PostsControllerUpdateResponse =
   PostsControllerUpdateResponses[keyof PostsControllerUpdateResponses];
+
+export type PostsControllerCreateData = {
+  /**
+   * CreatePostSchema
+   * Schema for creating a post
+   */
+  body: {
+    title?: string;
+    content?: string;
+    mediaIds?: Array<string>;
+    draft?: boolean;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/posts";
+};
+
+export type PostsControllerCreateResponses = {
+  /**
+   * Schema for a post
+   */
+  200: PostSchema;
+};
+
+export type PostsControllerCreateResponse =
+  PostsControllerCreateResponses[keyof PostsControllerCreateResponses];
 
 export type PostsControllerPublishData = {
   body?: never;

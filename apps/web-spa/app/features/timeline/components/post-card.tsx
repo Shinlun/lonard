@@ -5,13 +5,14 @@ import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/pr
 import { Frown, Heart, MessageSquare, Smile, ThumbsUp } from '@lonestone/ui/icons'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useFrownPost, useLikePost, useLovePost, useSmilePost, useUnFrownPost, useUnlikePost, useUnLovePost, useUnSmilePost } from '@/queries/reactions'
 import CounterButton from './counter-button'
 import TimelineItemCard from './timeline-item-card'
 
 export default function PostCard({ post }: { post: PostSchema }) {
   const { t } = useTranslation('translation', { keyPrefix: 'post-card' })
+  const navigate = useNavigate()
 
   const content = useMemo(() => `${post.content?.slice(0, 1000)}${(post.content?.length || 0) > 1000 ? '...' : ''}`, [post.content])
 
@@ -66,7 +67,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
         {isTruncated && (
           <p className="text-sm text-primary">
             <Link to={`/posts/${post.id}`}>
-              {t('readMore')}
+              {t('read-more')}
             </Link>
           </p>
         )}
@@ -77,7 +78,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
 
       </div>
 
-      <div className="flex items-center bg-muted/50 rounded-b-md p-1">
+      <div className="flex items-center bg-muted/50 rounded-b-md p-1 gap-4 px-4">
         <CounterButton
           count={post.stats.likes}
           icon={ThumbsUp}
@@ -110,7 +111,13 @@ export default function PostCard({ post }: { post: PostSchema }) {
           color="yellow-300"
         />
 
-        <CounterButton count={post.stats.comments} icon={MessageSquare} onClick={() => {}} color="primary" />
+        <CounterButton
+          count={post.stats.comments}
+          icon={MessageSquare}
+          onClick={() => { navigate(`/posts/${post.id}`) }}
+          isActive={post.stats.hasCommented}
+          color="primary"
+        />
       </div>
     </TimelineItemCard>
   )

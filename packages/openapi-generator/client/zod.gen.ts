@@ -1119,30 +1119,6 @@ export const zPostsControllerSearchData = z.object({
  */
 export const zPostsControllerSearchResponse = zPostPaginatedSchema;
 
-export const zPostsControllerCreateData = z.object({
-  body: z.object({
-    title: z.optional(z.string()),
-    content: z.optional(z.string()),
-    mediaIds: z.optional(
-      z.array(
-        z
-          .uuid()
-          .regex(
-            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-          ),
-      ),
-    ),
-    draft: z.optional(z.boolean()),
-  }),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a post
- */
-export const zPostsControllerCreateResponse = zPostSchema;
-
 export const zPostsControllerRemoveData = z.object({
   body: z.optional(z.never()),
   path: z.object({
@@ -1154,6 +1130,23 @@ export const zPostsControllerRemoveData = z.object({
   }),
   query: z.optional(z.never()),
 });
+
+export const zPostsControllerGetByIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerGetByIdResponse = zPostSchema;
 
 export const zPostsControllerUpdateData = z.object({
   body: z.object({
@@ -1184,6 +1177,30 @@ export const zPostsControllerUpdateData = z.object({
  * Schema for a post
  */
 export const zPostsControllerUpdateResponse = zPostSchema;
+
+export const zPostsControllerCreateData = z.object({
+  body: z.object({
+    title: z.optional(z.string()),
+    content: z.optional(z.string()),
+    mediaIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+    draft: z.optional(z.boolean()),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerCreateResponse = zPostSchema;
 
 export const zPostsControllerPublishData = z.object({
   body: z.optional(z.never()),

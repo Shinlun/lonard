@@ -43,12 +43,14 @@ import type {
   PostsControllerGetDraftResponses,
   PostsControllerSearchData,
   PostsControllerSearchResponses,
-  PostsControllerCreateData,
-  PostsControllerCreateResponses,
   PostsControllerRemoveData,
   PostsControllerRemoveResponses,
+  PostsControllerGetByIdData,
+  PostsControllerGetByIdResponses,
   PostsControllerUpdateData,
   PostsControllerUpdateResponses,
+  PostsControllerCreateData,
+  PostsControllerCreateResponses,
   PostsControllerPublishData,
   PostsControllerPublishResponses,
   ReactionsControllerRemoveData,
@@ -347,28 +349,24 @@ export const postsControllerSearch = <ThrowOnError extends boolean = false>(
   });
 };
 
-export const postsControllerCreate = <ThrowOnError extends boolean = false>(
-  options: Options<PostsControllerCreateData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).post<
-    PostsControllerCreateResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/posts",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-};
-
 export const postsControllerRemove = <ThrowOnError extends boolean = false>(
   options: Options<PostsControllerRemoveData, ThrowOnError>,
 ) => {
   return (options.client ?? _heyApiClient).delete<
     PostsControllerRemoveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{id}",
+    ...options,
+  });
+};
+
+export const postsControllerGetById = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerGetByIdData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    PostsControllerGetByIdResponses,
     unknown,
     ThrowOnError
   >({
@@ -386,6 +384,23 @@ export const postsControllerUpdate = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/posts/{id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const postsControllerCreate = <ThrowOnError extends boolean = false>(
+  options: Options<PostsControllerCreateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    PostsControllerCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts",
     ...options,
     headers: {
       "Content-Type": "application/json",

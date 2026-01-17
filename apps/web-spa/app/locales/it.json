@@ -68,6 +68,12 @@
     "load-more": "Carica di più",
     "search-placeholder": "Cerca per titolo, contenuto, autore..."
   },
+  "post-page": {
+    "deleted-user": "Utente eliminato",
+    "post-not-found": "Pubblicazione non trovata",
+    "back-to-timeline": "Torna alle notizie",
+    "published-at": "Pubblicato il {{date}}"
+  },
   "calendar-page": {
     "title": "Calendario"
   },
@@ -248,7 +254,7 @@
     "error": "Errore eliminando l'account"
   },
   "post-card": {
-    "readMore": "Leggi di più",
+    "read-more": "Leggi di più",
     "deleted-user": "Utente eliminato"
   },
   "post-create-form": {

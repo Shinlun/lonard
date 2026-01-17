@@ -68,6 +68,12 @@
     "load-more": "Załaduj więcej",
     "search-placeholder": "Wyszukaj po tytule, treści, autorze..."
   },
+  "post-page": {
+    "deleted-user": "Użytkownik usunięty",
+    "post-not-found": "Post nie znaleziony",
+    "back-to-timeline": "Powrót do oś czasu",
+    "published-at": "Opublikowano {{date}}"
+  },
   "calendar-page": {
     "title": "Kalendarz"
   },
@@ -248,7 +254,7 @@
     "error": "Błąd usuwania konta"
   },
   "post-card": {
-    "readMore": "Czytaj więcej",
+    "read-more": "Czytaj więcej",
     "deleted-user": "Użytkownik usunięty"
   },
   "post-create-form": {

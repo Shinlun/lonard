@@ -19,7 +19,7 @@ export default function CounterButton({ count, icon, className, isActive, color,
       variant="ghost"
       className={
         cn(
-          'hover:bg-transparent flex items-center gap-2',
+          'hover:bg-transparent flex items-center gap-2 px-0 has-[>svg]:px-0',
           isActive && `text-${color}`,
           color && `hover:text-${color}`,
           className,

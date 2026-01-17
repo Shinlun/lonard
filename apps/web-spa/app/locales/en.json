@@ -68,6 +68,12 @@
     "load-more": "Load more",
     "search-placeholder": "Search by title, content, author..."
   },
+  "post-page": {
+    "deleted-user": "Deleted user",
+    "post-not-found": "Post not found",
+    "back-to-timeline": "Back to timeline",
+    "published-at": "Published on {{date}}"
+  },
   "calendar-page": {
     "title": "Calendar"
   },
@@ -248,7 +254,7 @@
     "error": "Error deleting account"
   },
   "post-card": {
-    "readMore": "Read more",
+    "read-more": "Read more",
     "deleted-user": "Deleted user"
   },
   "post-create-form": {

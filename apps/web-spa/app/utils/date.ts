@@ -24,20 +24,21 @@ function getFormatString(locale: string) {
   return 'd MMMM yyyy'
 }
 
-function getFormatStringWithTime(locale: string) {
+function getFormatStringWithTime(locale: string, mode: 'long' | 'short' = 'short') {
+  const monthFormat = mode === 'long' ? 'MMMM' : 'MMM'
   if (locale.startsWith('en'))
-    return 'MMM d yyyy HH:mm'
+    return `${monthFormat} d yyyy hh:mm a`
   if (locale.startsWith('kr'))
-    return 'yyyy MMM d HH:mm'
-  return 'd MMM yyyy HH:mm'
+    return `yyyy ${monthFormat} d HH:mm`
+  return `d ${monthFormat} yyyy HH:mm`
 }
 
 export function formatDate(date: Date, locale: string, formatString?: string) {
   return format(date, formatString ?? getFormatString(locale), { locale: getLocale(locale) })
 }
 
-export function formatDateWithTime(date: Date, locale: string, formatString?: string) {
-  return format(date, formatString ?? getFormatStringWithTime(locale), { locale: getLocale(locale) })
+export function formatDateWithTime(date: Date, locale: string, mode: 'long' | 'short' = 'short', formatString?: string) {
+  return format(date, formatString ?? getFormatStringWithTime(locale, mode), { locale: getLocale(locale) })
 }
 
 export function formatDuration(durationInSeconds: number) {

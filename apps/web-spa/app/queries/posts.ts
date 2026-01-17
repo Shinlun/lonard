@@ -1,6 +1,6 @@
 import type { CreatePostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
 import type { ApiError } from '@/types/errors'
-import { postsControllerCreate, postsControllerGetDraft, postsControllerPublish, postsControllerRemove, postsControllerSearch, postsControllerUpdate } from '@lonestone/openapi-generator'
+import { postsControllerCreate, postsControllerGetById, postsControllerGetDraft, postsControllerPublish, postsControllerRemove, postsControllerSearch, postsControllerUpdate } from '@lonestone/openapi-generator'
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
@@ -16,6 +16,26 @@ export function useSearchPosts(search: string, offset: number, pageSize: number)
     },
     initialPageParam: { offset, pageSize },
     getNextPageParam: lastPage => lastPage?.meta && lastPage.meta.hasMore ? { offset: lastPage?.meta.offset + lastPage?.meta.pageSize, pageSize: lastPage?.meta.pageSize } : undefined,
+  })
+}
+
+export function useGetPostById(id: string) {
+  return useQuery({
+    queryKey: ['posts', 'id', id],
+    queryFn: async () => {
+      const { data: post, error } = await postsControllerGetById({ path: { id } })
+
+      if (error && (error as ApiError).statusCode === 404) {
+        return null
+      }
+
+      if (error) {
+        throw error
+      }
+
+      return post
+    },
+    enabled: !!id,
   })
 }
 
