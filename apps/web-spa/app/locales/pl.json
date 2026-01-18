@@ -255,7 +255,9 @@
   },
   "post-card": {
     "read-more": "Czytaj więcej",
-    "deleted-user": "Użytkownik usunięty"
+    "deleted-user": "Użytkownik usunięty",
+    "edit-post": "Edytuj post",
+    "delete-post": "Usuń post"
   },
   "post-create-form": {
     "title": "Nowy post",
@@ -277,5 +279,30 @@
     "discard-success": "Wersja robocza usunięta",
     "publish-success": "Post opublikowany",
     "error": "Błąd podczas zapisywania posta"
+  },
+  "post-edit-form": {
+    "title": "Edytuj post",
+    "cancel": "Anuluj",
+    "save": "Edytuj",
+    "success": "Post zaktualizowany",
+    "post-title": "Tytuł",
+    "post-title-placeholder": "Tytuł posta",
+    "post-content": "Treść",
+    "post-content-placeholder": "Napisz tutaj...",
+    "post-media": "Media",
+    "post-media-subtitle": "Udostępnij zdjęcia <imageIcon /> wideo <videoIcon /> pliki audio <musicIcon />",
+    "optional": "(opcjonalny)",
+    "upload-success": "Media dodane",
+    "update-success": "Post zaktualizowany",
+    "error": "Błąd podczas aktualizacji posta"
+  },
+  "post-delete-form": {
+    "title": "Usuń post",
+    "description": "Usuń <b>{{title}}</b> na zawsze. Ta akcja jest nieodwracalna.",
+    "cancel": "Anuluj",
+    "save": "Usuń",
+    "success": "Post usunięty",
+    "error": "Błąd podczas usuwania posta",
+    "untitled-post": "ten post"
   }
 }

@@ -2,17 +2,25 @@ import type { PostSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
-import { Frown, Heart, MessageSquare, Smile, ThumbsUp } from '@lonestone/ui/icons'
-import { useMemo } from 'react'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import { Frown, Heart, MessageSquare, Pencil, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
+import { authClient } from '@/lib/auth-client'
 import { useFrownPost, useLikePost, useLovePost, useSmilePost, useUnFrownPost, useUnlikePost, useUnLovePost, useUnSmilePost } from '@/queries/reactions'
+import PostDeleteForm from '../forms/post-delete-form'
+import PostEditForm from '../forms/post-edit-form'
 import CounterButton from './counter-button'
 import TimelineItemCard from './timeline-item-card'
 
 export default function PostCard({ post }: { post: PostSchema }) {
   const { t } = useTranslation('translation', { keyPrefix: 'post-card' })
   const navigate = useNavigate()
+  const { data: sessionData } = authClient.useSession()
+
+  const [displayEditForm, setDisplayEditForm] = useState(false)
+  const [displayDeleteForm, setDisplayDeleteForm] = useState(false)
 
   const content = useMemo(() => `${post.content?.slice(0, 1000)}${(post.content?.length || 0) > 1000 ? '...' : ''}`, [post.content])
 
@@ -30,10 +38,14 @@ export default function PostCard({ post }: { post: PostSchema }) {
   const { mutate: frownPost } = useFrownPost(post.id)
   const { mutate: unFrownPost } = useUnFrownPost(post.id)
 
+  const isAuthor = useMemo(() => {
+    return post.author?.id === sessionData?.user.member?.id
+  }, [post.author?.id, sessionData?.user.member?.id])
+
   return post.publishedAt && (
     <TimelineItemCard date={new Date(post.publishedAt)} datePinClassName="mt-7">
-      <div className="p-4 space-y-4">
-        <div className="w-fit">
+      <div className="p-4 space-y-4 relative">
+        <div className="flex items-center justify-between">
           <Link to={post.author ? `/members/${post.author.id}` : '#'}>
             <div className="flex items-center gap-4 hover:text-primary">
               <Avatar className="h-12 w-12 text-foreground">
@@ -56,6 +68,23 @@ export default function PostCard({ post }: { post: PostSchema }) {
               </div>
             </div>
           </Link>
+
+          {isAuthor && (
+            <div className="bg-muted/50 rounded-tr-md rounded-bl-md p-1 absolute right-0 top-0">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hover:text-primary hover:bg-transparent"
+                onClick={() => setDisplayEditForm(true)}
+              >
+                <Pencil className="w-4 h-4" aria-label={t('edit-post')} />
+              </Button>
+
+              <Button variant="ghost" size="icon" className="hover:text-destructive-foreground hover:bg-transparent" onClick={() => setDisplayDeleteForm(true)}>
+                <Trash className="w-4 h-4" aria-label={t('delete-post')} />
+              </Button>
+            </div>
+          )}
         </div>
 
         {(post.title || post.content) && (
@@ -119,6 +148,14 @@ export default function PostCard({ post }: { post: PostSchema }) {
           color="primary"
         />
       </div>
+      {
+        displayEditForm
+        && <PostEditForm postId={post.id} onOpenChange={setDisplayEditForm} open={displayEditForm} />
+      }
+      {
+        displayDeleteForm
+        && <PostDeleteForm post={post} onOpenChange={setDisplayDeleteForm} open={displayDeleteForm} />
+      }
     </TimelineItemCard>
   )
 }

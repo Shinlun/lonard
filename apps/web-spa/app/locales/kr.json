@@ -255,7 +255,9 @@
   },
   "post-card": {
     "read-more": "더 보기",
-    "deleted-user": "삭제된 사용자"
+    "deleted-user": "삭제된 사용자",
+    "edit-post": "게시물 수정",
+    "delete-post": "게시물 삭제"
   },
   "post-create-form": {
     "title": "새로운 게시물",
@@ -277,5 +279,30 @@
     "discard-success": "초안 삭제",
     "publish-success": "게시물 저장",
     "error": "게시물 저장 오류"
+  },
+  "post-edit-form": {
+    "title": "게시물 수정",
+    "cancel": "취소",
+    "save": "수정",
+    "success": "게시물 수정",
+    "post-title": "제목",
+    "post-title-placeholder": "게시물 제목",
+    "post-content": "내용",
+    "post-content-placeholder": "여기에 작성하세요...",
+    "post-media": "미디어",
+    "post-media-subtitle": "사진 <imageIcon /> 비디오 <videoIcon /> 오디오 <musicIcon /> 공유",
+    "optional": "(선택사항)",
+    "upload-success": "미디어 추가",
+    "update-success": "게시물 수정",
+    "error": "게시물 수정 오류"
+  },
+  "post-delete-form": {
+    "title": "게시물 삭제",
+    "description": "<b>{{title}}</b>을 영구적으로 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
+    "cancel": "취소",
+    "save": "삭제",
+    "success": "게시물 삭제",
+    "error": "게시물 삭제 오류",
+    "untitled-post": "이 게시물"
   }
 }
