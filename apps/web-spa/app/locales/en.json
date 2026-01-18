@@ -255,7 +255,9 @@
   },
   "post-card": {
     "read-more": "Read more",
-    "deleted-user": "Deleted user"
+    "deleted-user": "Deleted user",
+    "edit-post": "Edit post",
+    "delete-post": "Delete post"
   },
   "post-create-form": {
     "title": "New post",
@@ -277,5 +279,30 @@
     "discard-success": "Draft discarded",
     "publish-success": "Post published",
     "error": "An error occurred"
+  },
+  "post-edit-form": {
+    "title": "Edit post",
+    "cancel": "Cancel",
+    "save": "Edit",
+    "success": "Post updated",
+    "post-title": "Title",
+    "post-title-placeholder": "Title of the post",
+    "post-content": "Content",
+    "post-content-placeholder": "Write here...",
+    "post-media": "Media",
+    "post-media-subtitle": "Share photos <imageIcon /> videos <videoIcon /> audio files <musicIcon />",
+    "optional": "(optional)",
+    "upload-success": "Media added",
+    "update-success": "Post updated",
+    "error": "An error occurred"
+  },
+  "post-delete-form": {
+    "title": "Delete post",
+    "description": "Delete <b>{{title}}</b> permanently. This action is irreversible.",
+    "cancel": "Cancel",
+    "save": "Delete",
+    "success": "Post deleted",
+    "error": "Error deleting post",
+    "untitled-post": "this post"
   }
 }

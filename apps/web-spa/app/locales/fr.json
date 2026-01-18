@@ -255,7 +255,9 @@
   },
   "post-card": {
     "read-more": "Lire la suite",
-    "deleted-user": "Utilisateur supprimé"
+    "deleted-user": "Utilisateur supprimé",
+    "edit-post": "Éditer la publication",
+    "delete-post": "Supprimer la publication"
   },
   "post-create-form": {
     "title": "Nouvelle publication",
@@ -277,5 +279,30 @@
     "discard-success": "Brouillon supprimé",
     "publish-success": "Publication enregistrée",
     "error": "Une erreur est survenue"
+  },
+  "post-edit-form": {
+    "title": "Éditer la publication",
+    "cancel": "Annuler",
+    "save": "Éditer",
+    "success": "Publication modifiée",
+    "post-title": "Titre",
+    "post-title-placeholder": "Titre de la publication",
+    "post-content": "Contenu",
+    "post-content-placeholder": "Écrivez ici...",
+    "post-media": "Médias",
+    "post-media-subtitle": "Partager des photos <imageIcon /> vidéos <videoIcon /> fichiers audio <musicIcon />",
+    "optional": "(optionnel)",
+    "upload-success": "Médias ajoutés",
+    "update-success": "Publication modifiée",
+    "error": "Une erreur est survenue"
+  },
+  "post-delete-form": {
+    "title": "Supprimer la publication",
+    "description": "Supprimer définitivement <b>{{title}}</b>. Cette action est irréversible.",
+    "cancel": "Annuler",
+    "save": "Supprimer",
+    "success": "Publication supprimée",
+    "error": "Erreur lors de la suppression de la publication",
+    "untitled-post": "cette publication"
   }
 }
