@@ -1,8 +1,8 @@
 import { Collection, Entity, ManyToMany, ManyToOne, OneToMany, PrimaryKey, Property } from '@mikro-orm/core'
 import { Media } from '../../media/media.entity'
 import { Member } from '../../members/members.entity'
-import { Comment } from './comments.entity'
 import { Reaction } from '../../reactions/entities/reactions.entity'
+import { Comment } from './comments.entity'
 
 @Entity({ tableName: 'post' })
 export class Post {
