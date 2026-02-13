@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common'
 import { MediaModule } from '../media/media.module'
+import { CommentsController } from './comments.controller'
+import { CommentsService } from './comments.service'
 import { PostsController } from './posts.controller'
 import { PostsService } from './posts.service'
 
@@ -7,8 +9,8 @@ import { PostsService } from './posts.service'
   imports: [
     MediaModule,
   ],
-  controllers: [PostsController],
-  providers: [PostsService],
-  exports: [PostsService],
+  controllers: [PostsController, CommentsController],
+  providers: [PostsService, CommentsService],
+  exports: [PostsService, CommentsService],
 })
 export class PostsModule {}

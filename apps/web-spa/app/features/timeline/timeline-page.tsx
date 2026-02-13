@@ -166,7 +166,7 @@ export default function TimelinePage() {
                 disabled={!hasNextPage || isFetchingPosts}
                 className="mt-4"
               >
-                t('load-more')
+                {t('load-more')}
               </Button>
             )}
           {isFetchingPosts && <Loader2 className="size-4 animate-spin" />}

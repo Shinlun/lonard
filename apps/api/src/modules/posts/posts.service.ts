@@ -3,6 +3,7 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common'
 import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { CreatePostDto, PaginatedPostDto, PostDto, PostPagination, PostSorting, UpdatePostDto } from './contracts/posts.contracts'
+import { Comment } from './entities/comments.entity'
 import { Post } from './entities/posts.entity'
 import { commentToDto } from './mappers/comments.mapper'
 import { postToDto } from './mappers/posts.mapper'
@@ -14,6 +15,17 @@ const postPopulate = [
   'comments',
   'comments.author',
   'comments.author.avatar',
+  'comments.reactions',
+  'comments.reactions.member',
+  'reactions',
+  'reactions.member',
+  'reactions.member.avatar',
+] as const
+
+const postPopulateWithoutComments = [
+  'author',
+  'author.avatar',
+  'medias',
   'reactions',
   'reactions.member',
   'reactions.member.avatar',
@@ -35,12 +47,18 @@ export class PostsService {
         { publishedAt: { $ne: null } },
         { author: { id: authorId } },
       ],
-    }, { populate: postPopulate })
+    }, { populate: postPopulateWithoutComments })
 
     if (!post) {
       throw new NotFoundException('Post not found')
     }
-    return this.getPostDto(post, memberId)
+
+    const commentCount = await this.em.count(Comment, { post: { id: post.id } })
+    const hasCommented = memberId
+      ? !!(await this.em.findOne(Comment, { post: { id: post.id }, author: { id: memberId } }))
+      : false
+
+    return this.getPostDto(post, memberId, { commentCount, hasCommented })
   }
 
   async getDraft(authorId: string, memberId?: string): Promise<PostDto | null> {
@@ -192,24 +210,31 @@ export class PostsService {
     return this.getPostDto(post)
   }
 
-  private async getPostDto(post: Post, memberId?: string): Promise<PostDto> {
-    const commentDtos = []
-    for (const comment of post.comments) {
-      const authorAvatarUrl = comment?.author?.avatar ? await this.mediaService.getFileUrl(comment.author.avatar.id) : undefined
-
-      commentDtos.push(commentToDto(comment, authorAvatarUrl))
-    }
+  private async getPostDto(
+    post: Post,
+    memberId?: string,
+    overrides?: { commentCount: number, hasCommented: boolean },
+  ): Promise<PostDto> {
+    const commentDtos = overrides
+      ? []
+      : await Promise.all(
+          post.comments.getItems().map(async (comment) => {
+            const authorAvatarUrl = comment?.author?.avatar
+              ? await this.mediaService.getFileUrl(comment.author.avatar.id)
+              : undefined
+            return commentToDto(comment, authorAvatarUrl, memberId)
+          }),
+        )
 
     const mediaDtos = []
     for (const media of post.medias) {
       const mediaUrl = await this.mediaService.getFileUrl(media.id)
-
       mediaDtos.push(mediaToDto(media, mediaUrl))
     }
 
     const authorAvatarUrl = post?.author?.avatar ? await this.mediaService.getFileUrl(post.author.avatar.id) : undefined
 
-    return postToDto(post, commentDtos, mediaDtos, memberId, authorAvatarUrl)
+    return postToDto(post, commentDtos, mediaDtos, memberId, authorAvatarUrl, overrides)
   }
 
   private async getPostsDtos(posts: Post[], memberId?: string): Promise<PostDto[]> {

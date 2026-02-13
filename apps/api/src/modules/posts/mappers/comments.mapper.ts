@@ -1,8 +1,19 @@
+import { ReactionType } from '../../reactions/entities/reactions.entity'
+import { reactionToDto } from '../../reactions/mappers/reactions.mapper'
 import { CommentDto } from '../contracts/comments.contract'
 import { Comment } from '../entities/comments.entity'
-import { reactionToDto } from '../../reactions/mappers/reactions.mapper'
 
-export function commentToDto(comment: Comment, authorAvatarUrl?: string): CommentDto {
+export function commentToDto(comment: Comment, authorAvatarUrl?: string, memberId?: string): CommentDto {
+  const reactions = comment.reactions.getItems()
+  const likes = reactions.filter(r => r.type === ReactionType.LIKE).length
+  const loves = reactions.filter(r => r.type === ReactionType.LOVE).length
+  const smiles = reactions.filter(r => r.type === ReactionType.SMILE).length
+  const frowns = reactions.filter(r => r.type === ReactionType.FROWN).length
+  const hasLiked = !!memberId && reactions.some(r => r.member.id === memberId && r.type === ReactionType.LIKE)
+  const hasLoved = !!memberId && reactions.some(r => r.member.id === memberId && r.type === ReactionType.LOVE)
+  const hasSmiled = !!memberId && reactions.some(r => r.member.id === memberId && r.type === ReactionType.SMILE)
+  const hasFrowned = !!memberId && reactions.some(r => r.member.id === memberId && r.type === ReactionType.FROWN)
+
   return {
     id: comment.id,
     content: comment.content,
@@ -15,6 +26,16 @@ export function commentToDto(comment: Comment, authorAvatarUrl?: string): Commen
       nickname: comment.author.nickname,
       avatar: authorAvatarUrl,
     },
-    reactions: comment.reactions.map(reactionToDto),
+    reactions: reactions.map(reactionToDto),
+    stats: {
+      likes,
+      loves,
+      smiles,
+      frowns,
+      hasLiked,
+      hasLoved,
+      hasSmiled,
+      hasFrowned,
+    },
   }
 }

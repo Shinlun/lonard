@@ -98,6 +98,22 @@ export type UpdateMemberSchema = {
 };
 
 /**
+ * CreateCommentSchema
+ * Schema for creating a comment
+ */
+export type CreateCommentSchema = {
+  content: string;
+};
+
+/**
+ * UpdateCommentSchema
+ * Schema for updating a comment
+ */
+export type UpdateCommentSchema = {
+  content: string;
+};
+
+/**
  * CreatePostSchema
  * Schema for creating a post
  */
@@ -395,6 +411,102 @@ export type MemberLightSchema = {
 };
 
 /**
+ * CommentPaginatedSchema
+ * Schema for a paginated comment
+ */
+export type CommentPaginatedSchema = {
+  data: Array<CommentSchema>;
+  meta: {
+    offset: number;
+    pageSize: number;
+    itemCount: number;
+    hasMore: boolean;
+  };
+};
+
+/**
+ * CommentSchema
+ * Schema for a comment
+ */
+export type CommentSchema = {
+  id: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string | null;
+  author: CommentAuthorSchema;
+  reactions: Array<CommentReactionSchema>;
+  stats: CommentStatsSchema;
+};
+
+/**
+ * CommentAuthorSchema
+ * Schema for a comment author
+ */
+export type CommentAuthorSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+  avatar?: string;
+};
+
+/**
+ * CommentReactionSchema
+ * Schema for a comment reaction
+ */
+export type CommentReactionSchema = {
+  id: string;
+  type: ReactionTypeSchema;
+  createdAt: string;
+  updatedAt: string | null;
+  member: ReactionMemberSchema;
+};
+
+/**
+ * ReactionTypeSchema
+ * Schema for a reaction type
+ */
+export const ReactionTypeSchema = {
+  LIKE: "like",
+  LOVE: "love",
+  SMILE: "smile",
+  FROWN: "frown",
+} as const;
+
+/**
+ * ReactionTypeSchema
+ * Schema for a reaction type
+ */
+export type ReactionTypeSchema =
+  (typeof ReactionTypeSchema)[keyof typeof ReactionTypeSchema];
+
+/**
+ * ReactionMemberSchema
+ * Schema for a reaction member
+ */
+export type ReactionMemberSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+};
+
+/**
+ * CommentStatsSchema
+ * Schema for comment reaction stats
+ */
+export type CommentStatsSchema = {
+  likes: number;
+  loves: number;
+  smiles: number;
+  frowns: number;
+  hasLiked: boolean;
+  hasLoved: boolean;
+  hasSmiled: boolean;
+  hasFrowned: boolean;
+};
+
+/**
  * PostSchema
  * Schema for a post
  */
@@ -464,59 +576,20 @@ export type PostCommentSchema = {
       nickname?: string | null;
     };
   }>;
-};
-
-/**
- * CommentAuthorSchema
- * Schema for a comment author
- */
-export type CommentAuthorSchema = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string | null;
-  avatar?: string;
-};
-
-/**
- * CommentReactionSchema
- * Schema for a comment reaction
- */
-export type CommentReactionSchema = {
-  id: string;
-  type: ReactionTypeSchema;
-  createdAt: string;
-  updatedAt: string | null;
-  member: ReactionMemberSchema;
-};
-
-/**
- * ReactionTypeSchema
- * Schema for a reaction type
- */
-export const ReactionTypeSchema = {
-  LIKE: "like",
-  LOVE: "love",
-  SMILE: "smile",
-  FROWN: "frown",
-} as const;
-
-/**
- * ReactionTypeSchema
- * Schema for a reaction type
- */
-export type ReactionTypeSchema =
-  (typeof ReactionTypeSchema)[keyof typeof ReactionTypeSchema];
-
-/**
- * ReactionMemberSchema
- * Schema for a reaction member
- */
-export type ReactionMemberSchema = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string | null;
+  /**
+   * CommentStatsSchema
+   * Schema for comment reaction stats
+   */
+  stats: {
+    likes: number;
+    loves: number;
+    smiles: number;
+    frowns: number;
+    hasLiked: boolean;
+    hasLoved: boolean;
+    hasSmiled: boolean;
+    hasFrowned: boolean;
+  };
 };
 
 /**
@@ -1213,6 +1286,99 @@ export type PostsControllerPublishResponses = {
 
 export type PostsControllerPublishResponse =
   PostsControllerPublishResponses[keyof PostsControllerPublishResponses];
+
+export type CommentsControllerFindByPostIdData = {
+  body?: never;
+  path: {
+    postId: string;
+  };
+  query: {
+    /**
+     * Starting position of the query
+     */
+    offset: number;
+    /**
+     * Number of items to return
+     */
+    pageSize: number;
+  };
+  url: "/api/posts/{postId}/comments";
+};
+
+export type CommentsControllerFindByPostIdResponses = {
+  /**
+   * Schema for a paginated comment
+   */
+  200: CommentPaginatedSchema;
+};
+
+export type CommentsControllerFindByPostIdResponse =
+  CommentsControllerFindByPostIdResponses[keyof CommentsControllerFindByPostIdResponses];
+
+export type CommentsControllerCreateData = {
+  /**
+   * CreateCommentSchema
+   * Schema for creating a comment
+   */
+  body: {
+    content: string;
+  };
+  path: {
+    postId: string;
+  };
+  query?: never;
+  url: "/api/posts/{postId}/comments";
+};
+
+export type CommentsControllerCreateResponses = {
+  /**
+   * Schema for a comment
+   */
+  200: CommentSchema;
+};
+
+export type CommentsControllerCreateResponse =
+  CommentsControllerCreateResponses[keyof CommentsControllerCreateResponses];
+
+export type CommentsControllerRemoveData = {
+  body?: never;
+  path: {
+    id: string;
+    postId: string;
+  };
+  query?: never;
+  url: "/api/posts/{postId}/comments/{id}";
+};
+
+export type CommentsControllerRemoveResponses = {
+  200: unknown;
+};
+
+export type CommentsControllerUpdateData = {
+  /**
+   * UpdateCommentSchema
+   * Schema for updating a comment
+   */
+  body: {
+    content: string;
+  };
+  path: {
+    id: string;
+    postId: string;
+  };
+  query?: never;
+  url: "/api/posts/{postId}/comments/{id}";
+};
+
+export type CommentsControllerUpdateResponses = {
+  /**
+   * Schema for a comment
+   */
+  200: CommentSchema;
+};
+
+export type CommentsControllerUpdateResponse =
+  CommentsControllerUpdateResponses[keyof CommentsControllerUpdateResponses];
 
 export type ReactionsControllerRemoveData = {
   /**

@@ -184,6 +184,22 @@ export const zUpdateMemberSchema = z.object({
 });
 
 /**
+ * CreateCommentSchema
+ * Schema for creating a comment
+ */
+export const zCreateCommentSchema = z.object({
+  content: z.string(),
+});
+
+/**
+ * UpdateCommentSchema
+ * Schema for updating a comment
+ */
+export const zUpdateCommentSchema = z.object({
+  content: z.string(),
+});
+
+/**
  * CreatePostSchema
  * Schema for creating a post
  */
@@ -508,6 +524,100 @@ export const zMemberLightSchema = z.object({
 });
 
 /**
+ * CommentAuthorSchema
+ * Schema for a comment author
+ */
+export const zCommentAuthorSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
+});
+
+/**
+ * ReactionMemberSchema
+ * Schema for a reaction member
+ */
+export const zReactionMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+});
+
+/**
+ * CommentReactionSchema
+ * Schema for a comment reaction
+ */
+export const zCommentReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: zReactionTypeSchema,
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  member: zReactionMemberSchema,
+});
+
+/**
+ * CommentStatsSchema
+ * Schema for comment reaction stats
+ */
+export const zCommentStatsSchema = z.object({
+  likes: z.number().default(0),
+  loves: z.number().default(0),
+  smiles: z.number().default(0),
+  frowns: z.number().default(0),
+  hasLiked: z.boolean().default(false),
+  hasLoved: z.boolean().default(false),
+  hasSmiled: z.boolean().default(false),
+  hasFrowned: z.boolean().default(false),
+});
+
+/**
+ * CommentSchema
+ * Schema for a comment
+ */
+export const zCommentSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  content: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  author: zCommentAuthorSchema,
+  reactions: z.array(zCommentReactionSchema),
+  stats: zCommentStatsSchema,
+});
+
+/**
+ * CommentPaginatedSchema
+ * Schema for a paginated comment
+ */
+export const zCommentPaginatedSchema = z.object({
+  data: z.array(zCommentSchema),
+  meta: z.object({
+    offset: z.number(),
+    pageSize: z.number(),
+    itemCount: z.number(),
+    hasMore: z.boolean(),
+  }),
+});
+
+/**
  * PostAuthorSchema
  * Schema for a post author
  */
@@ -569,6 +679,16 @@ export const zPostCommentSchema = z.object({
       }),
     }),
   ),
+  stats: z.object({
+    likes: z.number().default(0),
+    loves: z.number().default(0),
+    smiles: z.number().default(0),
+    frowns: z.number().default(0),
+    hasLiked: z.boolean().default(false),
+    hasLoved: z.boolean().default(false),
+    hasSmiled: z.boolean().default(false),
+    hasFrowned: z.boolean().default(false),
+  }),
 });
 
 /**
@@ -643,53 +763,6 @@ export const zPostSchema = z.object({
   reactions: z.array(zPostReactionSchema),
   medias: z.array(zPostMediaSchema),
   stats: zPostStatsSchema,
-});
-
-/**
- * CommentAuthorSchema
- * Schema for a comment author
- */
-export const zCommentAuthorSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  nickname: z.optional(z.union([z.string(), z.null()])),
-  avatar: z.optional(z.string()),
-});
-
-/**
- * ReactionMemberSchema
- * Schema for a reaction member
- */
-export const zReactionMemberSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  nickname: z.optional(z.union([z.string(), z.null()])),
-});
-
-/**
- * CommentReactionSchema
- * Schema for a comment reaction
- */
-export const zCommentReactionSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  type: zReactionTypeSchema,
-  createdAt: z.string(),
-  updatedAt: z.union([z.string(), z.null()]),
-  member: zReactionMemberSchema,
 });
 
 /**
@@ -1218,6 +1291,86 @@ export const zPostsControllerPublishData = z.object({
  * Schema for a post
  */
 export const zPostsControllerPublishResponse = zPostSchema;
+
+export const zCommentsControllerFindByPostIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.object({
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
+  }),
+});
+
+/**
+ * Schema for a paginated comment
+ */
+export const zCommentsControllerFindByPostIdResponse = zCommentPaginatedSchema;
+
+export const zCommentsControllerCreateData = z.object({
+  body: z.object({
+    content: z.string(),
+  }),
+  path: z.object({
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a comment
+ */
+export const zCommentsControllerCreateResponse = zCommentSchema;
+
+export const zCommentsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zCommentsControllerUpdateData = z.object({
+  body: z.object({
+    content: z.string(),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a comment
+ */
+export const zCommentsControllerUpdateResponse = zCommentSchema;
 
 export const zReactionsControllerRemoveData = z.object({
   body: z.object({

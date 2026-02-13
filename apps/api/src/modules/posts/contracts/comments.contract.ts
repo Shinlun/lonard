@@ -25,6 +25,20 @@ export const commentReactionSchema = reactionSchema.pick({
   description: 'Schema for a comment reaction',
 })
 
+export const commentStatsSchema = z.object({
+  likes: z.number().default(0),
+  loves: z.number().default(0),
+  smiles: z.number().default(0),
+  frowns: z.number().default(0),
+  hasLiked: z.boolean().default(false),
+  hasLoved: z.boolean().default(false),
+  hasSmiled: z.boolean().default(false),
+  hasFrowned: z.boolean().default(false),
+}).meta({
+  title: 'CommentStatsSchema',
+  description: 'Schema for comment reaction stats',
+})
+
 export const commentSchema = z.object({
   id: z.uuid(),
   content: z.string(),
@@ -32,6 +46,7 @@ export const commentSchema = z.object({
   updatedAt: z.coerce.date().nullable(),
   author: commentAuthorSchema,
   reactions: z.array(commentReactionSchema),
+  stats: commentStatsSchema,
 }).meta({
   title: 'CommentSchema',
   description: 'Schema for a comment',

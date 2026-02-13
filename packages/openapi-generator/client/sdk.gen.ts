@@ -53,6 +53,14 @@ import type {
   PostsControllerCreateResponses,
   PostsControllerPublishData,
   PostsControllerPublishResponses,
+  CommentsControllerFindByPostIdData,
+  CommentsControllerFindByPostIdResponses,
+  CommentsControllerCreateData,
+  CommentsControllerCreateResponses,
+  CommentsControllerRemoveData,
+  CommentsControllerRemoveResponses,
+  CommentsControllerUpdateData,
+  CommentsControllerUpdateResponses,
   ReactionsControllerRemoveData,
   ReactionsControllerRemoveResponses,
   ReactionsControllerCreateData,
@@ -419,6 +427,68 @@ export const postsControllerPublish = <ThrowOnError extends boolean = false>(
   >({
     url: "/api/posts/{id}/publish",
     ...options,
+  });
+};
+
+export const commentsControllerFindByPostId = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<CommentsControllerFindByPostIdData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    CommentsControllerFindByPostIdResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{postId}/comments",
+    ...options,
+  });
+};
+
+export const commentsControllerCreate = <ThrowOnError extends boolean = false>(
+  options: Options<CommentsControllerCreateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    CommentsControllerCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{postId}/comments",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const commentsControllerRemove = <ThrowOnError extends boolean = false>(
+  options: Options<CommentsControllerRemoveData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).delete<
+    CommentsControllerRemoveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{postId}/comments/{id}",
+    ...options,
+  });
+};
+
+export const commentsControllerUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<CommentsControllerUpdateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    CommentsControllerUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/posts/{postId}/comments/{id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };
 

@@ -5,18 +5,25 @@ import { CommentDto } from '../contracts/comments.contract'
 import { PostDto } from '../contracts/posts.contracts'
 import { Post } from '../entities/posts.entity'
 
+export interface PostToDtoOverrides {
+  commentCount?: number
+  hasCommented?: boolean
+}
+
 export function postToDto(
   post: Post,
   comments: CommentDto[],
   medias: MediaDto[],
   memberId?: string,
   authorAvatarUrl?: string,
+  overrides?: PostToDtoOverrides,
 ): PostDto {
   const hasLiked = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.LIKE)
   const hasLoved = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.LOVE)
   const hasSmiled = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.SMILE)
   const hasFrowned = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.FROWN)
-  const hasCommented = comments.some(comment => comment.author.id === memberId)
+  const commentCount = overrides?.commentCount ?? post.comments.length
+  const hasCommented = overrides?.hasCommented ?? comments.some(comment => comment.author.id === memberId)
 
   return {
     id: post.id,
@@ -40,7 +47,7 @@ export function postToDto(
       loves: post.reactions.filter(reaction => reaction.type === ReactionType.LOVE).length,
       smiles: post.reactions.filter(reaction => reaction.type === ReactionType.SMILE).length,
       frowns: post.reactions.filter(reaction => reaction.type === ReactionType.FROWN).length,
-      comments: post.comments.length,
+      comments: commentCount,
       hasLiked,
       hasLoved,
       hasSmiled,

@@ -14,6 +14,9 @@ i18n
   .init({
     lng: supportedLanguages.includes(browserLanguage) ? browserLanguage : 'fr',
     fallbackLng: 'fr',
+    interpolation: {
+      escapeValue: false,
+    },
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
