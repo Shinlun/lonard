@@ -72,7 +72,19 @@
     "deleted-user": "삭제된 사용자",
     "post-not-found": "게시물을 찾을 수 없습니다",
     "back-to-timeline": "타임라인으로 돌아가기",
-    "published-at": "게시물 작성일 {{date}}"
+    "published-at": "게시물 작성일 {{date}}",
+    "comments-title": "댓글",
+    "comments-count": "댓글 {{count}}개",
+    "comments-count_other": "댓글 {{count}}개",
+    "add-comment": "댓글 추가",
+    "add-comment-placeholder": "댓글을 입력하세요...",
+    "submit-comment": "댓글 작성",
+    "load-more-comments": "더 많은 댓글 보기",
+    "edit-comment": "수정",
+    "delete-comment": "삭제",
+    "save-edit": "저장",
+    "cancel-edit": "취소",
+    "delete-comment-confirm": "이 댓글을 삭제하시겠습니까?"
   },
   "calendar-page": {
     "title": "캘린더"
@@ -304,5 +316,14 @@
     "success": "게시물 삭제",
     "error": "게시물 삭제 오류",
     "untitled-post": "이 게시물"
+  },
+  "comment-delete-form": {
+    "title": "댓글 삭제",
+    "description": "이 댓글을 삭제합니다: <b>{{content}}</b>. 이 작업은 되돌릴 수 없습니다.",
+    "cancel": "취소",
+    "save": "삭제",
+    "success": "댓글 삭제됨",
+    "error": "댓글 삭제 오류",
+    "this-comment": "이 댓글"
   }
 }

@@ -1,30 +1,69 @@
+import type { CommentSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
-import { ArrowLeft, Frown, Heart, SearchX, Smile, ThumbsUp } from '@lonestone/ui/icons'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import { Textarea } from '@lonestone/ui/components/primitives/textarea'
+import { ArrowLeft, Frown, Heart, Loader2, SearchX, Smile, ThumbsUp } from '@lonestone/ui/icons'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { authClient } from '@/lib/auth-client'
+import { useCommentsByPostId, useCreateComment } from '@/queries/comments'
 import { useGetPostById } from '@/queries/posts'
-import { useFrownPost, useLikePost, useLovePost, useSmilePost, useUnFrownPost, useUnlikePost, useUnLovePost, useUnSmilePost } from '@/queries/reactions'
+import {
+  useFrownPost,
+  useLikePost,
+  useLovePost,
+  useSmilePost,
+  useUnFrownPost,
+  useUnlikePost,
+  useUnLovePost,
+  useUnSmilePost,
+} from '@/queries/reactions'
 import { formatDateWithTime } from '@/utils/date'
 import CounterButton from '../timeline/components/counter-button'
+import CommentItem from './components/comment-item'
+import CommentDeleteForm from './forms/comment-delete-form'
+
+const COMMENTS_PAGE_SIZE = 10
 
 export default function PostPage() {
   const { id } = useParams<{ id: string }>()
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'post-page' })
+  const { data: sessionData } = authClient.useSession()
   const { data: post, isLoading: isLoadingPost } = useGetPostById(id!)
+  const {
+    data: commentsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage: isFetchingMoreComments,
+  } = useCommentsByPostId(id ?? '', COMMENTS_PAGE_SIZE)
+  const { mutate: createComment, isPending: isSubmittingComment } = useCreateComment(id ?? '')
+
+  const [newCommentContent, setNewCommentContent] = useState('')
+  const [commentToDelete, setCommentToDelete] = useState<CommentSchema | null>(null)
 
   const { mutate: likePost } = useLikePost(post?.id ?? '')
   const { mutate: unlikePost } = useUnlikePost(post?.id ?? '')
-
   const { mutate: lovePost } = useLovePost(post?.id ?? '')
   const { mutate: unLovePost } = useUnLovePost(post?.id ?? '')
-
   const { mutate: smilePost } = useSmilePost(post?.id ?? '')
   const { mutate: unSmilePost } = useUnSmilePost(post?.id ?? '')
-
   const { mutate: frownPost } = useFrownPost(post?.id ?? '')
   const { mutate: unFrownPost } = useUnFrownPost(post?.id ?? '')
+
+  const comments = useMemo(
+    () => commentsData?.pages.flatMap(page => page?.data ?? []) ?? [],
+    [commentsData?.pages],
+  )
+  const currentMemberId = sessionData?.user?.member?.id
+
+  const handleSubmitComment = () => {
+    const content = newCommentContent.trim()
+    if (!content) return
+    createComment({ content }, { onSuccess: () => setNewCommentContent('') })
+  }
 
   if (isLoadingPost) {
     return <div>Loading...</div>
@@ -99,7 +138,6 @@ export default function PostPage() {
           color="blue-400"
           isActive={post.stats.hasLiked}
         />
-
         <CounterButton
           count={post.stats.loves}
           icon={Heart}
@@ -107,7 +145,6 @@ export default function PostPage() {
           isActive={post.stats.hasLoved}
           color="pink-400"
         />
-
         <CounterButton
           count={post.stats.smiles}
           icon={Smile}
@@ -115,7 +152,6 @@ export default function PostPage() {
           isActive={post.stats.hasSmiled}
           color="yellow-300"
         />
-
         <CounterButton
           count={post.stats.frowns}
           icon={Frown}
@@ -124,6 +160,59 @@ export default function PostPage() {
           color="yellow-300"
         />
       </div>
+
+      <section className="flex flex-col gap-4 mt-6 border-t pt-6">
+        <h3 className="text-lg font-semibold">
+          {t('comments-title')} ({post.stats.comments})
+        </h3>
+        {currentMemberId && (
+          <div className="flex flex-col gap-2">
+            <Textarea
+              placeholder={t('add-comment-placeholder')}
+              value={newCommentContent}
+              onChange={e => setNewCommentContent(e.target.value)}
+              rows={3}
+              className="resize-none"
+            />
+            <Button className="w-fit" onClick={handleSubmitComment} disabled={isSubmittingComment || !newCommentContent.trim()}>
+              {isSubmittingComment && <Loader2 className="h-4 w-4 animate-spin" />}
+              {t('submit-comment')}
+            </Button>
+          </div>
+        )}
+        <div className="flex flex-col gap-4">
+          {comments.length === 0
+            ? <p className="text-sm text-muted-foreground">{t('add-comment')}</p>
+            : comments.map(comment => (
+                <CommentItem
+                  key={comment.id}
+                  comment={comment}
+                  postId={post.id}
+                  currentMemberId={currentMemberId}
+                  onDeleteClick={setCommentToDelete}
+                />
+              ))}
+        {commentToDelete && (
+          <CommentDeleteForm
+            comment={commentToDelete}
+            postId={post.id}
+            onOpenChange={open => !open && setCommentToDelete(null)}
+            open={!!commentToDelete}
+          />
+        )}
+        </div>
+        {hasNextPage && (
+          <div className="flex justify-center">
+            {!isFetchingMoreComments
+              ? (
+                  <Button variant="outline" onClick={() => fetchNextPage()} disabled={!hasNextPage || isFetchingMoreComments}>
+                    {t('load-more-comments')}
+                  </Button>
+                )
+              : <Loader2 className="size-6 animate-spin" />}
+          </div>
+        )}
+      </section>
     </div>
   )
 }

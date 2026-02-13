@@ -72,7 +72,19 @@
     "deleted-user": "Deleted user",
     "post-not-found": "Post not found",
     "back-to-timeline": "Back to timeline",
-    "published-at": "Published on {{date}}"
+    "published-at": "Published on {{date}}",
+    "comments-title": "Comments",
+    "comments-count": "{{count}} comment",
+    "comments-count_other": "{{count}} comments",
+    "add-comment": "Add a comment",
+    "add-comment-placeholder": "Write your comment...",
+    "submit-comment": "Comment",
+    "load-more-comments": "Load more comments",
+    "edit-comment": "Edit",
+    "delete-comment": "Delete",
+    "save-edit": "Save",
+    "cancel-edit": "Cancel",
+    "delete-comment-confirm": "Delete this comment?"
   },
   "calendar-page": {
     "title": "Calendar"
@@ -304,5 +316,14 @@
     "success": "Post deleted",
     "error": "Error deleting post",
     "untitled-post": "this post"
+  },
+  "comment-delete-form": {
+    "title": "Delete comment",
+    "description": "Delete this comment: <b>{{content}}</b>. This action is irreversible.",
+    "cancel": "Cancel",
+    "save": "Delete",
+    "success": "Comment deleted",
+    "error": "Error deleting comment",
+    "this-comment": "this comment"
   }
 }

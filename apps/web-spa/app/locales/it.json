@@ -72,7 +72,19 @@
     "deleted-user": "Utente eliminato",
     "post-not-found": "Pubblicazione non trovata",
     "back-to-timeline": "Torna alle notizie",
-    "published-at": "Pubblicato il {{date}}"
+    "published-at": "Pubblicato il {{date}}",
+    "comments-title": "Commenti",
+    "comments-count": "{{count}} commento",
+    "comments-count_other": "{{count}} commenti",
+    "add-comment": "Aggiungi un commento",
+    "add-comment-placeholder": "Scrivi il tuo commento...",
+    "submit-comment": "Commenta",
+    "load-more-comments": "Carica altri commenti",
+    "edit-comment": "Modifica",
+    "delete-comment": "Elimina",
+    "save-edit": "Salva",
+    "cancel-edit": "Annulla",
+    "delete-comment-confirm": "Eliminare questo commento?"
   },
   "calendar-page": {
     "title": "Calendario"
@@ -304,5 +316,14 @@
     "success": "Pubblicazione eliminata",
     "error": "Errore durante l'eliminazione della pubblicazione",
     "untitled-post": "questa pubblicazione"
+  },
+  "comment-delete-form": {
+    "title": "Elimina commento",
+    "description": "Eliminare questo commento: <b>{{content}}</b>. Questa azione è irreversibile.",
+    "cancel": "Annulla",
+    "save": "Eliminare",
+    "success": "Commento eliminato",
+    "error": "Errore durante l'eliminazione del commento",
+    "this-comment": "questo commento"
   }
 }

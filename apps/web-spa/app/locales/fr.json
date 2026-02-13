@@ -72,7 +72,19 @@
     "deleted-user": "Utilisateur supprimé",
     "post-not-found": "Publication introuvable",
     "back-to-timeline": "Retour aux actualités",
-    "published-at": "Publié le {{date}}"
+    "published-at": "Publié le {{date}}",
+    "comments-title": "Commentaires",
+    "comments-count": "{{count}} commentaire",
+    "comments-count_other": "{{count}} commentaires",
+    "add-comment": "Ajouter un commentaire",
+    "add-comment-placeholder": "Écrivez votre commentaire...",
+    "submit-comment": "Commenter",
+    "load-more-comments": "Voir plus de commentaires",
+    "edit-comment": "Modifier",
+    "delete-comment": "Supprimer",
+    "save-edit": "Enregistrer",
+    "cancel-edit": "Annuler",
+    "delete-comment-confirm": "Supprimer ce commentaire ?"
   },
   "calendar-page": {
     "title": "Calendrier"
@@ -304,5 +316,14 @@
     "success": "Publication supprimée",
     "error": "Erreur lors de la suppression de la publication",
     "untitled-post": "cette publication"
+  },
+  "comment-delete-form": {
+    "title": "Supprimer le commentaire",
+    "description": "Supprimer ce commentaire : <b>{{content}}</b>. Cette action est irréversible.",
+    "cancel": "Annuler",
+    "save": "Supprimer",
+    "success": "Commentaire supprimé",
+    "error": "Erreur lors de la suppression du commentaire",
+    "this-comment": "ce commentaire"
   }
 }

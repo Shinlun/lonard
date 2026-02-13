@@ -23,6 +23,7 @@ export const postCommentSchema = commentSchema.pick({
   updatedAt: true,
   author: true,
   reactions: true,
+  stats: true,
 }).meta({
   title: 'PostCommentSchema',
   description: 'Schema for a post comment',

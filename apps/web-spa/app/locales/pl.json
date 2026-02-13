@@ -72,7 +72,19 @@
     "deleted-user": "Użytkownik usunięty",
     "post-not-found": "Post nie znaleziony",
     "back-to-timeline": "Powrót do oś czasu",
-    "published-at": "Opublikowano {{date}}"
+    "published-at": "Opublikowano {{date}}",
+    "comments-title": "Komentarze",
+    "comments-count": "{{count}} komentarz",
+    "comments-count_other": "{{count}} komentarzy",
+    "add-comment": "Dodaj komentarz",
+    "add-comment-placeholder": "Napisz swój komentarz...",
+    "submit-comment": "Skomentuj",
+    "load-more-comments": "Załaduj więcej komentarzy",
+    "edit-comment": "Edytuj",
+    "delete-comment": "Usuń",
+    "save-edit": "Zapisz",
+    "cancel-edit": "Anuluj",
+    "delete-comment-confirm": "Usunąć ten komentarz?"
   },
   "calendar-page": {
     "title": "Kalendarz"
@@ -304,5 +316,14 @@
     "success": "Post usunięty",
     "error": "Błąd podczas usuwania posta",
     "untitled-post": "ten post"
+  },
+  "comment-delete-form": {
+    "title": "Usuń komentarz",
+    "description": "Usunąć ten komentarz: <b>{{content}}</b>. Ta akcja jest nieodwracalna.",
+    "cancel": "Anuluj",
+    "save": "Usuń",
+    "success": "Komentarz usunięty",
+    "error": "Błąd podczas usuwania komentarza",
+    "this-comment": "ten komentarz"
   }
 }
