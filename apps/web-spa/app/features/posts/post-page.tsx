@@ -7,7 +7,7 @@ import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { ArrowLeft, Frown, Heart, Loader2, SearchX, Smile, ThumbsUp } from '@lonestone/ui/icons'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { authClient } from '@/lib/auth-client'
 import { useCommentsByPostId, useCreateComment } from '@/queries/comments'
 import { useGetPostById } from '@/queries/posts'
@@ -61,9 +61,13 @@ export default function PostPage() {
 
   const handleSubmitComment = () => {
     const content = newCommentContent.trim()
-    if (!content) return
+    if (!content)
+      return
     createComment({ content }, { onSuccess: () => setNewCommentContent('') })
   }
+
+  const location = useLocation()
+  const commentsAnchor = useMemo(() => location.hash === '#comments', [location.hash])
 
   if (isLoadingPost) {
     return <div>Loading...</div>
@@ -161,9 +165,13 @@ export default function PostPage() {
         />
       </div>
 
-      <section className="flex flex-col gap-4 mt-6 border-t pt-6">
+      <section className="flex flex-col gap-4 mt-6 border-t pt-6" id="comments">
         <h3 className="text-lg font-semibold">
-          {t('comments-title')} ({post.stats.comments})
+          {t('comments-title')}
+          {' '}
+          (
+          {post.stats.comments}
+          )
         </h3>
         {currentMemberId && (
           <div className="flex flex-col gap-2">
@@ -173,6 +181,7 @@ export default function PostPage() {
               onChange={e => setNewCommentContent(e.target.value)}
               rows={3}
               className="resize-none"
+              autoFocus={commentsAnchor}
             />
             <Button className="w-fit" onClick={handleSubmitComment} disabled={isSubmittingComment || !newCommentContent.trim()}>
               {isSubmittingComment && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -192,14 +201,14 @@ export default function PostPage() {
                   onDeleteClick={setCommentToDelete}
                 />
               ))}
-        {commentToDelete && (
-          <CommentDeleteForm
-            comment={commentToDelete}
-            postId={post.id}
-            onOpenChange={open => !open && setCommentToDelete(null)}
-            open={!!commentToDelete}
-          />
-        )}
+          {commentToDelete && (
+            <CommentDeleteForm
+              comment={commentToDelete}
+              postId={post.id}
+              onOpenChange={open => !open && setCommentToDelete(null)}
+              open={!!commentToDelete}
+            />
+          )}
         </div>
         {hasNextPage && (
           <div className="flex justify-center">

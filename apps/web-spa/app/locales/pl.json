@@ -267,6 +267,7 @@
   },
   "post-card": {
     "read-more": "Czytaj więcej",
+    "view-post": "Zobacz post",
     "deleted-user": "Użytkownik usunięty",
     "edit-post": "Edytuj post",
     "delete-post": "Usuń post"
