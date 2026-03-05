@@ -205,18 +205,6 @@ importers:
       '@react-router/serve':
         specifier: ^7.8.2
         version: 7.8.2(react-router@7.8.2(react-dom@19.1.1(react@19.1.1))(react@19.1.1))(typescript@5.9.2)
-      '@schedule-x/calendar':
-        specifier: ^3.1.2
-        version: 3.1.2(@preact/signals@2.3.1(preact@10.27.1))(preact@10.27.1)(temporal-polyfill@0.3.0)
-      '@schedule-x/events-service':
-        specifier: ^3.1.2
-        version: 3.1.2
-      '@schedule-x/react':
-        specifier: ^3.1.0
-        version: 3.1.0(@schedule-x/calendar@3.1.2(@preact/signals@2.3.1(preact@10.27.1))(preact@10.27.1)(temporal-polyfill@0.3.0))(react-dom@19.1.1(react@19.1.1))(react@19.1.1)
-      '@schedule-x/theme-shadcn':
-        specifier: ^3.1.2
-        version: 3.1.2
       '@tanstack/react-query':
         specifier: ^5.85.5
         version: 5.85.5(react@19.1.1)
@@ -2528,26 +2516,6 @@ packages:
   '@scarf/scarf@1.4.0':
     resolution: {integrity: sha512-xxeapPiUXdZAE3che6f3xogoJPeZgig6omHEy1rIY5WVsB3H2BHNnZH+gHG6x91SCWyQCzWGsuL2Hh3ClO5/qQ==}
 
-  '@schedule-x/calendar@3.1.2':
-    resolution: {integrity: sha512-JM/4lh04yp4O4PTJEuBeHEnYW2qmf0x6x6LqpYXpp9zPienPqTlxCMiUwNg1GPXQiPSvQqGpmNcnWMzgsRUnCQ==}
-    peerDependencies:
-      '@preact/signals': ^2.0.2
-      preact: ^10.19.2
-      temporal-polyfill: 0.3.0
-
-  '@schedule-x/events-service@3.1.2':
-    resolution: {integrity: sha512-SaMYCO7zz4em6s5nUzFl8ahMJtqZQ9JzuTyzqAXnvaAjZ7ibjty0j7goCNIEj7t8JO9ro6/8GVbZkTrBOE06pA==}
-
-  '@schedule-x/react@3.1.0':
-    resolution: {integrity: sha512-qmlju2jvKaTyWsdGTzZ3EZqzTzYsQjo5ktSQwKQd9E4nLF6+oFHWriJr4rrB0W+8sZmWQZfltKqC2+t1buPx0w==}
-    peerDependencies:
-      '@schedule-x/calendar': ^3.1.0
-      react: ^16.7.0 || ^17 || ^18 || ^19
-      react-dom: ^16.7.0 || ^17 || ^18 || ^19
-
-  '@schedule-x/theme-shadcn@3.1.2':
-    resolution: {integrity: sha512-6DB+xk9cTcdFKTEYxqzUfpQTJhG5+mJ2Lx/1AwxUvRxWrNjUOkZ/41NX3MzvT3TzlsDRwq/T+Pfz3dVGclv8tA==}
-
   '@sideway/address@4.1.5':
     resolution: {integrity: sha512-IqO/DUQHUkPeixNQ8n0JA6102hT9CmaljNTPmQ1u8MEhBo/R4Q8eKLN/vGZxuebwOroDB4cbpjheD4+/sKFK4Q==}
 
@@ -4696,6 +4664,7 @@ packages:
 
   glob@10.4.5:
     resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
     hasBin: true
 
   glob@11.0.3:
@@ -7117,6 +7086,7 @@ packages:
   tar@7.4.3:
     resolution: {integrity: sha512-5S7Va8hKfV7W5U6g3aYxXmlPoZVAwUMy9AOKyF2fVuZa2UD3qZjg578OrLRt8PcNN1PleVaL/5/yYATNL0ICUw==}
     engines: {node: '>=18'}
+    deprecated: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   tarn@3.0.2:
     resolution: {integrity: sha512-51LAVKUSZSVfI05vjPESNc5vwqqZpbXCsU+/+wxlOrUjk2SnFTt97v9ZgQrD4YmxYW1Px6w2KjaDitCfkvgxMQ==}
@@ -10276,22 +10246,6 @@ snapshots:
       zod: 3.24.1
 
   '@scarf/scarf@1.4.0': {}
-
-  '@schedule-x/calendar@3.1.2(@preact/signals@2.3.1(preact@10.27.1))(preact@10.27.1)(temporal-polyfill@0.3.0)':
-    dependencies:
-      '@preact/signals': 2.3.1(preact@10.27.1)
-      preact: 10.27.1
-      temporal-polyfill: 0.3.0
-
-  '@schedule-x/events-service@3.1.2': {}
-
-  '@schedule-x/react@3.1.0(@schedule-x/calendar@3.1.2(@preact/signals@2.3.1(preact@10.27.1))(preact@10.27.1)(temporal-polyfill@0.3.0))(react-dom@19.1.1(react@19.1.1))(react@19.1.1)':
-    dependencies:
-      '@schedule-x/calendar': 3.1.2(@preact/signals@2.3.1(preact@10.27.1))(preact@10.27.1)(temporal-polyfill@0.3.0)
-      react: 19.1.1
-      react-dom: 19.1.1(react@19.1.1)
-
-  '@schedule-x/theme-shadcn@3.1.2': {}
 
   '@sideway/address@4.1.5':
     dependencies:
