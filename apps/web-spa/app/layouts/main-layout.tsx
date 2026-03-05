@@ -27,9 +27,9 @@ import {
   UserCog,
   Users,
 } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet, useNavigate } from 'react-router'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
@@ -37,6 +37,8 @@ import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 export default function MainLayout() {
   const { data: sessionData, isPending } = authClient.useSession()
   const navigate = useNavigate()
+  const location = useLocation()
+  const mainContentRef = useRef<HTMLDivElement>(null)
 
   const { t } = useTranslation('translation', { keyPrefix: 'main-layout' })
 
@@ -68,6 +70,19 @@ export default function MainLayout() {
   useEffect(() => {
     setStoreLanguage(language)
   }, [language, setStoreLanguage])
+
+  useEffect(() => {
+    mainContentRef.current?.scrollTo(0, 0)
+  }, [location.pathname, location.key])
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.slice(1)
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' })
+      })
+    }
+  }, [location.pathname, location.key, location.hash])
 
   return (
     <>
@@ -243,7 +258,7 @@ export default function MainLayout() {
           </MenuLink>
         </Menu>
 
-        <div className="flex-1 p-4 overflow-y-auto">
+        <div ref={mainContentRef} className="flex-1 p-4 overflow-y-auto">
           <Outlet />
         </div>
       </main>
