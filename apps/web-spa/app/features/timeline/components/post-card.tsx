@@ -3,7 +3,7 @@ import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
-import { Frown, Heart, MessageSquare, Pencil, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
+import { Eye, Frown, Heart, MessageSquare, Pencil, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -69,22 +69,32 @@ export default function PostCard({ post }: { post: PostSchema }) {
             </div>
           </Link>
 
-          {isAuthor && (
-            <div className="bg-muted/50 rounded-tr-md rounded-bl-md p-1 absolute right-0 top-0">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="hover:text-primary hover:bg-transparent"
-                onClick={() => setDisplayEditForm(true)}
-              >
-                <Pencil className="w-4 h-4" aria-label={t('edit-post')} />
-              </Button>
+          <div className="bg-muted/50 rounded-tr-md rounded-bl-md p-1 absolute right-0 top-0">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hover:text-primary hover:bg-transparent"
+              onClick={() => navigate(`/posts/${post.id}`)}
+            >
+              <Eye className="w-4 h-4" aria-label={t('view-post')} />
+            </Button>
+            {isAuthor && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="hover:text-primary hover:bg-transparent"
+                  onClick={() => setDisplayEditForm(true)}
+                >
+                  <Pencil className="w-4 h-4" aria-label={t('edit-post')} />
+                </Button>
 
-              <Button variant="ghost" size="icon" className="hover:text-destructive-foreground hover:bg-transparent" onClick={() => setDisplayDeleteForm(true)}>
-                <Trash className="w-4 h-4" aria-label={t('delete-post')} />
-              </Button>
-            </div>
-          )}
+                <Button variant="ghost" size="icon" className="hover:text-destructive-foreground hover:bg-transparent" onClick={() => setDisplayDeleteForm(true)}>
+                  <Trash className="w-4 h-4" aria-label={t('delete-post')} />
+                </Button>
+              </>
+            )}
+          </div>
         </div>
 
         {(post.title || post.content) && (
@@ -143,7 +153,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
         <CounterButton
           count={post.stats.comments}
           icon={MessageSquare}
-          onClick={() => { navigate(`/posts/${post.id}`) }}
+          onClick={() => { navigate(`/posts/${post.id}#comments`) }}
           isActive={post.stats.hasCommented}
           color="primary"
         />

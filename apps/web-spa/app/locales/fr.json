@@ -267,6 +267,7 @@
   },
   "post-card": {
     "read-more": "Lire la suite",
+    "view-post": "Voir la publication",
     "deleted-user": "Utilisateur supprimé",
     "edit-post": "Éditer la publication",
     "delete-post": "Supprimer la publication"

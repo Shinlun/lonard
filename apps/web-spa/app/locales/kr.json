@@ -267,6 +267,7 @@
   },
   "post-card": {
     "read-more": "더 보기",
+    "view-post": "게시물 보기",
     "deleted-user": "삭제된 사용자",
     "edit-post": "게시물 수정",
     "delete-post": "게시물 삭제"

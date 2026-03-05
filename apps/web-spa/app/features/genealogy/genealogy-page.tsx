@@ -1,3 +1,4 @@
+import { TreePine } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 
 export default function GenealogyPage() {
@@ -5,7 +6,10 @@ export default function GenealogyPage() {
 
   return (
     <div>
-      <h2 className="text-xl font-bold">{t('title')}</h2>
+      <h2 className="flex gap-2 text-xl font-bold">
+        <TreePine />
+        {t('title')}
+      </h2>
     </div>
   )
 }

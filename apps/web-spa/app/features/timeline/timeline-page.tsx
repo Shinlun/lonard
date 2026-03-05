@@ -2,7 +2,7 @@ import type { PostSchema } from '@lonestone/openapi-generator'
 import { ButtonInput } from '@lonestone/ui/components/layout/inputs/ButtonInput'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
-import { Clapperboard, Image, Loader2, Music, PencilLine, Plus, Search } from '@lonestone/ui/icons'
+import { ChartGantt, Clapperboard, Image, Loader2, Music, PencilLine, Plus, Search } from '@lonestone/ui/icons'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
@@ -105,7 +105,10 @@ export default function TimelinePage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-bold">{t('title')}</h2>
+      <h2 className="flex gap-2 text-xl font-bold">
+        <ChartGantt />
+        {t('title')}
+      </h2>
 
       <div className="flex flex-col xl:ml-44 max-w-336 mx-auto gap-4">
         <Button variant="ghost" className="h-10 flex-1 bg-muted-foreground/10" onClick={() => setDisplayPostForm(true)}>

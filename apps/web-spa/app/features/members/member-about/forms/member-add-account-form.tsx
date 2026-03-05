@@ -37,19 +37,19 @@ export default function MemberAddAccountForm({ member, onOpenChange, ...props }:
     })
   }
 
+  const { watch } = form
+
+  const [email, password, confirmPassword] = watch(['email', 'password', 'confirmPassword'])
+
   useEffect(() => {
     if (isSuccess) {
-      toast.success(t('success'))
+      toast.success(t('success', { email }))
       onOpenChange(false)
     }
     if (isError) {
       toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
     }
-  }, [isSuccess, isError, error, onOpenChange, t])
-
-  const { watch } = form
-
-  const [email, password, confirmPassword] = watch(['email', 'password', 'confirmPassword'])
+  }, [isSuccess, isError, error, onOpenChange, email, t])
 
   const canSubmit = useMemo(() => {
     return form.formState.isValid
