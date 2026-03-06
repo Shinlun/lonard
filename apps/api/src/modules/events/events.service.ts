@@ -1,0 +1,150 @@
+import { EntityManager, FilterQuery } from '@mikro-orm/core'
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { MediaService } from '../media/media.service'
+import { CreateEventDto, EventDto, UpdateEventDto } from './contracts/events.contract'
+import { Event } from './events.entity'
+import { eventToDto } from './mappers/events.mapper'
+
+const eventPopulate = ['createdBy', 'createdBy.avatar', 'guests', 'guests.avatar'] as const
+
+@Injectable()
+export class EventsService {
+  constructor(
+    private readonly em: EntityManager,
+    private readonly mediaService: MediaService,
+  ) {}
+
+  async getAll(memberId: string): Promise<EventDto[]> {
+    const events = await this.em.find(Event, this.getVisibilityWhere(memberId), {
+      populate: eventPopulate,
+      orderBy: {
+        startDate: 'ASC',
+        createdAt: 'DESC',
+      },
+    })
+
+    return Promise.all(events.map(event => this.getEventDto(event)))
+  }
+
+  async getById(id: string, memberId: string): Promise<EventDto> {
+    const where: FilterQuery<Event> = {
+      $and: [
+        { id },
+        this.getVisibilityWhere(memberId),
+      ],
+    }
+
+    const event = await this.em.findOne(
+      Event,
+      where,
+      { populate: eventPopulate },
+    )
+
+    if (!event) {
+      throw new NotFoundException('Event not found')
+    }
+
+    return this.getEventDto(event)
+  }
+
+  async create(input: CreateEventDto & { createdById: string }): Promise<EventDto> {
+    this.validateDates(input.startDate, input.endDate)
+
+    const event = this.em.create(Event, {
+      title: input.title,
+      description: input.description ?? null,
+      startDate: input.startDate,
+      endDate: input.endDate,
+      allDay: input.allDay ?? false,
+      type: input.type,
+      recurrence: input.recurrence ?? null,
+      public: input.public ?? true,
+      createdBy: input.createdById,
+      guests: input.guestIds ?? [],
+      createdAt: new Date(),
+    })
+
+    await this.em.persistAndFlush(event)
+
+    return this.getById(event.id, input.createdById)
+  }
+
+  async update(id: string, input: UpdateEventDto, memberId: string): Promise<EventDto> {
+    const event = await this.em.findOne(
+      Event,
+      {
+        id,
+        createdBy: { id: memberId },
+      },
+      { populate: eventPopulate },
+    )
+
+    if (!event) {
+      throw new NotFoundException('Event not found')
+    }
+
+    const nextStartDate = input.startDate ?? event.startDate
+    const nextEndDate = input.endDate ?? event.endDate
+    this.validateDates(nextStartDate, nextEndDate)
+
+    const { guestIds, ...payload } = input
+
+    this.em.assign(event, payload)
+
+    if (guestIds) {
+      this.em.assign(event, { guests: guestIds })
+    }
+
+    await this.em.flush()
+
+    return this.getEventDto(event)
+  }
+
+  async remove(id: string, memberId: string): Promise<void> {
+    const event = await this.em.findOne(Event, {
+      id,
+      createdBy: { id: memberId },
+    })
+
+    if (!event) {
+      throw new NotFoundException('Event not found')
+    }
+
+    await this.em.removeAndFlush(event)
+  }
+
+  private getVisibilityWhere(memberId: string): FilterQuery<Event> {
+    return {
+      $or: [
+        { public: true },
+        { createdBy: { id: memberId } },
+        { guests: { id: memberId } },
+      ],
+    }
+  }
+
+  private validateDates(startDate: Date, endDate: Date): void {
+    if (endDate < startDate) {
+      throw new BadRequestException('endDate must be greater than or equal to startDate')
+    }
+  }
+
+  private async getEventDto(event: Event): Promise<EventDto> {
+    const createdByAvatarUrl = event.createdBy.avatar
+      ? await this.mediaService.getFileUrl(event.createdBy.avatar.id)
+      : undefined
+    const guestAvatarUrlsById: Record<string, string | undefined> = {}
+
+    for (const guest of event.guests) {
+      guestAvatarUrlsById[guest.id] = guest.avatar
+        ? await this.mediaService.getFileUrl(guest.avatar.id)
+        : undefined
+    }
+
+    return eventToDto(event, {
+      createdByAvatarUrl,
+      guestAvatarUrlsById,
+    })
+  }
+
+}

@@ -110,7 +110,7 @@ export default function TimelinePage() {
         {t('title')}
       </h2>
 
-      <div className="flex flex-col xl:ml-44 max-w-336 mx-auto gap-4">
+      <div className="flex flex-col xl:pl-44 max-w-336 mx-auto gap-4">
         <Button variant="ghost" className="h-10 flex-1 bg-muted-foreground/10" onClick={() => setDisplayPostForm(true)}>
           <Plus />
           <Trans
