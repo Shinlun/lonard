@@ -188,6 +188,22 @@
     "delete-success": "이벤트가 삭제되었습니다",
     "error": "이벤트 저장 중 오류가 발생했습니다"
   },
+  "event-details-modal": {
+    "title": "이벤트 상세",
+    "event-description": "설명",
+    "created-by": "주최자",
+    "guests": "참여자",
+    "date-range": "일정",
+    "same-day-range": "{{date}} {{from}}부터 {{to}}까지",
+    "from-to-datetime": "{{from}}부터 {{to}}까지",
+    "from-to-date": "{{from}}부터 {{to}}까지",
+    "visibility": "공개 범위",
+    "public-event": "공개 이벤트",
+    "private-event": "비공개 이벤트",
+    "close": "닫기",
+    "empty-description": "설명이 없습니다",
+    "author-mention": "(작성자)"
+  },
   "members-page": {
     "title": "멤버",
     "next": "다음",
