@@ -184,6 +184,76 @@ export const zUpdateMemberSchema = z.object({
 });
 
 /**
+ * CreateEventSchema
+ * Schema for creating an event
+ */
+export const zCreateEventSchema = z.object({
+  title: z.string().min(1),
+  description: z.optional(z.union([z.string(), z.null()])),
+  startDate: z.string(),
+  endDate: z.string(),
+  allDay: z.optional(z.boolean()),
+  type: z.string().min(1),
+  recurrence: z.optional(
+    z.union([
+      z.object({
+        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+        count: z.optional(z.int().gt(0).lte(9007199254740991)),
+        until: z.optional(z.string()),
+        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+      }),
+      z.null(),
+    ]),
+  ),
+  public: z.optional(z.boolean()),
+  guestIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+});
+
+/**
+ * UpdateEventSchema
+ * Schema for updating an event
+ */
+export const zUpdateEventSchema = z.object({
+  title: z.optional(z.string().min(1)),
+  description: z.optional(z.union([z.string(), z.null()])),
+  startDate: z.optional(z.string()),
+  endDate: z.optional(z.string()),
+  allDay: z.optional(z.boolean()),
+  type: z.optional(z.string().min(1)),
+  recurrence: z.optional(
+    z.union([
+      z.object({
+        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+        count: z.optional(z.int().gt(0).lte(9007199254740991)),
+        until: z.optional(z.string()),
+        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+      }),
+      z.null(),
+    ]),
+  ),
+  public: z.optional(z.boolean()),
+  guestIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+});
+
+/**
  * CreateCommentSchema
  * Schema for creating a comment
  */
@@ -522,6 +592,56 @@ export const zMemberLightSchema = z.object({
   gender: zMemberGenderSchema,
   birthDate: z.union([z.string(), z.null()]),
 });
+
+/**
+ * EventMemberSchema
+ * Schema for event member references
+ */
+export const zEventMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
+});
+
+/**
+ * EventSchema
+ * Schema for an event
+ */
+export const zEventSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  title: z.string(),
+  description: z.union([z.string(), z.null()]),
+  startDate: z.string(),
+  endDate: z.string(),
+  createdAt: z.string(),
+  allDay: z.boolean(),
+  type: z.string(),
+  recurrence: z.union([
+    z.object({
+      freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+      interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+      count: z.optional(z.int().gt(0).lte(9007199254740991)),
+      until: z.optional(z.string()),
+      byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+    }),
+    z.null(),
+  ]),
+  public: z.boolean(),
+  createdBy: zEventMemberSchema,
+  guests: z.array(zEventMemberSchema),
+});
+
+export const zGetDefault = z.array(zEventSchema);
 
 /**
  * CommentAuthorSchema
@@ -1420,3 +1540,129 @@ export const zReactionsControllerCreateData = z.object({
  * Schema for a reaction
  */
 export const zReactionsControllerCreateResponse = zReactionSchema;
+
+export const zEventsControllerGetAllData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Successful response
+ */
+export const zEventsControllerGetAllResponse = zGetDefault;
+
+export const zEventsControllerCreateData = z.object({
+  body: z.object({
+    title: z.string().min(1),
+    description: z.optional(z.union([z.string(), z.null()])),
+    startDate: z.string(),
+    endDate: z.string(),
+    allDay: z.optional(z.boolean()),
+    type: z.string().min(1),
+    recurrence: z.optional(
+      z.union([
+        z.object({
+          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+          count: z.optional(z.int().gt(0).lte(9007199254740991)),
+          until: z.optional(z.string()),
+          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+        }),
+        z.null(),
+      ]),
+    ),
+    public: z.optional(z.boolean()),
+    guestIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerCreateResponse = zEventSchema;
+
+export const zEventsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zEventsControllerGetByIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerGetByIdResponse = zEventSchema;
+
+export const zEventsControllerUpdateData = z.object({
+  body: z.object({
+    title: z.optional(z.string().min(1)),
+    description: z.optional(z.union([z.string(), z.null()])),
+    startDate: z.optional(z.string()),
+    endDate: z.optional(z.string()),
+    allDay: z.optional(z.boolean()),
+    type: z.optional(z.string().min(1)),
+    recurrence: z.optional(
+      z.union([
+        z.object({
+          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+          count: z.optional(z.int().gt(0).lte(9007199254740991)),
+          until: z.optional(z.string()),
+          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+        }),
+        z.null(),
+      ]),
+    ),
+    public: z.optional(z.boolean()),
+    guestIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerUpdateResponse = zEventSchema;

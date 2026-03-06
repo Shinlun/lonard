@@ -98,6 +98,50 @@ export type UpdateMemberSchema = {
 };
 
 /**
+ * CreateEventSchema
+ * Schema for creating an event
+ */
+export type CreateEventSchema = {
+  title: string;
+  description?: string | null;
+  startDate: string;
+  endDate: string;
+  allDay?: boolean;
+  type: string;
+  recurrence?: {
+    freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+    interval?: number;
+    count?: number;
+    until?: string;
+    byweekday?: Array<number>;
+  } | null;
+  public?: boolean;
+  guestIds?: Array<string>;
+};
+
+/**
+ * UpdateEventSchema
+ * Schema for updating an event
+ */
+export type UpdateEventSchema = {
+  title?: string;
+  description?: string | null;
+  startDate?: string;
+  endDate?: string;
+  allDay?: boolean;
+  type?: string;
+  recurrence?: {
+    freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+    interval?: number;
+    count?: number;
+    until?: string;
+    byweekday?: Array<number>;
+  } | null;
+  public?: boolean;
+  guestIds?: Array<string>;
+};
+
+/**
  * CreateCommentSchema
  * Schema for creating a comment
  */
@@ -409,6 +453,45 @@ export type MemberLightSchema = {
   gender: MemberGenderSchema;
   birthDate: string | null;
 };
+
+/**
+ * EventSchema
+ * Schema for an event
+ */
+export type EventSchema = {
+  id: string;
+  title: string;
+  description: string | null;
+  startDate: string;
+  endDate: string;
+  createdAt: string;
+  allDay: boolean;
+  type: string;
+  recurrence: {
+    freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+    interval?: number;
+    count?: number;
+    until?: string;
+    byweekday?: Array<number>;
+  } | null;
+  public: boolean;
+  createdBy: EventMemberSchema;
+  guests: Array<EventMemberSchema>;
+};
+
+/**
+ * EventMemberSchema
+ * Schema for event member references
+ */
+export type EventMemberSchema = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  nickname?: string | null;
+  avatar?: string;
+};
+
+export type GetDefault = Array<EventSchema>;
 
 /**
  * CommentPaginatedSchema
@@ -1431,6 +1514,131 @@ export type ReactionsControllerCreateResponses = {
 
 export type ReactionsControllerCreateResponse =
   ReactionsControllerCreateResponses[keyof ReactionsControllerCreateResponses];
+
+export type EventsControllerGetAllData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/events";
+};
+
+export type EventsControllerGetAllResponses = {
+  /**
+   * Successful response
+   */
+  200: GetDefault;
+};
+
+export type EventsControllerGetAllResponse =
+  EventsControllerGetAllResponses[keyof EventsControllerGetAllResponses];
+
+export type EventsControllerCreateData = {
+  /**
+   * CreateEventSchema
+   * Schema for creating an event
+   */
+  body: {
+    title: string;
+    description?: string | null;
+    startDate: string;
+    endDate: string;
+    allDay?: boolean;
+    type: string;
+    recurrence?: {
+      freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+      interval?: number;
+      count?: number;
+      until?: string;
+      byweekday?: Array<number>;
+    } | null;
+    public?: boolean;
+    guestIds?: Array<string>;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/events";
+};
+
+export type EventsControllerCreateResponses = {
+  /**
+   * Schema for an event
+   */
+  200: EventSchema;
+};
+
+export type EventsControllerCreateResponse =
+  EventsControllerCreateResponses[keyof EventsControllerCreateResponses];
+
+export type EventsControllerRemoveData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/events/{id}";
+};
+
+export type EventsControllerRemoveResponses = {
+  200: unknown;
+};
+
+export type EventsControllerGetByIdData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/events/{id}";
+};
+
+export type EventsControllerGetByIdResponses = {
+  /**
+   * Schema for an event
+   */
+  200: EventSchema;
+};
+
+export type EventsControllerGetByIdResponse =
+  EventsControllerGetByIdResponses[keyof EventsControllerGetByIdResponses];
+
+export type EventsControllerUpdateData = {
+  /**
+   * UpdateEventSchema
+   * Schema for updating an event
+   */
+  body: {
+    title?: string;
+    description?: string | null;
+    startDate?: string;
+    endDate?: string;
+    allDay?: boolean;
+    type?: string;
+    recurrence?: {
+      freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+      interval?: number;
+      count?: number;
+      until?: string;
+      byweekday?: Array<number>;
+    } | null;
+    public?: boolean;
+    guestIds?: Array<string>;
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/events/{id}";
+};
+
+export type EventsControllerUpdateResponses = {
+  /**
+   * Schema for an event
+   */
+  200: EventSchema;
+};
+
+export type EventsControllerUpdateResponse =
+  EventsControllerUpdateResponses[keyof EventsControllerUpdateResponses];
 
 export type ClientOptions = {
   baseUrl: string;

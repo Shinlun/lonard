@@ -8,6 +8,7 @@ import { AuthGuard } from './modules/auth/auth.guard'
 import { AuthModule } from './modules/auth/auth.module'
 import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
+import { EventsModule } from './modules/events/events.module'
 import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
 import { PostsModule } from './modules/posts/posts.module'
@@ -102,6 +103,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     MediaModule,
     RelationsModule,
     ReactionsModule,
+    EventsModule,
   ],
   controllers: [AppController],
   providers: [

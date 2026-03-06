@@ -2,6 +2,7 @@
 
 /* Watch for changes in the ui package */
 @source "../../../../packages/ui/";
+@source "../../../../node_modules/calendarkit-pro/dist";
 
 @plugin 'tailwindcss-animate';
 

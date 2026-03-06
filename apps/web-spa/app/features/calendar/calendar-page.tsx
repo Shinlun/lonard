@@ -1,5 +1,6 @@
-import { Calendar } from '@lonestone/ui/icons'
+import { Calendar as CalendarIcon } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
+import Calendar from './calendar'
 
 export default function CalendarPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'calendar-page' })
@@ -7,9 +8,11 @@ export default function CalendarPage() {
   return (
     <div>
       <h2 className="flex gap-2 text-xl font-bold">
-        <Calendar />
+        <CalendarIcon />
         {t('title')}
       </h2>
+
+      <Calendar />
     </div>
   )
 }

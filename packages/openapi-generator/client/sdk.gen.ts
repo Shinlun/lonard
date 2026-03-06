@@ -65,6 +65,16 @@ import type {
   ReactionsControllerRemoveResponses,
   ReactionsControllerCreateData,
   ReactionsControllerCreateResponses,
+  EventsControllerGetAllData,
+  EventsControllerGetAllResponses,
+  EventsControllerCreateData,
+  EventsControllerCreateResponses,
+  EventsControllerRemoveData,
+  EventsControllerRemoveResponses,
+  EventsControllerGetByIdData,
+  EventsControllerGetByIdResponses,
+  EventsControllerUpdateData,
+  EventsControllerUpdateResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -518,6 +528,79 @@ export const reactionsControllerCreate = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/reactions",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const eventsControllerGetAll = <ThrowOnError extends boolean = false>(
+  options?: Options<EventsControllerGetAllData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    EventsControllerGetAllResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events",
+    ...options,
+  });
+};
+
+export const eventsControllerCreate = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerCreateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    EventsControllerCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const eventsControllerRemove = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerRemoveData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).delete<
+    EventsControllerRemoveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events/{id}",
+    ...options,
+  });
+};
+
+export const eventsControllerGetById = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerGetByIdData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    EventsControllerGetByIdResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events/{id}",
+    ...options,
+  });
+};
+
+export const eventsControllerUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerUpdateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    EventsControllerUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events/{id}",
     ...options,
     headers: {
       "Content-Type": "application/json",
