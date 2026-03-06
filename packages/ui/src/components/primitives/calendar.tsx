@@ -23,6 +23,14 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>['variant']
 }) {
   const defaultClassNames = getDefaultClassNames()
+  const today: Date = new Date()
+  const hasExplicitBounds = props.startMonth != null || props.endMonth != null
+  const isDropdownCaption
+    = captionLayout === 'dropdown'
+      || captionLayout === 'dropdown-months'
+      || captionLayout === 'dropdown-years'
+  const defaultStartMonth: Date = new Date(today.getFullYear() - 200, 0, 1)
+  const defaultEndMonth: Date = new Date(today.getFullYear() + 100, 11, 31)
 
   return (
     <DayPicker
@@ -35,6 +43,12 @@ function Calendar({
         className,
       )}
       captionLayout={captionLayout}
+      startMonth={hasExplicitBounds || !isDropdownCaption
+        ? undefined
+        : defaultStartMonth}
+      endMonth={hasExplicitBounds || !isDropdownCaption
+        ? undefined
+        : defaultEndMonth}
       formatters={{
         formatMonthDropdown: date =>
           date.toLocaleString('default', { month: 'short' }),

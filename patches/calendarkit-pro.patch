@@ -1,0 +1,282 @@
+diff --git a/dist/index.js b/dist/index.js
+index cb31b55e492a8321e3b34f6f38ef70fa90f766bb..039b47d29bb2dd693fc0420889c252da8aac2964 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -104,7 +104,7 @@ var CalendarHeader = ({
+     {
+       variant: "ghost",
+       size: "icon",
+-      className: "text-muted-foreground hover:text-foreground hover:bg-accent/80 rounded-xl h-10 w-10 hidden md:inline-flex transition-all duration-200",
++      className: "text-muted-foreground hover:text-foreground hover:bg-accent/80 rounded-xl h-10 w-10 hidden lg:inline-flex transition-all duration-200",
+       onClick: onMenuClick
+     },
+     /* @__PURE__ */ React15__namespace.default.createElement(lucideReact.Menu, { className: "h-5 w-5" })
+@@ -182,14 +182,18 @@ var MiniCalendar = ({
+   currentDate,
+   onDateChange,
+   onViewChange,
+-  className
++  className,
++  locale,
++  translations
+ }) => {
+   const [viewDate, setViewDate] = React15__namespace.default.useState(currentDate);
+   React15__namespace.default.useEffect(() => {
+     setViewDate(currentDate);
+   }, [currentDate]);
+   const days = React15__namespace.default.useMemo(() => getMonthGrid(viewDate), [viewDate]);
+-  const weekDays = ["S", "M", "T", "W", "T", "F", "S"];
++  const weekDays = React15__namespace.default.useMemo(() => {
++    return Array.from({ length: 7 }, (_, index) => dateFns.format(new Date(2021, 7, 1 + index), "EEE", { locale }));
++  }, [locale]);
+   const handlePrev = () => {
+     const newDate = dateFns.subMonths(viewDate, 1);
+     setViewDate(newDate);
+@@ -206,14 +210,14 @@ var MiniCalendar = ({
+     onDateChange(day);
+     if (onViewChange) onViewChange("day");
+   };
+-  return /* @__PURE__ */ React15__namespace.default.createElement("div", { className: cn("px-4 w-[260px]", className) }, /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ React15__namespace.default.createElement("span", { className: "text-sm font-semibold text-foreground capitalize" }, dateFns.format(viewDate, "MMMM yyyy")), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex items-center bg-muted/40 rounded-lg p-0.5" }, /* @__PURE__ */ React15__namespace.default.createElement(
++  return /* @__PURE__ */ React15__namespace.default.createElement("div", { className: cn("px-4 w-[260px]", className) }, /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ React15__namespace.default.createElement("span", { className: "text-sm font-semibold text-foreground capitalize" }, dateFns.format(viewDate, "MMMM yyyy", { locale })), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex items-center bg-muted/40 rounded-lg p-0.5" }, /* @__PURE__ */ React15__namespace.default.createElement(
+     Button,
+     {
+       variant: "ghost",
+       size: "icon",
+       className: "h-7 w-7 rounded-md hover:bg-background/80 transition-all",
+       onClick: handlePrev,
+-      "aria-label": "Previous month"
++      "aria-label": `${translations?.month || "Month"} - previous`
+     },
+     /* @__PURE__ */ React15__namespace.default.createElement(lucideReact.ChevronLeft, { className: "h-4 w-4" })
+   ), /* @__PURE__ */ React15__namespace.default.createElement(
+@@ -223,7 +227,7 @@ var MiniCalendar = ({
+       size: "icon",
+       className: "h-7 w-7 rounded-md hover:bg-background/80 transition-all",
+       onClick: handleNext,
+-      "aria-label": "Next month"
++      "aria-label": `${translations?.month || "Month"} - next`
+     },
+     /* @__PURE__ */ React15__namespace.default.createElement(lucideReact.ChevronRight, { className: "h-4 w-4" })
+   ))), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "grid grid-cols-7 gap-y-2 text-center mb-2" }, weekDays.map((day, i) => /* @__PURE__ */ React15__namespace.default.createElement("div", { key: `${day}-${i}`, className: "text-[10px] text-muted-foreground/70 font-semibold uppercase" }, day))), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "grid grid-cols-7 gap-y-1 text-center" }, days.map((day) => {
+@@ -258,7 +262,8 @@ var Sidebar = ({
+   readOnly,
+   calendars,
+   onCalendarToggle,
+-  translations
++  translations,
++  locale
+ }) => {
+   const [calendarsOpen, setCalendarsOpen] = React15.useState(true);
+   const [timezoneOpen, setTimezoneOpen] = React15.useState(false);
+@@ -335,7 +340,7 @@ var Sidebar = ({
+     },
+     /* @__PURE__ */ React15__namespace.default.createElement(lucideReact.Plus, { className: "w-5 h-5" }),
+     /* @__PURE__ */ React15__namespace.default.createElement("span", { className: "text-sm" }, translations?.create || "Create")
+-  )), /* @__PURE__ */ React15__namespace.default.createElement(MiniCalendar, { currentDate, onDateChange, onViewChange }), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex-1 px-4 space-y-5 mt-5" }, /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "bg-muted/20 rounded-2xl p-3 border-[0px] border-border/30" }, /* @__PURE__ */ React15__namespace.default.createElement(
++  )), /* @__PURE__ */ React15__namespace.default.createElement(MiniCalendar, { currentDate, onDateChange, onViewChange, locale, translations }), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex-1 px-4 space-y-5 mt-5" }, /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "bg-muted/20 rounded-2xl p-3 border-[0px] border-border/30" }, /* @__PURE__ */ React15__namespace.default.createElement(
+     "div",
+     {
+       className: "flex items-center justify-between cursor-pointer hover:bg-accent/50 p-2 -m-1 rounded-xl mb-2 transition-all duration-200",
+@@ -554,6 +559,7 @@ var ResizableEvent = ({
+ }) => {
+   const [isResizing, setIsResizing] = React15.useState(false);
+   const [resizeHeight, setResizeHeight] = React15.useState(null);
++  const resizeHeightRef = React15.useRef(null);
+   const containerRef = React15.useRef(null);
+   const startYRef = React15.useRef(0);
+   const startHeightRef = React15.useRef(0);
+@@ -574,13 +580,15 @@ var ResizableEvent = ({
+         // Minimum height based on minDuration
+         startHeightRef.current + snappedDelta
+       );
++      resizeHeightRef.current = newHeight;
+       setResizeHeight(newHeight);
+     };
+     const handleEnd = () => {
+       setIsResizing(false);
+-      if (resizeHeight !== null && containerRef.current && onResize) {
++      const finalResizeHeight = resizeHeightRef.current;
++      if (finalResizeHeight !== null && containerRef.current && onResize) {
+         const originalHeight = startHeightRef.current;
+-        const heightDiff = (resizeHeight || originalHeight) - originalHeight;
++        const heightDiff = finalResizeHeight - originalHeight;
+         const minutesDiff = heightDiff / hourHeight * 60;
+         const newEnd = new Date(event.end);
+         newEnd.setMinutes(newEnd.getMinutes() + minutesDiff);
+@@ -588,6 +596,7 @@ var ResizableEvent = ({
+           onResize(event, newEnd);
+         }
+       }
++      resizeHeightRef.current = null;
+       setResizeHeight(null);
+       document.removeEventListener("mousemove", handleMove);
+       document.removeEventListener("mouseup", handleEnd);
+@@ -598,7 +607,7 @@ var ResizableEvent = ({
+     document.addEventListener("mouseup", handleEnd);
+     document.addEventListener("touchmove", handleMove, { passive: false });
+     document.addEventListener("touchend", handleEnd);
+-  }, [event, hourHeight, minDuration, onResize, resizeHeight]);
++  }, [event, hourHeight, minDuration, onResize]);
+   return /* @__PURE__ */ React15__namespace.default.createElement(
+     "div",
+     {
+@@ -2633,7 +2642,7 @@ var Scheduler = ({
+         framerMotion.motion.div,
+         {
+           className: cn(
+-            "hidden md:block overflow-hidden"
++            "hidden lg:block overflow-hidden"
+           ),
+           initial: false,
+           animate: {
+@@ -2658,7 +2667,8 @@ var Scheduler = ({
+             readOnly,
+             calendars,
+             onCalendarToggle,
+-            translations: t
++            translations: t,
++            locale
+           }
+         )
+       ), /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex-1 flex flex-col overflow-hidden relative" }, isLoading ? /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "flex-1 overflow-auto p-0 md:p-4" }, /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "h-full min-w-full" }, view === "month" && /* @__PURE__ */ React15__namespace.default.createElement(MonthViewSkeleton, null), view === "week" && /* @__PURE__ */ React15__namespace.default.createElement(WeekViewSkeleton, null), view === "day" && /* @__PURE__ */ React15__namespace.default.createElement(DayViewSkeleton, null), view === "agenda" && /* @__PURE__ */ React15__namespace.default.createElement(AgendaViewSkeleton, null), view === "resource" && /* @__PURE__ */ React15__namespace.default.createElement(WeekViewSkeleton, null))) : /* @__PURE__ */ React15__namespace.default.createElement("div", { ref: swipeRef, className: "flex-1 overflow-auto p-0 md:p-4 touch-pan-y" }, /* @__PURE__ */ React15__namespace.default.createElement("div", { className: "h-full min-w-full" }, /* @__PURE__ */ React15__namespace.default.createElement(framerMotion.AnimatePresence, { mode: "wait", initial: false }, /* @__PURE__ */ React15__namespace.default.createElement(
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 4c6c2205461bb0f46da8988d790716603c092f53..75ae66bfd8a2d5c2bcc3c91f3665155dc4ae248b 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -83,7 +83,7 @@ var CalendarHeader = ({
+     {
+       variant: "ghost",
+       size: "icon",
+-      className: "text-muted-foreground hover:text-foreground hover:bg-accent/80 rounded-xl h-10 w-10 hidden md:inline-flex transition-all duration-200",
++      className: "text-muted-foreground hover:text-foreground hover:bg-accent/80 rounded-xl h-10 w-10 hidden lg:inline-flex transition-all duration-200",
+       onClick: onMenuClick
+     },
+     /* @__PURE__ */ React15__default.createElement(Menu, { className: "h-5 w-5" })
+@@ -161,14 +161,18 @@ var MiniCalendar = ({
+   currentDate,
+   onDateChange,
+   onViewChange,
+-  className
++  className,
++  locale,
++  translations
+ }) => {
+   const [viewDate, setViewDate] = React15__default.useState(currentDate);
+   React15__default.useEffect(() => {
+     setViewDate(currentDate);
+   }, [currentDate]);
+   const days = React15__default.useMemo(() => getMonthGrid(viewDate), [viewDate]);
+-  const weekDays = ["S", "M", "T", "W", "T", "F", "S"];
++  const weekDays = React15__default.useMemo(() => {
++    return Array.from({ length: 7 }, (_, index) => format(new Date(2021, 7, 1 + index), "EEE", { locale }));
++  }, [locale]);
+   const handlePrev = () => {
+     const newDate = subMonths(viewDate, 1);
+     setViewDate(newDate);
+@@ -185,14 +189,14 @@ var MiniCalendar = ({
+     onDateChange(day);
+     if (onViewChange) onViewChange("day");
+   };
+-  return /* @__PURE__ */ React15__default.createElement("div", { className: cn("px-4 w-[260px]", className) }, /* @__PURE__ */ React15__default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ React15__default.createElement("span", { className: "text-sm font-semibold text-foreground capitalize" }, format(viewDate, "MMMM yyyy")), /* @__PURE__ */ React15__default.createElement("div", { className: "flex items-center bg-muted/40 rounded-lg p-0.5" }, /* @__PURE__ */ React15__default.createElement(
++  return /* @__PURE__ */ React15__default.createElement("div", { className: cn("px-4 w-[260px]", className) }, /* @__PURE__ */ React15__default.createElement("div", { className: "flex items-center justify-between mb-4" }, /* @__PURE__ */ React15__default.createElement("span", { className: "text-sm font-semibold text-foreground capitalize" }, format(viewDate, "MMMM yyyy", { locale })), /* @__PURE__ */ React15__default.createElement("div", { className: "flex items-center bg-muted/40 rounded-lg p-0.5" }, /* @__PURE__ */ React15__default.createElement(
+     Button,
+     {
+       variant: "ghost",
+       size: "icon",
+       className: "h-7 w-7 rounded-md hover:bg-background/80 transition-all",
+       onClick: handlePrev,
+-      "aria-label": "Previous month"
++      "aria-label": `${translations?.month || "Month"} - previous`
+     },
+     /* @__PURE__ */ React15__default.createElement(ChevronLeft, { className: "h-4 w-4" })
+   ), /* @__PURE__ */ React15__default.createElement(
+@@ -202,7 +206,7 @@ var MiniCalendar = ({
+       size: "icon",
+       className: "h-7 w-7 rounded-md hover:bg-background/80 transition-all",
+       onClick: handleNext,
+-      "aria-label": "Next month"
++      "aria-label": `${translations?.month || "Month"} - next`
+     },
+     /* @__PURE__ */ React15__default.createElement(ChevronRight, { className: "h-4 w-4" })
+   ))), /* @__PURE__ */ React15__default.createElement("div", { className: "grid grid-cols-7 gap-y-2 text-center mb-2" }, weekDays.map((day, i) => /* @__PURE__ */ React15__default.createElement("div", { key: `${day}-${i}`, className: "text-[10px] text-muted-foreground/70 font-semibold uppercase" }, day))), /* @__PURE__ */ React15__default.createElement("div", { className: "grid grid-cols-7 gap-y-1 text-center" }, days.map((day) => {
+@@ -237,7 +241,8 @@ var Sidebar = ({
+   readOnly,
+   calendars,
+   onCalendarToggle,
+-  translations
++  translations,
++  locale
+ }) => {
+   const [calendarsOpen, setCalendarsOpen] = useState(true);
+   const [timezoneOpen, setTimezoneOpen] = useState(false);
+@@ -314,7 +319,7 @@ var Sidebar = ({
+     },
+     /* @__PURE__ */ React15__default.createElement(Plus, { className: "w-5 h-5" }),
+     /* @__PURE__ */ React15__default.createElement("span", { className: "text-sm" }, translations?.create || "Create")
+-  )), /* @__PURE__ */ React15__default.createElement(MiniCalendar, { currentDate, onDateChange, onViewChange }), /* @__PURE__ */ React15__default.createElement("div", { className: "flex-1 px-4 space-y-5 mt-5" }, /* @__PURE__ */ React15__default.createElement("div", { className: "bg-muted/20 rounded-2xl p-3 border-[0px] border-border/30" }, /* @__PURE__ */ React15__default.createElement(
++  )), /* @__PURE__ */ React15__default.createElement(MiniCalendar, { currentDate, onDateChange, onViewChange, locale, translations }), /* @__PURE__ */ React15__default.createElement("div", { className: "flex-1 px-4 space-y-5 mt-5" }, /* @__PURE__ */ React15__default.createElement("div", { className: "bg-muted/20 rounded-2xl p-3 border-[0px] border-border/30" }, /* @__PURE__ */ React15__default.createElement(
+     "div",
+     {
+       className: "flex items-center justify-between cursor-pointer hover:bg-accent/50 p-2 -m-1 rounded-xl mb-2 transition-all duration-200",
+@@ -533,6 +538,7 @@ var ResizableEvent = ({
+ }) => {
+   const [isResizing, setIsResizing] = useState(false);
+   const [resizeHeight, setResizeHeight] = useState(null);
++  const resizeHeightRef = useRef(null);
+   const containerRef = useRef(null);
+   const startYRef = useRef(0);
+   const startHeightRef = useRef(0);
+@@ -553,13 +559,15 @@ var ResizableEvent = ({
+         // Minimum height based on minDuration
+         startHeightRef.current + snappedDelta
+       );
++      resizeHeightRef.current = newHeight;
+       setResizeHeight(newHeight);
+     };
+     const handleEnd = () => {
+       setIsResizing(false);
+-      if (resizeHeight !== null && containerRef.current && onResize) {
++      const finalResizeHeight = resizeHeightRef.current;
++      if (finalResizeHeight !== null && containerRef.current && onResize) {
+         const originalHeight = startHeightRef.current;
+-        const heightDiff = (resizeHeight || originalHeight) - originalHeight;
++        const heightDiff = finalResizeHeight - originalHeight;
+         const minutesDiff = heightDiff / hourHeight * 60;
+         const newEnd = new Date(event.end);
+         newEnd.setMinutes(newEnd.getMinutes() + minutesDiff);
+@@ -567,6 +575,7 @@ var ResizableEvent = ({
+           onResize(event, newEnd);
+         }
+       }
++      resizeHeightRef.current = null;
+       setResizeHeight(null);
+       document.removeEventListener("mousemove", handleMove);
+       document.removeEventListener("mouseup", handleEnd);
+@@ -577,7 +586,7 @@ var ResizableEvent = ({
+     document.addEventListener("mouseup", handleEnd);
+     document.addEventListener("touchmove", handleMove, { passive: false });
+     document.addEventListener("touchend", handleEnd);
+-  }, [event, hourHeight, minDuration, onResize, resizeHeight]);
++  }, [event, hourHeight, minDuration, onResize]);
+   return /* @__PURE__ */ React15__default.createElement(
+     "div",
+     {
+@@ -2612,7 +2621,7 @@ var Scheduler = ({
+         motion.div,
+         {
+           className: cn(
+-            "hidden md:block overflow-hidden"
++            "hidden lg:block overflow-hidden"
+           ),
+           initial: false,
+           animate: {
+@@ -2637,7 +2646,8 @@ var Scheduler = ({
+             readOnly,
+             calendars,
+             onCalendarToggle,
+-            translations: t
++            translations: t,
++            locale
+           }
+         )
+       ), /* @__PURE__ */ React15__default.createElement("div", { className: "flex-1 flex flex-col overflow-hidden relative" }, isLoading ? /* @__PURE__ */ React15__default.createElement("div", { className: "flex-1 overflow-auto p-0 md:p-4" }, /* @__PURE__ */ React15__default.createElement("div", { className: "h-full min-w-full" }, view === "month" && /* @__PURE__ */ React15__default.createElement(MonthViewSkeleton, null), view === "week" && /* @__PURE__ */ React15__default.createElement(WeekViewSkeleton, null), view === "day" && /* @__PURE__ */ React15__default.createElement(DayViewSkeleton, null), view === "agenda" && /* @__PURE__ */ React15__default.createElement(AgendaViewSkeleton, null), view === "resource" && /* @__PURE__ */ React15__default.createElement(WeekViewSkeleton, null))) : /* @__PURE__ */ React15__default.createElement("div", { ref: swipeRef, className: "flex-1 overflow-auto p-0 md:p-4 touch-pan-y" }, /* @__PURE__ */ React15__default.createElement("div", { className: "h-full min-w-full" }, /* @__PURE__ */ React15__default.createElement(AnimatePresence, { mode: "wait", initial: false }, /* @__PURE__ */ React15__default.createElement(
