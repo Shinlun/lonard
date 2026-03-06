@@ -3,10 +3,12 @@ import { Scheduler } from 'calendarkit-pro'
 import { enGB, fr, it, ko, pl } from 'date-fns/locale'
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useCreateEvent, useGetEvents, useUpdateEventById } from '@/queries/events'
+import { authClient } from '@/lib/auth-client'
+import { useGetEvents, useUpdateEventById } from '@/queries/events'
 import EventCreateForm from './forms/event-create-form'
+import EventDetailsModal from './forms/event-details-modal'
 import EventUpdateForm from './forms/event-update-form'
-import { createEventSchemaFromForm, eventSchemaToCalendarEvent, getDefaultEventFormValues } from './utils/event-form-mappers'
+import { eventSchemaToCalendarEvent } from './utils/event-form-mappers'
 
 const now = new Date()
 const lgBreakpointMediaQuery = '(min-width: 1024px)'
@@ -23,11 +25,12 @@ export default function Calendar() {
   const [view, setView] = useState<ViewType>(() => getDefaultSchedulerView())
   const [date, setDate] = useState(now)
   const { t, i18n: { language } } = useTranslation()
+  const { data: sessionData } = authClient.useSession()
   const { data: apiEvents, isLoading } = useGetEvents()
-  const { mutate: createEvent, isPending: isCreatingEvent } = useCreateEvent()
   const { mutate: updateEventById, isPending: isUpdatingEventDates } = useUpdateEventById()
   const lastDateUpdateRef = useRef<{ key: string, at: number } | null>(null)
   const blockedResizeUpdateRef = useRef<{ key: string, at: number } | null>(null)
+  const currentMemberId: string | undefined = sessionData?.user?.member?.id
 
   const locale = useMemo(() => {
     switch (language) {
@@ -99,20 +102,6 @@ export default function Calendar() {
       localTime: t('calendar-scheduler.local-time', { defaultValue: 'Local Time' }),
     }
   }, [t])
-
-  function handleEventCreate(event: Partial<CalendarEvent>): void {
-    const values = getDefaultEventFormValues(event)
-    const now = new Date()
-    const timezoneOffset = now.getTimezoneOffset()
-    const localNow = new Date(now.getTime() - timezoneOffset * 60 * 1000).toISOString().slice(0, 16)
-    const payload = createEventSchemaFromForm({
-      ...values,
-      startDate: values.startDate || localNow,
-      endDate: values.endDate || localNow,
-    })
-
-    createEvent(payload)
-  }
 
   function resolveApiEventId(event: CalendarEvent): string | undefined {
     const eventApiId = (event as { apiEventId?: string }).apiEventId
@@ -223,7 +212,6 @@ export default function Calendar() {
         onViewChange={setView}
         date={date}
         onDateChange={setDate}
-        onEventCreate={handleEventCreate}
         onEventUpdate={handleSchedulerEventUpdate}
         onEventResize={handleSchedulerEventResize}
         className="[&_.flex-1.px-4.space-y-5.mt-5]:hidden [&_.mt-auto.px-4.pt-5]:hidden"
@@ -247,35 +235,24 @@ export default function Calendar() {
               })
             : undefined
 
-          const fallbackEvent = eventId
-            ? {
-                id: eventId,
-                title: event?.title || '',
-                description: event?.description || null,
-                startDate: event?.start ? new Date(event.start).toISOString() : new Date().toISOString(),
-                endDate: event?.end ? new Date(event.end).toISOString() : (event?.start ? new Date(event.start).toISOString() : new Date().toISOString()),
-                createdAt: new Date().toISOString(),
-                allDay: event?.allDay ?? false,
-                type: (event?.type as string | undefined) || 'event',
-                recurrence: event?.recurrence
-                  ? {
-                      ...event.recurrence,
-                      until: event.recurrence.until ? new Date(event.recurrence.until).toISOString() : undefined,
-                    }
-                  : null,
-                public: (event?.public as boolean | undefined) ?? true,
-                createdBy: {
-                  id: '',
-                  firstName: '',
-                  lastName: '',
-                  nickname: null,
-                  avatar: undefined,
-                },
-                guests: [],
-              }
-            : undefined
+          if (currentEvent) {
+            const displayedEvent = currentEvent
+            const isEventAuthor = displayedEvent.createdBy.id === currentMemberId
 
-          if (currentEvent || fallbackEvent) {
+            if (!isEventAuthor) {
+              return (
+                <EventDetailsModal
+                  open={isOpen}
+                  onOpenChange={(open) => {
+                    if (!open) {
+                      onClose()
+                    }
+                  }}
+                  event={displayedEvent}
+                />
+              )
+            }
+
             return (
               <EventUpdateForm
                 open={isOpen}
@@ -284,7 +261,7 @@ export default function Calendar() {
                     onClose()
                   }
                 }}
-                event={currentEvent || fallbackEvent!}
+                event={displayedEvent}
                 onEventUpdate={(updatedEvent) => {
                   handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent), onSave, onClose)
                 }}
@@ -294,6 +271,10 @@ export default function Calendar() {
                 }}
               />
             )
+          }
+
+          if (eventId && !currentEvent) {
+            return null
           }
 
           return (
@@ -311,7 +292,7 @@ export default function Calendar() {
             />
           )
         }}
-        isLoading={isLoading || isCreatingEvent || isUpdatingEventDates}
+        isLoading={isLoading || isUpdatingEventDates}
         language={language as 'en' | 'fr' | undefined ?? 'fr'}
         locale={locale}
       />

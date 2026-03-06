@@ -188,6 +188,22 @@
     "delete-success": "Event deleted",
     "error": "Error while saving event"
   },
+  "event-details-modal": {
+    "title": "Event details",
+    "event-description": "Description",
+    "created-by": "Organizer",
+    "guests": "Guests",
+    "date-range": "Date",
+    "same-day-range": "{{date}} from {{from}} to {{to}}",
+    "from-to-datetime": "From {{from}} to {{to}}",
+    "from-to-date": "From {{from}} to {{to}}",
+    "visibility": "Visibility",
+    "public-event": "Public event",
+    "private-event": "Private event",
+    "close": "Close",
+    "empty-description": "No description",
+    "author-mention": "(author)"
+  },
   "members-page": {
     "title": "Members",
     "next": "Next",

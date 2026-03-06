@@ -188,6 +188,22 @@
     "delete-success": "Événement supprimé",
     "error": "Erreur lors de l'enregistrement de l'événement"
   },
+  "event-details-modal": {
+    "title": "Détails de l'événement",
+    "event-description": "Description",
+    "created-by": "Organisateur",
+    "guests": "Invités",
+    "date-range": "Date",
+    "same-day-range": "{{date}} de {{from}} à {{to}}",
+    "from-to-datetime": "Du {{from}} au {{to}}",
+    "from-to-date": "Du {{from}} au {{to}}",
+    "visibility": "Visibilité",
+    "public-event": "Événement public",
+    "private-event": "Événement privé",
+    "close": "Fermer",
+    "empty-description": "Aucune description",
+    "author-mention": "(auteur)"
+  },
   "members-page": {
     "title": "Membres",
     "next": "Suivant",
