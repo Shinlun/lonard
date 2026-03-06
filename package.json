@@ -39,6 +39,9 @@
   "pnpm": {
     "overrides": {
       "lucide-react": "0.577.0"
+    },
+    "patchedDependencies": {
+      "calendarkit-pro": "patches/calendarkit-pro.patch"
     }
   }
 }

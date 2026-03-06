@@ -2,6 +2,7 @@ import type { EventSchema, MemberSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
 import type { CalendarEvent } from 'calendarkit-pro'
 import type { EventFormValues } from '../utils/event-form-mappers'
+import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
@@ -18,6 +19,55 @@ import { useTranslation } from 'react-i18next'
 import { useCreateEvent } from '@/queries/events'
 import MemberAutocomplete from '../../members/components/member-autocomplete'
 import { createEventSchemaFromForm, getDefaultEventFormValues } from '../utils/event-form-mappers'
+
+function toDateInputPart(date: Date): string {
+  const year: string = String(date.getFullYear())
+  const month: string = String(date.getMonth() + 1).padStart(2, '0')
+  const day: string = String(date.getDate()).padStart(2, '0')
+
+  return `${year}-${month}-${day}`
+}
+
+function toTimeInputPart(date: Date): string {
+  const hours: string = String(date.getHours()).padStart(2, '0')
+  const minutes: string = String(date.getMinutes()).padStart(2, '0')
+
+  return `${hours}:${minutes}`
+}
+
+function parseFormDateValue(value: string | undefined): Date | undefined {
+  if (!value)
+    return undefined
+
+  const [datePart, timePart] = value.includes('T')
+    ? value.split('T')
+    : [value, '00:00']
+
+  const [yearPart, monthPart, dayPart] = datePart.split('-')
+  const [hourPart, minutePart] = (timePart ?? '00:00').split(':')
+
+  const year: number = Number.parseInt(yearPart ?? '', 10)
+  const month: number = Number.parseInt(monthPart ?? '', 10)
+  const day: number = Number.parseInt(dayPart ?? '', 10)
+  const hour: number = Number.parseInt(hourPart ?? '0', 10)
+  const minute: number = Number.parseInt(minutePart ?? '0', 10)
+
+  if ([year, month, day, hour, minute].some(Number.isNaN))
+    return undefined
+
+  return new Date(year, month - 1, day, hour, minute, 0, 0)
+}
+
+function toFormDateValue(date: Date | undefined, isAllDay: boolean): string {
+  if (!date)
+    return ''
+
+  const datePart: string = toDateInputPart(date)
+  if (isAllDay)
+    return datePart
+
+  return `${datePart}T${toTimeInputPart(date)}`
+}
 
 interface EventCreateFormProps extends DialogProps {
   onOpenChange: (open: boolean) => void
@@ -181,10 +231,12 @@ export default function EventCreateForm({ onOpenChange, initialEvent, onEventCre
                   <FormItem>
                     <FormLabel required>{t('start-date')}</FormLabel>
                     <FormControl>
-                      <Input
-                        type={isAllDay ? 'date' : 'datetime-local'}
-                        {...field}
-                        value={field.value ?? ''}
+                      <DatePicker
+                        value={parseFormDateValue(field.value)}
+                        pickerMode={isAllDay ? 'date' : 'datetime'}
+                        onChange={(date: Date | undefined) => {
+                          field.onChange(toFormDateValue(date, isAllDay))
+                        }}
                       />
                     </FormControl>
                     <FormMessage />
@@ -199,10 +251,12 @@ export default function EventCreateForm({ onOpenChange, initialEvent, onEventCre
                   <FormItem>
                     <FormLabel required>{t('end-date')}</FormLabel>
                     <FormControl>
-                      <Input
-                        type={isAllDay ? 'date' : 'datetime-local'}
-                        {...field}
-                        value={field.value ?? ''}
+                      <DatePicker
+                        value={parseFormDateValue(field.value)}
+                        pickerMode={isAllDay ? 'date' : 'datetime'}
+                        onChange={(date: Date | undefined) => {
+                          field.onChange(toFormDateValue(date, isAllDay))
+                        }}
                       />
                     </FormControl>
                     <FormMessage />
@@ -285,7 +339,14 @@ export default function EventCreateForm({ onOpenChange, initialEvent, onEventCre
                     <FormItem>
                       <FormLabel required={false} optionalText={t('optional')}>{t('recurrence-until')}</FormLabel>
                       <FormControl>
-                        <Input type="datetime-local" {...field} />
+                        <DatePicker
+                          value={parseFormDateValue(field.value)}
+                          pickerMode="datetime"
+                          clearable
+                          onChange={(date: Date | undefined) => {
+                            field.onChange(toFormDateValue(date, false))
+                          }}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

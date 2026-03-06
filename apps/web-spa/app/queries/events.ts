@@ -12,6 +12,11 @@ import { queryClient } from '@/lib/query-client'
 
 const eventsQueryKey = ['events'] as const
 
+interface UpdateEventByIdParams {
+  id: string
+  body: UpdateEventSchema
+}
+
 function sortEvents(events: EventSchema[]): EventSchema[] {
   return [...events].sort((eventA, eventB) => {
     const startA = new Date(eventA.startDate).getTime()
@@ -194,6 +199,60 @@ export function useUpdateEvent(id: string) {
       }
       if (context && context.prevEventData !== undefined) {
         queryClient.setQueryData(['events', 'id', id], context.prevEventData)
+      }
+    },
+  })
+}
+
+export function useUpdateEventById() {
+  return useMutation({
+    mutationFn: async ({ id, body }: UpdateEventByIdParams) => {
+      const { data: event, error } = await eventsControllerUpdate({ path: { id }, body })
+
+      if (error) {
+        throw error
+      }
+      if (!event) {
+        throw new Error('Failed to update event')
+      }
+
+      return event
+    },
+    onMutate: async ({ id, body }) => {
+      await queryClient.cancelQueries({ queryKey: eventsQueryKey })
+      await queryClient.cancelQueries({ queryKey: ['events', 'id', id] })
+
+      const prevEventsData = queryClient.getQueryData<EventSchema[]>(eventsQueryKey)
+      const prevEventData = queryClient.getQueryData<EventSchema>(['events', 'id', id])
+
+      queryClient.setQueryData<EventSchema[]>(
+        eventsQueryKey,
+        old => old
+          ? sortEvents(old.map(event => event.id === id ? applyEventPatch(event, body) : event))
+          : old,
+      )
+      queryClient.setQueryData<EventSchema>(
+        ['events', 'id', id],
+        old => old ? applyEventPatch(old, body) : old,
+      )
+
+      return { id, prevEventsData, prevEventData }
+    },
+    onSuccess: (updatedEvent) => {
+      queryClient.setQueryData<EventSchema[]>(
+        eventsQueryKey,
+        old => old
+          ? sortEvents(old.map(event => event.id === updatedEvent.id ? updatedEvent : event))
+          : [updatedEvent],
+      )
+      queryClient.setQueryData(['events', 'id', updatedEvent.id], updatedEvent)
+    },
+    onError: (_error, _variables, context) => {
+      if (context && context.prevEventsData !== undefined) {
+        queryClient.setQueryData(eventsQueryKey, context.prevEventsData)
+      }
+      if (context && context.prevEventData !== undefined) {
+        queryClient.setQueryData(['events', 'id', context.id], context.prevEventData)
       }
     },
   })
