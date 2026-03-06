@@ -1,0 +1,353 @@
+import type { EventSchema, MemberSchema } from '@lonestone/openapi-generator'
+import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import type { CalendarEvent } from 'calendarkit-pro'
+import type { EventFormValues } from '../utils/event-form-mappers'
+import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
+import { Input } from '@lonestone/ui/components/primitives/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
+import { toast } from '@lonestone/ui/components/primitives/sonner'
+import { Switch } from '@lonestone/ui/components/primitives/switch'
+import { Textarea } from '@lonestone/ui/components/primitives/textarea'
+import { Loader2, X } from '@lonestone/ui/icons'
+import { useEffect, useMemo, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { useCreateEvent } from '@/queries/events'
+import MemberAutocomplete from '../../members/components/member-autocomplete'
+import { createEventSchemaFromForm, getDefaultEventFormValues } from '../utils/event-form-mappers'
+
+interface EventCreateFormProps extends DialogProps {
+  onOpenChange: (open: boolean) => void
+  initialEvent?: Partial<CalendarEvent>
+  onEventCreate?: (event: EventSchema) => void
+}
+
+export default function EventCreateForm({ onOpenChange, initialEvent, onEventCreate, ...props }: EventCreateFormProps) {
+  const { t } = useTranslation('translation', { keyPrefix: 'event-create-form' })
+
+  const defaultValues = useMemo(() => getDefaultEventFormValues(initialEvent), [initialEvent])
+  const form = useForm<EventFormValues>({ defaultValues })
+
+  const initialGuests = useMemo(
+    () => ((initialEvent as CalendarEvent & { guestMembers?: EventSchema['guests'] } | undefined)?.guestMembers) ?? [],
+    [initialEvent],
+  )
+  const [selectedGuests, setSelectedGuests] = useState<EventSchema['guests']>(initialGuests)
+
+  const {
+    mutate: createEvent,
+    isPending,
+    isSuccess,
+    isError,
+    error,
+    data: createdEvent,
+    reset,
+  } = useCreateEvent()
+
+  useEffect(() => {
+    form.reset(defaultValues)
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+    setSelectedGuests(initialGuests)
+  }, [defaultValues, form, initialGuests])
+
+  useEffect(() => {
+    if (isSuccess && createdEvent) {
+      toast.success(t('create-success'))
+      onEventCreate?.(createdEvent)
+      onOpenChange(false)
+      reset()
+    }
+
+    if (isError) {
+      toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
+    }
+  }, [createdEvent, error, isError, isSuccess, onEventCreate, onOpenChange, reset, t])
+
+  function handleSubmit(values: EventFormValues): void {
+    createEvent(createEventSchemaFromForm(values))
+  }
+
+  function handleGuestSelect(member: MemberSchema | undefined): void {
+    if (!member) {
+      return
+    }
+
+    if (selectedGuests.some(guest => guest.id === member.id)) {
+      return
+    }
+
+    const nextGuests = [
+      ...selectedGuests,
+      {
+        id: member.id,
+        firstName: member.firstName,
+        lastName: member.lastName,
+        nickname: member.nickname,
+        avatar: member.avatar,
+      },
+    ]
+
+    setSelectedGuests(nextGuests)
+    form.setValue('guestIds', nextGuests.map(guest => guest.id), { shouldDirty: true })
+  }
+
+  function handleGuestRemove(memberId: string): void {
+    const nextGuests = selectedGuests.filter(guest => guest.id !== memberId)
+    setSelectedGuests(nextGuests)
+    form.setValue('guestIds', nextGuests.map(guest => guest.id), { shouldDirty: true })
+  }
+
+  const hasRecurrence = form.watch('hasRecurrence')
+  const isAllDay = form.watch('allDay')
+  const isPublicEvent = form.watch('public')
+
+  useEffect(() => {
+    const currentStartDate = form.getValues('startDate')
+    const currentEndDate = form.getValues('endDate')
+
+    if (isAllDay) {
+      if (currentStartDate.includes('T')) {
+        form.setValue('startDate', currentStartDate.slice(0, 10), { shouldDirty: true })
+      }
+      if (currentEndDate.includes('T')) {
+        form.setValue('endDate', currentEndDate.slice(0, 10), { shouldDirty: true })
+      }
+      return
+    }
+
+    if (currentStartDate && !currentStartDate.includes('T')) {
+      form.setValue('startDate', `${currentStartDate}T00:00`, { shouldDirty: true })
+    }
+    if (currentEndDate && !currentEndDate.includes('T')) {
+      form.setValue('endDate', `${currentEndDate}T00:00`, { shouldDirty: true })
+    }
+  }, [form, isAllDay])
+
+  useEffect(() => {
+    if (!isPublicEvent) {
+      return
+    }
+
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+    setSelectedGuests([])
+    form.setValue('guestIds', [], { shouldDirty: true })
+  }, [form, isPublicEvent])
+
+  return (
+    <Dialog {...props} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>{t('title')}</DialogTitle>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="title"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel required>{t('event-title')}</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder={t('event-title-placeholder')} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel required={false} optionalText={t('optional')}>{t('event-description')}</FormLabel>
+                  <FormControl>
+                    <Textarea {...field} value={field.value ?? ''} placeholder={t('event-description-placeholder')} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="startDate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required>{t('start-date')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type={isAllDay ? 'date' : 'datetime-local'}
+                        {...field}
+                        value={field.value ?? ''}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="endDate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required>{t('end-date')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type={isAllDay ? 'date' : 'datetime-local'}
+                        {...field}
+                        value={field.value ?? ''}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="allDay"
+                render={({ field }) => (
+                  <FormItem className="flex items-center justify-between rounded-md border p-3">
+                    <FormLabel required={false}>{t('all-day')}</FormLabel>
+                    <FormControl>
+                      <Switch checked={field.value} onCheckedChange={field.onChange} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="public"
+                render={({ field }) => (
+                  <FormItem className="flex items-center justify-between rounded-md border p-3">
+                    <FormLabel required={false}>{t('public')}</FormLabel>
+                    <FormControl>
+                      <Switch checked={field.value} onCheckedChange={field.onChange} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="hasRecurrence"
+              render={({ field }) => (
+                <FormItem className="flex items-center justify-between rounded-md border p-3">
+                  <FormLabel required={false}>{t('repeat-event')}</FormLabel>
+                  <FormControl>
+                    <Switch checked={field.value} onCheckedChange={field.onChange} />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+
+            {hasRecurrence && (
+              <div className="space-y-4 rounded-md border p-3">
+                <FormField
+                  control={form.control}
+                  name="recurrenceFreq"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel required={false}>{t('recurrence-frequency')}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('recurrence-frequency-placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="DAILY">{t('daily')}</SelectItem>
+                          <SelectItem value="WEEKLY">{t('weekly')}</SelectItem>
+                          <SelectItem value="MONTHLY">{t('monthly')}</SelectItem>
+                          <SelectItem value="YEARLY">{t('yearly')}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="recurrenceUntil"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel required={false} optionalText={t('optional')}>{t('recurrence-until')}</FormLabel>
+                      <FormControl>
+                        <Input type="datetime-local" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            )}
+
+            {!isPublicEvent && (
+              <div className="space-y-2">
+                <FormLabel required={false} optionalText={t('optional')}>{t('guests')}</FormLabel>
+                <MemberAutocomplete
+                  excludedIds={selectedGuests.map(guest => guest.id)}
+                  onSelect={handleGuestSelect}
+                />
+
+                {selectedGuests.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    {selectedGuests.map(guest => (
+                      <div key={guest.id} className="flex items-center justify-between rounded-md border px-3 py-2">
+                        <div className="flex items-center gap-2">
+                          <Avatar className="size-8">
+                            <AvatarImage src={guest.avatar} />
+                            <AvatarFallback>
+                              {guest.firstName.charAt(0)}
+                              {guest.lastName.charAt(0)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <span className="text-sm">
+                            {guest.firstName}
+                            {' '}
+                            {guest.lastName}
+                          </span>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleGuestRemove(guest.id)}
+                          aria-label={t('remove-guest')}
+                        >
+                          <X className="size-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <DialogFooter>
+              <Button variant="ghost" type="button" onClick={() => onOpenChange(false)} disabled={isPending}>
+                {t('cancel')}
+              </Button>
+              <Button type="submit" disabled={isPending}>
+                {isPending && <Loader2 className="size-4 animate-spin" />}
+                {t('save')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  )
+}
