@@ -60,7 +60,7 @@ export default function MainLayout() {
   const [, setStoreTheme] = useThemeStore()
   const [, setStoreLanguage] = useLanguageStore()
 
-  const { mutate: updateUiPreferences } = useUpdateUiPreferences()
+  const { mutate: updateUiPreferences } = useUpdateUiPreferences(user?.id ?? '')
 
   useEffect(() => {
     document.body.classList.toggle('dark', theme === 'dark')

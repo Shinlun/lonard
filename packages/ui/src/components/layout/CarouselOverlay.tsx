@@ -53,6 +53,8 @@ export function CarouselOverlay({ medias, onClose, displayedMediaId, className, 
     }
   })
 
+  const displayArrows = medias.length > 1
+
   return (
     <div
       className={
@@ -74,29 +76,34 @@ export function CarouselOverlay({ medias, onClose, displayedMediaId, className, 
         <X className="!w-8 !h-8" />
       </Button>
 
-      <Button
-        variant="ghost"
-        size="icon"
-        className="rounded-full text-white"
-        disabled={!hasPrev}
-        onClick={showPrev}
-      >
-        <ArrowLeft className="!w-6 !h-6" />
-      </Button>
+      {displayArrows
+        && (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full text-white"
+            disabled={!hasPrev}
+            onClick={showPrev}
+          >
+            <ArrowLeft className="!w-6 !h-6" />
+          </Button>
+        )}
 
       {selectedMedia.type === 'image' && <img src={selectedMedia.url} key={selectedMedia.id} className="w-full h-full object-contain" />}
       {selectedMedia.type === 'video' && <VideoPreview src={selectedMedia.url} key={selectedMedia.id} size="large" className="bg-transparent" isOverlay />}
       {selectedMedia.type === 'audio' && <AudioPreview src={selectedMedia.url} key={selectedMedia.id} className="border border-primary rounded-md" />}
 
-      <Button
-        variant="ghost"
-        size="icon"
-        className="rounded-full text-white"
-        disabled={!hasNext}
-        onClick={showNext}
-      >
-        <ArrowRight className="!w-6 !h-6" />
-      </Button>
+      {displayArrows && (
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full text-white"
+          disabled={!hasNext}
+          onClick={showNext}
+        >
+          <ArrowRight className="!w-6 !h-6" />
+        </Button>
+      )}
     </div>
   )
 }

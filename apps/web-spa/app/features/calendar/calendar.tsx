@@ -3,6 +3,7 @@ import { Scheduler } from 'calendarkit-pro'
 import { enGB, fr, it, ko, pl } from 'date-fns/locale'
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useColor } from '@/hooks/useColors'
 import { authClient } from '@/lib/auth-client'
 import { useGetEvents, useUpdateEventById } from '@/queries/events'
 import EventCreateForm from './forms/event-create-form'
@@ -49,9 +50,12 @@ export default function Calendar() {
     }
   }, [language])
 
+  const publicColor = useColor(1)
+  const privateColor = useColor(9)
+
   const events = useMemo<CalendarEvent[]>(() => {
-    return (apiEvents || []).map(event => eventSchemaToCalendarEvent(event))
-  }, [apiEvents])
+    return (apiEvents || []).map(event => eventSchemaToCalendarEvent(event, publicColor, privateColor))
+  }, [apiEvents, publicColor, privateColor])
   const schedulerTranslations = useMemo(() => {
     return {
       today: t('calendar-scheduler.today', { defaultValue: 'Today' }),

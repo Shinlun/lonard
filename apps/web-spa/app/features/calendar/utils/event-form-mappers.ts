@@ -91,7 +91,7 @@ export function updateEventSchemaFromForm(values: EventFormValues): UpdateEventS
   return createEventSchemaFromForm(values)
 }
 
-export function eventSchemaToCalendarEvent(event: EventSchema): CalendarEvent {
+export function eventSchemaToCalendarEvent(event: EventSchema, publicColor: string, privateColor: string): CalendarEvent {
   return {
     id: event.id,
     apiEventId: event.id,
@@ -110,5 +110,6 @@ export function eventSchemaToCalendarEvent(event: EventSchema): CalendarEvent {
           until: event.recurrence.until ? new Date(event.recurrence.until) : undefined,
         }
       : undefined,
+    color: event.public ? publicColor : privateColor,
   }
 }

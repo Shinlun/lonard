@@ -131,7 +131,7 @@ export default function PostPage() {
       </div>
 
       {post.medias.length > 0 && (
-        <MediaPreview medias={post.medias} />
+        <MediaPreview medias={post.medias} className="m-auto md:m-0" />
       )}
 
       <div className="flex items-center gap-4">
