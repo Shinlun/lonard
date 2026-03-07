@@ -13,28 +13,43 @@ interface CounterButtonProps extends React.ComponentProps<typeof Button> {
   tooltipText?: string
 }
 
-export default function CounterButton({ count, icon, className, isActive, color, tooltipText, ...props }: CounterButtonProps) {
+function ButtonBase({ count, icon, isActive, color, className, ...props }: CounterButtonProps) {
   const Icon = React.createElement(icon, { className: 'size-5' })
 
+  return (
+    <Button
+      variant="ghost"
+      className={
+        cn(
+          'hover:bg-transparent flex items-center gap-2 px-0 has-[>svg]:px-0',
+          isActive && `text-${color}`,
+          color && `hover:text-${color}`,
+          className,
+        )
+      }
+      {...props}
+    >
+      {Icon}
+      <CountingNumber
+        number={count}
+        className={
+          cn(
+            'text-forground',
+            isActive && `text-${color}`,
+            color && `hover:text-${color}`,
+          )
+        }
+      />
+    </Button>
+  )
+}
+
+export default function CounterButton({ tooltipText, ...props }: CounterButtonProps) {
   return tooltipText
     ? (
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              className={
-                cn(
-                  'hover:bg-transparent flex items-center gap-2 px-0 has-[>svg]:px-0',
-                  isActive && `text-${color}`,
-                  color && `hover:text-${color}`,
-                  className,
-                )
-              }
-              {...props}
-            >
-              {Icon}
-              <CountingNumber number={count} className="text-foreground" />
-            </Button>
+            <ButtonBase {...props} />
           </TooltipTrigger>
           <TooltipContent className="whitespace-pre-line">
             {tooltipText}
@@ -42,20 +57,6 @@ export default function CounterButton({ count, icon, className, isActive, color,
         </Tooltip>
       )
     : (
-        <Button
-          variant="ghost"
-          className={
-            cn(
-              'hover:bg-transparent flex items-center gap-2 px-0 has-[>svg]:px-0',
-              isActive && `text-${color}`,
-              color && `hover:text-${color}`,
-              className,
-            )
-          }
-          {...props}
-        >
-          {Icon}
-          <CountingNumber number={count} className="text-foreground" />
-        </Button>
+        <ButtonBase {...props} />
       )
 }
