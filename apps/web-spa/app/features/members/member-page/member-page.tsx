@@ -1,7 +1,10 @@
+import { CarouselOverlay } from '@lonestone/ui/components/layout/CarouselOverlay'
 import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
+import { ImagePreview } from '@lonestone/ui/components/layout/MediaPreview'
 import TruncatedText from '@lonestone/ui/components/layout/TruncatedText'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@lonestone/ui/components/primitives/tabs'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
 import useCanEditMember from '@/hooks/useCanEditMember'
@@ -34,6 +37,8 @@ export default function MemberPage() {
 
   const { isMe, isManager } = useCanEditMember(member)
 
+  const [isCarouselOpen, setIsCarouselOpen] = useState(false)
+
   return (
     <>
       {isLoadingMember && <MemberPageSkeleton />}
@@ -43,7 +48,7 @@ export default function MemberPage() {
           <div className="flex flex-col gap-4 items-center lg:items-start">
             <div className="relative w-fit">
               <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
-                <AvatarImage src={member.avatar} />
+                <AvatarImage src={member.avatar} onClick={() => setIsCarouselOpen(true)} />
                 <AvatarFallback>
                   {member.firstName.charAt(0)}
                   {member.lastName.charAt(0)}
@@ -95,6 +100,21 @@ export default function MemberPage() {
             <TabsContent value="media" className="stretch mt-4">{t('media')}</TabsContent>
           </Tabs>
         </div>
+      )}
+
+      {isCarouselOpen && (
+        <CarouselOverlay
+          medias={[{
+            id: member?.avatar ?? '',
+            type: 'image',
+            url: member?.avatar ?? '',
+            uploadedBy: member?.authUser?.id ?? '',
+            createdAt: member?.authUser?.createdAt ?? '',
+            updatedAt: member?.authUser?.updatedAt ?? '',
+          }]}
+          onClose={() => setIsCarouselOpen(false)}
+          displayedMediaId={member?.avatar ?? ''}
+        />
       )}
     </>
   )
