@@ -35,9 +35,9 @@ export class UsersController {
   @TypedRoute.Patch(':id/ui-preferences')
   @CurrentMember({ source: 'params', key: 'id' })
   async updateUiPreferences(
-    @Session() session: LoggedInBetterAuthSession,
+    @TypedParam('id', z.uuid()) id: string,
     @TypedBody(updateUserUiPreferencesSchema) data: UpdateUserUiPreferencesDto,
   ) {
-    return this.usersService.updateUiPreferences(session.user.id, data)
+    return this.usersService.updateUiPreferences(id, data)
   }
 }
