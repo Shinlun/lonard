@@ -1,10 +1,11 @@
 import type { CommentSchema } from '@lonestone/openapi-generator'
+import { ReactionTypeSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { Frown, Heart, Loader2, Pencil, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
-import { useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useUpdateComment } from '@/queries/comments'
@@ -43,6 +44,27 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
   const { mutate: unFrownComment } = useUnFrownComment(postId, comment.id)
 
   const isAuthor = currentMemberId !== undefined && comment.author.id === currentMemberId
+
+  const getTooltipText = useCallback((reactionType: ReactionTypeSchema) => {
+    const reactions = comment.reactions.filter(reaction => reaction.type === reactionType)
+    const displayedReactions = reactions.slice(0, 15)
+    const rest = reactions.length - displayedReactions.length
+
+    let text = displayedReactions
+      .map(reaction => reaction.member.nickname ?? `${reaction.member.firstName} ${reaction.member.lastName.charAt(0)}.`)
+      .join('\n')
+
+    if (rest > 0) {
+      text += `\n(+${rest})`
+    }
+
+    return text
+  }, [comment.reactions])
+
+  const likesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.LIKE), [getTooltipText])
+  const lovesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.LOVE), [getTooltipText])
+  const smilesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.SMILE), [getTooltipText])
+  const frownsTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.FROWN), [getTooltipText])
 
   const handleSaveEdit = () => {
     if (editContent.trim() === comment.content) {
@@ -139,6 +161,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasLiked ? unlikeComment() : likeComment()}
           color="blue-400"
           isActive={comment.stats.hasLiked}
+          tooltipText={likesTooltipText}
         />
         <CounterButton
           count={comment.stats.loves}
@@ -146,6 +169,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasLoved ? unLoveComment() : loveComment()}
           isActive={comment.stats.hasLoved}
           color="pink-400"
+          tooltipText={lovesTooltipText}
         />
         <CounterButton
           count={comment.stats.smiles}
@@ -153,6 +177,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasSmiled ? unSmileComment() : smileComment()}
           isActive={comment.stats.hasSmiled}
           color="yellow-300"
+          tooltipText={smilesTooltipText}
         />
         <CounterButton
           count={comment.stats.frowns}
@@ -160,6 +185,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasFrowned ? unFrownComment() : frownComment()}
           isActive={comment.stats.hasFrowned}
           color="yellow-300"
+          tooltipText={frownsTooltipText}
         />
       </div>
     </div>
