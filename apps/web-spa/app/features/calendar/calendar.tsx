@@ -13,6 +13,7 @@ import { eventSchemaToCalendarEvent } from './utils/event-form-mappers'
 
 const now = new Date()
 const lgBreakpointMediaQuery = '(min-width: 1024px)'
+type SchedulerLanguage = NonNullable<Parameters<typeof Scheduler>[0]['language']>
 
 function getDefaultSchedulerView(): ViewType {
   if (typeof window !== 'undefined' && window.matchMedia(lgBreakpointMediaQuery).matches) {
@@ -20,6 +21,14 @@ function getDefaultSchedulerView(): ViewType {
   }
 
   return 'day'
+}
+
+function getNormalizedLanguage(language: string): string {
+  return language.toLowerCase().split('-')[0]
+}
+
+function getSchedulerLanguage(language: string): SchedulerLanguage {
+  return getNormalizedLanguage(language) === 'en' ? 'en' : 'fr'
 }
 
 export default function Calendar() {
@@ -33,14 +42,17 @@ export default function Calendar() {
   const blockedResizeUpdateRef = useRef<{ key: string, at: number } | null>(null)
   const currentMemberId: string | undefined = sessionData?.user?.member?.id
 
+  const normalizedLanguage = useMemo(() => getNormalizedLanguage(language), [language])
+  const schedulerLanguage = useMemo(() => getSchedulerLanguage(language), [language])
   const locale = useMemo(() => {
-    switch (language) {
+    switch (normalizedLanguage) {
       case 'en':
         return enGB
       case 'fr':
         return fr
       case 'it':
         return it
+      case 'kr':
       case 'ko':
         return ko
       case 'pl':
@@ -48,7 +60,7 @@ export default function Calendar() {
       default:
         return fr
     }
-  }, [language])
+  }, [normalizedLanguage])
 
   const publicColor = useColor(1)
   const privateColor = useColor(9)
@@ -267,7 +279,7 @@ export default function Calendar() {
                 }}
                 event={displayedEvent}
                 onEventUpdate={(updatedEvent) => {
-                  handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent), onSave, onClose)
+                  handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent, publicColor, privateColor), onSave, onClose)
                 }}
                 onEventDelete={(deletedEventId) => {
                   onDelete?.(deletedEventId)
@@ -291,13 +303,13 @@ export default function Calendar() {
               }}
               initialEvent={event ?? (initialDate ? { start: initialDate, end: initialDate } : undefined)}
               onEventCreate={(createdEvent) => {
-                handleModalEventCreate(eventSchemaToCalendarEvent(createdEvent), onSave, onClose)
+                handleModalEventCreate(eventSchemaToCalendarEvent(createdEvent, publicColor, privateColor), onSave, onClose)
               }}
             />
           )
         }}
         isLoading={isLoading || isUpdatingEventDates}
-        language={language as 'en' | 'fr' | undefined ?? 'fr'}
+        language={schedulerLanguage}
         locale={locale}
       />
     </div>
