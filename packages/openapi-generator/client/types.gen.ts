@@ -1207,7 +1207,9 @@ export type UsersControllerUpdateUiPreferencesData = {
     theme?: "dark" | "light";
     language?: "fr" | "en" | "it" | "kr" | "pl" | "system";
   };
-  path?: never;
+  path: {
+    id: string;
+  };
   query?: never;
   url: "/api/users/{id}/ui-preferences";
 };

@@ -14,10 +14,10 @@ export function useGetUiPreferences() {
   })
 }
 
-export function useUpdateUiPreferences() {
+export function useUpdateUiPreferences(id: string) {
   return useMutation({
     mutationFn: async (data: UpdateUserUiPreferencesSchema) => {
-      const { data: uiPreferences, response: { ok } } = await usersControllerUpdateUiPreferences({ body: data })
+      const { data: uiPreferences, response: { ok } } = await usersControllerUpdateUiPreferences({ path: { id }, body: data })
 
       if (!ok) {
         throw new Error('Failed to update ui preferences')
