@@ -1,10 +1,11 @@
 import type { PostSchema } from '@lonestone/openapi-generator'
+import { ReactionTypeSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Eye, Frown, Heart, MessageSquare, Pencil, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { authClient } from '@/lib/auth-client'
@@ -41,6 +42,27 @@ export default function PostCard({ post }: { post: PostSchema }) {
   const isAuthor = useMemo(() => {
     return post.author?.id === sessionData?.user.member?.id
   }, [post.author?.id, sessionData?.user.member?.id])
+
+  const getTooltipText = useCallback((reactionType: ReactionTypeSchema) => {
+    const reactions = post.reactions.filter(reaction => reaction.type === reactionType)
+    const displayedReactions = reactions.slice(0, 15)
+    const rest = reactions.length - displayedReactions.length
+
+    let text = displayedReactions
+      .map(reaction => reaction.member.nickname ?? `${reaction.member.firstName} ${reaction.member.lastName.charAt(0)}.`)
+      .join('\n')
+
+    if (rest > 0) {
+      text += `\n(+${rest})`
+    }
+
+    return text
+  }, [post.reactions])
+
+  const likesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.LIKE), [getTooltipText])
+  const lovesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.LOVE), [getTooltipText])
+  const smilesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.SMILE), [getTooltipText])
+  const frownsTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.FROWN), [getTooltipText])
 
   return post.publishedAt && (
     <TimelineItemCard date={new Date(post.publishedAt)} datePinClassName="mt-7">
@@ -124,6 +146,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
           onClick={() => post.stats.hasLiked ? unlikePost() : likePost()}
           color="blue-400"
           isActive={post.stats.hasLiked}
+          tooltipText={likesTooltipText}
         />
 
         <CounterButton
@@ -132,6 +155,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
           onClick={() => post.stats.hasLoved ? unLovePost() : lovePost()}
           isActive={post.stats.hasLoved}
           color="pink-400"
+          tooltipText={lovesTooltipText}
         />
 
         <CounterButton
@@ -140,6 +164,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
           onClick={() => post.stats.hasSmiled ? unSmilePost() : smilePost()}
           isActive={post.stats.hasSmiled}
           color="yellow-300"
+          tooltipText={smilesTooltipText}
         />
 
         <CounterButton
@@ -148,6 +173,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
           onClick={() => post.stats.hasFrowned ? unFrownPost() : frownPost()}
           isActive={post.stats.hasFrowned}
           color="yellow-300"
+          tooltipText={frownsTooltipText}
         />
 
         <CounterButton
