@@ -58,6 +58,7 @@ export function memberToLightDto(member: Member, avatarUrl?: string): MemberLigh
     id: member.id,
     firstName: member.firstName,
     lastName: member.lastName,
+    nickname: member.nickname,
     gender: member.gender,
     birthDate: member.birthDate,
     deathDate: member.deathDate,

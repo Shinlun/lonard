@@ -21,11 +21,13 @@ export default function GenealogyTree() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const currentMemberId = sessionData?.user?.member?.id
+
   const currentMemberLabel = useMemo(() => {
     const firstName = sessionData?.user?.member?.firstName
     const lastName = sessionData?.user?.member?.lastName
     return [firstName, lastName].filter(Boolean).join(' ')
   }, [sessionData?.user?.member?.firstName, sessionData?.user?.member?.lastName])
+
   const selectedRootMemberId = useMemo(() => searchParams.get('rootId') ?? undefined, [searchParams])
   const rootMemberId = selectedRootMemberId ?? currentMemberId
   const { data: genealogyTree, isLoading } = useGetGenealogyTree(rootMemberId)
