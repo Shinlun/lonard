@@ -23,6 +23,8 @@ import type {
   MembersControllerGetByIdResponses,
   MembersControllerUpdateData,
   MembersControllerUpdateResponses,
+  MembersControllerGetGenealogyTreeData,
+  MembersControllerGetGenealogyTreeResponses,
   RelationsControllerCreateData,
   RelationsControllerCreateResponses,
   RelationsControllerRemoveData,
@@ -204,6 +206,21 @@ export const membersControllerUpdate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const membersControllerGetGenealogyTree = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<MembersControllerGetGenealogyTreeData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    MembersControllerGetGenealogyTreeResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/members/{id}/genealogy-tree",
+    ...options,
   });
 };
 

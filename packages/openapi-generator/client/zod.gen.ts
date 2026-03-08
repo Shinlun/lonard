@@ -498,6 +498,7 @@ export const zMemberRelationSchema = z.object({
     avatar: z.optional(z.string()),
     gender: z.enum(["male", "female", "other", "unknown"]),
     birthDate: z.union([z.string(), z.null()]),
+    deathDate: z.union([z.string(), z.null()]),
   }),
 });
 
@@ -542,6 +543,7 @@ export const zMemberSchema = z.object({
   parents: z.optional(z.array(zMemberRelationSchema)),
   spouse: z.optional(zMemberRelationSchema),
   partner: z.optional(zMemberRelationSchema),
+  partners: z.optional(z.array(zMemberRelationSchema)),
   children: z.optional(z.array(zMemberRelationSchema)),
   siblings: z.optional(z.array(zMemberRelationSchema)),
   generation: z.optional(z.number()),
@@ -591,7 +593,63 @@ export const zMemberLightSchema = z.object({
   avatar: z.optional(z.string()),
   gender: zMemberGenderSchema,
   birthDate: z.union([z.string(), z.null()]),
+  deathDate: z.union([z.string(), z.null()]),
 });
+
+/**
+ * GenealogyTreeItemSchema
+ * Schema for a genealogy tree
+ */
+export const zGenealogyTreeItemSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  partners: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  siblings: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  parents: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  children: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  member: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string(),
+    lastName: z.string(),
+    avatar: z.optional(z.string()),
+    gender: z.enum(["male", "female", "other", "unknown"]),
+    birthDate: z.union([z.string(), z.null()]),
+    deathDate: z.union([z.string(), z.null()]),
+  }),
+});
+
+export const zGetIdGenealogyTree = z.array(zGenealogyTreeItemSchema);
 
 /**
  * EventMemberSchema
@@ -1163,6 +1221,19 @@ export const zMembersControllerUpdateData = z.object({
  * Schema for a member
  */
 export const zMembersControllerUpdateResponse = zMemberSchema;
+
+export const zMembersControllerGetGenealogyTreeData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z.string(),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Successful response
+ */
+export const zMembersControllerGetGenealogyTreeResponse = zGetIdGenealogyTree;
 
 export const zRelationsControllerCreateData = z.object({
   body: z.object({

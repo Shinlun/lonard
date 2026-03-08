@@ -7,13 +7,15 @@ export function memberToDto(member: Member, generation?: number, avatarUrl?: str
   parents?: MemberRelationDto[]
   spouse?: MemberRelationDto
   partner?: MemberRelationDto
+  partners?: MemberRelationDto[]
   children?: MemberRelationDto[]
   siblings?: MemberRelationDto[]
 }): MemberDto {
-  const { parents, spouse, partner, children, siblings } = relations || {
+  const { parents, spouse, partner, partners, children, siblings } = relations || {
     parents: [],
     spouse: undefined,
     partner: undefined,
+    partners: [],
     children: [],
     siblings: [],
   }
@@ -42,6 +44,7 @@ export function memberToDto(member: Member, generation?: number, avatarUrl?: str
     parents,
     spouse,
     partner,
+    partners,
     children,
     siblings,
     createdAt: member.createdAt,
@@ -57,6 +60,7 @@ export function memberToLightDto(member: Member, avatarUrl?: string): MemberLigh
     lastName: member.lastName,
     gender: member.gender,
     birthDate: member.birthDate,
+    deathDate: member.deathDate,
     avatar: avatarUrl,
   }
 }

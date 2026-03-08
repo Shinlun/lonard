@@ -1,5 +1,6 @@
 import { TreePine } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
+import GenealogyTree from './components/genealogy-tree'
 
 export default function GenealogyPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'genealogy-page' })
@@ -10,6 +11,8 @@ export default function GenealogyPage() {
         <TreePine />
         {t('title')}
       </h2>
+
+      <GenealogyTree />
     </div>
   )
 }
