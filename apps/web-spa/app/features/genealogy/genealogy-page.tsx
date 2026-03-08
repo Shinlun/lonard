@@ -6,7 +6,7 @@ export default function GenealogyPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'genealogy-page' })
 
   return (
-    <div>
+    <div className="flex h-full min-h-0 flex-col">
       <h2 className="flex gap-2 text-xl font-bold">
         <TreePine />
         {t('title')}
