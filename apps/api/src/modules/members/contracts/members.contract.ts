@@ -16,6 +16,7 @@ export const memberLightSchema = z.object({
   avatar: z.string().optional(),
   gender: memberGenderSchema,
   birthDate: z.coerce.date().nullable(),
+  deathDate: z.coerce.date().nullable(),
 }).meta({
   title: 'MemberLightSchema',
   description: 'Light schema for a member - used for relations',
@@ -52,6 +53,7 @@ export const memberSchema = z.object({
   parents: z.array(memberRelationSchema).optional(),
   spouse: memberRelationSchema.optional(),
   partner: memberRelationSchema.optional(),
+  partners: z.array(memberRelationSchema).optional(),
   children: z.array(memberRelationSchema).optional(),
   siblings: z.array(memberRelationSchema).optional(),
   generation: z.number().optional(),
@@ -61,6 +63,18 @@ export const memberSchema = z.object({
 }).meta({
   title: 'MemberSchema',
   description: 'Schema for a member',
+})
+
+export const genealogyTreeItemSchema = z.object({
+  id: z.uuid(),
+  partners: z.array(z.uuid()),
+  siblings: z.array(z.uuid()),
+  parents: z.array(z.uuid()),
+  children: z.array(z.uuid()),
+  member: memberLightSchema,
+}).meta({
+  title: 'GenealogyTreeItemSchema',
+  description: 'Schema for a genealogy tree',
 })
 
 export const createMemberSchema = memberSchema.pick({
@@ -156,3 +170,5 @@ export type CreateMemberDto = z.infer<typeof createMemberSchema>
 export type UpdateMemberDto = z.infer<typeof updateMemberSchema>
 export type PaginatedMemberDto = z.infer<typeof memberPaginatedSchema>
 export type MembersStatsDto = z.infer<typeof membersStatsSchema>
+export type GenealogyTreeItemDto = z.infer<typeof genealogyTreeItemSchema>
+export type GenealogyTreeDto = GenealogyTreeItemDto[]

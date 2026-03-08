@@ -52,7 +52,7 @@ function getRecurrenceFromForm(values: EventFormValues): CreateEventSchema['recu
 
   return {
     freq: values.recurrenceFreq,
-    until: values.recurrenceUntil ? parseInputDate(values.recurrenceUntil) : undefined,
+    until: values.recurrenceUntil ? parseInputDate(values.recurrenceUntil, values.allDay) : undefined,
   }
 }
 

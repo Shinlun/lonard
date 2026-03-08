@@ -6,6 +6,8 @@ import { Manager } from '../auth/auth.decorator'
 import {
   CreateMemberDto,
   createMemberSchema,
+  GenealogyTreeDto,
+  genealogyTreeItemSchema,
   MemberDto,
   MemberFiltering,
   memberFilteringSchema,
@@ -53,6 +55,11 @@ export class MembersController {
   @TypedRoute.Get(':id', memberSchema)
   async getById(@TypedParam('id', z.string()) id: string): Promise<MemberDto> {
     return this.membersService.getById(id, true)
+  }
+
+  @TypedRoute.Get(':id/genealogy-tree', z.array(genealogyTreeItemSchema))
+  async getGenealogyTree(@TypedParam('id', z.string()) id: string): Promise<GenealogyTreeDto> {
+    return this.membersService.getGenealogyTree(id)
   }
 
   @TypedRoute.Post('', memberSchema)

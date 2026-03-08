@@ -364,6 +364,7 @@ export type MemberSchema = {
   parents?: Array<MemberRelationSchema>;
   spouse?: MemberRelationSchema;
   partner?: MemberRelationSchema;
+  partners?: Array<MemberRelationSchema>;
   children?: Array<MemberRelationSchema>;
   siblings?: Array<MemberRelationSchema>;
   generation?: number;
@@ -438,6 +439,7 @@ export type MemberRelationSchema = {
      */
     gender: "male" | "female" | "other" | "unknown";
     birthDate: string | null;
+    deathDate: string | null;
   };
 };
 
@@ -452,7 +454,39 @@ export type MemberLightSchema = {
   avatar?: string;
   gender: MemberGenderSchema;
   birthDate: string | null;
+  deathDate: string | null;
 };
+
+/**
+ * GenealogyTreeItemSchema
+ * Schema for a genealogy tree
+ */
+export type GenealogyTreeItemSchema = {
+  id: string;
+  partners: Array<string>;
+  siblings: Array<string>;
+  parents: Array<string>;
+  children: Array<string>;
+  /**
+   * MemberLightSchema
+   * Light schema for a member - used for relations
+   */
+  member: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    avatar?: string;
+    /**
+     * MemberGenderSchema
+     * Schema for a member's gender
+     */
+    gender: "male" | "female" | "other" | "unknown";
+    birthDate: string | null;
+    deathDate: string | null;
+  };
+};
+
+export type GetIdGenealogyTree = Array<GenealogyTreeItemSchema>;
 
 /**
  * EventSchema
@@ -1058,6 +1092,25 @@ export type MembersControllerUpdateResponses = {
 
 export type MembersControllerUpdateResponse =
   MembersControllerUpdateResponses[keyof MembersControllerUpdateResponses];
+
+export type MembersControllerGetGenealogyTreeData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/members/{id}/genealogy-tree";
+};
+
+export type MembersControllerGetGenealogyTreeResponses = {
+  /**
+   * Successful response
+   */
+  200: GetIdGenealogyTree;
+};
+
+export type MembersControllerGetGenealogyTreeResponse =
+  MembersControllerGetGenealogyTreeResponses[keyof MembersControllerGetGenealogyTreeResponses];
 
 export type RelationsControllerCreateData = {
   /**

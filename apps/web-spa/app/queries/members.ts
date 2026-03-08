@@ -1,6 +1,6 @@
 import type { CreateMemberSchema, UpdateMemberSchema } from '@lonestone/openapi-generator'
 import { SortingToString } from '@lonestone/nzoth/client'
-import { membersControllerCreate, membersControllerGetById, membersControllerGetStats, membersControllerRemove, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
+import { membersControllerCreate, membersControllerGetById, membersControllerGetGenealogyTree, membersControllerGetStats, membersControllerRemove, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
@@ -106,6 +106,26 @@ export function useRemoveMember(id: string) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })
+    },
+  })
+}
+
+export function useGetGenealogyTree(rootMemberId: string | undefined) {
+  return useQuery({
+    queryKey: ['members', 'genealogy-tree', rootMemberId],
+    enabled: Boolean(rootMemberId),
+    queryFn: async () => {
+      if (!rootMemberId) {
+        return []
+      }
+
+      const { data: genealogyTree, error } = await membersControllerGetGenealogyTree({ path: { id: rootMemberId } })
+
+      if (error) {
+        throw error
+      }
+
+      return genealogyTree
     },
   })
 }

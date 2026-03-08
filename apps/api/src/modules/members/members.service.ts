@@ -10,6 +10,8 @@ import { RelationsService } from '../relations/relations.service'
 import { UsersService } from '../users/users.service'
 import {
   CreateMemberDto,
+  GenealogyTreeDto,
+  GenealogyTreeItemDto,
   MemberDto,
   MemberFiltering,
   MemberPagination,
@@ -150,15 +152,15 @@ export class MembersService {
       throw new NotFoundException('Member not found')
     }
 
-    const { parents, spouse, partner, children, siblings } = loadExtendedRelations
+    const { parents, spouse, partner, partners, children, siblings } = loadExtendedRelations
       ? await this.getExtendedRelations(member)
-      : { parents: undefined, spouse: undefined, partner: undefined, children: undefined, siblings: undefined }
+      : { parents: undefined, spouse: undefined, partner: undefined, partners: undefined, children: undefined, siblings: undefined }
 
     return memberToDto(
       member,
       await this.getGeneration(member),
       member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
-      { parents, spouse, partner, children, siblings },
+      { parents, spouse, partner, partners, children, siblings },
     )
   }
 
@@ -174,6 +176,23 @@ export class MembersService {
       await this.getGeneration(member),
       member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
     )
+  }
+
+  async getGenealogyTree(rootId: string, tree: GenealogyTreeDto = [], inspectedMemberIds: string[] = []): Promise<GenealogyTreeDto> {
+    inspectedMemberIds.push(rootId)
+
+    const rootMemberTree = await this.getMemberGenealogyTree(rootId)
+    tree.push(rootMemberTree)
+
+    for (const member of [...rootMemberTree.partners, ...rootMemberTree.children]) {
+      if (inspectedMemberIds.includes(member)) {
+        continue
+      }
+
+      await this.getGenealogyTree(member, tree, inspectedMemberIds)
+    }
+
+    return tree
   }
 
   async create(data: CreateMemberDto & { createdBy: string | undefined }): Promise<Member> {
@@ -434,6 +453,7 @@ export class MembersService {
     parents?: MemberRelationDto[]
     spouse?: MemberRelationDto
     partner?: MemberRelationDto
+    partners?: MemberRelationDto[]
     children?: MemberRelationDto[]
     siblings?: MemberRelationDto[]
   }> {
@@ -486,6 +506,15 @@ export class MembersService {
             member: partnerRelation.member1,
           }
         : undefined
+
+    const allPartnersRelations = baseRelations.filter(relation => relation.type === RelationType.PARTNER || relation.type === RelationType.SPOUSE)
+    const partners = allPartnersRelations.map(relation => ({
+      id: relation.id,
+      startedAt: relation.startedAt,
+      endedAt: relation.endedAt,
+      member: relation.member1.id === member.id ? relation.member2 : relation.member1,
+    }))
+      .sort((relation1, relation2) => (relation1.startedAt?.getTime() || 0) - (relation2.startedAt?.getTime() || 0))
 
     const children = baseRelations
       .filter(relation => relation.type === RelationType.PARENT && relation.member1.id === member.id)
@@ -559,6 +588,19 @@ export class MembersService {
             ),
           }
         : undefined,
+      partners: partners.length
+        ? await Promise.all(
+            partners.map(async partner => ({
+              id: partner.id,
+              startedAt: partner.startedAt,
+              endedAt: partner.endedAt,
+              member: memberToLightDto(
+                partner.member,
+                partner.member.avatar ? await this.mediaService.getFileUrl(partner.member.avatar.id) : undefined,
+              ),
+            })),
+          )
+        : undefined,
       children: children.length
         ? await Promise.all(
             children.map(async child => ({
@@ -585,6 +627,63 @@ export class MembersService {
             })),
           )
         : undefined,
+    }
+  }
+
+  private async getExtendedRelationsLight(member: Member): Promise<{
+    parents: string[]
+    partners: string[]
+    children: string[]
+    siblings: string[]
+  }> {
+    const baseRelations = await this.em.find(Relation, {
+      $or: [
+        { member1: { id: member.id } },
+        { member2: { id: member.id } },
+      ],
+    })
+
+    const parents = baseRelations.filter(relation => relation.type === RelationType.PARENT && relation.member2.id === member.id)
+      .map(relation => relation.member1.id) || []
+
+    const partners = baseRelations.filter(relation => relation.type === RelationType.PARTNER || relation.type === RelationType.SPOUSE)
+      .map(relation => relation.member1.id === member.id ? relation.member2.id : relation.member1.id) || []
+
+    const children = baseRelations.filter(relation => relation.type === RelationType.PARENT && relation.member1.id === member.id)
+      .map(relation => relation.member2.id) || []
+
+    const siblingsRelations = await this.em.find(Relation, {
+      member1: { id: { $in: parents } },
+      member2: { id: { $ne: member.id } },
+      type: RelationType.PARENT,
+    })
+
+    const siblings = [...new Set(siblingsRelations.map(relation => relation.member2.id) || [])]
+
+    return {
+      parents,
+      partners,
+      children,
+      siblings,
+    }
+  }
+
+  private async getMemberGenealogyTree(id: string): Promise<GenealogyTreeItemDto> {
+    const member = await this.em.findOne(Member, { id }, { populate: memberPopulate })
+
+    if (!member) {
+      throw new NotFoundException(`Member not found: ${id}`)
+    }
+
+    const { parents, partners, children, siblings } = await this.getExtendedRelationsLight(member)
+
+    return {
+      id: member.id,
+      parents,
+      partners,
+      children,
+      siblings,
+      member: memberToLightDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined),
     }
   }
 }
