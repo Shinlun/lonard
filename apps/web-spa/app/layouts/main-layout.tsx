@@ -21,9 +21,9 @@ import {
   House,
   LogOut,
   MoonStar,
+  Network,
   Settings,
   Sun,
-  TreePine,
   UserCog,
   Users,
 } from 'lucide-react'
@@ -253,7 +253,7 @@ export default function MainLayout() {
             <span>{t('menu.members')}</span>
           </MenuLink>
           <MenuLink to="/genealogy">
-            <TreePine className="w-4 h-4" />
+            <Network className="w-4 h-4" />
             <span>{t('menu.genealogy')}</span>
           </MenuLink>
         </Menu>

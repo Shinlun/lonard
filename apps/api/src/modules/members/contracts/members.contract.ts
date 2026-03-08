@@ -13,6 +13,7 @@ export const memberLightSchema = z.object({
   id: z.uuid(),
   firstName: z.string(),
   lastName: z.string(),
+  nickname: z.string().nullable().optional(),
   avatar: z.string().optional(),
   gender: memberGenderSchema,
   birthDate: z.coerce.date().nullable(),

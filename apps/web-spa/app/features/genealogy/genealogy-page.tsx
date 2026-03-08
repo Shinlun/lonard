@@ -1,4 +1,4 @@
-import { TreePine } from '@lonestone/ui/icons'
+import { Network } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 import GenealogyTree from './components/genealogy-tree'
 
@@ -8,7 +8,7 @@ export default function GenealogyPage() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <h2 className="flex gap-2 text-xl font-bold">
-        <TreePine />
+        <Network />
         {t('title')}
       </h2>
 

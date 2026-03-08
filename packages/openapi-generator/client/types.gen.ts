@@ -432,6 +432,7 @@ export type MemberRelationSchema = {
     id: string;
     firstName: string;
     lastName: string;
+    nickname?: string | null;
     avatar?: string;
     /**
      * MemberGenderSchema
@@ -451,6 +452,7 @@ export type MemberLightSchema = {
   id: string;
   firstName: string;
   lastName: string;
+  nickname?: string | null;
   avatar?: string;
   gender: MemberGenderSchema;
   birthDate: string | null;
@@ -475,6 +477,7 @@ export type GenealogyTreeItemSchema = {
     id: string;
     firstName: string;
     lastName: string;
+    nickname?: string | null;
     avatar?: string;
     /**
      * MemberGenderSchema
