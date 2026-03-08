@@ -237,7 +237,8 @@
     "error": "Erreur lors de l'ajout du membre"
   },
   "genealogy-page": {
-    "title": "Généalogie"
+    "title": "Généalogie",
+    "root-member-label": "Point de départ"
   },
   "settings-page": {
     "title": "Paramètres"

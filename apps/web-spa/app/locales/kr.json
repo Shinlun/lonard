@@ -237,7 +237,8 @@
     "error": "멤버 추가 오류"
   },
   "genealogy-page": {
-    "title": "가족사"
+    "title": "가족사",
+    "root-member-label": "시작점"
   },
   "settings-page": {
     "title": "설정"
