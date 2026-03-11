@@ -1,6 +1,5 @@
 import { CarouselOverlay } from '@lonestone/ui/components/layout/CarouselOverlay'
 import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
-import { ImagePreview } from '@lonestone/ui/components/layout/MediaPreview'
 import TruncatedText from '@lonestone/ui/components/layout/TruncatedText'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@lonestone/ui/components/primitives/tabs'
@@ -11,6 +10,7 @@ import useCanEditMember from '@/hooks/useCanEditMember'
 import { useUploadFile } from '@/queries/media'
 import { useGetMemberById } from '@/queries/members'
 import MemberAbout from '../member-about/member-about'
+import MemberPosts from '../member-posts/member-posts'
 import MemberPageSkeleton from './member-page-skeleton'
 
 export default function MemberPage() {
@@ -80,7 +80,7 @@ export default function MemberPage() {
             </div>
           </div>
           <Tabs
-            defaultValue={member.authUser ? 'posts' : 'about'}
+            defaultValue="about"
             className="w-full stretch self-start"
           >
             <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent">
@@ -93,7 +93,9 @@ export default function MemberPage() {
                   </>
                 )}
             </TabsList>
-            <TabsContent value="posts" className="stretch mt-4">{t('posts')}</TabsContent>
+            <TabsContent value="posts" className="stretch mt-4">
+              <MemberPosts key={member.id} member={member} />
+            </TabsContent>
             <TabsContent value="about" className="stretch mt-4">
               <MemberAbout member={member} />
             </TabsContent>

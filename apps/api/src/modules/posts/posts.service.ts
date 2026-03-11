@@ -120,6 +120,20 @@ export class PostsService {
     }
   }
 
+  async getByAuthorId(authorId: string, pagination: PostPagination): Promise<PaginatedPostDto> {
+    const [posts, total] = await this.em.findAndCount(Post, { author: { id: authorId } }, { populate: postPopulate })
+
+    return {
+      data: await this.getPostsDtos(posts, authorId),
+      meta: {
+        offset: pagination.offset,
+        pageSize: pagination.pageSize,
+        itemCount: total,
+        hasMore: total > (pagination.offset + 1) * pagination.pageSize,
+      },
+    }
+  }
+
   async create(data: CreatePostDto & { authorId: string }): Promise<Post> {
     const post = new Post()
 

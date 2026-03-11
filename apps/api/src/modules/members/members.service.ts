@@ -5,6 +5,8 @@ import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/commo
 import { Account, Role, Session } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
 import { MediaService } from '../media/media.service'
+import { PaginatedPostDto, PostPagination } from '../posts/contracts/posts.contracts'
+import { PostsService } from '../posts/posts.service'
 import { Relation, RelationType } from '../relations/relations.entity'
 import { RelationsService } from '../relations/relations.service'
 import { UsersService } from '../users/users.service'
@@ -44,6 +46,7 @@ export class MembersService {
     private readonly relationsService: RelationsService,
     private readonly mediaService: MediaService,
     private readonly usersService: UsersService,
+    private readonly postsService: PostsService,
   ) {}
 
   async find(pagination: MemberPagination, sort?: MemberSorting, filter?: MemberFiltering): Promise<PaginatedMemberDto> {
@@ -176,6 +179,16 @@ export class MembersService {
       await this.getGeneration(member),
       member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
     )
+  }
+
+  async getPosts(id: string, pagination: PostPagination): Promise<PaginatedPostDto> {
+    const member = await this.em.findOne(Member, { id }, { populate: memberPopulate })
+
+    if (!member) {
+      throw new NotFoundException('Member not found')
+    }
+
+    return this.postsService.getByAuthorId(id, pagination)
   }
 
   async getGenealogyTree(rootId: string, tree: GenealogyTreeDto = [], inspectedMemberIds: string[] = []): Promise<GenealogyTreeDto> {
