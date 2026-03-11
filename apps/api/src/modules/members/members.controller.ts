@@ -3,6 +3,7 @@ import { Controller, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Manager } from '../auth/auth.decorator'
+import { PaginatedPostDto, postPaginatedSchema, PostPagination, postPaginationQuerySchema } from '../posts/contracts/posts.contracts'
 import {
   CreateMemberDto,
   createMemberSchema,
@@ -55,6 +56,14 @@ export class MembersController {
   @TypedRoute.Get(':id', memberSchema)
   async getById(@TypedParam('id', z.string()) id: string): Promise<MemberDto> {
     return this.membersService.getById(id, true)
+  }
+
+  @TypedRoute.Get(':id/posts', postPaginatedSchema)
+  async getPosts(
+    @TypedParam('id', z.uuid()) id: string,
+    @PaginationParams(postPaginationQuerySchema) pagination: PostPagination,
+  ): Promise<PaginatedPostDto> {
+    return this.membersService.getPosts(id, pagination)
   }
 
   @TypedRoute.Get(':id/genealogy-tree', z.array(genealogyTreeItemSchema))

@@ -1,7 +1,7 @@
 import type { CreateMemberSchema, UpdateMemberSchema } from '@lonestone/openapi-generator'
 import { SortingToString } from '@lonestone/nzoth/client'
-import { membersControllerCreate, membersControllerGetById, membersControllerGetGenealogyTree, membersControllerGetStats, membersControllerRemove, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { membersControllerCreate, membersControllerGetById, membersControllerGetGenealogyTree, membersControllerGetPosts, membersControllerGetStats, membersControllerRemove, membersControllerSearch, membersControllerUpdate } from '@lonestone/openapi-generator'
+import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
 export function useSearchMembers(search: string, offset: number, pageSize: number) {
@@ -107,6 +107,24 @@ export function useRemoveMember(id: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })
     },
+  })
+}
+
+export function useGetMemberPosts(id: string, offset: number, pageSize: number) {
+  return useInfiniteQuery({
+    queryKey: ['members', 'id', id, 'posts', offset, pageSize],
+    queryFn: async ({ pageParam }) => {
+      const { data: posts, error } = await membersControllerGetPosts({ path: { id }, query: { offset: pageParam?.offset, pageSize: pageParam?.pageSize } })
+
+      if (error) {
+        throw error
+      }
+
+      return posts
+    },
+    enabled: Boolean(id),
+    initialPageParam: { offset, pageSize },
+    getNextPageParam: lastPage => lastPage?.meta && lastPage.meta.hasMore ? { offset: lastPage?.meta.offset + lastPage?.meta.pageSize, pageSize: lastPage?.meta.pageSize } : undefined,
   })
 }
 
