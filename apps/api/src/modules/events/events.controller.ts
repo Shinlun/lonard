@@ -2,6 +2,7 @@ import { TypedBody, TypedParam, TypedRoute } from '@lonestone/nzoth/server'
 import { Controller, NotFoundException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import z from 'zod'
+import { EventAuthor } from '../auth/auth.decorator'
 import { CreateEventDto, createEventSchema, EventDto, eventSchema, UpdateEventDto, updateEventSchema } from './contracts/events.contract'
 import { EventsService } from './events.service'
 
@@ -37,22 +38,20 @@ export class EventsController {
   }
 
   @TypedRoute.Patch(':id', eventSchema)
+  @EventAuthor({ source: 'params', key: 'id' })
   async update(
     @TypedParam('id', z.uuid()) id: string,
     @TypedBody(updateEventSchema) body: UpdateEventDto,
-    @Session() session: LoggedInBetterAuthSession,
   ): Promise<EventDto> {
-    const memberId = this.getMemberId(session)
-    return this.eventsService.update(id, body, memberId)
+    return this.eventsService.update(id, body)
   }
 
   @TypedRoute.Delete(':id')
+  @EventAuthor({ source: 'params', key: 'id' })
   async remove(
     @TypedParam('id', z.uuid()) id: string,
-    @Session() session: LoggedInBetterAuthSession,
   ): Promise<void> {
-    const memberId = this.getMemberId(session)
-    return this.eventsService.remove(id, memberId)
+    return this.eventsService.remove(id)
   }
 
   private getMemberId(session: LoggedInBetterAuthSession): string {

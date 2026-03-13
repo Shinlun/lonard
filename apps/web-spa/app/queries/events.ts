@@ -1,4 +1,5 @@
 import type { CreateEventSchema, EventSchema, UpdateEventSchema } from '@lonestone/openapi-generator'
+import type { ApiError } from '@/types/errors'
 import {
   eventsControllerCreate,
   eventsControllerGetAll,
@@ -6,7 +7,6 @@ import {
   eventsControllerRemove,
   eventsControllerUpdate,
 } from '@lonestone/openapi-generator'
-import type { ApiError } from '@/types/errors'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
@@ -108,7 +108,7 @@ export function useCreateEvent() {
         endDate: body.endDate,
         createdAt: now,
         allDay: body.allDay ?? false,
-        type: body.type,
+        type: body.type ?? 'EVENT',
         recurrence: body.recurrence ?? null,
         public: body.public ?? true,
         createdBy: {
@@ -131,7 +131,7 @@ export function useCreateEvent() {
     onSuccess: (createdEvent, _body, context) => {
       queryClient.setQueryData<EventSchema[]>(
         eventsQueryKey,
-        old => {
+        (old) => {
           const currentEvents = old || []
           const withoutOptimistic = context?.optimisticId
             ? currentEvents.filter(event => event.id !== context.optimisticId)

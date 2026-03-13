@@ -27,7 +27,8 @@ export function createMikroOrmOptions(options?: CreateMikroOrmOptions) {
     password: config.database.password,
     metadataProvider: TsMorphMetadataProvider,
     forceUtcTimezone: true,
-    debug: config.env === 'development',
+    // debug: config.env === 'development',
+    debug: false,
     extensions: [SeedManager, Migrator],
     seeder: {
       path: './dist/seeders',

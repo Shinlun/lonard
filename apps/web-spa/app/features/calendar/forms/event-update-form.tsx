@@ -73,6 +73,12 @@ interface EventUpdateFormProps extends DialogProps {
   onOpenChange: (open: boolean) => void
   onEventUpdate?: (event: EventSchema) => void
   onEventDelete?: (eventId: string) => void
+  calendars: {
+    id: string
+    label: string
+    color: string
+    active: boolean
+  }[]
 }
 
 export default function EventUpdateForm({
@@ -80,11 +86,12 @@ export default function EventUpdateForm({
   onOpenChange,
   onEventUpdate,
   onEventDelete,
+  calendars,
   ...props
 }: EventUpdateFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'event-update-form' })
 
-  const initialCalendarEvent = useMemo(() => eventSchemaToCalendarEvent(event), [event])
+  const initialCalendarEvent = useMemo(() => eventSchemaToCalendarEvent(event, calendars), [event, calendars])
   const defaultValues = useMemo(() => getDefaultEventFormValues(initialCalendarEvent), [initialCalendarEvent])
   const form = useForm<EventFormValues>({ defaultValues })
   const [selectedGuests, setSelectedGuests] = useState<EventSchema['guests']>(event.guests)
@@ -313,9 +320,9 @@ export default function EventUpdateForm({
                 name="public"
                 render={({ field }) => (
                   <FormItem className="flex items-center justify-between rounded-md border p-3">
-                    <FormLabel required={false}>{t('public')}</FormLabel>
+                    <FormLabel required={false}>{t('private')}</FormLabel>
                     <FormControl>
-                      <Switch checked={field.value} onCheckedChange={field.onChange} />
+                      <Switch checked={!field.value} onCheckedChange={() => form.setValue('public', !field.value)} />
                     </FormControl>
                   </FormItem>
                 )}

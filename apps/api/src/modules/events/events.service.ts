@@ -47,6 +47,21 @@ export class EventsService {
     return this.getEventDto(event)
   }
 
+  async find(conditions: FilterQuery<Event>) {
+    const results = await this.em.find(Event, conditions)
+
+    return Promise.all(results.map(event => this.getEventDto(event)))
+  }
+
+  async findMemberBirthday(memberId: string) {
+    const birthday = await this.em.findOne(Event, {
+      createdBy: { id: memberId },
+      type: EventType.BIRTHDAY,
+    }, { populate: eventPopulate })
+
+    return birthday ? this.getEventDto(birthday) : undefined
+  }
+
   async create(input: CreateEventDto & { createdById: string }): Promise<EventDto> {
     this.validateDates(input.startDate, input.endDate)
 
@@ -69,13 +84,10 @@ export class EventsService {
     return this.getById(event.id, input.createdById)
   }
 
-  async update(id: string, input: UpdateEventDto, memberId: string): Promise<EventDto> {
+  async update(id: string, input: UpdateEventDto): Promise<EventDto> {
     const event = await this.em.findOne(
       Event,
-      {
-        id,
-        createdBy: { id: memberId },
-      },
+      { id },
       { populate: eventPopulate },
     )
 
@@ -100,11 +112,8 @@ export class EventsService {
     return this.getEventDto(event)
   }
 
-  async remove(id: string, memberId: string): Promise<void> {
-    const event = await this.em.findOne(Event, {
-      id,
-      createdBy: { id: memberId },
-    })
+  async remove(id: string): Promise<void> {
+    const event = await this.em.findOne(Event, { id })
 
     if (!event) {
       throw new NotFoundException('Event not found')

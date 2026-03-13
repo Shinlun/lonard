@@ -136,7 +136,7 @@
     "event-type": "Type",
     "event-type-placeholder": "event",
     "all-day": "Toute la journée",
-    "public": "Événement public",
+    "private": "Événement privé",
     "repeat-event": "Répéter l'événement",
     "recurrence-frequency": "Fréquence",
     "recurrence-frequency-placeholder": "Sélectionner une fréquence",
@@ -168,7 +168,7 @@
     "event-type": "Type",
     "event-type-placeholder": "event",
     "all-day": "Toute la journée",
-    "public": "Événement public",
+    "private": "Événement privé",
     "repeat-event": "Répéter l'événement",
     "recurrence-frequency": "Fréquence",
     "recurrence-frequency-placeholder": "Sélectionner une fréquence",
@@ -204,8 +204,8 @@
     "public-event": "Événement public",
     "private-event": "Événement privé",
     "close": "Fermer",
-    "empty-description": "Aucune description",
-    "author-mention": "(auteur)"
+    "author-mention": "(auteur)",
+    "birthday": "Anniversaire"
   },
   "members-page": {
     "title": "Membres",

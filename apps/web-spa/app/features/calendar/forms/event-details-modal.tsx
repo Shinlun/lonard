@@ -3,7 +3,7 @@ import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
-import { AlignLeft, Calendar, Lock, User, Users } from 'lucide-react'
+import { AlignLeft, Cake, Calendar, Lock, User, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { formatDate, formatDateWithTime } from '@/utils/date'
@@ -99,7 +99,12 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <span>{event.title}</span>
+            <p className="flex gap-2">
+              {event.type === 'BIRTHDAY' && <Cake className="size-4 text-orange-300" />}
+              {t('birthday')}
+              {' '}
+              {event.title}
+            </p>
             {!event.public && (
               <span className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground">
                 <Lock className="size-3.5" />
@@ -118,7 +123,7 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
           {event.public && (
             <div className="border-t pt-4">
               <div className="flex items-start gap-2">
-                <User className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                {event.type === 'EVENT' && <User className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
                 <Link to={`/members/${event.createdBy.id}`} className="min-w-0 flex-1">
                   <div className="flex items-center gap-3 hover:text-primary">
                     <Avatar className="size-10 text-foreground">
@@ -141,12 +146,15 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
             </div>
           )}
 
-          <div className="border-t pt-4">
-            <div className="flex items-start gap-2">
-              <AlignLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-              <p className="text-sm whitespace-pre-wrap">{eventDescription}</p>
-            </div>
-          </div>
+          {event.description
+            && (
+              <div className="border-t pt-4">
+                <div className="flex items-start gap-2">
+                  <AlignLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                  <p className="text-sm whitespace-pre-wrap">{eventDescription}</p>
+                </div>
+              </div>
+            )}
 
           {!event.public && guestsWithAuthor.length > 0 && (
             <div className="border-t pt-4">

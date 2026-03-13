@@ -73,6 +73,7 @@ export function useCreateMember() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members'] })
       queryClient.invalidateQueries({ queryKey: ['members', 'stats'] })
+      queryClient.invalidateQueries({ queryKey: ['events'] })
     },
   })
 }
@@ -91,6 +92,7 @@ export function useUpdateMember(id: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members'] })
       queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })
+      queryClient.invalidateQueries({ queryKey: ['events'] })
     },
   })
 }
@@ -106,6 +108,7 @@ export function useRemoveMember(id: string) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['members', 'id', id] })
+      queryClient.invalidateQueries({ queryKey: ['events'] })
     },
   })
 }

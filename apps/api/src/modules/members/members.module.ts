@@ -1,5 +1,6 @@
 import { forwardRef, Module } from '@nestjs/common'
 import { AuthModule } from '../auth/auth.module'
+import { EventsModule } from '../events/events.module'
 import { MediaModule } from '../media/media.module'
 import { PostsModule } from '../posts/posts.module'
 import { RelationsModule } from '../relations/relations.module'
@@ -13,6 +14,7 @@ import { MembersService } from './members.service'
     MediaModule,
     UsersModule,
     PostsModule,
+    EventsModule,
     forwardRef(() => AuthModule),
   ],
   controllers: [MembersController],

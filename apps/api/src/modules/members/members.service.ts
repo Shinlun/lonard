@@ -2,8 +2,11 @@ import type { CreateAuthUserDto } from '../auth/contracts/auth.contract'
 import { FilterQuery, wrap } from '@mikro-orm/core'
 import { EntityManager } from '@mikro-orm/postgresql'
 import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common'
+import { isSameDay } from 'date-fns'
 import { Account, Role, Session } from '../auth/auth.entity'
 import { AuthService } from '../auth/auth.service'
+import { EventType } from '../events/events.entity'
+import { EventsService } from '../events/events.service'
 import { MediaService } from '../media/media.service'
 import { PaginatedPostDto, PostPagination } from '../posts/contracts/posts.contracts'
 import { PostsService } from '../posts/posts.service'
@@ -47,6 +50,7 @@ export class MembersService {
     private readonly mediaService: MediaService,
     private readonly usersService: UsersService,
     private readonly postsService: PostsService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async find(pagination: MemberPagination, sort?: MemberSorting, filter?: MemberFiltering): Promise<PaginatedMemberDto> {
@@ -226,6 +230,21 @@ export class MembersService {
 
     await this.em.persistAndFlush(member)
 
+    if (data.birthDate) {
+      await this.eventsService.create({
+        createdById: member.id,
+        title: `${data.firstName} ${data.lastName}`,
+        startDate: data.birthDate,
+        endDate: data.birthDate,
+        allDay: true,
+        type: EventType.BIRTHDAY,
+        recurrence: {
+          freq: 'YEARLY',
+        },
+        public: true,
+      })
+    }
+
     if (data.authUser) {
       const user = await this.authService.createUser({
         name: `${data.firstName} ${data.lastName}`,
@@ -271,6 +290,40 @@ export class MembersService {
     const { relations, authUser, ...payload } = data
 
     this.em.assign(member, payload)
+
+    const birthday = await this.eventsService.findMemberBirthday(member.id)
+    if (payload.birthDate) {
+      if (!birthday || !isSameDay(payload.birthDate, birthday.startDate)) {
+        if (birthday) {
+          await this.eventsService.update(birthday.id, {
+            startDate: payload.birthDate,
+            endDate: payload.birthDate,
+            allDay: true,
+          })
+        }
+        else {
+          await this.eventsService.create({
+            createdById: member.id,
+            title: `${member.firstName} ${member.lastName}`,
+            startDate: payload.birthDate,
+            endDate: payload.birthDate,
+            allDay: true,
+            type: EventType.BIRTHDAY,
+            recurrence: {
+              freq: 'YEARLY',
+            },
+            public: true,
+          })
+        }
+      }
+    }
+    else if (!payload.birthDate && birthday) {
+      const birthday = await this.eventsService.findMemberBirthday(member.id)
+
+      if (birthday) {
+        await this.eventsService.remove(birthday.id)
+      }
+    }
 
     if (relations) {
       const newRelations = await Promise.all(relations.map(relation => this.relationsService.create({
@@ -331,6 +384,12 @@ export class MembersService {
       const account = await em.findOne(Account, { user: { id: member.authUser.id } })
 
       const sessions = await em.find(Session, { user: { id: member.authUser.id } })
+
+      const birthday = await this.eventsService.findMemberBirthday(member.id)
+
+      if (birthday) {
+        await this.eventsService.remove(birthday.id)
+      }
 
       if (sessions.length) {
         em.remove(sessions)
