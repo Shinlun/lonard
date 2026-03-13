@@ -2,7 +2,7 @@ import { EntityManager, FilterQuery } from '@mikro-orm/core'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
 import { MediaService } from '../media/media.service'
 import { CreateEventDto, EventDto, UpdateEventDto } from './contracts/events.contract'
-import { Event } from './events.entity'
+import { Event, EventType } from './events.entity'
 import { eventToDto } from './mappers/events.mapper'
 
 const eventPopulate = ['createdBy', 'createdBy.avatar', 'guests', 'guests.avatar'] as const
@@ -56,7 +56,7 @@ export class EventsService {
       startDate: input.startDate,
       endDate: input.endDate,
       allDay: input.allDay ?? false,
-      type: input.type,
+      type: input.type ?? EventType.EVENT,
       recurrence: input.recurrence ?? null,
       public: input.public ?? true,
       createdBy: input.createdById,
@@ -146,5 +146,4 @@ export class EventsService {
       guestAvatarUrlsById,
     })
   }
-
 }

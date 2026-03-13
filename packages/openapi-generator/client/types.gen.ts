@@ -145,7 +145,7 @@ export type CreateEventSchema = {
   startDate: string;
   endDate: string;
   allDay?: boolean;
-  type: string;
+  type?: "BIRTHDAY" | "EVENT";
   recurrence?: {
     freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
     interval?: number;
@@ -167,7 +167,7 @@ export type UpdateEventSchema = {
   startDate?: string;
   endDate?: string;
   allDay?: boolean;
-  type?: string;
+  type?: "BIRTHDAY" | "EVENT";
   recurrence?: {
     freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
     interval?: number;
@@ -798,7 +798,7 @@ export type EventSchema = {
   endDate: string;
   createdAt: string;
   allDay: boolean;
-  type: string;
+  type: "BIRTHDAY" | "EVENT";
   recurrence: {
     freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
     interval?: number;
@@ -1672,7 +1672,7 @@ export type EventsControllerCreateData = {
     startDate: string;
     endDate: string;
     allDay?: boolean;
-    type: string;
+    type?: "BIRTHDAY" | "EVENT";
     recurrence?: {
       freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
       interval?: number;
@@ -1741,7 +1741,7 @@ export type EventsControllerUpdateData = {
     startDate?: string;
     endDate?: string;
     allDay?: boolean;
-    type?: string;
+    type?: "BIRTHDAY" | "EVENT";
     recurrence?: {
       freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
       interval?: number;

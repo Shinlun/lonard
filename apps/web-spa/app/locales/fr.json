@@ -120,7 +120,10 @@
     "location-help-text": "Ajoutez un lieu ou un lien de réunion",
     "create": "Créer",
     "calendars": "Calendriers",
-    "local-time": "Heure locale"
+    "local-time": "Heure locale",
+    "birthdays": "Anniversaires",
+    "public": "Événements publics",
+    "private": "Événements privés"
   },
   "event-create-form": {
     "title": "Créer un événement",

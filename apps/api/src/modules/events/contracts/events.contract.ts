@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { EventType } from '../events.entity'
 
 export const eventMemberSchema = z.object({
   id: z.uuid(),
@@ -30,7 +31,7 @@ export const eventSchema = z.object({
   endDate: z.coerce.date(),
   createdAt: z.coerce.date(),
   allDay: z.boolean(),
-  type: z.string(),
+  type: z.enum(EventType),
   recurrence: eventRecurrenceSchema.nullable(),
   public: z.boolean(),
   createdBy: eventMemberSchema,
@@ -46,7 +47,7 @@ export const createEventSchema = z.object({
   startDate: z.coerce.date(),
   endDate: z.coerce.date(),
   allDay: z.boolean().optional(),
-  type: z.string().min(1),
+  type: z.enum(EventType).optional(),
   recurrence: eventRecurrenceSchema.nullable().optional(),
   public: z.boolean().optional(),
   guestIds: z.array(z.uuid()).optional(),

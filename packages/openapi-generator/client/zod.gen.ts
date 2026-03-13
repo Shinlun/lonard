@@ -247,7 +247,7 @@ export const zCreateEventSchema = z.object({
   startDate: z.string(),
   endDate: z.string(),
   allDay: z.optional(z.boolean()),
-  type: z.string().min(1),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
   recurrence: z.optional(
     z.union([
       z.object({
@@ -282,7 +282,7 @@ export const zUpdateEventSchema = z.object({
   startDate: z.optional(z.string()),
   endDate: z.optional(z.string()),
   allDay: z.optional(z.boolean()),
-  type: z.optional(z.string().min(1)),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
   recurrence: z.optional(
     z.union([
       z.object({
@@ -995,7 +995,7 @@ export const zEventSchema = z.object({
   endDate: z.string(),
   createdAt: z.string(),
   allDay: z.boolean(),
-  type: z.string(),
+  type: z.enum(["BIRTHDAY", "EVENT"]),
   recurrence: z.union([
     z.object({
       freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
@@ -1712,7 +1712,7 @@ export const zEventsControllerCreateData = z.object({
     startDate: z.string(),
     endDate: z.string(),
     allDay: z.optional(z.boolean()),
-    type: z.string().min(1),
+    type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
     recurrence: z.optional(
       z.union([
         z.object({
@@ -1781,7 +1781,7 @@ export const zEventsControllerUpdateData = z.object({
     startDate: z.optional(z.string()),
     endDate: z.optional(z.string()),
     allDay: z.optional(z.boolean()),
-    type: z.optional(z.string().min(1)),
+    type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
     recurrence: z.optional(
       z.union([
         z.object({
