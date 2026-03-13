@@ -80,7 +80,7 @@ export function createEventSchemaFromForm(values: EventFormValues): CreateEventS
     startDate: parseInputDate(values.startDate, values.allDay),
     endDate: parseInputDate(values.endDate, values.allDay),
     allDay: values.allDay,
-    type: 'event',
+    type: 'EVENT',
     recurrence: getRecurrenceFromForm(values),
     public: values.public,
     guestIds: !values.public && values.guestIds.length ? values.guestIds : undefined,
@@ -91,7 +91,18 @@ export function updateEventSchemaFromForm(values: EventFormValues): UpdateEventS
   return createEventSchemaFromForm(values)
 }
 
-export function eventSchemaToCalendarEvent(event: EventSchema, publicColor: string, privateColor: string): CalendarEvent {
+export function eventSchemaToCalendarEvent(event: EventSchema, calendars: {
+  id: string
+  label: string
+  color: string
+  active: boolean
+}[]): CalendarEvent {
+  const eventCalendar = event.type === 'BIRTHDAY'
+    ? calendars.find(calendar => calendar.id === 'birthdays')
+    : event.public
+      ? calendars.find(calendar => calendar.id === 'public')
+      : calendars.find(calendar => calendar.id === 'private')
+
   return {
     id: event.id,
     apiEventId: event.id,
@@ -110,6 +121,7 @@ export function eventSchemaToCalendarEvent(event: EventSchema, publicColor: stri
           until: event.recurrence.until ? new Date(event.recurrence.until) : undefined,
         }
       : undefined,
-    color: event.public ? publicColor : privateColor,
+    color: eventCalendar?.color,
+    calendarId: eventCalendar?.id,
   }
 }

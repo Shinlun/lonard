@@ -1,4 +1,5 @@
 import type { CalendarEvent, ViewType } from 'calendarkit-pro'
+import { cn } from '@lonestone/ui/lib/utils'
 import { Scheduler } from 'calendarkit-pro'
 import { enGB, fr, it, ko, pl } from 'date-fns/locale'
 import { useMemo, useRef, useState } from 'react'
@@ -9,6 +10,7 @@ import { useGetEvents, useUpdateEventById } from '@/queries/events'
 import EventCreateForm from './forms/event-create-form'
 import EventDetailsModal from './forms/event-details-modal'
 import EventUpdateForm from './forms/event-update-form'
+import getCalendarTranslations from './utils/calendar-translations'
 import { eventSchemaToCalendarEvent } from './utils/event-form-mappers'
 
 const now = new Date()
@@ -64,60 +66,40 @@ export default function Calendar() {
 
   const publicColor = useColor(1)
   const privateColor = useColor(9)
+  const birthdayColor = useColor(24)
+
+  const [showBirthdays, setShowBirthdays] = useState(true)
+  const [showPublicEvents, setShowPublicEvents] = useState(true)
+  const [showPrivateEvents, setShowPrivateEvents] = useState(true)
+
+  const calendars = useMemo(() => [{
+    id: 'birthdays',
+    label: t('calendar-scheduler.birthdays'),
+    color: birthdayColor,
+    active: showBirthdays,
+  }, {
+    id: 'public',
+    label: t('calendar-scheduler.public'),
+    color: publicColor,
+    active: showPublicEvents,
+  }, {
+    id: 'private',
+    label: t('calendar-scheduler.private'),
+    color: privateColor,
+    active: showPrivateEvents,
+  }], [
+    showBirthdays,
+    showPublicEvents,
+    showPrivateEvents,
+    publicColor,
+    privateColor,
+    birthdayColor,
+    t,
+  ])
 
   const events = useMemo<CalendarEvent[]>(() => {
-    return (apiEvents || []).map(event => eventSchemaToCalendarEvent(event, publicColor, privateColor))
-  }, [apiEvents, publicColor, privateColor])
-  const schedulerTranslations = useMemo(() => {
-    return {
-      today: t('calendar-scheduler.today', { defaultValue: 'Today' }),
-      month: t('calendar-scheduler.month', { defaultValue: 'Month' }),
-      week: t('calendar-scheduler.week', { defaultValue: 'Week' }),
-      day: t('calendar-scheduler.day', { defaultValue: 'Day' }),
-      agenda: t('calendar-scheduler.agenda', { defaultValue: 'Agenda' }),
-      resource: t('calendar-scheduler.resource', { defaultValue: 'Resource' }),
-      createEvent: t('calendar-scheduler.create-event', { defaultValue: 'Create Event' }),
-      editEvent: t('calendar-scheduler.edit-event', { defaultValue: 'Edit Event' }),
-      delete: t('event-update-form.delete', { defaultValue: 'Delete' }),
-      save: t('event-update-form.save', { defaultValue: 'Save' }),
-      cancel: t('event-update-form.cancel', { defaultValue: 'Cancel' }),
-      title: t('event-create-form.event-title', { defaultValue: 'Title' }),
-      start: t('event-create-form.start-date', { defaultValue: 'Start' }),
-      end: t('event-create-form.end-date', { defaultValue: 'End' }),
-      allDay: t('event-create-form.all-day', { defaultValue: 'All day' }),
-      description: t('event-create-form.event-description', { defaultValue: 'Description' }),
-      repeat: t('event-create-form.repeat-event', { defaultValue: 'Repeat event' }),
-      noRepeat: t('calendar-scheduler.no-repeat', { defaultValue: 'Does not repeat' }),
-      selectCalendar: t('calendar-scheduler.select-calendar', { defaultValue: 'Select calendar' }),
-      selectType: t('calendar-scheduler.select-type', { defaultValue: 'Select type' }),
-      daily: t('event-create-form.daily', { defaultValue: 'Daily' }),
-      weekly: t('event-create-form.weekly', { defaultValue: 'Weekly' }),
-      monthly: t('event-create-form.monthly', { defaultValue: 'Monthly' }),
-      yearly: t('event-create-form.yearly', { defaultValue: 'Yearly' }),
-      event: t('calendar-scheduler.event', { defaultValue: 'Event' }),
-      task: t('calendar-scheduler.task', { defaultValue: 'Task' }),
-      appointmentSchedule: t('calendar-scheduler.appointment-schedule', { defaultValue: 'Appointment schedule' }),
-      new: t('calendar-scheduler.new', { defaultValue: 'New' }),
-      dateAndTime: t('calendar-scheduler.date-and-time', { defaultValue: 'Date & Time' }),
-      timezone: t('calendar-scheduler.timezone', { defaultValue: 'Timezone' }),
-      whosJoining: t('calendar-scheduler.whos-joining', { defaultValue: 'Who\'s joining?' }),
-      suggestedTimes: t('calendar-scheduler.suggested-times', { defaultValue: 'Suggested times' }),
-      viewSuggestions: t('calendar-scheduler.view-suggestions', { defaultValue: 'View suggestions' }),
-      whereWillItBe: t('calendar-scheduler.where-will-it-be', { defaultValue: 'Where will it be?' }),
-      location: t('calendar-scheduler.location', { defaultValue: 'Location' }),
-      descriptionAndAttachments: t('calendar-scheduler.description-and-attachments', { defaultValue: 'Description & attachments' }),
-      dragAndDrop: t('calendar-scheduler.drag-and-drop', { defaultValue: 'Drag & drop' }),
-      guests: t('event-create-form.guests', { defaultValue: 'Guests' }),
-      addAttachment: t('calendar-scheduler.add-attachment', { defaultValue: 'Add attachment' }),
-      moreOptions: t('calendar-scheduler.more-options', { defaultValue: 'More options' }),
-      doesNotRepeat: t('calendar-scheduler.does-not-repeat', { defaultValue: 'Does not repeat' }),
-      locationHelpText: t('calendar-scheduler.location-help-text', { defaultValue: 'Add a place or meeting link' }),
-      // Runtime-only keys used by calendarkit-pro sidebar.
-      create: t('calendar-scheduler.create', { defaultValue: 'Create' }),
-      calendars: t('calendar-scheduler.calendars', { defaultValue: 'Calendars' }),
-      localTime: t('calendar-scheduler.local-time', { defaultValue: 'Local Time' }),
-    }
-  }, [t])
+    return (apiEvents || []).map(event => eventSchemaToCalendarEvent(event, calendars))
+  }, [apiEvents, calendars])
 
   function resolveApiEventId(event: CalendarEvent): string | undefined {
     const eventApiId = (event as { apiEventId?: string }).apiEventId
@@ -224,31 +206,39 @@ export default function Calendar() {
     <div onPointerDownCapture={handleSchedulerPointerDownCapture}>
       <Scheduler
         events={events}
+        calendars={calendars}
+        onCalendarToggle={(calendarId, active) => {
+          if (calendarId === 'birthdays') {
+            setShowBirthdays(active)
+          }
+          else if (calendarId === 'public') {
+            setShowPublicEvents(active)
+          }
+          else if (calendarId === 'private') {
+            setShowPrivateEvents(active)
+          }
+        }}
         view={view}
         onViewChange={setView}
         date={date}
         onDateChange={setDate}
         onEventUpdate={handleSchedulerEventUpdate}
         onEventResize={handleSchedulerEventResize}
-        className="[&_.flex-1.px-4.space-y-5.mt-5]:hidden [&_.mt-auto.px-4.pt-5]:hidden"
-        translations={schedulerTranslations as unknown as Parameters<typeof Scheduler>[0]['translations']}
+        className={cn(
+          // '[&_.flex-1.px-4.space-y-5.mt-5]:hidden', // hide calendars list
+          '[&_.mt-auto.px-4.pt-5]:hidden', // hide timezone selector
+        )}
+        translations={getCalendarTranslations(t)}
         renderEventForm={({ isOpen, onClose, event, initialDate, onSave, onDelete }) => {
           const schedulerEventId = event?.id ? String(event.id) : undefined
           const schedulerApiEventId = (event as { apiEventId?: string } | undefined)?.apiEventId
           const eventId = schedulerApiEventId || schedulerEventId
           const currentEvent = eventId
-            ? apiEvents?.find((item) => {
-                if (item.id === eventId) {
-                  return true
-                }
-                if (schedulerEventId && item.id === schedulerEventId) {
-                  return true
-                }
-                if (schedulerEventId && schedulerEventId.startsWith(`${item.id}-`)) {
-                  return true
-                }
-                return false
-              })
+            ? apiEvents?.find(item =>
+                item.id === eventId
+                || (schedulerEventId && item.id === schedulerEventId)
+                || (schedulerEventId && schedulerEventId.startsWith(`${item.id}-`)),
+              )
             : undefined
 
           if (currentEvent) {
@@ -279,7 +269,7 @@ export default function Calendar() {
                 }}
                 event={displayedEvent}
                 onEventUpdate={(updatedEvent) => {
-                  handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent, publicColor, privateColor), onSave, onClose)
+                  handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent, calendars), onSave, onClose)
                 }}
                 onEventDelete={(deletedEventId) => {
                   onDelete?.(deletedEventId)
@@ -303,7 +293,7 @@ export default function Calendar() {
               }}
               initialEvent={event ?? (initialDate ? { start: initialDate, end: initialDate } : undefined)}
               onEventCreate={(createdEvent) => {
-                handleModalEventCreate(eventSchemaToCalendarEvent(createdEvent, publicColor, privateColor), onSave, onClose)
+                handleModalEventCreate(eventSchemaToCalendarEvent(createdEvent, calendars), onSave, onClose)
               }}
             />
           )

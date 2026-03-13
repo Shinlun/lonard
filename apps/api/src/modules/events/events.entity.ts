@@ -1,4 +1,4 @@
-import { Collection, Entity, Index, ManyToMany, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Collection, Entity, Enum, Index, ManyToMany, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
 import { Member } from '../members/members.entity'
 
 export interface EventRecurrence {
@@ -7,6 +7,11 @@ export interface EventRecurrence {
   count?: number
   until?: Date
   byweekday?: number[]
+}
+
+export enum EventType {
+  BIRTHDAY = 'BIRTHDAY',
+  EVENT = 'EVENT',
 }
 
 @Entity({ tableName: 'event' })
@@ -33,8 +38,8 @@ export class Event {
   @Property({ type: 'boolean', default: false })
   allDay: boolean = false
 
-  @Property()
-  type!: string
+  @Enum({ items: () => EventType, default: EventType.EVENT })
+  type!: EventType
 
   @Property({ type: 'jsonb', nullable: true })
   recurrence: EventRecurrence | null = null

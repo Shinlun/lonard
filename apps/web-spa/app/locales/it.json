@@ -120,7 +120,10 @@
     "location-help-text": "Aggiungi un luogo o un link riunione",
     "create": "Crea",
     "calendars": "Calendari",
-    "local-time": "Ora locale"
+    "local-time": "Ora locale",
+    "birthdays": "Anniversari",
+    "public": "Eventi pubblici",
+    "private": "Eventi privati"
   },
   "event-create-form": {
     "title": "Crea evento",
