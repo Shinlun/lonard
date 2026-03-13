@@ -284,9 +284,9 @@ export default function EventCreateForm({ onOpenChange, initialEvent, onEventCre
                 name="public"
                 render={({ field }) => (
                   <FormItem className="flex items-center justify-between rounded-md border p-3">
-                    <FormLabel required={false}>{t('public')}</FormLabel>
+                    <FormLabel required={false}>{t('private')}</FormLabel>
                     <FormControl>
-                      <Switch checked={field.value} onCheckedChange={field.onChange} />
+                      <Switch checked={!field.value} onCheckedChange={() => form.setValue('public', !field.value)} />
                     </FormControl>
                   </FormItem>
                 )}

@@ -245,7 +245,7 @@ export default function Calendar() {
             const displayedEvent = currentEvent
             const isEventAuthor = displayedEvent.createdBy.id === currentMemberId
 
-            if (!isEventAuthor) {
+            if (!isEventAuthor || displayedEvent.type === 'BIRTHDAY') {
               return (
                 <EventDetailsModal
                   open={isOpen}
@@ -275,6 +275,7 @@ export default function Calendar() {
                   onDelete?.(deletedEventId)
                   onClose()
                 }}
+                calendars={calendars}
               />
             )
           }

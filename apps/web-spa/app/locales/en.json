@@ -136,7 +136,7 @@
     "event-type": "Type",
     "event-type-placeholder": "event",
     "all-day": "All day",
-    "public": "Public event",
+    "private": "Private event",
     "repeat-event": "Repeat event",
     "recurrence-frequency": "Frequency",
     "recurrence-frequency-placeholder": "Select frequency",
@@ -168,7 +168,7 @@
     "event-type": "Type",
     "event-type-placeholder": "event",
     "all-day": "All day",
-    "public": "Public event",
+    "private": "Private event",
     "repeat-event": "Repeat event",
     "recurrence-frequency": "Frequency",
     "recurrence-frequency-placeholder": "Select frequency",
@@ -204,8 +204,8 @@
     "public-event": "Public event",
     "private-event": "Private event",
     "close": "Close",
-    "empty-description": "No description",
-    "author-mention": "(author)"
+    "author-mention": "(author)",
+    "birthday": "Birthday"
   },
   "members-page": {
     "title": "Members",

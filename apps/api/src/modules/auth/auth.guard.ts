@@ -5,6 +5,7 @@ import { Reflector } from '@nestjs/core'
 import { fromNodeHeaders } from 'better-auth/node'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { AuthService } from 'src/modules/auth/auth.service'
+import { Event } from '../events/events.entity'
 import { Member } from '../members/members.entity'
 import { Comment } from '../posts/entities/comments.entity'
 import { Post } from '../posts/entities/posts.entity'
@@ -98,7 +99,7 @@ export class AuthGuard implements CanActivate {
 
         const targetId = request[isAuthor.source][isAuthor.key]
         const targetEntity = request[isAuthor.target]
-        let target: Post | Comment | Reaction | null = null
+        let target: Post | Comment | Reaction | Event | null = null
 
         switch (targetEntity) {
           case 'post':
@@ -109,6 +110,9 @@ export class AuthGuard implements CanActivate {
             break
           case 'reaction':
             target = await this.em.findOne(Reaction, { id: targetId }, { populate: ['member'] })
+            break
+          case 'event':
+            target = await this.em.findOne(Event, { id: targetId }, { populate: ['createdBy'] })
             break
           default:
             throw new UnauthorizedException()

@@ -136,7 +136,7 @@
     "event-type": "유형",
     "event-type-placeholder": "event",
     "all-day": "종일",
-    "public": "공개 이벤트",
+    "private": "비공개 이벤트",
     "repeat-event": "반복 이벤트",
     "recurrence-frequency": "반복 주기",
     "recurrence-frequency-placeholder": "반복 주기를 선택하세요",
@@ -168,7 +168,7 @@
     "event-type": "유형",
     "event-type-placeholder": "event",
     "all-day": "종일",
-    "public": "공개 이벤트",
+    "private": "비공개 이벤트",
     "repeat-event": "반복 이벤트",
     "recurrence-frequency": "반복 주기",
     "recurrence-frequency-placeholder": "반복 주기를 선택하세요",
@@ -204,8 +204,8 @@
     "public-event": "공개 이벤트",
     "private-event": "비공개 이벤트",
     "close": "닫기",
-    "empty-description": "설명이 없습니다",
-    "author-mention": "(작성자)"
+    "author-mention": "(작성자)",
+    "birthday": "생일"
   },
   "members-page": {
     "title": "멤버",
