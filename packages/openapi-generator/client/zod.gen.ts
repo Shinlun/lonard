@@ -3,6 +3,76 @@
 import { z } from "zod";
 
 /**
+ * CreateEventSchema
+ * Schema for creating an event
+ */
+export const zCreateEventSchema = z.object({
+  title: z.string().min(1),
+  description: z.optional(z.union([z.string(), z.null()])),
+  startDate: z.string(),
+  endDate: z.string(),
+  allDay: z.optional(z.boolean()),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
+  recurrence: z.optional(
+    z.union([
+      z.object({
+        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+        count: z.optional(z.int().gt(0).lte(9007199254740991)),
+        until: z.optional(z.string()),
+        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+      }),
+      z.null(),
+    ]),
+  ),
+  public: z.optional(z.boolean()),
+  guestIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+});
+
+/**
+ * UpdateEventSchema
+ * Schema for updating an event
+ */
+export const zUpdateEventSchema = z.object({
+  title: z.optional(z.string().min(1)),
+  description: z.optional(z.union([z.string(), z.null()])),
+  startDate: z.optional(z.string()),
+  endDate: z.optional(z.string()),
+  allDay: z.optional(z.boolean()),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
+  recurrence: z.optional(
+    z.union([
+      z.object({
+        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+        count: z.optional(z.int().gt(0).lte(9007199254740991)),
+        until: z.optional(z.string()),
+        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+      }),
+      z.null(),
+    ]),
+  ),
+  public: z.optional(z.boolean()),
+  guestIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+});
+
+/**
  * CreateCommentSchema
  * Schema for creating a comment
  */
@@ -238,76 +308,6 @@ export const zUpdateMemberSchema = z.object({
 });
 
 /**
- * CreateEventSchema
- * Schema for creating an event
- */
-export const zCreateEventSchema = z.object({
-  title: z.string().min(1),
-  description: z.optional(z.union([z.string(), z.null()])),
-  startDate: z.string(),
-  endDate: z.string(),
-  allDay: z.optional(z.boolean()),
-  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
-  recurrence: z.optional(
-    z.union([
-      z.object({
-        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
-        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
-        count: z.optional(z.int().gt(0).lte(9007199254740991)),
-        until: z.optional(z.string()),
-        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
-      }),
-      z.null(),
-    ]),
-  ),
-  public: z.optional(z.boolean()),
-  guestIds: z.optional(
-    z.array(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  ),
-});
-
-/**
- * UpdateEventSchema
- * Schema for updating an event
- */
-export const zUpdateEventSchema = z.object({
-  title: z.optional(z.string().min(1)),
-  description: z.optional(z.union([z.string(), z.null()])),
-  startDate: z.optional(z.string()),
-  endDate: z.optional(z.string()),
-  allDay: z.optional(z.boolean()),
-  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
-  recurrence: z.optional(
-    z.union([
-      z.object({
-        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
-        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
-        count: z.optional(z.int().gt(0).lte(9007199254740991)),
-        until: z.optional(z.string()),
-        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
-      }),
-      z.null(),
-    ]),
-  ),
-  public: z.optional(z.boolean()),
-  guestIds: z.optional(
-    z.array(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  ),
-});
-
-/**
  * ReactionTypeSchema
  * Schema for a reaction type
  */
@@ -384,6 +384,56 @@ export const zMediaSchema = z.object({
 export const zMediaTypeSchema = z.enum(["image", "video", "audio"]);
 
 export const zPostMultiple = z.array(zMediaSchema);
+
+/**
+ * EventMemberSchema
+ * Schema for event member references
+ */
+export const zEventMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
+});
+
+/**
+ * EventSchema
+ * Schema for an event
+ */
+export const zEventSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  title: z.string(),
+  description: z.union([z.string(), z.null()]),
+  startDate: z.string(),
+  endDate: z.string(),
+  createdAt: z.string(),
+  allDay: z.boolean(),
+  type: z.enum(["BIRTHDAY", "EVENT"]),
+  recurrence: z.union([
+    z.object({
+      freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+      interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+      count: z.optional(z.int().gt(0).lte(9007199254740991)),
+      until: z.optional(z.string()),
+      byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+    }),
+    z.null(),
+  ]),
+  public: z.boolean(),
+  createdBy: zEventMemberSchema,
+  guests: z.array(zEventMemberSchema),
+});
+
+export const zGetDefault = z.array(zEventSchema);
 
 /**
  * CommentAuthorSchema
@@ -962,56 +1012,6 @@ export const zGenealogyTreeItemSchema = z.object({
 });
 
 export const zGetIdGenealogyTree = z.array(zGenealogyTreeItemSchema);
-
-/**
- * EventMemberSchema
- * Schema for event member references
- */
-export const zEventMemberSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  firstName: z.string(),
-  lastName: z.string(),
-  nickname: z.optional(z.union([z.string(), z.null()])),
-  avatar: z.optional(z.string()),
-});
-
-/**
- * EventSchema
- * Schema for an event
- */
-export const zEventSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  title: z.string(),
-  description: z.union([z.string(), z.null()]),
-  startDate: z.string(),
-  endDate: z.string(),
-  createdAt: z.string(),
-  allDay: z.boolean(),
-  type: z.enum(["BIRTHDAY", "EVENT"]),
-  recurrence: z.union([
-    z.object({
-      freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
-      interval: z.optional(z.int().gt(0).lte(9007199254740991)),
-      count: z.optional(z.int().gt(0).lte(9007199254740991)),
-      until: z.optional(z.string()),
-      byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
-    }),
-    z.null(),
-  ]),
-  public: z.boolean(),
-  createdBy: zEventMemberSchema,
-  guests: z.array(zEventMemberSchema),
-});
-
-export const zGetDefault = z.array(zEventSchema);
 
 /**
  * ReactionSchema
@@ -1645,59 +1645,14 @@ export const zCommentsControllerUpdateData = z.object({
  */
 export const zCommentsControllerUpdateResponse = zCommentSchema;
 
-export const zReactionsControllerRemoveData = z.object({
-  body: z.object({
-    postId: z.optional(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-    commentId: z.optional(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-    type: z.enum(["like", "love", "smile", "frown"]),
-  }),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-export const zReactionsControllerCreateData = z.object({
-  body: z.object({
-    type: z.enum(["like", "love", "smile", "frown"]),
-    postId: z.optional(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-    commentId: z.optional(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  }),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a reaction
- */
-export const zReactionsControllerCreateResponse = zReactionSchema;
-
 export const zEventsControllerGetAllData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
-  query: z.optional(z.never()),
+  query: z.optional(
+    z.object({
+      date: z.optional(z.string()),
+    }),
+  ),
 });
 
 /**
@@ -1819,3 +1774,52 @@ export const zEventsControllerUpdateData = z.object({
  * Schema for an event
  */
 export const zEventsControllerUpdateResponse = zEventSchema;
+
+export const zReactionsControllerRemoveData = z.object({
+  body: z.object({
+    postId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    commentId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    type: z.enum(["like", "love", "smile", "frown"]),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zReactionsControllerCreateData = z.object({
+  body: z.object({
+    type: z.enum(["like", "love", "smile", "frown"]),
+    postId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    commentId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a reaction
+ */
+export const zReactionsControllerCreateResponse = zReactionSchema;

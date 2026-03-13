@@ -1,5 +1,6 @@
 import { EntityManager, FilterQuery } from '@mikro-orm/core'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { endOfMonth, startOfMonth } from 'date-fns'
 import { MediaService } from '../media/media.service'
 import { CreateEventDto, EventDto, UpdateEventDto } from './contracts/events.contract'
 import { Event, EventType } from './events.entity'
@@ -14,8 +15,45 @@ export class EventsService {
     private readonly mediaService: MediaService,
   ) {}
 
-  async getAll(memberId: string): Promise<EventDto[]> {
-    const events = await this.em.find(Event, this.getVisibilityWhere(memberId), {
+  async getAll(memberId: string, date?: Date): Promise<EventDto[]> {
+    const and: FilterQuery<Event>[] = [
+      this.getVisibilityWhere(memberId),
+    ]
+
+    const startOfMonthDate = date ? startOfMonth(date) : undefined
+    const endOfMonthDate = date ? endOfMonth(date) : undefined
+
+    if (startOfMonthDate && endOfMonthDate) {
+      and.push({
+        $or: [
+          {
+            $and: [
+              { startDate: { $gte: startOfMonthDate } },
+              { startDate: { $lte: endOfMonthDate } },
+            ],
+          },
+          {
+            $and: [
+              { endDate: { $gte: startOfMonthDate } },
+              { endDate: { $lte: endOfMonthDate } },
+            ],
+          },
+          {
+            $and: [
+              { startDate: { $lte: startOfMonthDate } },
+              { endDate: { $gte: endOfMonthDate } },
+            ],
+          },
+          {
+            $and: [
+              { recurrence: { $ne: null } },
+            ],
+          },
+        ],
+      })
+    }
+
+    const events = await this.em.find(Event, { $and: and }, {
       populate: eventPopulate,
       orderBy: {
         startDate: 'ASC',

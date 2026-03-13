@@ -2,11 +2,13 @@ import type { CalendarEvent, ViewType } from 'calendarkit-pro'
 import { cn } from '@lonestone/ui/lib/utils'
 import { Scheduler } from 'calendarkit-pro'
 import { enGB, fr, it, ko, pl } from 'date-fns/locale'
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 import { useColor } from '@/hooks/useColors'
 import { authClient } from '@/lib/auth-client'
 import { useGetEvents, useUpdateEventById } from '@/queries/events'
+import { formatDate } from '@/utils/date'
 import EventCreateForm from './forms/event-create-form'
 import EventDetailsModal from './forms/event-details-modal'
 import EventUpdateForm from './forms/event-update-form'
@@ -34,11 +36,36 @@ function getSchedulerLanguage(language: string): SchedulerLanguage {
 }
 
 export default function Calendar() {
-  const [view, setView] = useState<ViewType>(() => getDefaultSchedulerView())
-  const [date, setDate] = useState(now)
+  const [searchParams, setSearchParams] = useSearchParams()
+
   const { t, i18n: { language } } = useTranslation()
   const { data: sessionData } = authClient.useSession()
-  const { data: apiEvents, isLoading } = useGetEvents()
+
+  const [date, setDate] = useState(() => typeof searchParams.get('date') === 'string'
+    ? new Date(String(searchParams.get('date')))
+    : now)
+
+  const [view, setView] = useState(() => typeof searchParams.get('view') === 'string'
+    ? searchParams.get('view') as ViewType
+    : getDefaultSchedulerView())
+
+  const handleSearchParamsChange = useCallback((key: string, value: string) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev)
+      next.set(key, value)
+      return next
+    })
+  }, [setSearchParams])
+
+  useEffect(() => {
+    handleSearchParamsChange('date', formatDate(date, 'fr-FR', 'yyyy-MM-dd'))
+  }, [date, handleSearchParamsChange])
+
+  useEffect(() => {
+    handleSearchParamsChange('view', view)
+  }, [view, handleSearchParamsChange])
+
+  const { data: apiEvents, isLoading } = useGetEvents(date)
   const { mutate: updateEventById, isPending: isUpdatingEventDates } = useUpdateEventById()
   const lastDateUpdateRef = useRef<{ key: string, at: number } | null>(null)
   const blockedResizeUpdateRef = useRef<{ key: string, at: number } | null>(null)

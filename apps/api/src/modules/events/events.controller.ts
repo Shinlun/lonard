@@ -1,4 +1,4 @@
-import { TypedBody, TypedParam, TypedRoute } from '@lonestone/nzoth/server'
+import { TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
 import { Controller, NotFoundException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import z from 'zod'
@@ -11,9 +11,12 @@ export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
   @TypedRoute.Get('', z.array(eventSchema))
-  async getAll(@Session() session: LoggedInBetterAuthSession): Promise<EventDto[]> {
+  async getAll(
+    @Session() session: LoggedInBetterAuthSession,
+    @TypedQuery('date', z.coerce.date().optional()) date: Date | undefined,
+  ): Promise<EventDto[]> {
     const memberId = this.getMemberId(session)
-    return this.eventsService.getAll(memberId)
+    return this.eventsService.getAll(memberId, date)
   }
 
   @TypedRoute.Get(':id', eventSchema)

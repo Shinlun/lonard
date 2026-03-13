@@ -44,11 +44,11 @@ function applyEventPatch(event: EventSchema, patch: UpdateEventSchema): EventSch
   }
 }
 
-export function useGetEvents() {
+export function useGetEvents(date?: Date) {
   return useQuery({
-    queryKey: eventsQueryKey,
+    queryKey: [eventsQueryKey, date?.toISOString()],
     queryFn: async () => {
-      const { data: events, error } = await eventsControllerGetAll()
+      const { data: events, error } = await eventsControllerGetAll({ query: { date: date?.toISOString() } })
 
       if (error) {
         throw error
