@@ -64,8 +64,15 @@ export default function MembersPage() {
     }
   }, [isErrorMembers, t])
 
-  const [displayCreateMemberForm, setDisplayCreateMemberForm] = useState(false)
+  const defaultDisplayCreateMemberForm = useMemo(() => searchParams.get('create'), [searchParams])
+  const [displayCreateMemberForm, setDisplayCreateMemberForm] = useState(defaultDisplayCreateMemberForm === 'true')
   const navigate = useNavigate()
+
+  useEffect(() => {
+    const newParams = new URLSearchParams(searchParams)
+    newParams.delete('create')
+    setSearchParams(newParams)
+  }, [searchParams, setSearchParams])
 
   const handleCreateMember = (member: MemberSchema) => {
     navigate(`/members/${member.id}`)
@@ -73,11 +80,11 @@ export default function MembersPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="flex gap-2 text-xl font-bold">
+      <h2 className="flex gap-2 text-xl font-bold mb-4">
         <Users />
         {t('title')}
       </h2>
-      {/* {stats && <MembersStats stats={stats} />} */}
+
       <div className="flex flex-col gap-4 justify-center w-fit m-auto">
         <div className="w-80 lg:w-164 xl:w-248 2xl:w-336 flex flex-col lg:flex-row gap-4 justify-between">
           <ButtonInput

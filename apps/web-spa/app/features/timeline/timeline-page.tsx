@@ -105,7 +105,7 @@ export default function TimelinePage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="flex gap-2 text-xl font-bold">
+      <h2 className="flex gap-2 text-xl font-bold mb-4">
         <ChartGantt />
         {t('title')}
       </h2>

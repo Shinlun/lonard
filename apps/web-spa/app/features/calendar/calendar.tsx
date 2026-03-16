@@ -230,7 +230,7 @@ export default function Calendar() {
   }
 
   return (
-    <div onPointerDownCapture={handleSchedulerPointerDownCapture}>
+    <div onPointerDownCapture={handleSchedulerPointerDownCapture} className="h-full">
       <Scheduler
         events={events}
         calendars={calendars}

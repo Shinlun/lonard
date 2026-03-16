@@ -247,8 +247,13 @@
     "title": "Settings"
   },
   "members-stats": {
+    "title": "Statistics",
     "members": "members",
-    "generations": "generations"
+    "generations": "generations",
+    "live": "Live",
+    "oldest": "Oldest",
+    "youngest": "Youngest",
+    "add-member": "Add member"
   },
   "member-page": {
     "error": "Error loading member",
