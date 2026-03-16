@@ -7,7 +7,7 @@ export default function GenealogyPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <h2 className="flex gap-2 text-xl font-bold">
+      <h2 className="flex gap-2 text-xl font-bold mb-4">
         <Network />
         {t('title')}
       </h2>

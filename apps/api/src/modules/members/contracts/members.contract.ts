@@ -146,11 +146,13 @@ export const membersStatsSchema = z.object({
   membersCount: z.number(),
   generationsCount: z.number(),
   oldestMember: z.object({
+    id: z.uuid(),
     birthDate: z.coerce.date(),
     name: z.string(),
     gender: memberGenderSchema.optional(),
   }).optional(),
   youngestMember: z.object({
+    id: z.uuid(),
     birthDate: z.coerce.date(),
     name: z.string(),
     gender: memberGenderSchema.optional(),

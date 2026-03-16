@@ -246,9 +246,23 @@
   "settings-page": {
     "title": "Paramètres"
   },
+  "upcoming-events": {
+    "title": "Calendrier",
+    "upcoming-events": "Prochains événements",
+    "upcoming-birthdays": "Prochains anniversaires",
+    "no-events": "Aucun événement à venir",
+    "no-events-description": "Aucun événement à venir pour le moment.",
+    "no-events-button": "Voir tous les événements",
+    "no-events-button-description": "Voir tous les événements à venir."
+  },
   "members-stats": {
+    "title": "Statistiques",
     "members": "membres",
-    "generations": "générations"
+    "generations": "générations",
+    "live": "En direct",
+    "oldest": "Le plus âgé",
+    "youngest": "Le plus jeune",
+    "add-member": "Ajouter un membre"
   },
   "member-page": {
     "error": "Erreur lors du chargement du membre",

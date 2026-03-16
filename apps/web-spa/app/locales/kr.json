@@ -247,8 +247,13 @@
     "title": "설정"
   },
   "members-stats": {
+    "title": "통계",
     "members": "멤버",
-    "generations": "세대"
+    "generations": "세대",
+    "live": "실시간",
+    "oldest": "최고령",
+    "youngest": "최연소",
+    "add-member": "멤버 추가"
   },
   "member-page": {
     "error": "멤버 로딩 오류",

@@ -630,11 +630,13 @@ export type MembersStatsSchema = {
   membersCount: number;
   generationsCount: number;
   oldestMember?: {
+    id: string;
     birthDate: string;
     name: string;
     gender?: MemberGenderSchema;
   };
   youngestMember?: {
+    id: string;
     birthDate: string;
     name: string;
     gender?: MemberGenderSchema;

@@ -7,7 +7,7 @@ export default function CalendarPage() {
 
   return (
     <div>
-      <h2 className="flex gap-2 text-xl font-bold">
+      <h2 className="flex gap-2 text-xl font-bold mb-4">
         <CalendarIcon />
         {t('title')}
       </h2>

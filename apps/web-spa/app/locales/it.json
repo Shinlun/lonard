@@ -247,8 +247,13 @@
     "title": "Impostazioni"
   },
   "members-stats": {
+    "title": "Statistiche",
     "members": "membri",
-    "generations": "generazioni"
+    "generations": "generazioni",
+    "live": "Live",
+    "oldest": "Più anziano",
+    "youngest": "Più giovane",
+    "add-member": "Aggiungi membro"
   },
   "member-page": {
     "error": "Errore durante il caricamento del membro",

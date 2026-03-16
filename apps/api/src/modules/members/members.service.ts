@@ -415,6 +415,7 @@ export class MembersService {
       generationsCount: await this.countGenerations(),
       oldestMember: oldestMember
         ? {
+            id: oldestMember.id,
             birthDate: oldestMember.birthDate!,
             name: oldestMember.nickname || oldestMember.firstName,
             gender: oldestMember.gender,
@@ -422,6 +423,7 @@ export class MembersService {
         : undefined,
       youngestMember: youngestMember
         ? {
+            id: youngestMember.id,
             birthDate: youngestMember.birthDate!,
             name: youngestMember.nickname || youngestMember.firstName,
             gender: youngestMember.gender,
