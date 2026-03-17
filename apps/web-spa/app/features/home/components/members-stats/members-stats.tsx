@@ -1,9 +1,7 @@
 import type { CardProps } from '@lonestone/ui/components/primitives/card'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@lonestone/ui/components/primitives/card'
-import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { Network, Plus, Users } from '@lonestone/ui/icons'
-import { cn } from '@lonestone/ui/lib/utils'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useColor } from '@/hooks/useColors'
@@ -21,7 +19,7 @@ function getGenderEmoji(gender?: string): string {
   return gender === 'FEMALE' ? '👵' : '👴'
 }
 
-export default function MembersStats({ className, ...props }: MembersStatsProps) {
+export default function MembersStats({ ...props }: MembersStatsProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'members-stats' })
   const { data: stats, isLoading: isLoadingMembersStats } = useGetMembersStats()
   const navigate = useNavigate()
@@ -35,20 +33,20 @@ export default function MembersStats({ className, ...props }: MembersStatsProps)
   }
 
   return (
-    <Card className={cn('min-w-1/3', className)} {...props}>
+    <Card {...props}>
       <CardHeader>
         <CardTitle>
           {t('title')}
         </CardTitle>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="h-full">
         {isLoadingMembersStats
           ? (
               <MembersStatsSkeleton />
             )
           : (
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col justify-between gap-6 h-full">
                 <div className="grid grid-cols-2 gap-6">
                   <MembersStatsLink to="/members" count={stats.membersCount} title={t('members')} color={colors[0]} icon={Users} />
                   <MembersStatsLink to={genealogyLink} count={stats.generationsCount} title={t('generations')} color={colors[1]} icon={Network} />

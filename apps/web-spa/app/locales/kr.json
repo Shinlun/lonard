@@ -246,6 +246,18 @@
   "settings-page": {
     "title": "설정"
   },
+  "upcoming-events": {
+    "title": "캘린더",
+    "birthdays": "생일",
+    "upcoming-birthdays": "생일 예정",
+    "no-upcoming-birthdays": "생일 예정 없음",
+    "events": "이벤트",
+    "upcoming-events": "저장 날짜",
+    "no-upcoming-events": "이벤트 없음",
+    "see-calendar": "캘린더 보기",
+    "today": "오늘",
+    "tomorrow": "내일"
+  },
   "members-stats": {
     "title": "통계",
     "members": "멤버",

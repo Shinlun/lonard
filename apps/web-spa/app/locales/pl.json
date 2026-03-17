@@ -246,6 +246,18 @@
   "settings-page": {
     "title": "Ustawienia"
   },
+  "upcoming-events": {
+    "title": "Kalendarz",
+    "birthdays": "Urodziny",
+    "upcoming-birthdays": "Urodziny nadchodzące",
+    "no-upcoming-birthdays": "Nie ma urodzin nadchodzących",
+    "events": "Wydarzenia",
+    "upcoming-events": "Zapisz datę",
+    "no-upcoming-events": "Nie ma wydarzeń nadchodzących",
+    "see-calendar": "Zobacz kalendarz",
+    "today": "Dziś",
+    "tomorrow": "Jutro"
+  },
   "members-stats": {
     "title": "Statystyki",
     "members": "członkowie",

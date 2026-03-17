@@ -22,4 +22,10 @@ const genderColors = {
   [MemberGenderSchema.UNKNOWN]: 'muted-foreground',
 }
 
-export { genderColors, useColor, useColors }
+const eventColors = {
+  PUBLIC: 'oklch(0.73 0.18 150.0)',
+  PRIVATE: 'oklch(0.73 0.18 750.0)',
+  BIRTHDAY: 'oklch(0.73 0.18 1875.0)',
+}
+
+export { eventColors, genderColors, useColor, useColors }

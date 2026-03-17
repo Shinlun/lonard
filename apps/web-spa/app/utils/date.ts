@@ -16,12 +16,12 @@ function getLocale(locale: string) {
   return fr
 }
 
-function getFormatString(locale: string) {
+function getFormatString(locale: string, mode: 'long' | 'short' = 'long') {
   if (locale.startsWith('en'))
-    return 'MMMM d yyyy'
+    return mode === 'long' ? 'MMMM d yyyy' : 'MMMM d'
   if (locale.startsWith('kr'))
-    return 'yyyy MMMM d'
-  return 'd MMMM yyyy'
+    return mode === 'long' ? 'yyyy MMMM d' : 'MMMM d'
+  return mode === 'long' ? 'd MMMM yyyy' : 'd MMMM'
 }
 
 function getFormatStringWithTime(locale: string, mode: 'long' | 'short' = 'short') {
@@ -35,6 +35,10 @@ function getFormatStringWithTime(locale: string, mode: 'long' | 'short' = 'short
 
 export function formatDate(date: Date, locale: string, formatString?: string) {
   return format(date, formatString ?? getFormatString(locale), { locale: getLocale(locale) })
+}
+
+export function formatUpcomingEvent(date: Date, locale: string) {
+  return format(date, getFormatString(locale, 'short'), { locale: getLocale(locale) })
 }
 
 export function formatDateWithTime(date: Date, locale: string, mode: 'long' | 'short' = 'short', formatString?: string) {
