@@ -13,9 +13,9 @@ export default function HomePage() {
         {t('title')}
       </h2>
 
-      <div className="flex gap-4 flex-col lg:flex-row">
-        <MembersStats />
-        <UpcomingEvents />
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+        <UpcomingEvents className="flex-1" />
+        <MembersStats className="flex-1" />
       </div>
     </div>
   )

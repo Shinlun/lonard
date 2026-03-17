@@ -46,7 +46,7 @@ function applyEventPatch(event: EventSchema, patch: UpdateEventSchema): EventSch
 
 export function useGetEvents(date?: Date) {
   return useQuery({
-    queryKey: [eventsQueryKey, date?.toISOString()],
+    queryKey: eventsQueryKey,
     queryFn: async () => {
       const { data: events, error } = await eventsControllerGetAll({ query: { date: date?.toISOString() } })
 
@@ -141,6 +141,7 @@ export function useCreateEvent() {
         },
       )
       queryClient.setQueryData(['events', 'id', createdEvent.id], createdEvent)
+      queryClient.invalidateQueries({ queryKey: ['members', 'stats'] })
     },
     onError: (_error, _body, context) => {
       if (context && context.prevData !== undefined) {
@@ -192,6 +193,7 @@ export function useUpdateEvent(id: string) {
           : [updatedEvent],
       )
       queryClient.setQueryData(['events', 'id', id], updatedEvent)
+      queryClient.invalidateQueries({ queryKey: ['members', 'stats'] })
     },
     onError: (_error, _body, context) => {
       if (context && context.prevEventsData !== undefined) {
@@ -246,6 +248,7 @@ export function useUpdateEventById() {
           : [updatedEvent],
       )
       queryClient.setQueryData(['events', 'id', updatedEvent.id], updatedEvent)
+      queryClient.invalidateQueries({ queryKey: ['members', 'stats'] })
     },
     onError: (_error, _variables, context) => {
       if (context && context.prevEventsData !== undefined) {
@@ -268,7 +271,7 @@ export function useDeleteEvent(id: string) {
       }
     },
     onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey: eventsQueryKey })
+      await queryClient.cancelQueries({ queryKey: [eventsQueryKey] })
       await queryClient.cancelQueries({ queryKey: ['events', 'id', id] })
 
       const prevEventsData = queryClient.getQueryData<EventSchema[]>(eventsQueryKey)
@@ -289,6 +292,9 @@ export function useDeleteEvent(id: string) {
       if (context && context.prevEventData !== undefined) {
         queryClient.setQueryData(['events', 'id', id], context.prevEventData)
       }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['members', 'stats'] })
     },
   })
 }

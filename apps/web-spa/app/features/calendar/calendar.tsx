@@ -5,7 +5,7 @@ import { enGB, fr, it, ko, pl } from 'date-fns/locale'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
-import { useColor } from '@/hooks/useColors'
+import { eventColors } from '@/hooks/useColors'
 import { authClient } from '@/lib/auth-client'
 import { useGetEvents, useUpdateEventById } from '@/queries/events'
 import { formatDate } from '@/utils/date'
@@ -91,10 +91,6 @@ export default function Calendar() {
     }
   }, [normalizedLanguage])
 
-  const publicColor = useColor(1)
-  const privateColor = useColor(9)
-  const birthdayColor = useColor(24)
-
   const [showBirthdays, setShowBirthdays] = useState(true)
   const [showPublicEvents, setShowPublicEvents] = useState(true)
   const [showPrivateEvents, setShowPrivateEvents] = useState(true)
@@ -102,25 +98,22 @@ export default function Calendar() {
   const calendars = useMemo(() => [{
     id: 'birthdays',
     label: t('calendar-scheduler.birthdays'),
-    color: birthdayColor,
+    color: eventColors.BIRTHDAY,
     active: showBirthdays,
   }, {
     id: 'public',
     label: t('calendar-scheduler.public'),
-    color: publicColor,
+    color: eventColors.PUBLIC,
     active: showPublicEvents,
   }, {
     id: 'private',
     label: t('calendar-scheduler.private'),
-    color: privateColor,
+    color: eventColors.PRIVATE,
     active: showPrivateEvents,
   }], [
     showBirthdays,
     showPublicEvents,
     showPrivateEvents,
-    publicColor,
-    privateColor,
-    birthdayColor,
     t,
   ])
 
@@ -259,14 +252,26 @@ export default function Calendar() {
         renderEventForm={({ isOpen, onClose, event, initialDate, onSave, onDelete }) => {
           const schedulerEventId = event?.id ? String(event.id) : undefined
           const schedulerApiEventId = (event as { apiEventId?: string } | undefined)?.apiEventId
-          const eventId = schedulerApiEventId || schedulerEventId
-          const currentEvent = eventId
+          const selectedEventId = searchParams.get('event') ?? schedulerApiEventId ?? schedulerEventId
+
+          if (searchParams.get('event')) {
+            isOpen = true
+          }
+
+          const currentEvent = selectedEventId
             ? apiEvents?.find(item =>
-                item.id === eventId
+                item.id === selectedEventId
                 || (schedulerEventId && item.id === schedulerEventId)
                 || (schedulerEventId && schedulerEventId.startsWith(`${item.id}-`)),
               )
             : undefined
+
+          const handleCloseModal = () => {
+            const newSearchParams = new URLSearchParams(window.location.search)
+            newSearchParams.delete('event')
+            setSearchParams(newSearchParams)
+            onClose()
+          }
 
           if (currentEvent) {
             const displayedEvent = currentEvent
@@ -278,7 +283,7 @@ export default function Calendar() {
                   open={isOpen}
                   onOpenChange={(open) => {
                     if (!open) {
-                      onClose()
+                      handleCloseModal()
                     }
                   }}
                   event={displayedEvent}
@@ -291,23 +296,23 @@ export default function Calendar() {
                 open={isOpen}
                 onOpenChange={(open) => {
                   if (!open) {
-                    onClose()
+                    handleCloseModal()
                   }
                 }}
                 event={displayedEvent}
                 onEventUpdate={(updatedEvent) => {
-                  handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent, calendars), onSave, onClose)
+                  handleModalEventUpdate(eventSchemaToCalendarEvent(updatedEvent, calendars), onSave, handleCloseModal)
                 }}
                 onEventDelete={(deletedEventId) => {
                   onDelete?.(deletedEventId)
-                  onClose()
+                  handleCloseModal()
                 }}
                 calendars={calendars}
               />
             )
           }
 
-          if (eventId && !currentEvent) {
+          if (selectedEventId && !currentEvent) {
             return null
           }
 

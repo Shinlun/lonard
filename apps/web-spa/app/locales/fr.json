@@ -248,12 +248,15 @@
   },
   "upcoming-events": {
     "title": "Calendrier",
-    "upcoming-events": "Prochains événements",
-    "upcoming-birthdays": "Prochains anniversaires",
-    "no-events": "Aucun événement à venir",
-    "no-events-description": "Aucun événement à venir pour le moment.",
-    "no-events-button": "Voir tous les événements",
-    "no-events-button-description": "Voir tous les événements à venir."
+    "birthdays": "Anniversaires",
+    "upcoming-birthdays": "Les anniversaires qui approchent",
+    "no-upcoming-birthdays": "Aucun anniversaire à venir",
+    "events": "Événements",
+    "upcoming-events": "Les événements à venir",
+    "no-upcoming-events": "Aucun événement à venir",
+    "see-calendar": "Voir le calendrier",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain"
   },
   "members-stats": {
     "title": "Statistiques",

@@ -246,6 +246,18 @@
   "settings-page": {
     "title": "Impostazioni"
   },
+  "upcoming-events": {
+    "title": "Calendario",
+    "birthdays": "Anniversari",
+    "upcoming-birthdays": "I prossimi anniversari",
+    "no-upcoming-birthdays": "Nessun anniversario imminente",
+    "events": "Eventi",
+    "upcoming-events": "Salva la data",
+    "no-upcoming-events": "Nessun evento imminente",
+    "see-calendar": "Visualizza il calendario",
+    "today": "Oggi",
+    "tomorrow": "Domani"
+  },
   "members-stats": {
     "title": "Statistiche",
     "members": "membri",

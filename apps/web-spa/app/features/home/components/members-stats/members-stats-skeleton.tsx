@@ -7,7 +7,10 @@ export default function MembersStatsSkeleton() {
         <Skeleton className="w-full h-20 rounded-xl" />
         <Skeleton className="w-full h-20 rounded-xl" />
       </div>
-      <Skeleton className="w-full h-20 rounded-xl" />
+      <div className="flex flex-col gap-2">
+        <Skeleton className="w-1/3 h-5" />
+        <Skeleton className="w-1/3 h-5" />
+      </div>
     </div>
   )
 }
