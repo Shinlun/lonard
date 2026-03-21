@@ -1,6 +1,7 @@
 import { House } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 import MembersStats from './components/members-stats/members-stats'
+import News from './components/news/news'
 import UpcomingEvents from './components/upcoming-events/upcoming-events'
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
         <UpcomingEvents className="flex-1" />
+        <News className="flex-1" />
         <MembersStats className="flex-1" />
       </div>
     </div>

@@ -1,8 +1,11 @@
 import { Skeleton } from '@lonestone/ui/components/primitives/skeleton'
+import { cn } from '@lonestone/ui/lib/utils'
 
-export default function UpcomingEventsSkeleton() {
+interface UpcomingEventsSkeletonProps extends React.ComponentProps<'div'> {}
+
+export default function UpcomingEventsSkeleton({ className, ...props }: UpcomingEventsSkeletonProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className={cn('flex flex-col gap-4', className)} {...props}>
       <div className="flex gap-2">
         <Skeleton className="w-full h-5" />
         <Skeleton className="w-full h-5" />

@@ -258,11 +258,15 @@
     "today": "Aujourd'hui",
     "tomorrow": "Demain"
   },
+  "news": {
+    "title": "Actualités",
+    "no-news": "Aucune actualité récente",
+    "view-all": "Voir toutes les actualités"
+  },
   "members-stats": {
     "title": "Statistiques",
     "members": "membres",
     "generations": "générations",
-    "live": "En direct",
     "oldest": "Le plus âgé",
     "youngest": "Le plus jeune",
     "add-member": "Ajouter un membre"

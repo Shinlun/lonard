@@ -26,7 +26,7 @@ import CounterButton from '../timeline/components/counter-button'
 import CommentItem from './components/comment-item'
 import CommentDeleteForm from './forms/comment-delete-form'
 
-const COMMENTS_PAGE_SIZE = 10
+const COMMENTS_PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_COMMENTS || '10')
 
 export default function PostPage() {
   const { id } = useParams<{ id: string }>()

@@ -98,17 +98,22 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
     <Dialog {...props} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex flex-col justify-center gap-2">
             <p className="flex gap-2">
-              {event.type === 'BIRTHDAY' && <Cake className="size-4 text-orange-300" />}
-              {t('birthday')}
-              {' '}
+              {event.type === 'BIRTHDAY'
+                && (
+                  <span className="flex items-center gap-2">
+                    <Cake className="size-4 text-orange-300" />
+                    {t('birthday')}
+                    {' '}
+                  </span>
+                )}
               {event.title}
             </p>
             {!event.public && (
-              <span className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground">
-                <Lock className="size-3.5" />
+              <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
                 {t('private-event')}
+                <Lock className="size-3 mb-0.5" />
               </span>
             )}
           </DialogTitle>
