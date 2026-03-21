@@ -9,9 +9,9 @@ export const Public = () => SetMetadata('PUBLIC', true)
 export const Optional = () => SetMetadata('OPTIONAL', true)
 export const Admin = () => SetMetadata('ADMIN', true)
 
-export type CurrentMemberSource = 'headers' | 'params' | 'body'
+export type CurrentUserSource = 'headers' | 'params' | 'body'
 
-export const CurrentMember = ({ source, key }: { source: CurrentMemberSource, key: string }) => SetMetadata('CURRENT_MEMBER', { source, key })
+export const CurrentUser = ({ source, key }: { source: CurrentUserSource, key: string }) => SetMetadata('CURRENT_USER', { source, key })
 
 export type ManagerSource = 'headers' | 'params' | 'body'
 

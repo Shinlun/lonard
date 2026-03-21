@@ -2,7 +2,7 @@ import { TypedBody, TypedParam, TypedRoute } from '@lonestone/nzoth/server'
 import { Controller, NotFoundException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
-import { Admin, CurrentMember } from '../auth/auth.decorator'
+import { Admin, CurrentUser } from '../auth/auth.decorator'
 import { UiPreferences } from '../auth/auth.entity'
 import { BanAuthUserDto, banAuthUserSchema, uiPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
 import { UsersService } from './users.service'
@@ -33,7 +33,7 @@ export class UsersController {
   }
 
   @TypedRoute.Patch(':id/ui-preferences')
-  @CurrentMember({ source: 'params', key: 'id' })
+  @CurrentUser({ source: 'params', key: 'id' })
   async updateUiPreferences(
     @TypedParam('id', z.uuid()) id: string,
     @TypedBody(updateUserUiPreferencesSchema) data: UpdateUserUiPreferencesDto,
