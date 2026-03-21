@@ -23,6 +23,15 @@ import { PostsService } from './posts.service'
 export class PostsController {
   constructor(private readonly postsService: PostsService) {}
 
+  @TypedRoute.Get('', postPaginatedSchema)
+  async getPosts(
+    @PaginationParams(postPaginationQuerySchema) pagination: PostPagination,
+    @SortingParams(postSortingSchema) sort: PostSorting,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PaginatedPostDto> {
+    return this.postsService.getPosts(pagination, sort, session.user.member!.id)
+  }
+
   @TypedRoute.Get('draft', postSchema)
   async getDraft(
     @Session() session: LoggedInBetterAuthSession,

@@ -14,8 +14,8 @@ export class Comment {
   @ManyToOne(() => Post, { fieldName: 'postId' })
   post!: Post
 
-  @ManyToOne(() => Member, { fieldName: 'authorId' })
-  author!: Member
+  @ManyToOne(() => Member, { fieldName: 'authorId', nullable: true })
+  author: Member | null = null
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()

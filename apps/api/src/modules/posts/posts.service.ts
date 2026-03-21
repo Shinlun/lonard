@@ -70,6 +70,33 @@ export class PostsService {
     return post ? this.getPostDto(post, memberId) : null
   }
 
+  async getPosts(pagination: PostPagination, sort: PostSorting, memberId?: string): Promise<PaginatedPostDto> {
+    const orderBy: Record<string, 'ASC' | 'DESC'> = {}
+
+    if (sort?.length) {
+      sort.forEach((sortItem) => {
+        orderBy[sortItem.property] = sortItem.direction.toUpperCase() as
+        | 'ASC'
+        | 'DESC'
+      })
+    }
+    if (!orderBy.publishedAt) {
+      orderBy.publishedAt = 'DESC'
+    }
+
+    const [posts, total] = await this.em.findAndCount(Post, { publishedAt: { $ne: null } }, { orderBy, populate: postPopulate })
+
+    return {
+      data: await this.getPostsDtos(posts, memberId),
+      meta: {
+        offset: pagination.offset,
+        pageSize: pagination.pageSize,
+        itemCount: total,
+        hasMore: total > (pagination.offset + 1) * pagination.pageSize,
+      },
+    }
+  }
+
   async search(pagination: PostPagination, sort: PostSorting, search: string, memberId?: string): Promise<PaginatedPostDto> {
     const where: FilterQuery<Post> = { publishedAt: { $ne: null } }
     const orderBy: Record<string, 'ASC' | 'DESC'> = {}
@@ -163,7 +190,7 @@ export class PostsService {
 
     this.em.assign(post, {
       ...payload,
-      publishedAt: draft ? null : new Date(),
+      publishedAt: draft ? null : post.publishedAt ?? new Date(),
     })
 
     if (mediaIds?.length) {

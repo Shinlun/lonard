@@ -44,7 +44,7 @@ export const commentSchema = z.object({
   content: z.string(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date().nullable(),
-  author: commentAuthorSchema,
+  author: commentAuthorSchema.nullable(),
   reactions: z.array(commentReactionSchema),
   stats: commentStatsSchema,
 }).meta({

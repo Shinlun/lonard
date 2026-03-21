@@ -15,9 +15,9 @@ export default function HomePage() {
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
-        <UpcomingEvents className="flex-1" />
-        <News className="flex-1" />
-        <MembersStats className="flex-1" />
+        <UpcomingEvents className="col-span-1" />
+        <MembersStats className="col-span-1" />
+        <News className="col-span-1" />
       </div>
     </div>
   )
