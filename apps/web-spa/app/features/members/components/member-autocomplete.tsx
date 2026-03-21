@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import useDebounce from '@/hooks/useDebounce'
 import { useSearchMembers } from '@/queries/members'
 
-const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_AUTOCOMPLETE_SEARCH_RESULTS || '10')
+const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_AUTOCOMPLETE_SEARCH_RESULTS ?? '10')
 
 interface MemberAutocompleteProps {
   excludedIds?: string[]

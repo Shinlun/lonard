@@ -297,21 +297,15 @@ export type CommentSchema = {
   content: string;
   createdAt: string;
   updatedAt: string | null;
-  author: CommentAuthorSchema;
+  author: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    nickname?: string | null;
+    avatar?: string;
+  } | null;
   reactions: Array<CommentReactionSchema>;
   stats: CommentStatsSchema;
-};
-
-/**
- * CommentAuthorSchema
- * Schema for a comment author
- */
-export type CommentAuthorSchema = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string | null;
-  avatar?: string;
 };
 
 /**
@@ -371,6 +365,20 @@ export type CommentStatsSchema = {
 };
 
 /**
+ * PostPaginatedSchema
+ * Schema for a paginated list of posts
+ */
+export type PostPaginatedSchema = {
+  data: Array<PostSchema>;
+  meta: {
+    offset: number;
+    pageSize: number;
+    itemCount: number;
+    hasMore: boolean;
+  };
+};
+
+/**
  * PostSchema
  * Schema for a post
  */
@@ -381,33 +389,25 @@ export type PostSchema = {
   publishedAt: string | null;
   createdAt: string;
   updatedAt: string | null;
-  /**
-   * PostAuthorSchema
-   * Schema for a post author
-   */
   author: {
     id: string;
     firstName: string;
     lastName: string;
     nickname?: string | null;
     avatar?: string;
-  };
+  } | null;
   comments: Array<{
     id: string;
     content: string;
     createdAt: string;
     updatedAt: string | null;
-    /**
-     * CommentAuthorSchema
-     * Schema for a comment author
-     */
     author: {
       id: string;
       firstName: string;
       lastName: string;
       nickname?: string | null;
       avatar?: string;
-    };
+    } | null;
     reactions: Array<{
       id: string;
       /**
@@ -491,18 +491,6 @@ export type PostSchema = {
 };
 
 /**
- * PostAuthorSchema
- * Schema for a post author
- */
-export type PostAuthorSchema = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  nickname?: string | null;
-  avatar?: string;
-};
-
-/**
  * PostCommentSchema
  * Schema for a post comment
  */
@@ -511,7 +499,13 @@ export type PostCommentSchema = {
   content: string;
   createdAt: string;
   updatedAt: string | null;
-  author: CommentAuthorSchema;
+  author: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    nickname?: string | null;
+    avatar?: string;
+  } | null;
   reactions: Array<CommentReactionSchema>;
   stats: CommentStatsSchema;
 };
@@ -553,20 +547,6 @@ export type PostStatsSchema = {
   hasSmiled: boolean;
   hasFrowned: boolean;
   hasCommented: boolean;
-};
-
-/**
- * PostPaginatedSchema
- * Schema for a paginated list of posts
- */
-export type PostPaginatedSchema = {
-  data: Array<PostSchema>;
-  meta: {
-    offset: number;
-    pageSize: number;
-    itemCount: number;
-    hasMore: boolean;
-  };
 };
 
 /**
@@ -1347,6 +1327,63 @@ export type UsersControllerUpdateUiPreferencesResponses = {
   200: unknown;
 };
 
+export type PostsControllerGetPostsData = {
+  body?: never;
+  path?: never;
+  query: {
+    /**
+     * SortingQueryStringSchema
+     * Schema for sorting items
+     */
+    sort?: string;
+    /**
+     * Starting position of the query
+     */
+    offset: number;
+    /**
+     * Number of items to return
+     */
+    pageSize: number;
+  };
+  url: "/api/posts";
+};
+
+export type PostsControllerGetPostsResponses = {
+  /**
+   * Schema for a paginated list of posts
+   */
+  200: PostPaginatedSchema;
+};
+
+export type PostsControllerGetPostsResponse =
+  PostsControllerGetPostsResponses[keyof PostsControllerGetPostsResponses];
+
+export type PostsControllerCreateData = {
+  /**
+   * CreatePostSchema
+   * Schema for creating a post
+   */
+  body: {
+    title?: string;
+    content?: string;
+    mediaIds?: Array<string>;
+    draft?: boolean;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/posts";
+};
+
+export type PostsControllerCreateResponses = {
+  /**
+   * Schema for a post
+   */
+  200: PostSchema;
+};
+
+export type PostsControllerCreateResponse =
+  PostsControllerCreateResponses[keyof PostsControllerCreateResponses];
+
 export type PostsControllerGetDraftData = {
   body?: never;
   path?: never;
@@ -1455,32 +1492,6 @@ export type PostsControllerUpdateResponses = {
 
 export type PostsControllerUpdateResponse =
   PostsControllerUpdateResponses[keyof PostsControllerUpdateResponses];
-
-export type PostsControllerCreateData = {
-  /**
-   * CreatePostSchema
-   * Schema for creating a post
-   */
-  body: {
-    title?: string;
-    content?: string;
-    mediaIds?: Array<string>;
-    draft?: boolean;
-  };
-  path?: never;
-  query?: never;
-  url: "/api/posts";
-};
-
-export type PostsControllerCreateResponses = {
-  /**
-   * Schema for a post
-   */
-  200: PostSchema;
-};
-
-export type PostsControllerCreateResponse =
-  PostsControllerCreateResponses[keyof PostsControllerCreateResponses];
 
 export type PostsControllerPublishData = {
   body?: never;

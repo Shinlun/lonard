@@ -19,13 +19,15 @@ export function commentToDto(comment: Comment, authorAvatarUrl?: string, memberI
     content: comment.content,
     createdAt: comment.createdAt,
     updatedAt: comment.updatedAt,
-    author: {
-      id: comment.author.id,
-      firstName: comment.author.firstName,
-      lastName: comment.author.lastName,
-      nickname: comment.author.nickname,
-      avatar: authorAvatarUrl,
-    },
+    author: comment.author
+      ? {
+          id: comment.author.id,
+          firstName: comment.author.firstName,
+          lastName: comment.author.lastName,
+          nickname: comment.author.nickname,
+          avatar: authorAvatarUrl,
+        }
+      : null,
     reactions: reactions.map(reactionToDto),
     stats: {
       likes,

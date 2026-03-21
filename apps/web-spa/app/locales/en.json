@@ -249,10 +249,8 @@
   "upcoming-events": {
     "title": "Calendar",
     "birthdays": "Birthdays",
-    "upcoming-birthdays": "Upcoming birthdays",
     "no-upcoming-birthdays": "No upcoming birthdays",
     "events": "Events",
-    "upcoming-events": "Save the date",
     "no-upcoming-events": "No upcoming events",
     "see-calendar": "View calendar",
     "today": "Today",
@@ -261,7 +259,18 @@
   "news": {
     "title": "News",
     "no-news": "No recent news",
-    "view-all": "View all news"
+    "view-all": "View all news",
+    "text-item-published-by": "<title>{{title}}</title> published by <author>{{author}}</author>",
+    "media-item-published-by": "<author>{{author}}</author> shared <mediaCount>{{mediaCount}}</mediaCount> media contents",
+    "image-item-published-by_one": "<author>{{author}}</author> shared <mediaCount>{{imageCount}}</mediaCount> image",
+    "image-item-published-by_some": "<author>{{author}}</author> shared <mediaCount>{{imageCount}}</mediaCount> images",
+    "image-item-published-by_many": "<author>{{author}}</author> shared a photo album",
+    "video-item-published-by_one": "<author>{{author}}</author> shared <mediaCount>{{videoCount}}</mediaCount> video",
+    "video-item-published-by_some": "<author>{{author}}</author> shared <mediaCount>{{videoCount}}</mediaCount> videos",
+    "video-item-published-by_many": "<author>{{author}}</author> shared a video album",
+    "audio-item-published-by_one": "<author>{{author}}</author> shared <mediaCount>{{audioCount}}</mediaCount> audio file",
+    "audio-item-published-by_some": "<author>{{author}}</author> shared <mediaCount>{{audioCount}}</mediaCount> audio files",
+    "audio-item-published-by_many": "<author>{{author}}</author> shared an audio album"
   },
   "members-stats": {
     "title": "Statistics",

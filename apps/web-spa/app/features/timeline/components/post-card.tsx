@@ -23,7 +23,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
   const [displayEditForm, setDisplayEditForm] = useState(false)
   const [displayDeleteForm, setDisplayDeleteForm] = useState(false)
 
-  const content = useMemo(() => `${post.content?.slice(0, 1000)}${(post.content?.length || 0) > 1000 ? '...' : ''}`, [post.content])
+  const content = useMemo(() => `${post.content?.slice(0, 1000)}${(post.content?.length ?? 0) > 1000 ? '...' : ''}`, [post.content])
 
   const isTruncated = useMemo(() => (post.content?.length || 0) > 1000, [post.content])
 

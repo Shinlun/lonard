@@ -72,7 +72,7 @@ export const postSchema = z.object({
   publishedAt: z.coerce.date().nullable(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date().nullable(),
-  author: postAuthorSchema,
+  author: postAuthorSchema.nullable(),
   comments: z.array(postCommentSchema),
   reactions: z.array(postReactionSchema),
   medias: z.array(postMediaSchema),

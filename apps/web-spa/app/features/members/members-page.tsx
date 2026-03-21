@@ -13,7 +13,7 @@ import MemberCreateForm from './forms/member-create-form'
 import MemberCard from './member-card/member-card'
 import MemberCardSkeleton from './member-card/member-card-skeleton'
 
-const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_MEMBERS || '10')
+const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_MEMBERS ?? '10')
 
 export default function MembersPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'members-page' })

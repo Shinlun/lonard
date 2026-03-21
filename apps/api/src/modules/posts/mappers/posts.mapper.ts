@@ -23,7 +23,7 @@ export function postToDto(
   const hasSmiled = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.SMILE)
   const hasFrowned = !!post.reactions.find(reaction => reaction.member.id === memberId && reaction.type === ReactionType.FROWN)
   const commentCount = overrides?.commentCount ?? post.comments.length
-  const hasCommented = overrides?.hasCommented ?? comments.some(comment => comment.author.id === memberId)
+  const hasCommented = overrides?.hasCommented ?? comments.some(comment => comment.author?.id === memberId)
 
   return {
     id: post.id,
@@ -32,13 +32,15 @@ export function postToDto(
     publishedAt: post.publishedAt,
     createdAt: post.createdAt,
     updatedAt: post.updatedAt,
-    author: {
-      id: post.author.id,
-      firstName: post.author.firstName,
-      lastName: post.author.lastName,
-      nickname: post.author.nickname,
-      avatar: authorAvatarUrl,
-    },
+    author: post.author
+      ? {
+          id: post.author.id,
+          firstName: post.author.firstName,
+          lastName: post.author.lastName,
+          nickname: post.author.nickname,
+          avatar: authorAvatarUrl,
+        }
+      : null,
     comments,
     medias,
     reactions: post.reactions.map(reactionToDto),

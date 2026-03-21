@@ -26,6 +26,7 @@ function formatDuration(durationInSeconds: number) {
 
 interface MediaPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
   medias: MediaSchema[] | PostMediaSchema[]
+  size?: 'small' | 'default'
 }
 
 function MediaPreviewWrapper({ children, className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -67,7 +68,7 @@ export function VideoPreview({
 }: {
   src: string
   activeControls?: boolean
-  size?: 'default' | 'large'
+  size?: 'small' | 'default' | 'large'
   isOverlay?: boolean
 } & React.HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLVideoElement>(null)
@@ -133,6 +134,7 @@ export function VideoPreview({
       className={
         cn(
           'relative',
+          size === 'small' && 'w-30 h-35',
           size === 'large' && 'w-180 h-210',
           className,
         )
@@ -162,6 +164,7 @@ export function VideoPreview({
           variant="ghost"
           onClick={handlePlay}
           className={cn(
+            size === 'small' && 'hidden',
             'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
             'bg-background rounded-full p-2 w-15 h-15',
             'opacity-80  hover:bg-background',
@@ -290,7 +293,7 @@ export function AudioPreview({
   )
 }
 
-export default function MediaPreview({ medias, className, ...props }: MediaPreviewProps) {
+export default function MediaPreview({ medias, size = 'default', className, ...props }: MediaPreviewProps) {
   const displayedMedias = useMemo(() => {
     return medias.slice(0, 6)
   }, [medias])
@@ -344,9 +347,9 @@ export default function MediaPreview({ medias, className, ...props }: MediaPrevi
               {remainingMediasCount}
             </button>
           )}
-          {media.type === 'image' && <ImagePreview src={media.url} onClick={() => handleMediaClick(media.id)} />}
-          {media.type === 'video' && <VideoPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} />}
-          {media.type === 'audio' && <AudioPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} />}
+          {media.type === 'image' && <ImagePreview src={media.url} onClick={() => handleMediaClick(media.id)} className={cn(size === 'small' && 'max-w-30 max-h-35')} />}
+          {media.type === 'video' && <VideoPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} size={size} />}
+          {media.type === 'audio' && <AudioPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} className={cn(size === 'small' && 'max-w-30 max-h-35')} />}
         </div>
       ))}
 

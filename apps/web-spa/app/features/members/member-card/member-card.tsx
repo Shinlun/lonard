@@ -16,7 +16,14 @@ export default function MemberCard({ member, className, ...props }: MemberCardPr
   const generationColor = useColor(member.generation || 0)
 
   const isBirthday = useMemo(() => {
-    return member.birthDate && isToday(member.birthDate)
+    if (!member.birthDate) {
+      return false
+    }
+
+    const nextBirthday = new Date(member.birthDate)
+    nextBirthday.setFullYear(new Date().getFullYear())
+
+    return isToday(nextBirthday)
   }, [member.birthDate])
 
   return (

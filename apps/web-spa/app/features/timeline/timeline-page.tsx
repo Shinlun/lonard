@@ -14,7 +14,7 @@ import PostCard from './components/post-card'
 import TimelineItemCardSkeleton from './components/timeline-item-card-skeleton'
 import PostCreateForm from './forms/post-create-form'
 
-const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_TIMELINE || '10')
+const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_TIMELINE ?? '10')
 
 interface PostItem {
   type: 'post'

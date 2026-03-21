@@ -12,7 +12,7 @@ interface MemberPostsProps {
   member: MemberSchema
 }
 
-const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_TIMELINE || '10')
+const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_TIMELINE ?? '10')
 
 interface PostItem {
   id: string

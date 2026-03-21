@@ -25,7 +25,7 @@ export class Post {
   updatedAt: Date = new Date()
 
   @ManyToOne(() => Member, { fieldName: 'authorId', deleteRule: 'set null', nullable: true })
-  author!: Member
+  author: Member | null = null
 
   @ManyToMany(() => Media)
   medias = new Collection<Media>(this)

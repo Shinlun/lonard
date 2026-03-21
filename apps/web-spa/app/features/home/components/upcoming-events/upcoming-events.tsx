@@ -14,7 +14,7 @@ import UpcomingEventsSkeleton from './upcoming-events-skeleton'
 
 interface UpcomingEventsProps extends CardProps {}
 
-const UPCOMING_EVENTS_RANGE_DAYS = 14
+const UPCOMING_EVENTS_RANGE_DAYS = Number.parseInt(import.meta.env.VITE_UPCOMING_EVENTS_RANGE_DAYS ?? '14')
 const today = new Date()
 today.setHours(0, 0, 0, 0)
 
@@ -90,20 +90,26 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
         <CardTitle>{t('title')}</CardTitle>
       </CardHeader>
 
-      <CardContent className="flex flex-col h-full">
+      <CardContent className="flex flex-col h-full gap-2">
         {isLoadingUpcomingEvents
           ? <UpcomingEventsSkeleton className="flex-1" />
           : (
               <Tabs
                 defaultValue="birthdays"
-                className="w-full stretch self-start"
+                className="w-full self-start h-[190px] overflow-hidden"
               >
-                <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent">
-                  <TabsTrigger value="birthdays">{t('birthdays')}</TabsTrigger>
-                  <TabsTrigger value="events">{t('events')}</TabsTrigger>
+                <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent ml-0.5">
+                  <TabsTrigger value="birthdays" className="gap-2">
+                    <Cake className="size-4 mb-0.5" />
+                    {t('birthdays')}
+                  </TabsTrigger>
+                  <TabsTrigger value="events" className="gap-2">
+                    <Calendar className="size-4 mb-0.5" />
+                    {t('events')}
+                  </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="birthdays" className="stretch mt-4 h-[150px] overflow-y-auto">
+                <TabsContent value="birthdays" className="mt-4 h-full overflow-y-auto">
                   <div className="flex flex-col gap-6 h-full">
 
                     {nbBirthdays === 0 && (
@@ -113,40 +119,33 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                     )}
 
                     {nbBirthdays > 0 && (
-                      <>
-                        <div className="flex gap-2 text-muted-foreground">
-                          <Cake className="size-4" />
-                          <p className="text-xs">{t('upcoming-birthdays')}</p>
-                        </div>
+                      <div className="flex flex-col gap-4">
+                        {(upcomingBirthdays || []).map(event => (
+                          <Link to={`/members/${event.createdBy.id}`} key={event.id} className="hover:text-primary">
+                            <div className="flex items-center gap-2">
+                              <Avatar className="size-10 text-foreground">
+                                <AvatarImage src={event.createdBy.avatar} />
+                                <AvatarFallback>
+                                  {event.createdBy.firstName.charAt(0)}
+                                  {event.createdBy.lastName.charAt(0)}
+                                </AvatarFallback>
+                              </Avatar>
 
-                        <div className="flex flex-col gap-4">
-                          {(upcomingBirthdays || []).map(event => (
-                            <Link to={`/members/${event.createdBy.id}`} key={event.id} className="hover:text-primary">
-                              <div className="flex items-center gap-2">
-                                <Avatar className="size-10 text-foreground">
-                                  <AvatarImage src={event.createdBy.avatar} />
-                                  <AvatarFallback>
-                                    {event.createdBy.firstName.charAt(0)}
-                                    {event.createdBy.lastName.charAt(0)}
-                                  </AvatarFallback>
-                                </Avatar>
+                              <div className="flex flex-col">
+                                <p className="text-sm">
+                                  {event.createdBy.firstName}
+                                  {' '}
+                                  {event.createdBy.lastName}
+                                </p>
 
-                                <div className="flex flex-col">
-                                  <p className="text-sm">
-                                    {event.createdBy.firstName}
-                                    {' '}
-                                    {event.createdBy.lastName}
-                                  </p>
-
-                                  <p className="text-xs text-muted-foreground">
-                                    {formatBirthday(new Date(event.startDate))}
-                                  </p>
-                                </div>
+                                <p className="text-xs text-muted-foreground">
+                                  {formatBirthday(new Date(event.startDate))}
+                                </p>
                               </div>
-                            </Link>
-                          ))}
-                        </div>
-                      </>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </TabsContent>
@@ -161,34 +160,27 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                     )}
 
                     {nbEvents > 0 && (
-                      <>
-                        <div className="flex gap-2  text-muted-foreground">
-                          <Calendar className="size-4" />
-                          <p className="text-xs">{t('upcoming-events')}</p>
-                        </div>
-
-                        <div className="flex flex-col gap-2">
-                          {(upcomingEvents || []).map(event => (
-                            <Link to={`/calendar?event=${event.id}&date=${formatDate(new Date(event.startDate), 'yyyy-MM-dd')}`} key={event.id} className="hover:text-primary">
-                              <div className="flex items-start gap-2">
-                                <span
-                                  className="size-3 rounded-full mt-1"
-                                  style={{ backgroundColor: event.public ? eventColors.PUBLIC : eventColors.PRIVATE }}
-                                />
-                                <div className="flex flex-col gap-1">
-                                  <p className="text-sm flex items-center gap-2">
-                                    {`${formatEventTitle(`${event.title}`)}`}
-                                    {!event.public ? <Lock className="size-3" /> : null}
-                                  </p>
-                                  <p className="text-xs text-muted-foreground">
-                                    {formatUpcomingEvent(new Date(event.startDate), locale)}
-                                  </p>
-                                </div>
+                      <div className="flex flex-col gap-2">
+                        {(upcomingEvents || []).map(event => (
+                          <Link to={`/calendar?event=${event.id}&date=${formatDate(new Date(event.startDate), 'yyyy-MM-dd')}`} key={event.id} className="hover:text-primary">
+                            <div className="flex items-start gap-2">
+                              <span
+                                className="size-3 rounded-full mt-1"
+                                style={{ backgroundColor: event.public ? eventColors.PUBLIC : eventColors.PRIVATE }}
+                              />
+                              <div className="flex flex-col gap-1">
+                                <p className="text-sm flex items-center gap-2">
+                                  {`${formatEventTitle(`${event.title}`)}`}
+                                  {!event.public ? <Lock className="size-3" /> : null}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                  {formatUpcomingEvent(new Date(event.startDate), locale)}
+                                </p>
                               </div>
-                            </Link>
-                          ))}
-                        </div>
-                      </>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
                     )}
                   </div>
                 </TabsContent>
