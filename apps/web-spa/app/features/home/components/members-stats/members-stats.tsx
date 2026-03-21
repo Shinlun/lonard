@@ -43,16 +43,16 @@ export default function MembersStats({ ...props }: MembersStatsProps) {
       <CardContent className="h-full">
         {isLoadingMembersStats
           ? (
-              <MembersStatsSkeleton />
+              <MembersStatsSkeleton className="flex-1" />
             )
           : (
               <div className="flex flex-col justify-between gap-6 h-full">
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-2 gap-6 flex-1">
                   <MembersStatsLink to="/members" count={stats.membersCount} title={t('members')} color={colors[0]} icon={Users} />
                   <MembersStatsLink to={genealogyLink} count={stats.generationsCount} title={t('generations')} color={colors[1]} icon={Network} />
                 </div>
 
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between mt-2">
                   {stats.oldestMember && stats.youngestMember && (
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-col items-start px-3">

@@ -14,6 +14,7 @@ import UpcomingEventsSkeleton from './upcoming-events-skeleton'
 
 interface UpcomingEventsProps extends CardProps {}
 
+const UPCOMING_EVENTS_RANGE_DAYS = 14
 const today = new Date()
 today.setHours(0, 0, 0, 0)
 
@@ -35,7 +36,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
       return false
     }
 
-    return differenceInDays(upcomingDate, today) <= 14
+    return differenceInDays(upcomingDate, today) <= UPCOMING_EVENTS_RANGE_DAYS
   }).sort((a, b) => {
     const upcomingDateA = new Date(a.startDate)
     const upcomingDateB = new Date(b.startDate)
@@ -58,7 +59,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
       return false
     }
 
-    return differenceInDays(date, today) <= 14
+    return differenceInDays(date, today) <= UPCOMING_EVENTS_RANGE_DAYS
   })
 
   const formatBirthday = (birthdate: Date) => {
@@ -89,9 +90,9 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
         <CardTitle>{t('title')}</CardTitle>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="flex flex-col h-full">
         {isLoadingUpcomingEvents
-          ? <UpcomingEventsSkeleton />
+          ? <UpcomingEventsSkeleton className="flex-1" />
           : (
               <Tabs
                 defaultValue="birthdays"
@@ -193,6 +194,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                 </TabsContent>
               </Tabs>
             )}
+
         <div className="flex justify-end mt-2">
           <Link to="/calendar" className="text-sm hover:text-primary">
             <span className="flex items-center gap-2">

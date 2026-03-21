@@ -258,6 +258,11 @@
     "today": "Dziś",
     "tomorrow": "Jutro"
   },
+  "news": {
+    "title": "Aktualności",
+    "no-news": "Brak aktualności",
+    "view-all": "Zobacz wszystkie aktualności"
+  },
   "members-stats": {
     "title": "Statystyki",
     "members": "członkowie",

@@ -1,9 +1,12 @@
 import { Skeleton } from '@lonestone/ui/components/primitives/skeleton'
+import { cn } from '@lonestone/ui/lib/utils'
 
-export default function MembersStatsSkeleton() {
+interface MembersStatsSkeletonProps extends React.ComponentProps<'div'> {}
+
+export default function MembersStatsSkeleton({ className, ...props }: MembersStatsSkeletonProps) {
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-4">
+    <div className={cn('flex flex-col gap-4 h-full', className)} {...props}>
+      <div className="grid grid-cols-2 gap-4 flex-1">
         <Skeleton className="w-full h-20 rounded-xl" />
         <Skeleton className="w-full h-20 rounded-xl" />
       </div>
