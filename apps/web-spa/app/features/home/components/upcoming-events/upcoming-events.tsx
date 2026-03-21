@@ -28,14 +28,22 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
       return false
     }
 
-    const date = new Date(event.startDate)
-    date.setFullYear(today.getFullYear())
+    const upcomingDate = new Date(event.startDate)
+    upcomingDate.setFullYear(today.getFullYear())
 
-    if (isBefore(date, today)) {
+    if (isBefore(upcomingDate, today)) {
       return false
     }
 
-    return differenceInDays(date, today) <= 14
+    return differenceInDays(upcomingDate, today) <= 14
+  }).sort((a, b) => {
+    const upcomingDateA = new Date(a.startDate)
+    const upcomingDateB = new Date(b.startDate)
+
+    upcomingDateA.setFullYear(today.getFullYear())
+    upcomingDateB.setFullYear(today.getFullYear())
+
+    return differenceInDays(upcomingDateA, today) - differenceInDays(upcomingDateB, today)
   })
 
   const upcomingEvents = events?.filter((event) => {
