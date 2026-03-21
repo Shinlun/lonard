@@ -54,15 +54,18 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
   })
 
   const formatBirthday = (birthdate: Date) => {
-    if (isToday(birthdate)) {
+    const date = new Date(birthdate)
+    date.setFullYear(today.getFullYear())
+
+    if (isToday(date)) {
       return t('today')
     }
 
-    if (isTomorrow(birthdate)) {
+    if (isTomorrow(date)) {
       return t('tomorrow')
     }
 
-    return formatUpcomingEvent(new Date(birthdate), locale)
+    return formatUpcomingEvent(new Date(date), locale)
   }
 
   const formatEventTitle = (title: string) => {
