@@ -1,6 +1,4 @@
 import { cn } from '@lonestone/ui/lib/utils'
-import { useTranslation } from 'react-i18next'
-import { formatDateWithTime } from '@/utils/date'
 import TimelineDate from './timeline-date'
 
 interface TimelineItemCardProps {

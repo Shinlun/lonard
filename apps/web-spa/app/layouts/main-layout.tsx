@@ -33,6 +33,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
+import { Breadcrumbs } from './breadcrumbs'
 
 export default function MainLayout() {
   const { data: sessionData, isPending } = authClient.useSession()
@@ -95,6 +96,7 @@ export default function MainLayout() {
             >
               <span>{t('header-title')}</span>
             </Link>
+            <Breadcrumbs />
           </div>
 
           <div className="flex items-center gap-2">
@@ -240,7 +242,7 @@ export default function MainLayout() {
             <House className="w-4 h-4" />
             <span>{t('menu.home')}</span>
           </MenuLink>
-          <MenuLink to="/timeline">
+          <MenuLink to="/posts">
             <ChartGantt className="w-4 h-4" />
             <span>{t('menu.timeline')}</span>
           </MenuLink>

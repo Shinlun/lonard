@@ -1,3 +1,6 @@
+import type { MemberSchema } from '@lonestone/openapi-generator'
+import type { ClientLoaderFunctionArgs, UIMatch } from 'react-router'
+import { membersControllerGetById } from '@lonestone/openapi-generator'
 import { CarouselOverlay } from '@lonestone/ui/components/layout/CarouselOverlay'
 import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
 import TruncatedText from '@lonestone/ui/components/layout/TruncatedText'
@@ -12,6 +15,36 @@ import { useGetMemberById } from '@/queries/members'
 import MemberAbout from '../member-about/member-about'
 import MemberPosts from '../member-posts/member-posts'
 import MemberPageSkeleton from './member-page-skeleton'
+
+interface MemberPageLoaderData {
+  member: MemberSchema | undefined
+}
+
+export async function clientLoader({ params }: ClientLoaderFunctionArgs): Promise<MemberPageLoaderData> {
+  const { id } = params
+
+  if (!id) {
+    return { member: undefined }
+  }
+
+  const { data: member } = await membersControllerGetById({ path: { id } })
+
+  return { member }
+}
+
+export const handle = {
+  breadcrumb: (match: UIMatch<MemberPageLoaderData>) => {
+    if (!match.loaderData?.member) {
+      return {
+        i18nKey: 'profile',
+      }
+    }
+
+    return {
+      label: match.loaderData?.member?.nickname ?? match.loaderData?.member?.firstName,
+    }
+  },
+}
 
 export default function MemberPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'member-page' })

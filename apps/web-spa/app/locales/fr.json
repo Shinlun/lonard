@@ -57,6 +57,15 @@
       "genealogy": "Généalogie"
     }
   },
+  "breadcrumbs": {
+    "timeline": "Actualités",
+    "calendar": "Calendrier",
+    "members": "Membres",
+    "genealogy": "Généalogie",
+    "profile": "Profil",
+    "post": "Publication",
+    "album": "Album"
+  },
   "home-page": {
     "title": "Accueil"
   },
