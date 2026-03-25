@@ -16,9 +16,9 @@ export class Notification {
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 
-  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
-  updatedAt: Date = new Date()
+  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date(), nullable: true })
+  updatedAt: Date | null = null
 
-  @Property({ type: 'archivedAt', nullable: true })
+  @Property({ fieldName: 'archivedAt', nullable: true })
   archivedAt: Date | null = null
 }

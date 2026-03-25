@@ -3,11 +3,12 @@ import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
+import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { Textarea } from '@lonestone/ui/components/primitives/textarea'
-import { ArrowLeft, Frown, Heart, Loader2, SearchX, Smile, ThumbsUp } from '@lonestone/ui/icons'
+import { ArrowLeft, Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { authClient } from '@/lib/auth-client'
 import { useCommentsByPostId, useCreateComment } from '@/queries/comments'
 import { useGetPostById } from '@/queries/posts'
@@ -21,8 +22,10 @@ import {
   useUnLovePost,
   useUnSmilePost,
 } from '@/queries/reactions'
-import { formatDateWithTime } from '@/utils/date'
+import { formatDate, formatDateWithTime } from '@/utils/date'
 import CounterButton from '../timeline/components/counter-button'
+import PostDeleteForm from '../timeline/forms/post-delete-form'
+import PostEditForm from '../timeline/forms/post-edit-form'
 import CommentItem from './components/comment-item'
 import CommentDeleteForm from './forms/comment-delete-form'
 
@@ -31,6 +34,8 @@ const COMMENTS_PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_
 export default function PostPage() {
   const { id } = useParams<{ id: string }>()
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'post-page' })
+  const navigate = useNavigate()
+
   const { data: sessionData } = authClient.useSession()
   const { data: post, isLoading: isLoadingPost } = useGetPostById(id!)
   const {
@@ -43,6 +48,13 @@ export default function PostPage() {
 
   const [newCommentContent, setNewCommentContent] = useState('')
   const [commentToDelete, setCommentToDelete] = useState<CommentSchema | null>(null)
+
+  const [displayEditForm, setDisplayEditForm] = useState(false)
+  const [displayDeleteForm, setDisplayDeleteForm] = useState(false)
+
+  const isAuthor = useMemo(() => {
+    return post?.author?.id === sessionData?.user.member?.id
+  }, [post?.author?.id, sessionData?.user.member?.id])
 
   const { mutate: likePost } = useLikePost(post?.id ?? '')
   const { mutate: unlikePost } = useUnlikePost(post?.id ?? '')
@@ -66,6 +78,10 @@ export default function PostPage() {
     createComment({ content }, { onSuccess: () => setNewCommentContent('') })
   }
 
+  const handlePostDelete = () => {
+    navigate('/timeline')
+  }
+
   const location = useLocation()
   const commentsAnchor = useMemo(() => location.hash === '#comments', [location.hash])
 
@@ -80,17 +96,13 @@ export default function PostPage() {
           <SearchX />
           <p>{t('post-not-found')}</p>
         </div>
-        <Link to="/timeline" className="text-primary">{t('back-to-timeline')}</Link>
+        <Link to="/timeline" className="text-muted-foreground hover:text-primary">{t('back-to-timeline')}</Link>
       </div>
     )
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/timeline" className="text-primary flex items-center gap-2">
-        <ArrowLeft className="h-4 w-4" />
-        {t('back-to-timeline')}
-      </Link>
       <div className="w-fit flex-flex-col gap-2">
         <Link to={post.author ? `/members/${post.author.id}` : '#'}>
           <div className="flex items-center gap-4 hover:text-primary">
@@ -117,14 +129,42 @@ export default function PostPage() {
       </div>
 
       <div className="text-justify">
-        <div className="flex flex-col gap-0 mb-4">
+        <div className="flex flex-col gap-1 mb-4">
           {post.title && (
             <p className="text-2xl font-bold">
               {post.title}
             </p>
           )}
-          <div className="text-sm text-muted-foreground">
-            <p>{t('published-at', { date: formatDateWithTime(new Date(post.publishedAt!), i18n.language, 'long') })}</p>
+          <div className="flex flex-col gap-0 text-muted-foreground">
+            <div className="flex items-center gap-2 text-sm">
+              <p>{t('published-at', { date: formatDateWithTime(new Date(post.publishedAt!), i18n.language, 'long') })}</p>
+              {isAuthor && (
+                <div className="flex items-center bg-muted/50 rounded-md text-foreground">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="hover:text-primary hover:bg-transparent"
+                    onClick={() => setDisplayEditForm(true)}
+                  >
+                    <Pencil className="w-4 h-4" aria-label={t('edit-post')} />
+                  </Button>
+
+                  <Separator orientation="vertical" className="h-4 bg-muted-foreground" />
+
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="hover:text-destructive-foreground hover:bg-transparent"
+                    onClick={() => setDisplayDeleteForm(true)}
+                  >
+                    <Trash className="w-4 h-4" aria-label={t('delete-post')} />
+                  </Button>
+                </div>
+              )}
+            </div>
+            {post.updatedAt && (
+              <p className="text-xs italic">{t('updated-at', { date: formatDate(new Date(post.updatedAt!), i18n.language) })}</p>
+            )}
           </div>
         </div>
         <MarkdownViewer markdown={post.content!} />
@@ -222,6 +262,15 @@ export default function PostPage() {
           </div>
         )}
       </section>
+
+      {
+        displayEditForm
+        && <PostEditForm postId={post.id} onOpenChange={setDisplayEditForm} open={displayEditForm} />
+      }
+      {
+        displayDeleteForm
+        && <PostDeleteForm post={post} onOpenChange={setDisplayDeleteForm} open={displayDeleteForm} onPostDelete={handlePostDelete} />
+      }
     </div>
   )
 }

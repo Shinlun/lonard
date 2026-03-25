@@ -73,6 +73,7 @@
     "post-not-found": "Pubblicazione non trovata",
     "back-to-timeline": "Torna alle notizie",
     "published-at": "Pubblicato il {{date}}",
+    "updated-at": "Aggiornato il {{date}}",
     "comments-title": "Commenti",
     "comments-count": "{{count}} commento",
     "comments-count_other": "{{count}} commenti",

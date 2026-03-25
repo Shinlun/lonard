@@ -73,6 +73,7 @@
     "post-not-found": "Post not found",
     "back-to-timeline": "Back to timeline",
     "published-at": "Published on {{date}}",
+    "updated-at": "Updated on {{date}}",
     "comments-title": "Comments",
     "comments-count": "{{count}} comment",
     "comments-count_other": "{{count}} comments",

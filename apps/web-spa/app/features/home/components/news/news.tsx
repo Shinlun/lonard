@@ -16,7 +16,9 @@ import NewsSkeleton from './news-skeleton'
 interface NewsProps extends CardProps {}
 
 const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_NEWS ?? '5')
-const MAX_POST_AGE_DAYS = Number.parseInt(import.meta.env.VITE_MAX_POST_AGE_DAYS ?? '30')
+// const MAX_POST_AGE_DAYS = Number.parseInt(import.meta.env.VITE_MAX_POST_AGE_DAYS ?? '30')
+
+const MAX_POST_AGE_DAYS = 1000
 
 export default function News({ className, ...props }: NewsProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'news' })
@@ -182,7 +184,7 @@ export default function News({ className, ...props }: NewsProps) {
 
                             <div className="flex flex-col gap-4">
                               {newsItems.map(newsItem => (
-                                <div key={newsItem.id}>
+                                <div key={newsItem.id} className="hover:bg-gradient-to-br hover:from-primary/30 hover:to-primary/10 rounded-md p-1">
                                   <Link to={`/posts/${newsItem.id}`} className="flex items-center gap-2 hover:cursor-pointer">
                                     <Avatar className="h-8 w-8">
                                       <AvatarImage src={newsItem.author?.avatar} />

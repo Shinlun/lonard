@@ -21,8 +21,8 @@ export class Reaction {
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 
-  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
-  updatedAt: Date = new Date()
+  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date(), nullable: true })
+  updatedAt: Date | null = null
 
   @ManyToOne(() => Post, { fieldName: 'postId', deleteRule: 'cascade', nullable: true })
   post: Post | null = null

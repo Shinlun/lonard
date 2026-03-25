@@ -20,8 +20,8 @@ export class Comment {
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 
-  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
-  updatedAt: Date = new Date()
+  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date(), nullable: true })
+  updatedAt: Date | null = null
 
   @OneToMany(() => Reaction, reaction => reaction.comment)
   reactions = new Collection<Reaction>(this)

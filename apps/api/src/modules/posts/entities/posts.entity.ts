@@ -21,8 +21,8 @@ export class Post {
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 
-  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
-  updatedAt: Date = new Date()
+  @Property({ fieldName: 'updatedAt', onUpdate: () => new Date(), nullable: true })
+  updatedAt: Date | null = null
 
   @ManyToOne(() => Member, { fieldName: 'authorId', deleteRule: 'set null', nullable: true })
   author: Member | null = null
