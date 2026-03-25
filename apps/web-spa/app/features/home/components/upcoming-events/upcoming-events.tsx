@@ -15,6 +15,7 @@ import UpcomingEventsSkeleton from './upcoming-events-skeleton'
 interface UpcomingEventsProps extends CardProps {}
 
 const UPCOMING_EVENTS_RANGE_DAYS = Number.parseInt(import.meta.env.VITE_UPCOMING_EVENTS_RANGE_DAYS ?? '14')
+
 const today = new Date()
 today.setHours(0, 0, 0, 0)
 
@@ -96,7 +97,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
           : (
               <Tabs
                 defaultValue="birthdays"
-                className="w-full self-start h-[190px] overflow-hidden"
+                className="w-full self-start h-[190px] flex flex-col"
               >
                 <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent ml-0.5">
                   <TabsTrigger value="birthdays" className="gap-2">
@@ -109,7 +110,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                   </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="birthdays" className="mt-4 h-full overflow-y-auto">
+                <TabsContent value="birthdays" className="mt-4 flex-1 min-h-0 overflow-y-auto">
                   <div className="flex flex-col gap-6 h-full">
 
                     {nbBirthdays === 0 && (
@@ -150,7 +151,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                   </div>
                 </TabsContent>
 
-                <TabsContent value="events" className="stretch mt-4 h-[150px] overflow-y-auto">
+                <TabsContent value="events" className="stretch mt-4 flex-1 min-h-0 overflow-y-auto">
                   <div className="flex flex-col gap-6 h-full">
 
                     {nbEvents === 0 && (
