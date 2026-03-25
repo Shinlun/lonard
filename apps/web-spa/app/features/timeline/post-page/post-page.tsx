@@ -1,11 +1,13 @@
-import type { CommentSchema } from '@lonestone/openapi-generator'
+import type { CommentSchema, PostSchema } from '@lonestone/openapi-generator'
+import type { ClientLoaderFunctionArgs, UIMatch } from 'react-router'
+import { postsControllerGetById } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { Textarea } from '@lonestone/ui/components/primitives/textarea'
-import { ArrowLeft, Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
+import { Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -23,11 +25,58 @@ import {
   useUnSmilePost,
 } from '@/queries/reactions'
 import { formatDate, formatDateWithTime } from '@/utils/date'
-import CounterButton from '../timeline/components/counter-button'
-import PostDeleteForm from '../timeline/forms/post-delete-form'
-import PostEditForm from '../timeline/forms/post-edit-form'
+import CounterButton from '../components/counter-button'
+import PostDeleteForm from '../forms/post-delete-form'
+import PostEditForm from '../forms/post-edit-form'
 import CommentItem from './components/comment-item'
 import CommentDeleteForm from './forms/comment-delete-form'
+
+interface PostPageLoaderData {
+  post: PostSchema | undefined
+}
+
+export async function clientLoader({ params }: ClientLoaderFunctionArgs) {
+  const { id } = params
+
+  if (!id) {
+    return { post: undefined }
+  }
+
+  const { data: post } = await postsControllerGetById({ path: { id } })
+
+  if (!post) {
+    return { post: undefined }
+  }
+
+  return { post }
+}
+
+export const handle = {
+  breadcrumb: (match: UIMatch<PostPageLoaderData>) => {
+    if (!match.loaderData?.post) {
+      return {
+        i18nKey: 'post',
+      }
+    }
+
+    const postTitle = match.loaderData?.post?.title?.trim() ?? ''
+    const postContent = match.loaderData?.post?.content?.trim() ?? ''
+
+    if (!postTitle && !postContent) {
+      return {
+        i18nKey: 'album',
+      }
+    }
+
+    const formatContent = (content: string) => {
+      return `${content.slice(0, 15)}${(content.length > 15 ? '...' : '')}`
+    }
+
+    return {
+      label: postTitle || formatContent(postContent),
+    }
+  },
+}
 
 const COMMENTS_PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_COMMENTS ?? '10')
 
@@ -79,7 +128,7 @@ export default function PostPage() {
   }
 
   const handlePostDelete = () => {
-    navigate('/timeline')
+    navigate('/posts')
   }
 
   const location = useLocation()
@@ -96,7 +145,7 @@ export default function PostPage() {
           <SearchX />
           <p>{t('post-not-found')}</p>
         </div>
-        <Link to="/timeline" className="text-muted-foreground hover:text-primary">{t('back-to-timeline')}</Link>
+        <Link to="/posts" className="text-muted-foreground hover:text-primary">{t('back-to-timeline')}</Link>
       </div>
     )
   }

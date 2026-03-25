@@ -20,7 +20,7 @@ import {
   useUnSmileComment,
 } from '@/queries/reactions'
 import { formatDateWithTime } from '@/utils/date'
-import CounterButton from '../../timeline/components/counter-button'
+import CounterButton from '../../components/counter-button'
 
 export interface CommentItemProps {
   comment: CommentSchema
