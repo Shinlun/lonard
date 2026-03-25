@@ -73,6 +73,7 @@
     "post-not-found": "Post nie znaleziony",
     "back-to-timeline": "Powrót do oś czasu",
     "published-at": "Opublikowano {{date}}",
+    "updated-at": "Zaktualizowano {{date}}",
     "comments-title": "Komentarze",
     "comments-count": "{{count}} komentarz",
     "comments-count_other": "{{count}} komentarzy",

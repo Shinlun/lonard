@@ -111,7 +111,12 @@ export default function PostCard({ post }: { post: PostSchema }) {
                   <Pencil className="w-4 h-4" aria-label={t('edit-post')} />
                 </Button>
 
-                <Button variant="ghost" size="icon" className="hover:text-destructive-foreground hover:bg-transparent" onClick={() => setDisplayDeleteForm(true)}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="hover:text-destructive-foreground hover:bg-transparent"
+                  onClick={() => setDisplayDeleteForm(true)}
+                >
                   <Trash className="w-4 h-4" aria-label={t('delete-post')} />
                 </Button>
               </>
@@ -126,7 +131,7 @@ export default function PostCard({ post }: { post: PostSchema }) {
         )}
 
         {isTruncated && (
-          <p className="text-sm text-primary">
+          <p className="text-sm text-muted-foreground hover:text-primary">
             <Link to={`/posts/${post.id}`}>
               {t('read-more')}
             </Link>

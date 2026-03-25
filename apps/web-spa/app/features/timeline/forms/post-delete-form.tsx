@@ -11,9 +11,10 @@ import { useDeletePost } from '@/queries/posts'
 interface PostDeleteFormProps extends DialogProps {
   post: PostSchema
   onOpenChange: (open: boolean) => void
+  onPostDelete?: () => void
 }
 
-export default function PostDeleteForm({ post, onOpenChange, ...props }: PostDeleteFormProps) {
+export default function PostDeleteForm({ post, onOpenChange, onPostDelete, ...props }: PostDeleteFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'post-delete-form' })
 
   const { mutate: deletePost, isPending, isSuccess, isError, error } = useDeletePost(post.id)
@@ -26,11 +27,12 @@ export default function PostDeleteForm({ post, onOpenChange, ...props }: PostDel
     if (isSuccess) {
       toast.success(t('success'))
       onOpenChange(false)
+      onPostDelete?.()
     }
     if (isError) {
       toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
     }
-  }, [isSuccess, isError, error, onOpenChange, t])
+  }, [isSuccess, isError, error, onOpenChange, t, onPostDelete])
 
   const postTitle = post.title && post.title.trim() !== '' ? post.title : t('untitled-post')
 

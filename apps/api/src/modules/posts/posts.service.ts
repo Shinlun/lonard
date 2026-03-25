@@ -170,7 +170,7 @@ export class PostsService {
       author: data.authorId,
       medias: data.mediaIds || [],
       createdAt: new Date(),
-      updatedAt: new Date(),
+      updatedAt: null,
       publishedAt: data.draft ? null : new Date(),
     }, { em: this.em })
 
