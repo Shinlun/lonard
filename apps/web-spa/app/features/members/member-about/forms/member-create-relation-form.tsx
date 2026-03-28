@@ -30,7 +30,7 @@ export default function MemberCreateRelationForm({ member, onOpenChange, relatio
 
   const KEY = relationType === RelationTypeSchema.PARENT ? 'member1Id' : 'member2Id'
 
-  const { mutate: createRelation, isPending, isSuccess, isError, error } = useCreateRelation(member.id)
+  const { mutate: createRelation, isPending, isSuccess, isError, error } = useCreateRelation()
 
   const handleSubmit = async (data: CreateRelationSchema) => {
     await createRelation(data)

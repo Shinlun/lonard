@@ -1,4 +1,6 @@
 import type { UIMatch } from 'react-router'
+import { ChevronRight, House } from '@lonestone/ui/icons'
+import { cn } from '@lonestone/ui/lib/utils'
 import { useTranslation } from 'react-i18next'
 import { Link, useMatches } from 'react-router'
 
@@ -14,7 +16,9 @@ function hasBreadcrumbHandle(match: UIMatch): match is UIMatch<unknown, Breadcru
   )
 }
 
-export function Breadcrumbs() {
+interface BreadcrumbProps extends React.HTMLAttributes<HTMLDivElement> {}
+
+export function Breadcrumbs({ className, ...props }: BreadcrumbProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'breadcrumbs' })
   const matches = useMatches()
 
@@ -27,26 +31,26 @@ export function Breadcrumbs() {
         return null
       }
 
-      return href ? <Link to={href} className="hover:underline">{label ?? t(i18nKey!) }</Link> : <span>{label ?? t(i18nKey!)}</span>
+      return { href, label, i18nKey }
     })
     .filter(crumb => crumb !== null)
 
-  return crumbs.length > 1
+  return crumbs.length > 0
     ? (
-        <nav className="flex items-center gap-2 text-sm text-muted-foreground">
-          {crumbs.map((crumb, i) => (
-            // eslint-disable-next-line react/no-array-index-key
-            <span key={i} className="flex items-center gap-2">
+        <nav className={cn('flex items-center gap-2 text-sm text-muted-foreground', className)} {...props}>
+          <span key="home" className="flex items-center gap-2">
+            <Link to="/" className="hover:underline"><House className="w-4 h-4" /></Link>
+          </span>
+          {crumbs.map(({ href, label, i18nKey }, i) => (
+            <span key={`${label ?? i18nKey}`} className="flex items-center gap-2">
+              <ChevronRight className="w-4 h-4" />
               <span className={i === crumbs.length - 1 ? 'text-primary' : ''}>
-                {crumb}
+                {
+                  href && i < crumbs.length - 1
+                    ? <Link to={href} className="hover:underline">{label ?? t(i18nKey!) }</Link>
+                    : <span>{label ?? t(i18nKey!)}</span>
+                }
               </span>
-              {i < crumbs.length - 1 && (
-                <span>
-                  {' '}
-                  {'>'}
-                  {' '}
-                </span>
-              )}
             </span>
           ))}
         </nav>

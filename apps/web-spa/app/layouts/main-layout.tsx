@@ -96,7 +96,7 @@ export default function MainLayout() {
             >
               <span>{t('header-title')}</span>
             </Link>
-            <Breadcrumbs />
+            <Breadcrumbs className="bg-gradient-to-br from-muted-foreground/10 to-muted-foreground/2 rounded-md px-4 py-1" />
           </div>
 
           <div className="flex items-center gap-2">

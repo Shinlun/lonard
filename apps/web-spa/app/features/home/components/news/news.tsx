@@ -16,9 +16,7 @@ import NewsSkeleton from './news-skeleton'
 interface NewsProps extends CardProps {}
 
 const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGINATION_SIZE_NEWS ?? '5')
-// const MAX_POST_AGE_DAYS = Number.parseInt(import.meta.env.VITE_MAX_POST_AGE_DAYS ?? '30')
-
-const MAX_POST_AGE_DAYS = 1000
+const MAX_POST_AGE_DAYS = Number.parseInt(import.meta.env.VITE_MAX_POST_AGE_DAYS ?? '30')
 
 export default function News({ className, ...props }: NewsProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'news' })
@@ -209,7 +207,7 @@ export default function News({ className, ...props }: NewsProps) {
             )}
 
         <div className="flex justify-end mt-2">
-          <Link to="/timeline" className="text-sm hover:text-primary">
+          <Link to="/posts" className="text-sm hover:text-primary">
             <span className="flex items-center gap-2">
               {t('view-all')}
               <ArrowRightIcon className="size-4" />

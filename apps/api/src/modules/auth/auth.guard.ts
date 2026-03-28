@@ -10,7 +10,8 @@ import { Member } from '../members/members.entity'
 import { Comment } from '../posts/entities/comments.entity'
 import { Post } from '../posts/entities/posts.entity'
 import { Reaction } from '../reactions/entities/reactions.entity'
-import { AuthorSource, AuthorTarget, CurrentUserSource, ManagerSource } from './auth.decorator'
+import { Relation } from '../relations/relations.entity'
+import { AuthorSource, AuthorTarget, CurrentUserSource, ManagerSource, RelationManagerSource } from './auth.decorator'
 
 export interface AuthenticatedRequest extends Request {
   session: LoggedInBetterAuthSession
@@ -77,16 +78,37 @@ export class AuthGuard implements CanActivate {
         if (!session)
           throw new UnauthorizedException()
 
-        const targetMemberId = request[isManager.source][isManager.key]
-        const targetMember = await this.em.findOne(Member, { id: targetMemberId })
+        const keys = Array.isArray(isManager.key) ? isManager.key : [isManager.key]
+        const targetMembersIds = keys.map(key => request[isManager.source][key])
+        const targetMembers = await this.em.find(Member, { id: { $in: targetMembersIds } })
 
-        if (!targetMember)
+        if (!targetMembers || !targetMembers.length)
           throw new UnauthorizedException()
 
-        const isMe = targetMember.authUser?.id === session.user.id
-        const isCreatedBy = targetMember.createdBy?.id === session.user.id
+        const isMe = targetMembers.some(member => member.authUser?.id === session.user.id)
+        const isCreatedBy = targetMembers.some(member => member.createdBy?.id === session.user.id)
 
         if (!isMe && !isCreatedBy)
+          throw new UnauthorizedException()
+      }
+
+      // Current user is one of the relation's members or manager of one of the relation's members
+      const isRelationManager = this.reflector.get<{ source: RelationManagerSource, key: string }>('RELATION_MANAGER', context.getHandler())
+
+      if (isRelationManager) {
+        if (!session)
+          throw new UnauthorizedException()
+
+        const targetRelationId = request[isRelationManager.source][isRelationManager.key]
+        const targetRelation = await this.em.findOne(Relation, { id: targetRelationId }, { populate: ['member1', 'member2'] })
+
+        if (!targetRelation)
+          throw new UnauthorizedException()
+
+        const isInRelation = [targetRelation.member1.authUser?.id, targetRelation.member2.authUser?.id].includes(session.user.id)
+        const isManagerOfRelationMember = [targetRelation.member1.createdBy?.id, targetRelation.member2.createdBy?.id].includes(session.user.id)
+
+        if (!isInRelation && !isManagerOfRelationMember)
           throw new UnauthorizedException()
       }
 

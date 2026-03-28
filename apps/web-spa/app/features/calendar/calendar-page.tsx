@@ -2,6 +2,13 @@ import { Calendar as CalendarIcon } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 import Calendar from './calendar'
 
+export const handle = {
+  breadcrumb: () => ({
+    i18nKey: 'calendar',
+    href: '/calendar',
+  }),
+}
+
 export default function CalendarPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'calendar-page' })
 

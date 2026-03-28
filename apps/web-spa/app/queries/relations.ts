@@ -3,10 +3,10 @@ import { relationsControllerCreate, relationsControllerRemove } from '@lonestone
 import { useMutation } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
-export function useCreateRelation(memberId: string) {
+export function useCreateRelation() {
   return useMutation({
     mutationFn: async (data: CreateRelationSchema) => {
-      const { error } = await relationsControllerCreate({ path: { memberId }, body: data })
+      const { error } = await relationsControllerCreate({ body: data })
 
       if (error) {
         throw error
@@ -21,10 +21,10 @@ export function useCreateRelation(memberId: string) {
   })
 }
 
-export function useDeleteRelation(memberId: string) {
+export function useDeleteRelation() {
   return useMutation({
     mutationFn: async (relationId: string) => {
-      const { error } = await relationsControllerRemove({ path: { memberId, id: relationId } })
+      const { error } = await relationsControllerRemove({ path: { id: relationId } })
 
       if (error) {
         throw error

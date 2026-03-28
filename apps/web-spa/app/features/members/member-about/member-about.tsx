@@ -182,7 +182,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
     return member.birthDate && isToday(member.birthDate)
   }, [member.birthDate])
 
-  const { mutate: deleteRelation } = useDeleteRelation(member.id)
+  const { mutate: deleteRelation } = useDeleteRelation()
   const onDeleteRelation = useCallback(async (relationId: string) => {
     await deleteRelation(relationId)
   }, [deleteRelation])
