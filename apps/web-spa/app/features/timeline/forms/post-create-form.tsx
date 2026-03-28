@@ -335,7 +335,11 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
                         </Button>
                       )}
 
-                      <Button disabled={loading} type="submit">
+                      <Button
+                        disabled={loading || (!form.getValues('title') && !form.getValues('content') && !form.getValues('mediaIds')?.length)}
+                        type="submit"
+                        className="bg-gradient-to-br from-primary to-primary/80 hover:from-primary/80 hover:to-primary"
+                      >
                         {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                         {t('save')}
                       </Button>
