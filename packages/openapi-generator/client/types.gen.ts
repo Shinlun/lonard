@@ -1184,9 +1184,7 @@ export type RelationsControllerCreateData = {
     member1Id: string;
     member2Id: string;
   };
-  path: {
-    memberId: string;
-  };
+  path?: never;
   query?: never;
   url: "/api/relations";
 };
@@ -1205,7 +1203,6 @@ export type RelationsControllerRemoveData = {
   body?: never;
   path: {
     id: string;
-    memberId: string;
   };
   query?: never;
   url: "/api/relations/{id}";

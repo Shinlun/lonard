@@ -2,6 +2,13 @@ import { Network } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 import GenealogyTree from './components/genealogy-tree'
 
+export const handle = {
+  breadcrumb: () => ({
+    i18nKey: 'genealogy',
+    href: '/genealogy',
+  }),
+}
+
 export default function GenealogyPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'genealogy-page' })
 
