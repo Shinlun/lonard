@@ -1,7 +1,7 @@
 import type { CardProps } from '@lonestone/ui/components/primitives/card'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@lonestone/ui/components/primitives/card'
-import { Network, Plus, Users } from '@lonestone/ui/icons'
+import { ChartPie, Network, Plus, Users } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useColor } from '@/hooks/useColors'
@@ -35,7 +35,8 @@ export default function MembersStats({ ...props }: MembersStatsProps) {
   return (
     <Card {...props}>
       <CardHeader>
-        <CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <ChartPie className="size-4" />
           {t('title')}
         </CardTitle>
       </CardHeader>
