@@ -88,7 +88,10 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
   return (
     <Card {...props} className={cn('relative', className)}>
       <CardHeader>
-        <CardTitle>{t('title')}</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <Calendar className="size-4" />
+          {t('title')}
+        </CardTitle>
       </CardHeader>
 
       <CardContent className="flex flex-col h-full gap-2">

@@ -3,7 +3,7 @@ import type { CardProps } from '@lonestone/ui/components/primitives/card'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Card, CardContent, CardHeader, CardTitle } from '@lonestone/ui/components/primitives/card'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { ArrowRightIcon } from '@lonestone/ui/icons'
+import { ArrowRightIcon, ChartGantt } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { differenceInDays } from 'date-fns'
 import { useMemo } from 'react'
@@ -147,7 +147,10 @@ export default function News({ className, ...props }: NewsProps) {
   return (
     <Card {...props} className={cn('relative', className)}>
       <CardHeader>
-        <CardTitle>{t('title')}</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <ChartGantt className="size-4" />
+          {t('title')}
+        </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col h-full gap-2">
         {isLoadingNews
