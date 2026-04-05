@@ -13,6 +13,12 @@ export class Notification {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
 
+  @Property()
+  type!: NotificationType
+
+  @Property()
+  link!: string
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 

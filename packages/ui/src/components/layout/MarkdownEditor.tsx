@@ -171,7 +171,6 @@ export function Plugins({
           ErrorBoundary={LexicalErrorBoundary}
         />
         <TablePlugin />
-
         <HorizontalRulePlugin />
         <CheckListPlugin />
         <ListPlugin />

@@ -317,7 +317,7 @@ export class MembersService {
         }
       }
     }
-    else if (!payload.birthDate && birthday) {
+    else if (payload.birthDate === null && birthday) {
       const birthday = await this.eventsService.findMemberBirthday(member.id)
 
       if (birthday) {

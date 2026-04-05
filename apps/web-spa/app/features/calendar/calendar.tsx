@@ -65,7 +65,13 @@ export default function Calendar() {
     handleSearchParamsChange('view', view)
   }, [view, handleSearchParamsChange])
 
-  const { data: apiEvents, isLoading } = useGetEvents(date)
+  const { data: apiEvents, isLoading, refetch: refetchEvents } = useGetEvents(date)
+
+  useEffect(() => {
+    refetchEvents()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [date])
+
   const { mutate: updateEventById, isPending: isUpdatingEventDates } = useUpdateEventById()
   const lastDateUpdateRef = useRef<{ key: string, at: number } | null>(null)
   const blockedResizeUpdateRef = useRef<{ key: string, at: number } | null>(null)

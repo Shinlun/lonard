@@ -204,7 +204,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
                 <span className="flex items-center gap-2">
                   {formatDate(new Date(member.birthDate), i18n.language)}
                   {isBirthday && <Cake className="w-4 h-4" />}
-                  {!member.deathDate && age && (
+                  {!member.deathDate && age !== undefined && age > 0 && (
                     <span className="text-xs text-muted-foreground">
                       (
                       {t('age', { age, context: age === 1 ? 'one' : age < 5 ? 'some' : 'many' })}
