@@ -56,6 +56,8 @@ export function useGetEvents(date?: Date) {
 
       return events
     },
+    staleTime: 0,
+    refetchOnMount: 'always',
   })
 }
 
