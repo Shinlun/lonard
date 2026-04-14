@@ -68,14 +68,23 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
     date.setFullYear(today.getFullYear())
 
     if (isToday(date)) {
-      return t('today')
+      return {
+        isToday: true,
+        formattedDate: t('today'),
+      }
     }
 
     if (isTomorrow(date)) {
-      return t('tomorrow')
+      return {
+        isToday: false,
+        formattedDate: t('tomorrow'),
+      }
     }
 
-    return formatUpcomingEvent(new Date(date), locale)
+    return {
+      isToday: false,
+      formattedDate: formatUpcomingEvent(new Date(date), locale),
+    }
   }
 
   const formatEventTitle = (title: string) => {
@@ -142,8 +151,8 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                                   {event.createdBy.lastName}
                                 </p>
 
-                                <p className="text-xs text-muted-foreground">
-                                  {formatBirthday(new Date(event.startDate))}
+                                <p className={cn('text-xs text-muted-foreground', formatBirthday(new Date(event.startDate)).isToday && 'text-orange-300')}>
+                                  {formatBirthday(new Date(event.startDate)).formattedDate}
                                 </p>
                               </div>
                             </div>
