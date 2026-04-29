@@ -1,5 +1,6 @@
 import type { EventSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
@@ -86,7 +87,6 @@ function getGuestsWithAuthor(event: EventSchema): Array<EventSchema['createdBy']
 
 export default function EventDetailsModal({ event, onOpenChange, ...props }: EventDetailsModalProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'event-details-modal' })
-  const eventDescription: string = event.description || t('empty-description')
   const dateRangeLabel: string = getEventDateRangeLabel({
     event,
     locale: i18n.language,
@@ -156,7 +156,9 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
               <div className="border-t pt-4">
                 <div className="flex items-start gap-2">
                   <AlignLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                  <p className="text-sm whitespace-pre-wrap">{eventDescription}</p>
+                  <div className="text-sm whitespace-pre-wrap">
+                    <MarkdownViewer markdown={event.description} />
+                  </div>
                 </div>
               </div>
             )}
