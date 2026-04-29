@@ -57,6 +57,16 @@
       "genealogy": "가족사"
     }
   },
+  "breadcrumbs": {
+    "timeline": "타임라인",
+    "calendar": "캘린더",
+    "members": "멤버",
+    "genealogy": "가족사",
+    "profile": "프로필",
+    "settings": "설정",
+    "post": "게시물",
+    "album": "앨범"
+  },
   "home-page": {
     "title": "홈"
   },

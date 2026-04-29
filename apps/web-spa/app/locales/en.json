@@ -57,6 +57,16 @@
       "genealogy": "Genealogy"
     }
   },
+  "breadcrumbs": {
+    "timeline": "Timeline",
+    "calendar": "Calendar",
+    "members": "Members",
+    "genealogy": "Genealogy",
+    "profile": "Profile",
+    "settings": "Settings",
+    "post": "Post",
+    "album": "Album"
+  },
   "home-page": {
     "title": "Home"
   },

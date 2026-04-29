@@ -57,6 +57,16 @@
       "genealogy": "Genealogia"
     }
   },
+  "breadcrumbs": {
+    "timeline": "Oś czasu",
+    "calendar": "Kalendarz",
+    "members": "Członkowie",
+    "genealogy": "Genealogia",
+    "profile": "Profil",
+    "settings": "Ustawienia",
+    "post": "Post",
+    "album": "Album"
+  },
   "home-page": {
     "title": "Strona główna"
   },
