@@ -3,7 +3,6 @@ import { ReactionTypeSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
-import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { Frown, Heart, Loader2, Pencil, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,6 +20,7 @@ import {
 } from '@/queries/reactions'
 import { formatDateWithTime } from '@/utils/date'
 import CounterButton from '../../components/counter-button'
+import MemberMentionTextarea from '../../components/member-mention-textarea'
 
 export interface CommentItemProps {
   comment: CommentSchema
@@ -43,7 +43,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
   const { mutate: frownComment } = useFrownComment(postId, comment.id)
   const { mutate: unFrownComment } = useUnFrownComment(postId, comment.id)
 
-  const isAuthor = currentMemberId !== undefined && comment.author.id === currentMemberId
+  const isAuthor = currentMemberId !== undefined && comment.author?.id === currentMemberId
 
   const getTooltipText = useCallback((reactionType: ReactionTypeSchema) => {
     const reactions = comment.reactions.filter(reaction => reaction.type === reactionType)
@@ -77,7 +77,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
   return (
     <div className="relative flex flex-col gap-2 overflow-hidden rounded-lg border p-4">
       <div className="flex items-center justify-between gap-2">
-        <Link to={`/members/${comment.author.id}`} className="flex items-center gap-3 hover:text-primary">
+        <Link to={comment.author ? `/members/${comment.author.id}` : '#'} className="flex items-center gap-3 hover:text-primary">
           <Avatar className="h-10 w-10">
             <AvatarImage src={comment.author?.avatar} />
             <AvatarFallback>
@@ -124,9 +124,9 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
       {isEditing
         ? (
             <div className="flex flex-col gap-2">
-              <Textarea
+              <MemberMentionTextarea
                 value={editContent}
-                onChange={e => setEditContent(e.target.value)}
+                onChange={setEditContent}
                 rows={3}
                 className="resize-none"
               />

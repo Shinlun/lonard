@@ -3,6 +3,7 @@
 import type {
   InitialConfigType,
 } from '@lexical/react/LexicalComposer'
+import type { MentionOption } from '../editor/plugins/mention-typeahead-plugin'
 import { CodeHighlightNode, CodeNode } from '@lexical/code'
 import { AutoLinkNode, LinkNode } from '@lexical/link'
 import { ListItemNode, ListNode } from '@lexical/list'
@@ -39,6 +40,7 @@ import TurndownService from 'turndown'
 import { AutoLinkPlugin } from '../editor/plugins/auto-link-plugin'
 import { FloatingLinkEditorPlugin } from '../editor/plugins/floating-link-editor-plugin'
 import { LoadMarkdownPlugin } from '../editor/plugins/load-markdown-plugin'
+import { MentionTypeaheadPlugin } from '../editor/plugins/mention-typeahead-plugin'
 import { BlockFormatDropDown } from '../editor/plugins/toolbar/block-format-toolbar-plugin'
 import { FormatBulletedList } from '../editor/plugins/toolbar/block-format/format-bulleted-list'
 import { FormatHeading } from '../editor/plugins/toolbar/block-format/format-heading'
@@ -51,6 +53,8 @@ const turndownService = new TurndownService({
   headingStyle: 'atx',
   bulletListMarker: '-',
 })
+
+const EMPTY_MENTION_OPTIONS: MentionOption[] = []
 
 const editorConfig: InitialConfigType = {
   namespace: 'Editor',
@@ -81,9 +85,20 @@ interface MarkdownEditorProps {
   value?: string
   onChange: (value: string) => void
   language?: 'fr' | 'en' | 'it' | 'kr' | 'pl'
+  mentionOptions?: MentionOption[]
+  onMentionSearchChange?: (query: string | null) => void
 }
 
-export function MarkdownEditor({ value, placeholder, onChange, language = 'fr' }: MarkdownEditorProps) {
+export type { MentionOption }
+
+export function MarkdownEditor({
+  value,
+  placeholder,
+  onChange,
+  language = 'fr',
+  mentionOptions = EMPTY_MENTION_OPTIONS,
+  onMentionSearchChange,
+}: MarkdownEditorProps) {
   const [defaultValue, setDefaultValue] = useState<string>(value ?? '')
 
   useEffect(() => {
@@ -101,7 +116,14 @@ export function MarkdownEditor({ value, placeholder, onChange, language = 'fr' }
         initialConfig={initialConfig}
       >
         <TooltipProvider>
-          <Plugins placeholder={placeholder} onChange={onChange} language={language} defaultValue={defaultValue} />
+          <Plugins
+            placeholder={placeholder}
+            onChange={onChange}
+            language={language}
+            defaultValue={defaultValue}
+            mentionOptions={mentionOptions}
+            onMentionSearchChange={onMentionSearchChange}
+          />
         </TooltipProvider>
       </LexicalComposer>
     </div>
@@ -112,11 +134,15 @@ export function Plugins({
   placeholder,
   onChange,
   defaultValue,
+  mentionOptions = EMPTY_MENTION_OPTIONS,
+  onMentionSearchChange,
   language = 'fr',
 }: {
   placeholder: string
   onChange: (value: string) => void
   defaultValue?: string
+  mentionOptions?: MentionOption[]
+  onMentionSearchChange?: (query: string | null) => void
   language?: 'fr' | 'en' | 'it' | 'kr' | 'pl'
 }) {
   const [floatingAnchorElem, setFloatingAnchorElem]
@@ -196,6 +222,9 @@ export function Plugins({
 
         <AutoLinkPlugin />
         <LinkPlugin />
+        {onMentionSearchChange && (
+          <MentionTypeaheadPlugin options={mentionOptions} onQueryChange={onMentionSearchChange} />
+        )}
         <FloatingLinkEditorPlugin anchorElem={floatingAnchorElem} isLinkEditMode={isLinkEditMode} setIsLinkEditMode={setIsLinkEditMode} />
       </div>
     </div>

@@ -14,7 +14,9 @@ import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
 import useDebounce from '@/hooks/useDebounce'
 import { useUploadFiles } from '@/queries/media'
+import { useSearchMembers } from '@/queries/members'
 import { useCreatePost, useDeletePost, useGetDraft, usePublishPost, useUpdatePost } from '@/queries/posts'
+import { mapMembersToMentionOptions } from '../components/member-mentions'
 
 interface PostCreateFormProps extends DialogProps {
   onOpenChange: (open: boolean) => void
@@ -25,6 +27,10 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'post-create-form' })
 
   const { data: draftPost, isLoading: isLoadingDraftPost } = useGetDraft()
+  const [mentionSearch, setMentionSearch] = useState('')
+  const debouncedMentionSearch = useDebounce(mentionSearch, 250)
+  const { data: mentionMembers } = useSearchMembers(debouncedMentionSearch, 0, Number.parseInt(import.meta.env.VITE_AUTOCOMPLETE_SEARCH_RESULTS ?? '10'))
+  const mentionOptions = useMemo(() => mapMembersToMentionOptions(mentionMembers?.data), [mentionMembers?.data])
 
   const form = useForm<CreatePostSchema | UpdatePostSchema>({
     defaultValues: {
@@ -293,6 +299,8 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
                             placeholder={t('post-content-placeholder')}
                             value={field.value}
                             language={i18n.language as 'fr' | 'en' | 'it' | 'kr' | 'pl' || 'fr'}
+                            mentionOptions={mentionOptions}
+                            onMentionSearchChange={query => setMentionSearch(query ?? '')}
                           />
                         </FormControl>
                         <FormMessage />
