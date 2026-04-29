@@ -11,13 +11,13 @@ import { Input } from '@lonestone/ui/components/primitives/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
-import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { Loader2, X } from '@lonestone/ui/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useCreateEvent } from '@/queries/events'
 import MemberAutocomplete from '../../members/components/member-autocomplete'
+import MemberMentionTextarea from '../../timeline/components/member-mention-textarea'
 import { createEventSchemaFromForm, getDefaultEventFormValues } from '../utils/event-form-mappers'
 
 function toDateInputPart(date: Date): string {
@@ -216,7 +216,12 @@ export default function EventCreateForm({ onOpenChange, initialEvent, onEventCre
                 <FormItem>
                   <FormLabel required={false} optionalText={t('optional')}>{t('event-description')}</FormLabel>
                   <FormControl>
-                    <Textarea {...field} value={field.value ?? ''} placeholder={t('event-description-placeholder')} />
+                    <MemberMentionTextarea
+                      {...field}
+                      value={field.value ?? ''}
+                      onChange={field.onChange}
+                      placeholder={t('event-description-placeholder')}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
