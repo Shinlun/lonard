@@ -1,6 +1,13 @@
 import { Settings } from '@lonestone/ui/icons'
 import { useTranslation } from 'react-i18next'
 
+export const handle = {
+  breadcrumb: () => ({
+    i18nKey: 'settings',
+    href: '/settings',
+  }),
+}
+
 export default function SettingsPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'settings-page' })
   return (
