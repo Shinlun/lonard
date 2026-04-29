@@ -18,7 +18,7 @@ export default function TimelineDate({ date, className }: TimelineDateProps) {
       className,
     )}
     >
-      <p className="text-sm text-muted-foreground flex-stretch ">{formatDateWithTime(date, i18n.language)}</p>
+      <p className="text-xs text-muted-foreground flex-stretch ">{formatDateWithTime(date, i18n.language)}</p>
 
       <div className="relative flex items-center gap-0">
         <div className="absolute w-4 h-4 rounded-full bg-background" />
