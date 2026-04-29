@@ -7,6 +7,7 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useDeleteComment } from '@/queries/comments'
+import { getMarkdownTextPreview } from '../../components/member-mentions'
 
 interface CommentDeleteFormProps extends DialogProps {
   comment: CommentSchema
@@ -32,8 +33,8 @@ export default function CommentDeleteForm({ comment, postId, onOpenChange, ...pr
     }
   }, [isSuccess, isError, error, onOpenChange, t])
 
-  const commentPreview = comment.content.slice(0, 50).trim()
-  const descriptionContent = commentPreview ? `${commentPreview}${comment.content.length > 50 ? '...' : ''}` : t('this-comment')
+  const commentPreview = getMarkdownTextPreview(comment.content, 50)
+  const descriptionContent = commentPreview || t('this-comment')
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>

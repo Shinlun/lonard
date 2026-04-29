@@ -6,7 +6,6 @@ import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -26,6 +25,7 @@ import {
 } from '@/queries/reactions'
 import { formatDate, formatDateWithTime } from '@/utils/date'
 import CounterButton from '../components/counter-button'
+import MemberMentionTextarea from '../components/member-mention-textarea'
 import PostDeleteForm from '../forms/post-delete-form'
 import PostEditForm from '../forms/post-edit-form'
 import CommentItem from './components/comment-item'
@@ -69,7 +69,8 @@ export const handle = {
     }
 
     const formatContent = (content: string) => {
-      return `${content.slice(0, 15)}${(content.length > 15 ? '...' : '')}`
+      const removedMentions = content.replace(/\[(@[^\]]+)\]\([^)]+\)/g, '$1')
+      return `${removedMentions.slice(0, 15)}${(removedMentions.length > 15 ? '...' : '')}`
     }
 
     return {
@@ -264,10 +265,10 @@ export default function PostPage() {
         </h3>
         {currentMemberId && (
           <div className="flex flex-col gap-2">
-            <Textarea
+            <MemberMentionTextarea
               placeholder={t('add-comment-placeholder')}
               value={newCommentContent}
-              onChange={e => setNewCommentContent(e.target.value)}
+              onChange={setNewCommentContent}
               rows={3}
               className="resize-none"
               autoFocus={commentsAnchor}

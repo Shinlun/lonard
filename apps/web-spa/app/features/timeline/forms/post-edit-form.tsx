@@ -12,8 +12,11 @@ import { Clapperboard, Image, Loader2, Music } from '@lonestone/ui/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
+import useDebounce from '@/hooks/useDebounce'
 import { useUploadFiles } from '@/queries/media'
+import { useSearchMembers } from '@/queries/members'
 import { useGetPostById, useUpdatePost } from '@/queries/posts'
+import { mapMembersToMentionOptions } from '../components/member-mentions'
 
 interface PostEditFormProps extends DialogProps {
   postId: string
@@ -25,6 +28,10 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'post-edit-form' })
 
   const { data: post, isLoading: isLoadingPost } = useGetPostById(postId)
+  const [mentionSearch, setMentionSearch] = useState('')
+  const debouncedMentionSearch = useDebounce(mentionSearch, 250)
+  const { data: mentionMembers } = useSearchMembers(debouncedMentionSearch, 0, Number.parseInt(import.meta.env.VITE_AUTOCOMPLETE_SEARCH_RESULTS ?? '10'))
+  const mentionOptions = useMemo(() => mapMembersToMentionOptions(mentionMembers?.data), [mentionMembers?.data])
 
   const form = useForm<UpdatePostSchema>({
     defaultValues: {
@@ -185,6 +192,8 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
                             placeholder={t('post-content-placeholder')}
                             value={field.value}
                             language={i18n.language as 'fr' | 'en' | 'it' | 'kr' | 'pl' || 'fr'}
+                            mentionOptions={mentionOptions}
+                            onMentionSearchChange={query => setMentionSearch(query ?? '')}
                           />
                         </FormControl>
                         <FormMessage />

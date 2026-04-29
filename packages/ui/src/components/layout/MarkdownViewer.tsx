@@ -1,5 +1,5 @@
-import { Link } from 'lucide-react'
 import Markdown from 'react-markdown'
+import { Link } from 'react-router'
 import remarkGfm from 'remark-gfm'
 
 export default function MarkdownViewer({ markdown }: { markdown: string }) {
