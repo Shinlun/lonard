@@ -2,6 +2,8 @@ import { EntityManager, FilterQuery } from '@mikro-orm/core'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
 import { endOfMonth, startOfMonth } from 'date-fns'
 import { MediaService } from '../media/media.service'
+import { NotificationType } from '../notifications/notifications.entity'
+import { NotificationsService } from '../notifications/notifications.service'
 import { CreateEventDto, EventDto, UpdateEventDto } from './contracts/events.contract'
 import { Event, EventType } from './events.entity'
 import { eventToDto } from './mappers/events.mapper'
@@ -13,6 +15,7 @@ export class EventsService {
   constructor(
     private readonly em: EntityManager,
     private readonly mediaService: MediaService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async getAll(memberId: string, date?: Date): Promise<EventDto[]> {
@@ -119,6 +122,15 @@ export class EventsService {
 
     await this.em.persistAndFlush(event)
 
+    const description = event.description
+    if (description) {
+      await this.createMentionsNotifications(description, event.id)
+    }
+
+    for (const guestId of input.guestIds ?? []) {
+      await this.createInvitedToEventNotifications(event.id, guestId)
+    }
+
     return this.getById(event.id, input.createdById)
   }
 
@@ -146,6 +158,15 @@ export class EventsService {
     }
 
     await this.em.flush()
+
+    const description = event.description
+    if (description) {
+      await this.createMentionsNotifications(description, event.id)
+    }
+
+    for (const guestId of input.guestIds ?? []) {
+      await this.createInvitedToEventNotifications(event.id, guestId)
+    }
 
     return this.getEventDto(event)
   }
@@ -192,5 +213,26 @@ export class EventsService {
       createdByAvatarUrl,
       guestAvatarUrlsById,
     })
+  }
+
+  private async createMentionsNotifications(content: string, eventId: string): Promise<void> {
+    const mentions = content?.match(/\[(@[^\]]+)\]\([^)]+\)/g) ?? []
+    const mentionIds = mentions.map(mention => mention.match(/\/members\/([^\]]+)\)/)?.[1]).filter(Boolean) as string[]
+
+    for (const mentionId of mentionIds) {
+      await this.notificationsService.create({
+        type: NotificationType.MENTIONED_IN_EVENT,
+        targetId: eventId,
+        memberId: mentionId,
+      }, true)
+    }
+  }
+
+  private async createInvitedToEventNotifications(eventId: string, memberId: string): Promise<void> {
+    await this.notificationsService.create({
+      type: NotificationType.INVITED_TO_EVENT,
+      targetId: eventId,
+      memberId,
+    }, true)
   }
 }

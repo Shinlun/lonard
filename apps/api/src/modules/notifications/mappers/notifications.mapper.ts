@@ -1,0 +1,105 @@
+import { Event } from 'src/modules/events/events.entity'
+import { Comment } from 'src/modules/posts/entities/comments.entity'
+import { Post } from 'src/modules/posts/entities/posts.entity'
+import { Reaction } from 'src/modules/reactions/entities/reactions.entity'
+import { CommentNotificationDto, EventNotificationDto, NotificationDto, PostNotificationDto, ReactionNotificationDto } from '../contracts/notifications.contract'
+import { Notification, NotificationType } from '../notifications.entity'
+
+export function notificationToDto(notification: Notification, post?: Post, comment?: Comment, event?: Event, reaction?: Reaction): NotificationDto {
+  switch (notification.type) {
+    case NotificationType.MENTIONED_IN_POST:
+      return post ? notificationToPostNotificationDto(notification, post) : notification
+    case NotificationType.MENTIONED_IN_COMMENT:
+      return comment ? notificationToCommentNotificationDto(notification, comment) : notification
+    case NotificationType.MENTIONED_IN_EVENT:
+      return event ? notificationToEventNotificationDto(notification, event) : notification
+    case NotificationType.NEW_REACTION:
+      return reaction ? notificationToReactionNotificationDto(notification, reaction) : notification
+    default:
+      throw new Error('Notification type not supported')
+  }
+}
+
+function notificationToPostNotificationDto(notification: Notification, post: Post): PostNotificationDto {
+  if ([NotificationType.MENTIONED_IN_POST].includes(notification.type)) {
+    throw new Error('Notification is not a post notification')
+  }
+
+  return {
+    ...notification,
+    type: notification.type as NotificationType.MENTIONED_IN_POST,
+    post: {
+      id: post.id,
+      title: post.title ?? '',
+      author: {
+        id: post.author?.id ?? '',
+        firstName: post.author?.firstName ?? '',
+        lastName: post.author?.lastName ?? '',
+        nickname: post.author?.nickname ?? '',
+      },
+    },
+  }
+}
+
+function notificationToCommentNotificationDto(notification: Notification, comment: Comment): CommentNotificationDto {
+  if ([NotificationType.MENTIONED_IN_COMMENT, NotificationType.NEW_COMMENT].includes(notification.type)) {
+    throw new Error('Notification is not a comment notification')
+  }
+
+  return {
+    ...notification,
+    type: notification.type as (NotificationType.MENTIONED_IN_COMMENT | NotificationType.NEW_COMMENT),
+    comment: {
+      id: comment.id,
+      postId: comment.post.id,
+      author: {
+        id: comment.author?.id ?? '',
+        firstName: comment.author?.firstName ?? '',
+        lastName: comment.author?.lastName ?? '',
+        nickname: comment.author?.nickname ?? '',
+      },
+    },
+  }
+}
+
+function notificationToEventNotificationDto(notification: Notification, event: Event): EventNotificationDto {
+  if ([NotificationType.MENTIONED_IN_EVENT, NotificationType.INVITED_TO_EVENT].includes(notification.type)) {
+    throw new Error('Notification is not a event notification')
+  }
+
+  return {
+    ...notification,
+    type: notification.type as (NotificationType.MENTIONED_IN_EVENT | NotificationType.INVITED_TO_EVENT),
+    event: {
+      id: event.id,
+      title: event.title,
+      author: {
+        id: event.createdBy?.id ?? '',
+        firstName: event.createdBy?.firstName ?? '',
+        lastName: event.createdBy?.lastName ?? '',
+        nickname: event.createdBy?.nickname ?? '',
+      },
+    },
+  }
+}
+
+function notificationToReactionNotificationDto(notification: Notification, reaction: Reaction): ReactionNotificationDto {
+  if ([NotificationType.NEW_REACTION].includes(notification.type)) {
+    throw new Error('Notification is not a reaction notification')
+  }
+
+  return {
+    ...notification,
+    type: notification.type as NotificationType.NEW_REACTION,
+    reaction: {
+      id: reaction.id,
+      type: reaction.type,
+      author: {
+        id: reaction.member?.id ?? '',
+        firstName: reaction.member?.firstName ?? '',
+        lastName: reaction.member?.lastName ?? '',
+        nickname: reaction.member?.nickname ?? '',
+      },
+    },
+  }
+}

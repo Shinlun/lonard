@@ -1,7 +1,7 @@
 import { IncomingMessage, ServerResponse } from 'node:http'
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
-import { APP_GUARD, RouterModule } from '@nestjs/core'
+import { APP_GUARD } from '@nestjs/core'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
 import { AuthGuard } from './modules/auth/auth.guard'
@@ -11,6 +11,7 @@ import { EmailModule } from './modules/email/email.module'
 import { EventsModule } from './modules/events/events.module'
 import { MediaModule } from './modules/media/media.module'
 import { MembersModule } from './modules/members/members.module'
+import { NotificationsModule } from './modules/notifications/notifications.module'
 import { PostsModule } from './modules/posts/posts.module'
 import { ReactionsModule } from './modules/reactions/reactions.module'
 import { RelationsModule } from './modules/relations/relations.module'
@@ -104,6 +105,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     RelationsModule,
     ReactionsModule,
     EventsModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [

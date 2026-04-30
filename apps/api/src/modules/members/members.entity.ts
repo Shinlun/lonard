@@ -1,6 +1,7 @@
 import { Collection, Entity, Enum, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
 import { User } from '../auth/auth.entity'
 import { Media } from '../media/media.entity'
+import { Notification } from '../notifications/notifications.entity'
 import { Relation } from '../relations/relations.entity'
 
 export enum MemberGender {
@@ -81,6 +82,9 @@ export class Member {
 
   @ManyToOne(() => User, { nullable: true, fieldName: 'created_by', deleteRule: 'set null' })
   createdBy?: User
+
+  @OneToMany(() => Notification, notification => notification.member)
+  notifications = new Collection<Notification>(this)
 
   get relations() {
     return new Collection<Relation>(this, [...this.incomingRelations.getItems(), ...this.outgoingRelations.getItems()])
