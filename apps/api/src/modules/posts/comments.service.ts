@@ -1,6 +1,8 @@
 import { EntityManager } from '@mikro-orm/core'
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { MediaService } from '../media/media.service'
+import { NotificationType } from '../notifications/notifications.entity'
+import { NotificationsService } from '../notifications/notifications.service'
 import {
   CommentDto,
   CommentPaginatedDto,
@@ -25,6 +27,7 @@ export class CommentsService {
   constructor(
     private readonly em: EntityManager,
     private readonly mediaService: MediaService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async findByPostId(
@@ -91,6 +94,19 @@ export class CommentsService {
     })
 
     await this.em.persistAndFlush(comment)
+
+    // Add new comment notification
+    const postAuthorId = post.author?.id
+    if (postAuthorId) {
+      await this.createNewCommentNotification(comment.id, postAuthorId)
+    }
+
+    // Add mentions notifications
+    const content = comment.content
+    if (content) {
+      await this.createMentionsNotifications(content, comment.id)
+    }
+
     return this.getById(comment.id, authorId)
   }
 
@@ -116,6 +132,13 @@ export class CommentsService {
 
     comment.content = body.content
     await this.em.flush()
+
+    // Add mentions notifications
+    const content = comment.content
+    if (content) {
+      await this.createMentionsNotifications(content, comment.id)
+    }
+
     const authorAvatarUrl = comment.author?.avatar
       ? await this.mediaService.getFileUrl(comment.author.avatar.id)
       : undefined
@@ -129,6 +152,32 @@ export class CommentsService {
       throw new NotFoundException('Comment not found')
     }
 
+    const notifications = await this.notificationsService.getNotificationsByTargetId(id)
+    for (const notification of notifications) {
+      await this.em.remove(notification)
+    }
+
     await this.em.removeAndFlush(comment)
+  }
+
+  private async createMentionsNotifications(content: string, commentId: string): Promise<void> {
+    const mentions = content?.match(/\[(@[^\]]+)\]\([^)]+\)/g) ?? []
+    const mentionIds = mentions.map(mention => mention.match(/\/members\/([^\]]+)\)/)?.[1]).filter(Boolean) as string[]
+
+    for (const mentionId of mentionIds) {
+      await this.notificationsService.create({
+        type: NotificationType.MENTIONED_IN_COMMENT,
+        targetId: commentId,
+        memberId: mentionId,
+      }, true)
+    }
+  }
+
+  private async createNewCommentNotification(commentId: string, memberId: string): Promise<void> {
+    await this.notificationsService.create({
+      type: NotificationType.NEW_COMMENT,
+      targetId: commentId,
+      memberId,
+    }, true)
   }
 }

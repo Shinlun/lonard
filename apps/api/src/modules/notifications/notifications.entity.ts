@@ -1,4 +1,5 @@
-import { Entity, PrimaryKey, Property } from '@mikro-orm/core'
+import { Entity, Enum, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Member } from '../members/members.entity'
 
 export enum NotificationType {
   NEW_COMMENT = 'NEW_COMMENT',
@@ -6,6 +7,7 @@ export enum NotificationType {
   MENTIONED_IN_COMMENT = 'MENTIONED_IN_COMMENT',
   MENTIONED_IN_POST = 'MENTIONED_IN_POST',
   MENTIONED_IN_EVENT = 'MENTIONED_IN_EVENT',
+  INVITED_TO_EVENT = 'INVITED_TO_EVENT',
 }
 
 @Entity({ tableName: 'notification' })
@@ -13,11 +15,11 @@ export class Notification {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
 
-  @Property()
+  @Enum(() => NotificationType)
   type!: NotificationType
 
-  @Property()
-  link!: string
+  @Property({ fieldName: 'targetId' })
+  targetId!: string
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
@@ -27,4 +29,7 @@ export class Notification {
 
   @Property({ fieldName: 'archivedAt', nullable: true })
   archivedAt: Date | null = null
+
+  @ManyToOne(() => Member, { fieldName: 'memberId', deleteRule: 'cascade' })
+  member!: Member
 }

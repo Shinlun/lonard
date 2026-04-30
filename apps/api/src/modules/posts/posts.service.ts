@@ -2,6 +2,8 @@ import { EntityManager, FilterQuery, wrap } from '@mikro-orm/core'
 import { Injectable, Logger, NotFoundException } from '@nestjs/common'
 import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
+import { NotificationType } from '../notifications/notifications.entity'
+import { NotificationsService } from '../notifications/notifications.service'
 import { CreatePostDto, PaginatedPostDto, PostDto, PostPagination, PostSorting, UpdatePostDto } from './contracts/posts.contracts'
 import { Comment } from './entities/comments.entity'
 import { Post } from './entities/posts.entity'
@@ -38,6 +40,7 @@ export class PostsService {
   constructor(
     private readonly em: EntityManager,
     private readonly mediaService: MediaService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async getById(id: string, authorId?: string, memberId?: string): Promise<PostDto> {
@@ -176,6 +179,12 @@ export class PostsService {
 
     await this.em.persistAndFlush(post)
 
+    // Add mentions notifications
+    const content = post.content
+    if (!data.draft && content) {
+      await this.createMentionsNotifications(content, post.id)
+    }
+
     return post
   }
 
@@ -198,6 +207,12 @@ export class PostsService {
     }
 
     await this.em.flush()
+
+    // Add mentions notifications
+    const content = post.content
+    if (!draft && content) {
+      await this.createMentionsNotifications(content, post.id)
+    }
 
     return post
   }
@@ -233,6 +248,12 @@ export class PostsService {
         }
       }
 
+      // Remove notifications about the post
+      const notifications = await this.notificationsService.getNotificationsByTargetId(post.id)
+      for (const notification of notifications) {
+        await em.remove(notification)
+      }
+
       await em.removeAndFlush(post)
     })
   }
@@ -247,6 +268,12 @@ export class PostsService {
     post.publishedAt = new Date()
 
     await this.em.flush()
+
+    // Add mentions notifications
+    const content = post.content
+    if (content) {
+      await this.createMentionsNotifications(content, post.id)
+    }
 
     return this.getPostDto(post)
   }
@@ -280,5 +307,18 @@ export class PostsService {
 
   private async getPostsDtos(posts: Post[], memberId?: string): Promise<PostDto[]> {
     return Promise.all(posts.map(post => this.getPostDto(post, memberId)))
+  }
+
+  private async createMentionsNotifications(content: string, postId: string): Promise<void> {
+    const mentions = content?.match(/\[(@[^\]]+)\]\([^)]+\)/g) ?? []
+    const mentionIds = mentions.map(mention => mention.match(/\/members\/([^\]]+)\)/)?.[1]).filter(Boolean) as string[]
+
+    for (const mentionId of mentionIds) {
+      await this.notificationsService.create({
+        type: NotificationType.MENTIONED_IN_POST,
+        targetId: postId,
+        memberId: mentionId,
+      }, true)
+    }
   }
 }
