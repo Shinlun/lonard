@@ -1663,6 +1663,17 @@ export const zCommentsControllerUpdateData = z.object({
  */
 export const zCommentsControllerUpdateResponse = zCommentSchema;
 
+export const zNotificationsControllerGetNotificationsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Successful response
+ */
+export const zNotificationsControllerGetNotificationsResponse = zGetDefault;
+
 export const zEventsControllerGetAllData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),

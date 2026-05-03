@@ -235,6 +235,8 @@ export type MediaTypeSchema =
 
 export type PostMultiple = Array<MediaSchema>;
 
+export type GetDefault = Array<EventSchema>;
+
 /**
  * EventSchema
  * Schema for an event
@@ -271,8 +273,6 @@ export type EventMemberSchema = {
   nickname?: string | null;
   avatar?: string;
 };
-
-export type GetDefault = Array<EventSchema>;
 
 /**
  * CommentPaginatedSchema
@@ -1601,6 +1601,23 @@ export type CommentsControllerUpdateResponses = {
 
 export type CommentsControllerUpdateResponse =
   CommentsControllerUpdateResponses[keyof CommentsControllerUpdateResponses];
+
+export type NotificationsControllerGetNotificationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/notifications";
+};
+
+export type NotificationsControllerGetNotificationsResponses = {
+  /**
+   * Successful response
+   */
+  200: GetDefault;
+};
+
+export type NotificationsControllerGetNotificationsResponse =
+  NotificationsControllerGetNotificationsResponses[keyof NotificationsControllerGetNotificationsResponses];
 
 export type EventsControllerGetAllData = {
   body?: never;

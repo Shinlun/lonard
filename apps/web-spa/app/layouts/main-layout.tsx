@@ -32,6 +32,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
+import { useGetNotifications } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './breadcrumbs'
 
@@ -84,6 +85,9 @@ export default function MainLayout() {
       })
     }
   }, [location.pathname, location.key, location.hash])
+
+  const { data: notifications } = useGetNotifications()
+  console.log(notifications)
 
   return (
     <>

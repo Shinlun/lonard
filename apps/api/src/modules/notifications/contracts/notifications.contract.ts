@@ -40,7 +40,10 @@ export const commentNotificationSchema = notificationBaseSchema.omit({ type: tru
   type: z.enum([NotificationType.MENTIONED_IN_COMMENT, NotificationType.NEW_COMMENT]),
   comment: z.object({
     id: z.uuid(),
-    postId: z.uuid(),
+    post: z.object({
+      id: z.uuid(),
+      title: z.string().nullable(),
+    }),
     author: z.object({
       id: z.uuid(),
       firstName: z.string(),
@@ -91,7 +94,6 @@ export const notificationSchema = z.discriminatedUnion('type', [
   commentNotificationSchema,
   eventNotificationSchema,
   reactionNotificationSchema,
-  notificationBaseSchema,
 ])
 
 export type NotificationBaseDto = z.infer<typeof notificationBaseSchema>
