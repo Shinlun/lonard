@@ -67,6 +67,8 @@ import type {
   CommentsControllerRemoveResponses,
   CommentsControllerUpdateData,
   CommentsControllerUpdateResponses,
+  NotificationsControllerGetNotificationsData,
+  NotificationsControllerGetNotificationsResponses,
   EventsControllerGetAllData,
   EventsControllerGetAllResponses,
   EventsControllerCreateData,
@@ -546,6 +548,21 @@ export const commentsControllerUpdate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const notificationsControllerGetNotifications = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<NotificationsControllerGetNotificationsData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    NotificationsControllerGetNotificationsResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/notifications",
+    ...options,
   });
 };
 

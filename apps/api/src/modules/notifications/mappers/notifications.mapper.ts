@@ -5,23 +5,25 @@ import { Reaction } from 'src/modules/reactions/entities/reactions.entity'
 import { CommentNotificationDto, EventNotificationDto, NotificationDto, PostNotificationDto, ReactionNotificationDto } from '../contracts/notifications.contract'
 import { Notification, NotificationType } from '../notifications.entity'
 
-export function notificationToDto(notification: Notification, post?: Post, comment?: Comment, event?: Event, reaction?: Reaction, reactedOn?: Post | Comment): NotificationDto {
+export function notificationToDto(notification: Notification, post?: Post, comment?: Comment, event?: Event, reaction?: Reaction, reactedOn?: Post | Comment): NotificationDto | undefined {
   switch (notification.type) {
     case NotificationType.MENTIONED_IN_POST:
-      return post ? notificationToPostNotificationDto(notification, post) : notification
+      return post ? notificationToPostNotificationDto(notification, post) : undefined
+    case NotificationType.NEW_COMMENT:
     case NotificationType.MENTIONED_IN_COMMENT:
-      return comment ? notificationToCommentNotificationDto(notification, comment) : notification
+      return comment ? notificationToCommentNotificationDto(notification, comment) : undefined
     case NotificationType.MENTIONED_IN_EVENT:
-      return event ? notificationToEventNotificationDto(notification, event) : notification
+    case NotificationType.INVITED_TO_EVENT:
+      return event ? notificationToEventNotificationDto(notification, event) : undefined
     case NotificationType.NEW_REACTION:
-      return reaction && reactedOn ? notificationToReactionNotificationDto(notification, reaction, reactedOn) : notification
+      return reaction && reactedOn ? notificationToReactionNotificationDto(notification, reaction, reactedOn) : undefined
     default:
       throw new Error('Notification type not supported')
   }
 }
 
 function notificationToPostNotificationDto(notification: Notification, post: Post): PostNotificationDto {
-  if ([NotificationType.MENTIONED_IN_POST].includes(notification.type)) {
+  if (![NotificationType.MENTIONED_IN_POST].includes(notification.type)) {
     throw new Error('Notification is not a post notification')
   }
 
@@ -42,7 +44,7 @@ function notificationToPostNotificationDto(notification: Notification, post: Pos
 }
 
 function notificationToCommentNotificationDto(notification: Notification, comment: Comment): CommentNotificationDto {
-  if ([NotificationType.MENTIONED_IN_COMMENT, NotificationType.NEW_COMMENT].includes(notification.type)) {
+  if (![NotificationType.MENTIONED_IN_COMMENT, NotificationType.NEW_COMMENT].includes(notification.type)) {
     throw new Error('Notification is not a comment notification')
   }
 
@@ -51,7 +53,10 @@ function notificationToCommentNotificationDto(notification: Notification, commen
     type: notification.type as (NotificationType.MENTIONED_IN_COMMENT | NotificationType.NEW_COMMENT),
     comment: {
       id: comment.id,
-      postId: comment.post.id,
+      post: {
+        id: comment.post.id,
+        title: comment.post.title ?? '',
+      },
       author: {
         id: comment.author?.id ?? '',
         firstName: comment.author?.firstName ?? '',
@@ -63,7 +68,7 @@ function notificationToCommentNotificationDto(notification: Notification, commen
 }
 
 function notificationToEventNotificationDto(notification: Notification, event: Event): EventNotificationDto {
-  if ([NotificationType.MENTIONED_IN_EVENT, NotificationType.INVITED_TO_EVENT].includes(notification.type)) {
+  if (![NotificationType.MENTIONED_IN_EVENT, NotificationType.INVITED_TO_EVENT].includes(notification.type)) {
     throw new Error('Notification is not a event notification')
   }
 
@@ -84,7 +89,7 @@ function notificationToEventNotificationDto(notification: Notification, event: E
 }
 
 function notificationToReactionNotificationDto(notification: Notification, reaction: Reaction, reactedOn: Post | Comment): ReactionNotificationDto {
-  if ([NotificationType.NEW_REACTION].includes(notification.type)) {
+  if (![NotificationType.NEW_REACTION].includes(notification.type)) {
     throw new Error('Notification is not a reaction notification')
   }
 
