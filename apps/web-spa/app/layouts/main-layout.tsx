@@ -35,6 +35,7 @@ import { authClient } from '@/lib/auth-client'
 import { useGetNotifications } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './breadcrumbs'
+import Notification from './components/notification'
 
 export default function MainLayout() {
   const { data: sessionData, isPending } = authClient.useSession()
@@ -87,7 +88,6 @@ export default function MainLayout() {
   }, [location.pathname, location.key, location.hash])
 
   const { data: notifications } = useGetNotifications()
-  console.log(notifications)
 
   return (
     <>
@@ -114,6 +114,14 @@ export default function MainLayout() {
                 <DropdownMenuLabel>
                   <span>{t('notifications')}</span>
                 </DropdownMenuLabel>
+                {(notifications || []).length === 0 && (
+                  <DropdownMenuItem>
+                    <span>{t('no-notifications')}</span>
+                  </DropdownMenuItem>
+                )}
+                {(notifications || []).map(notification => (
+                  <Notification key={notification.id} notification={notification} />
+                ))}
               </DropdownMenuContent>
             </DropdownMenu>
 

@@ -235,7 +235,96 @@ export type MediaTypeSchema =
 
 export type PostMultiple = Array<MediaSchema>;
 
-export type GetDefault = Array<EventSchema>;
+/**
+ * NotificationsSchema
+ * Schema for a list of notifications
+ */
+export type NotificationsSchema = Array<NotificationSchema>;
+
+/**
+ * NotificationSchema
+ * Schema for a notification
+ */
+export type NotificationSchema =
+  | {
+      id: string;
+      targetId: string;
+      archivedAt: string | null;
+      type: "MENTIONED_IN_POST";
+      post: {
+        id: string;
+        title: string | null;
+        author: {
+          id: string;
+          firstName: string;
+          lastName: string;
+          nickname: string | null;
+        };
+      };
+    }
+  | {
+      id: string;
+      targetId: string;
+      archivedAt: string | null;
+      type: "MENTIONED_IN_COMMENT" | "NEW_COMMENT";
+      comment: {
+        id: string;
+        post: {
+          id: string;
+          title: string | null;
+        };
+        author: {
+          id: string;
+          firstName: string;
+          lastName: string;
+          nickname: string | null;
+        };
+      };
+    }
+  | {
+      id: string;
+      targetId: string;
+      archivedAt: string | null;
+      type: "MENTIONED_IN_EVENT" | "INVITED_TO_EVENT";
+      event: {
+        id: string;
+        title: string;
+        author: {
+          id: string;
+          firstName: string;
+          lastName: string;
+          nickname: string | null;
+        };
+      };
+    }
+  | {
+      id: string;
+      targetId: string;
+      archivedAt: string | null;
+      type: "NEW_REACTION";
+      reaction: {
+        id: string;
+        /**
+         * ReactionTypeSchema
+         * Schema for a reaction type
+         */
+        type: "like" | "love" | "smile" | "frown";
+        author: {
+          id: string;
+          firstName: string;
+          lastName: string;
+          nickname: string | null;
+        };
+        post: {
+          id: string;
+          title: string | null;
+        } | null;
+        comment: {
+          id: string;
+          postId: string;
+        } | null;
+      };
+    };
 
 /**
  * EventSchema
@@ -273,6 +362,8 @@ export type EventMemberSchema = {
   nickname?: string | null;
   avatar?: string;
 };
+
+export type GetDefault = Array<EventSchema>;
 
 /**
  * CommentPaginatedSchema
@@ -862,6 +953,101 @@ export type CreateAuthUserSchema = {
    */
   role?: "user" | "admin";
   password: string;
+};
+
+/**
+ * PostNotificationSchema
+ * Schema for a post notification
+ */
+export type PostNotificationSchema = {
+  id: string;
+  targetId: string;
+  archivedAt: string | null;
+  type: "MENTIONED_IN_POST";
+  post: {
+    id: string;
+    title: string | null;
+    author: {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname: string | null;
+    };
+  };
+};
+
+/**
+ * CommentNotificationSchema
+ * Schema for a comment notification
+ */
+export type CommentNotificationSchema = {
+  id: string;
+  targetId: string;
+  archivedAt: string | null;
+  type: "MENTIONED_IN_COMMENT" | "NEW_COMMENT";
+  comment: {
+    id: string;
+    post: {
+      id: string;
+      title: string | null;
+    };
+    author: {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname: string | null;
+    };
+  };
+};
+
+/**
+ * EventNotificationSchema
+ * Schema for a event notification
+ */
+export type EventNotificationSchema = {
+  id: string;
+  targetId: string;
+  archivedAt: string | null;
+  type: "MENTIONED_IN_EVENT" | "INVITED_TO_EVENT";
+  event: {
+    id: string;
+    title: string;
+    author: {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname: string | null;
+    };
+  };
+};
+
+/**
+ * ReactionNotificationSchema
+ * Schema for a reaction notification
+ */
+export type ReactionNotificationSchema = {
+  id: string;
+  targetId: string;
+  archivedAt: string | null;
+  type: "NEW_REACTION";
+  reaction: {
+    id: string;
+    type: ReactionTypeSchema;
+    author: {
+      id: string;
+      firstName: string;
+      lastName: string;
+      nickname: string | null;
+    };
+    post: {
+      id: string;
+      title: string | null;
+    } | null;
+    comment: {
+      id: string;
+      postId: string;
+    } | null;
+  };
 };
 
 export type AppControllerGetHelloData = {
@@ -1611,9 +1797,9 @@ export type NotificationsControllerGetNotificationsData = {
 
 export type NotificationsControllerGetNotificationsResponses = {
   /**
-   * Successful response
+   * Schema for a list of notifications
    */
-  200: GetDefault;
+  200: NotificationsSchema;
 };
 
 export type NotificationsControllerGetNotificationsResponse =
