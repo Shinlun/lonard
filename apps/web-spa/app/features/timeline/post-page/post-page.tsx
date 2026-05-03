@@ -1,13 +1,13 @@
 import type { CommentSchema, PostSchema } from '@lonestone/openapi-generator'
 import type { ClientLoaderFunctionArgs, UIMatch } from 'react-router'
-import { postsControllerGetById } from '@lonestone/openapi-generator'
+import { postsControllerGetById, ReactionTypeSchema } from '@lonestone/openapi-generator'
 import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { authClient } from '@/lib/auth-client'
@@ -135,6 +135,27 @@ export default function PostPage() {
   const location = useLocation()
   const commentsAnchor = useMemo(() => location.hash === '#comments', [location.hash])
 
+  const getTooltipText = useCallback((reactionType: ReactionTypeSchema) => {
+    const reactions = post?.reactions.filter(reaction => reaction.type === reactionType) ?? []
+    const displayedReactions = reactions.slice(0, 15)
+    const rest = reactions.length - displayedReactions.length
+
+    let text = displayedReactions
+      .map(reaction => reaction.member.nickname ?? `${reaction.member.firstName} ${reaction.member.lastName.charAt(0)}.`)
+      .join('\n')
+
+    if (rest > 0) {
+      text += `\n(+${rest})`
+    }
+
+    return text
+  }, [post?.reactions])
+
+  const likesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.LIKE), [getTooltipText])
+  const lovesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.LOVE), [getTooltipText])
+  const smilesTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.SMILE), [getTooltipText])
+  const frownsTooltipText = useMemo(() => getTooltipText(ReactionTypeSchema.FROWN), [getTooltipText])
+
   if (isLoadingPost) {
     return <div>Loading...</div>
   }
@@ -231,6 +252,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasLiked ? unlikePost() : likePost()}
           color="blue-400"
           isActive={post.stats.hasLiked}
+          tooltipText={likesTooltipText}
         />
         <CounterButton
           count={post.stats.loves}
@@ -238,6 +260,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasLoved ? unLovePost() : lovePost()}
           isActive={post.stats.hasLoved}
           color="pink-400"
+          tooltipText={lovesTooltipText}
         />
         <CounterButton
           count={post.stats.smiles}
@@ -245,6 +268,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasSmiled ? unSmilePost() : smilePost()}
           isActive={post.stats.hasSmiled}
           color="yellow-300"
+          tooltipText={smilesTooltipText}
         />
         <CounterButton
           count={post.stats.frowns}
@@ -252,6 +276,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasFrowned ? unFrownPost() : frownPost()}
           isActive={post.stats.hasFrowned}
           color="yellow-300"
+          tooltipText={frownsTooltipText}
         />
       </div>
 

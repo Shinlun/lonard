@@ -75,6 +75,14 @@ export const reactionNotificationSchema = notificationBaseSchema.omit({ type: tr
       lastName: z.string(),
       nickname: z.string().nullable(),
     }),
+    post: z.object({
+      id: z.uuid(),
+      title: z.string().nullable(),
+    }).nullable(),
+    comment: z.object({
+      id: z.uuid(),
+      postId: z.uuid(),
+    }).nullable(),
   }),
 })
 
