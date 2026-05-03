@@ -34,6 +34,9 @@ export const postNotificationSchema = notificationBaseSchema.omit({ type: true }
       nickname: z.string().nullable(),
     }),
   }),
+}).meta({
+  title: 'PostNotificationSchema',
+  description: 'Schema for a post notification',
 })
 
 export const commentNotificationSchema = notificationBaseSchema.omit({ type: true }).extend({
@@ -51,6 +54,9 @@ export const commentNotificationSchema = notificationBaseSchema.omit({ type: tru
       nickname: z.string().nullable(),
     }),
   }),
+}).meta({
+  title: 'CommentNotificationSchema',
+  description: 'Schema for a comment notification',
 })
 
 export const eventNotificationSchema = notificationBaseSchema.omit({ type: true }).extend({
@@ -65,6 +71,9 @@ export const eventNotificationSchema = notificationBaseSchema.omit({ type: true 
       nickname: z.string().nullable(),
     }),
   }),
+}).meta({
+  title: 'EventNotificationSchema',
+  description: 'Schema for a event notification',
 })
 
 export const reactionNotificationSchema = notificationBaseSchema.omit({ type: true }).extend({
@@ -87,6 +96,9 @@ export const reactionNotificationSchema = notificationBaseSchema.omit({ type: tr
       postId: z.uuid(),
     }).nullable(),
   }),
+}).meta({
+  title: 'ReactionNotificationSchema',
+  description: 'Schema for a reaction notification',
 })
 
 export const notificationSchema = z.discriminatedUnion('type', [
@@ -94,7 +106,15 @@ export const notificationSchema = z.discriminatedUnion('type', [
   commentNotificationSchema,
   eventNotificationSchema,
   reactionNotificationSchema,
-])
+]).meta({
+  title: 'NotificationSchema',
+  description: 'Schema for a notification',
+})
+
+export const notificationsSchema = z.array(notificationSchema).meta({
+  title: 'NotificationsSchema',
+  description: 'Schema for a list of notifications',
+})
 
 export type NotificationBaseDto = z.infer<typeof notificationBaseSchema>
 export type CreateNotificationDto = z.infer<typeof createNotificationSchema>
