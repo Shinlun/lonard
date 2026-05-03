@@ -5,7 +5,7 @@ import { Reaction } from 'src/modules/reactions/entities/reactions.entity'
 import { CommentNotificationDto, EventNotificationDto, NotificationDto, PostNotificationDto, ReactionNotificationDto } from '../contracts/notifications.contract'
 import { Notification, NotificationType } from '../notifications.entity'
 
-export function notificationToDto(notification: Notification, post?: Post, comment?: Comment, event?: Event, reaction?: Reaction): NotificationDto {
+export function notificationToDto(notification: Notification, post?: Post, comment?: Comment, event?: Event, reaction?: Reaction, reactedOn?: Post | Comment): NotificationDto {
   switch (notification.type) {
     case NotificationType.MENTIONED_IN_POST:
       return post ? notificationToPostNotificationDto(notification, post) : notification
@@ -14,7 +14,7 @@ export function notificationToDto(notification: Notification, post?: Post, comme
     case NotificationType.MENTIONED_IN_EVENT:
       return event ? notificationToEventNotificationDto(notification, event) : notification
     case NotificationType.NEW_REACTION:
-      return reaction ? notificationToReactionNotificationDto(notification, reaction) : notification
+      return reaction && reactedOn ? notificationToReactionNotificationDto(notification, reaction, reactedOn) : notification
     default:
       throw new Error('Notification type not supported')
   }
@@ -83,7 +83,7 @@ function notificationToEventNotificationDto(notification: Notification, event: E
   }
 }
 
-function notificationToReactionNotificationDto(notification: Notification, reaction: Reaction): ReactionNotificationDto {
+function notificationToReactionNotificationDto(notification: Notification, reaction: Reaction, reactedOn: Post | Comment): ReactionNotificationDto {
   if ([NotificationType.NEW_REACTION].includes(notification.type)) {
     throw new Error('Notification is not a reaction notification')
   }
@@ -100,6 +100,18 @@ function notificationToReactionNotificationDto(notification: Notification, react
         lastName: reaction.member?.lastName ?? '',
         nickname: reaction.member?.nickname ?? '',
       },
+      post: reactedOn instanceof Post
+        ? {
+            id: reactedOn.id,
+            title: reactedOn.title,
+          }
+        : null,
+      comment: reactedOn instanceof Comment
+        ? {
+            id: reactedOn.id,
+            postId: reactedOn.post.id,
+          }
+        : null,
     },
   }
 }

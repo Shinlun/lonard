@@ -1,11 +1,18 @@
 import { EntityManager } from '@mikro-orm/core'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { NotificationType } from '../notifications/notifications.entity'
+import { NotificationsService } from '../notifications/notifications.service'
+import { Comment } from '../posts/entities/comments.entity'
+import { Post } from '../posts/entities/posts.entity'
 import { CreateReactionDto, RemoveReactionDto } from './contracts/reactions.contract'
 import { Reaction } from './entities/reactions.entity'
 
 @Injectable()
 export class ReactionsService {
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async create(data: CreateReactionDto & { memberId: string }) {
     const existingReaction = await this.em.findOne(Reaction, {
@@ -30,6 +37,20 @@ export class ReactionsService {
 
     await this.em.persistAndFlush(reaction)
 
+    let reactedOn: Post | Comment | null = null
+    if (data.postId) {
+      reactedOn = await this.em.findOne(Post, { id: data.postId }, { populate: ['author'] })
+    }
+    else if (data.commentId) {
+      reactedOn = await this.em.findOne(Comment, { id: data.commentId }, { populate: ['author'] })
+    }
+
+    const reactedOnAuthorId = reactedOn?.author?.id
+
+    if (reactedOnAuthorId) {
+      await this.createNotification(reaction.id, reactedOnAuthorId)
+    }
+
     return reaction
   }
 
@@ -45,6 +66,19 @@ export class ReactionsService {
       throw new NotFoundException('Reaction not found')
     }
 
+    const notifications = await this.notificationsService.getNotificationsByTargetId(reaction.id)
+    for (const notification of notifications) {
+      await this.em.remove(notification)
+    }
+
     await this.em.removeAndFlush(reaction)
+  }
+
+  private async createNotification(targetId: string, memberId: string) {
+    return this.notificationsService.create({
+      type: NotificationType.NEW_REACTION,
+      targetId,
+      memberId,
+    }, true)
   }
 }
