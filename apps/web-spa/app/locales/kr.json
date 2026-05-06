@@ -55,7 +55,8 @@
       "calendar": "캘린더",
       "members": "멤버",
       "genealogy": "가족사"
-    }
+    },
+    "no-notifications": "알림 없음"
   },
   "breadcrumbs": {
     "timeline": "타임라인",
@@ -486,5 +487,9 @@
     "success": "댓글 삭제됨",
     "error": "댓글 삭제 오류",
     "this-comment": "이 댓글"
+  },
+  "notification": {
+    "new-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
+    "mentioned-in-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다"
   }
 }

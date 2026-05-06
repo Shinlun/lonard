@@ -55,7 +55,8 @@
       "calendar": "Calendar",
       "members": "Members",
       "genealogy": "Genealogy"
-    }
+    },
+    "no-notifications": "No notifications"
   },
   "breadcrumbs": {
     "timeline": "Timeline",
@@ -486,5 +487,9 @@
     "success": "Comment deleted",
     "error": "Error deleting comment",
     "this-comment": "this comment"
+  },
+  "notification": {
+    "new-comment": "<author>{{author}}</author> commented on your post",
+    "mentioned-in-comment": "<author>{{author}}</author> mentioned you in a comment"
   }
 }

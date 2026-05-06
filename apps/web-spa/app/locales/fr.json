@@ -55,7 +55,8 @@
       "calendar": "Calendrier",
       "members": "Membres",
       "genealogy": "Généalogie"
-    }
+    },
+    "no-notifications": "Pas de notification"
   },
   "breadcrumbs": {
     "timeline": "Actualités",
@@ -486,5 +487,16 @@
     "success": "Commentaire supprimé",
     "error": "Erreur lors de la suppression du commentaire",
     "this-comment": "ce commentaire"
+  },
+  "notification": {
+    "new-comment": "<author>{{author}}</author> a commenté votre publication",
+    "mentioned-in-comment": "<author>{{author}}</author> vous a mentionné dans un commentaire",
+    "mentioned-in-post": "<author>{{author}}</author> vous a mentionné dans une publication",
+    "mentioned-in-event": "<author>{{author}}</author> vous a mentionné dans <event>{{event-title}}</event>",
+    "invited-to-event": "<author>{{author}}</author> vous a invité à <event>{{event-title}}</event>",
+    "new-reaction-post_one": "<author>{{author}}</author> a réagi à votre publication <reaction />",
+    "new-reaction-post_some": "<count>{{count}}</count> personnes ont réagi à votre publication",
+    "new-reaction-comment_one": "<author>{{author}}</author> a réagi à votre commentaire <reaction />",
+    "new-reaction-comment_some": "<count>{{count}}</count> personnes ont réagi à votre commentaire"
   }
 }

@@ -55,7 +55,8 @@
       "calendar": "Calendario",
       "members": "Membri",
       "genealogy": "Genealogia"
-    }
+    },
+    "no-notifications": "Nessuna notifica"
   },
   "breadcrumbs": {
     "timeline": "Notizie",
@@ -486,5 +487,9 @@
     "success": "Commento eliminato",
     "error": "Errore durante l'eliminazione del commento",
     "this-comment": "questo commento"
+  },
+  "notification": {
+    "new-comment": "<author>{{author}}</author> ha commentato la tua pubblicazione",
+    "mentioned-in-comment": "<author>{{author}}</author> ti ha menzionato in un commento"
   }
 }
