@@ -62,11 +62,8 @@ export class NotificationsService {
         post = await this.em.findOne(Post, { id: notification.targetId }, { populate: ['author'] }) ?? undefined
         break
       case NotificationType.NEW_COMMENT:
-        comment = await this.em.findOne(Comment, { id: notification.targetId }, { populate: ['author', 'post'] }) ?? undefined
-        post = comment?.post ?? undefined
-        break
       case NotificationType.MENTIONED_IN_COMMENT:
-        comment = await this.em.findOne(Comment, { id: notification.targetId }, { populate: ['author'] }) ?? undefined
+        comment = await this.em.findOne(Comment, { id: notification.targetId }, { populate: ['author', 'post'] }) ?? undefined
         break
       case NotificationType.MENTIONED_IN_EVENT:
         event = await this.em.findOne(Event, { id: notification.targetId }, { populate: ['createdBy'] }) ?? undefined

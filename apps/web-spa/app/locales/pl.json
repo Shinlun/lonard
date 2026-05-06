@@ -55,7 +55,8 @@
       "calendar": "Kalendarz",
       "members": "Członkowie",
       "genealogy": "Genealogia"
-    }
+    },
+    "no-notifications": "Brak powiadomień"
   },
   "breadcrumbs": {
     "timeline": "Oś czasu",
@@ -487,5 +488,9 @@
     "success": "Komentarz usunięty",
     "error": "Błąd podczas usuwania komentarza",
     "this-comment": "ten komentarz"
+  },
+  "notification": {
+    "new-comment": "<author>{{author}}</author> skomentował twoją publikację",
+    "mentioned-in-comment": "<author>{{author}}</author> wspomniał cię w komentarzu"
   }
 }

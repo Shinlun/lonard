@@ -110,7 +110,7 @@ export default function MainLayout() {
                   <Bell className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuContent align="end" className="w-80">
                 <DropdownMenuLabel>
                   <span>{t('notifications')}</span>
                 </DropdownMenuLabel>
@@ -120,7 +120,9 @@ export default function MainLayout() {
                   </DropdownMenuItem>
                 )}
                 {(notifications || []).map(notification => (
-                  <Notification key={notification.id} notification={notification} />
+                  <DropdownMenuItem key={notification.id}>
+                    <Notification notification={notification} />
+                  </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
