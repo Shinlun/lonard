@@ -11,10 +11,13 @@ interface CounterButtonProps extends React.ComponentProps<typeof Button> {
   isActive?: boolean
   color?: string
   tooltipText?: string
+  fillColor?: string
 }
 
-function ButtonBase({ count, icon, isActive, color, className, ...props }: CounterButtonProps) {
-  const Icon = React.createElement(icon, { className: 'size-5' })
+function ButtonBase({ count, icon, isActive, color, fillColor, className, ...props }: CounterButtonProps) {
+  const Icon = React.createElement(icon, {
+    className: cn('size-5', isActive && `fill-${fillColor}`),
+  })
 
   return (
     <Button

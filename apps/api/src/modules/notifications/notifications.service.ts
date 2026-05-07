@@ -1,5 +1,5 @@
 import { EntityManager } from '@mikro-orm/core'
-import { Injectable } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { Event } from '../events/events.entity'
 import { Comment } from '../posts/entities/comments.entity'
 import { Post } from '../posts/entities/posts.entity'
@@ -51,6 +51,26 @@ export class NotificationsService {
     return notification
   }
 
+  async archive(id: string): Promise<void> {
+    const notification = await this.em.findOne(Notification, { id })
+    if (!notification) {
+      throw new NotFoundException('Notification not found')
+    }
+
+    this.em.assign(notification, { archivedAt: new Date() })
+    await this.em.flush()
+  }
+
+  async archiveByMemberId(memberId: string): Promise<void> {
+    const notifications = await this.em.find(Notification, { member: memberId, archivedAt: null })
+
+    for (const notification of notifications) {
+      this.em.assign(notification, { archivedAt: new Date() })
+    }
+
+    await this.em.flush()
+  }
+
   async toDto(notification: Notification): Promise<NotificationDto | undefined> {
     let comment: Comment | undefined
     let post: Post | undefined
@@ -75,6 +95,11 @@ export class NotificationsService {
           : reaction?.comment
             ? await this.em.findOne(Comment, { id: reaction.comment.id }, { populate: ['author'] }) ?? undefined
             : undefined
+        break
+        // eslint-disable-next-line no-duplicate-case
+      case NotificationType.MENTIONED_IN_EVENT:
+      case NotificationType.INVITED_TO_EVENT:
+        event = await this.em.findOne(Event, { id: notification.targetId }, { populate: ['createdBy'] }) ?? undefined
         break
       default:
         throw new Error('Notification type not supported')

@@ -78,6 +78,7 @@ function notificationToEventNotificationDto(notification: Notification, event: E
     event: {
       id: event.id,
       title: event.title,
+      date: event.startDate,
       author: {
         id: event.createdBy?.id ?? '',
         firstName: event.createdBy?.firstName ?? '',

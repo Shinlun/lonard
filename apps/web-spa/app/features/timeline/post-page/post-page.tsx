@@ -251,6 +251,7 @@ export default function PostPage() {
           icon={ThumbsUp}
           onClick={() => post.stats.hasLiked ? unlikePost() : likePost()}
           color="blue-400"
+          fillColor="blue-800"
           isActive={post.stats.hasLiked}
           tooltipText={likesTooltipText}
         />
@@ -260,6 +261,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasLoved ? unLovePost() : lovePost()}
           isActive={post.stats.hasLoved}
           color="pink-400"
+          fillColor="pink-800"
           tooltipText={lovesTooltipText}
         />
         <CounterButton
@@ -268,6 +270,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasSmiled ? unSmilePost() : smilePost()}
           isActive={post.stats.hasSmiled}
           color="yellow-300"
+          fillColor="yellow-800"
           tooltipText={smilesTooltipText}
         />
         <CounterButton
@@ -276,6 +279,7 @@ export default function PostPage() {
           onClick={() => post.stats.hasFrowned ? unFrownPost() : frownPost()}
           isActive={post.stats.hasFrowned}
           color="yellow-300"
+          fillColor="yellow-800"
           tooltipText={frownsTooltipText}
         />
       </div>

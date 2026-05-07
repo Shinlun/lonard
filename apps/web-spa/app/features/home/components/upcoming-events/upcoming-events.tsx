@@ -115,10 +115,18 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                   <TabsTrigger value="birthdays" className="gap-2">
                     <Cake className="size-4 mb-0.5" />
                     {t('birthdays')}
+                    {' '}
+                    (
+                    {nbBirthdays}
+                    )
                   </TabsTrigger>
                   <TabsTrigger value="events" className="gap-2">
                     <Calendar className="size-4 mb-0.5" />
                     {t('events')}
+                    {' '}
+                    (
+                    {nbEvents}
+                    )
                   </TabsTrigger>
                 </TabsList>
 

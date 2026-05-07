@@ -16,6 +16,7 @@ import { Toaster } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
 import {
   Bell,
+  Brush,
   Calendar,
   ChartGantt,
   House,
@@ -24,6 +25,7 @@ import {
   Network,
   Settings,
   Sun,
+  Trash2,
   UserCog,
   Users,
 } from 'lucide-react'
@@ -32,7 +34,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
-import { useGetNotifications } from '@/queries/notifications'
+import { useArchiveNotifications, useGetNotifications } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './breadcrumbs'
 import Notification from './components/notification'
@@ -64,6 +66,8 @@ export default function MainLayout() {
   const [, setStoreLanguage] = useLanguageStore()
 
   const { mutate: updateUiPreferences } = useUpdateUiPreferences(user?.id ?? '')
+
+  const { mutate: archiveNotifications } = useArchiveNotifications()
 
   useEffect(() => {
     document.body.classList.toggle('dark', theme === 'dark')
@@ -104,28 +108,52 @@ export default function MainLayout() {
           </div>
 
           <div className="flex items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button type="button" variant="ghost" size="icon" className="rounded-full">
-                  <Bell className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-80">
-                <DropdownMenuLabel>
-                  <span>{t('notifications')}</span>
-                </DropdownMenuLabel>
-                {(notifications || []).length === 0 && (
-                  <DropdownMenuItem>
-                    <span>{t('no-notifications')}</span>
-                  </DropdownMenuItem>
+            <div className="relative">
+              {(notifications || []).length > 0
+                && (
+                  <div className="absolute top-0 right-1 w-4 h-4 bg-primary rounded-full grid place-items-center overflow-hidden">
+                    <span className="text-xs text-background font-bold">
+                      {(notifications || []).length > 99 ? '...' : notifications?.length}
+                    </span>
+                  </div>
                 )}
-                {(notifications || []).map(notification => (
-                  <DropdownMenuItem key={notification.id}>
-                    <Notification notification={notification} />
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button type="button" variant="ghost" size="icon" className="rounded-full">
+                    <Bell className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-80">
+                  <DropdownMenuLabel className="flex items-center justify-between">
+                    <span>{t('notifications')}</span>
+                    {((notifications || []).length > 0) && (
+                      <div className="flex w-full items-center justify-end text-foreground">
+                        <Button
+                          variant="outline"
+                          onClick={() => archiveNotifications()}
+                          className="hover:bg-transparent hover:text-destructive-foreground"
+                        >
+                          <Trash2 className="size-4" />
+                          <span className="text-xs">{t('archive-notifications')}</span>
+                        </Button>
+                      </div>
+                    )}
+                  </DropdownMenuLabel>
+                  {(notifications || []).length === 0 && (
+                    <DropdownMenuItem>
+                      <span className="text-xs">{t('no-notifications')}</span>
+                    </DropdownMenuItem>
+                  )}
+                  <div className="max-h-96 overflow-y-auto">
+                    {(notifications || []).map(notification => (
+                      <DropdownMenuItem key={notification.id}>
+                        <Notification notification={notification} />
+                      </DropdownMenuItem>
+                    ))}
+                  </div>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

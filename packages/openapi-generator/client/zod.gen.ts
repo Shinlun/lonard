@@ -481,6 +481,7 @@ export const zNotificationSchema = z.union([
           /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
         ),
       title: z.string(),
+      date: z.string(),
       author: z.object({
         id: z
           .uuid()
@@ -1355,6 +1356,7 @@ export const zEventNotificationSchema = z.object({
         /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
       ),
     title: z.string(),
+    date: z.string(),
     author: z.object({
       id: z
         .uuid()
@@ -2029,6 +2031,24 @@ export const zNotificationsControllerGetNotificationsData = z.object({
  */
 export const zNotificationsControllerGetNotificationsResponse =
   zNotificationsSchema;
+
+export const zNotificationsControllerArchiveNotificationData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zNotificationsControllerArchiveNotificationsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
 
 export const zEventsControllerGetAllData = z.object({
   body: z.optional(z.never()),

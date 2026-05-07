@@ -11,6 +11,7 @@
 /* Safelisting */
 @source inline('border-{pink-300,blue-300,purple-400,muted-foreground}');
 @source inline('text-{primary,blue-400,pink-400,yellow-300,muted-foreground}');
+@source inline('fill-{blue-800,pink-800,yellow-800}');
 @source inline('hover:text-{primary,blue-400,pink-400,yellow-300,muted-foreground}');
 @source inline('grid-cols-{1,2,3}');
 

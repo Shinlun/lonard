@@ -56,7 +56,8 @@
       "members": "멤버",
       "genealogy": "가족사"
     },
-    "no-notifications": "알림 없음"
+    "no-notifications": "알림 없음",
+    "archive-notifications": "모두 아카이브"
   },
   "breadcrumbs": {
     "timeline": "타임라인",

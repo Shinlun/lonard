@@ -160,6 +160,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           icon={ThumbsUp}
           onClick={() => comment.stats.hasLiked ? unlikeComment() : likeComment()}
           color="blue-400"
+          fillColor="blue-800"
           isActive={comment.stats.hasLiked}
           tooltipText={likesTooltipText}
         />
@@ -169,6 +170,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasLoved ? unLoveComment() : loveComment()}
           isActive={comment.stats.hasLoved}
           color="pink-400"
+          fillColor="pink-800"
           tooltipText={lovesTooltipText}
         />
         <CounterButton
@@ -177,6 +179,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasSmiled ? unSmileComment() : smileComment()}
           isActive={comment.stats.hasSmiled}
           color="yellow-300"
+          fillColor="yellow-800"
           tooltipText={smilesTooltipText}
         />
         <CounterButton
@@ -185,6 +188,7 @@ export default function CommentItem({ comment, postId, currentMemberId, onDelete
           onClick={() => comment.stats.hasFrowned ? unFrownComment() : frownComment()}
           isActive={comment.stats.hasFrowned}
           color="yellow-300"
+          fillColor="yellow-800"
           tooltipText={frownsTooltipText}
         />
       </div>

@@ -56,7 +56,8 @@
       "members": "Członkowie",
       "genealogy": "Genealogia"
     },
-    "no-notifications": "Brak powiadomień"
+    "no-notifications": "Brak powiadomień",
+    "archive-notifications": "Wszystko archiwizować"
   },
   "breadcrumbs": {
     "timeline": "Oś czasu",

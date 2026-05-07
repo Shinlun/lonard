@@ -56,7 +56,8 @@
       "members": "Membri",
       "genealogy": "Genealogia"
     },
-    "no-notifications": "Nessuna notifica"
+    "no-notifications": "Nessuna notifica",
+    "archive-notifications": "Tutto archiviare"
   },
   "breadcrumbs": {
     "timeline": "Notizie",
