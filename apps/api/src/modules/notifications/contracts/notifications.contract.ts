@@ -64,6 +64,7 @@ export const eventNotificationSchema = notificationBaseSchema.omit({ type: true 
   event: z.object({
     id: z.uuid(),
     title: z.string(),
+    date: z.coerce.date(),
     author: z.object({
       id: z.uuid(),
       firstName: z.string(),

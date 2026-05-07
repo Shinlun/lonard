@@ -69,6 +69,10 @@ import type {
   CommentsControllerUpdateResponses,
   NotificationsControllerGetNotificationsData,
   NotificationsControllerGetNotificationsResponses,
+  NotificationsControllerArchiveNotificationData,
+  NotificationsControllerArchiveNotificationResponses,
+  NotificationsControllerArchiveNotificationsData,
+  NotificationsControllerArchiveNotificationsResponses,
   EventsControllerGetAllData,
   EventsControllerGetAllResponses,
   EventsControllerCreateData,
@@ -562,6 +566,42 @@ export const notificationsControllerGetNotifications = <
     ThrowOnError
   >({
     url: "/api/notifications",
+    ...options,
+  });
+};
+
+export const notificationsControllerArchiveNotification = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    NotificationsControllerArchiveNotificationData,
+    ThrowOnError
+  >,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    NotificationsControllerArchiveNotificationResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/notifications/{id}/archive",
+    ...options,
+  });
+};
+
+export const notificationsControllerArchiveNotifications = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<
+    NotificationsControllerArchiveNotificationsData,
+    ThrowOnError
+  >,
+) => {
+  return (options?.client ?? _heyApiClient).patch<
+    NotificationsControllerArchiveNotificationsResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/notifications/archive",
     ...options,
   });
 };

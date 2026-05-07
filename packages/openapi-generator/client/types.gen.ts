@@ -289,6 +289,7 @@ export type NotificationSchema =
       event: {
         id: string;
         title: string;
+        date: string;
         author: {
           id: string;
           firstName: string;
@@ -1012,6 +1013,7 @@ export type EventNotificationSchema = {
   event: {
     id: string;
     title: string;
+    date: string;
     author: {
       id: string;
       firstName: string;
@@ -1804,6 +1806,30 @@ export type NotificationsControllerGetNotificationsResponses = {
 
 export type NotificationsControllerGetNotificationsResponse =
   NotificationsControllerGetNotificationsResponses[keyof NotificationsControllerGetNotificationsResponses];
+
+export type NotificationsControllerArchiveNotificationData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/notifications/{id}/archive";
+};
+
+export type NotificationsControllerArchiveNotificationResponses = {
+  200: unknown;
+};
+
+export type NotificationsControllerArchiveNotificationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/notifications/archive";
+};
+
+export type NotificationsControllerArchiveNotificationsResponses = {
+  200: unknown;
+};
 
 export type EventsControllerGetAllData = {
   body?: never;
