@@ -34,7 +34,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
-import { useArchiveNotifications, useGetNotifications } from '@/queries/notifications'
+import { useArchiveNotifications, useGetNotifications, useNotificationsSocket } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './breadcrumbs'
 import Notification from './components/notification'
@@ -48,6 +48,8 @@ export default function MainLayout() {
   const { t } = useTranslation('translation', { keyPrefix: 'main-layout' })
 
   const user = sessionData?.user
+
+  useNotificationsSocket(user?.member?.id)
 
   useEffect(() => {
     if (!isPending && !sessionData) {
