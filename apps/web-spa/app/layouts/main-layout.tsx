@@ -113,7 +113,7 @@ export default function MainLayout() {
             <div className="relative">
               {(notifications || []).length > 0
                 && (
-                  <div className="absolute top-0 right-1 w-4 h-4 bg-primary rounded-full grid place-items-center overflow-hidden">
+                  <div className="absolute -top-0.5 right-0 w-5 h-5 bg-primary rounded-full grid place-items-center overflow-hidden border-2 border-background">
                     <span className="text-xs text-background font-bold">
                       {(notifications || []).length > 99 ? '...' : notifications?.length}
                     </span>
