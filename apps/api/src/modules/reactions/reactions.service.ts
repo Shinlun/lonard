@@ -68,7 +68,7 @@ export class ReactionsService {
 
     const notifications = await this.notificationsService.getNotificationsByTargetId(reaction.id)
     for (const notification of notifications) {
-      await this.em.remove(notification)
+      await this.notificationsService.remove(notification.id)
     }
 
     await this.em.removeAndFlush(reaction)

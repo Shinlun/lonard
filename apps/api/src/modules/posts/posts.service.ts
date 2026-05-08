@@ -251,7 +251,7 @@ export class PostsService {
       // Remove notifications about the post
       const notifications = await this.notificationsService.getNotificationsByTargetId(post.id)
       for (const notification of notifications) {
-        await em.remove(notification)
+        await this.notificationsService.remove(notification.id)
       }
 
       await em.removeAndFlush(post)

@@ -154,7 +154,7 @@ export class CommentsService {
 
     const notifications = await this.notificationsService.getNotificationsByTargetId(id)
     for (const notification of notifications) {
-      await this.em.remove(notification)
+      await this.notificationsService.remove(notification.id)
     }
 
     await this.em.removeAndFlush(comment)

@@ -1,5 +1,5 @@
 import { EntityManager } from '@mikro-orm/core'
-import { Injectable, NotFoundException } from '@nestjs/common'
+import { forwardRef, Inject, Injectable, NotFoundException } from '@nestjs/common'
 import { Event } from '../events/events.entity'
 import { Comment } from '../posts/entities/comments.entity'
 import { Post } from '../posts/entities/posts.entity'
@@ -7,10 +7,15 @@ import { Reaction } from '../reactions/entities/reactions.entity'
 import { CreateNotificationDto, NotificationDto } from './contracts/notifications.contract'
 import { notificationToDto } from './mappers/notifications.mapper'
 import { Notification, NotificationType } from './notifications.entity'
+import { NotificationsWebsocket } from './notifications.websocket'
 
 @Injectable()
 export class NotificationsService {
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    @Inject(forwardRef(() => NotificationsWebsocket))
+    private readonly notificationsWebsocket: NotificationsWebsocket,
+  ) {}
 
   async getNotificationsByMemberId(memberId: string): Promise<Notification[]> {
     return this.em.find(Notification, {
@@ -48,7 +53,21 @@ export class NotificationsService {
     })
 
     await this.em.persistAndFlush(notification)
+
+    this.notificationsWebsocket.sendNewNotification(notification)
+
     return notification
+  }
+
+  async remove(id: string): Promise<void> {
+    const notification = await this.em.findOne(Notification, { id })
+    if (!notification) {
+      throw new NotFoundException('Notification not found')
+    }
+
+    this.notificationsWebsocket.sendDeleteNotification(notification)
+    this.em.remove(notification)
+    await this.em.flush()
   }
 
   async archive(id: string): Promise<void> {
