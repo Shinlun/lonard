@@ -34,7 +34,7 @@ export default function AuthForgotPasswordPage() {
 
   return (
     <div className="space-y-6">
-      <AuthPageHeader title={t('title')} description={t('description')} />
+      <AuthPageHeader title={t('title')} description={isSuccess ? t('success') : t('description')} />
       {isSuccess
         ? (
             <>
