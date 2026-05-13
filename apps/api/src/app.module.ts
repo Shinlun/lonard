@@ -1,7 +1,9 @@
 import { IncomingMessage, ServerResponse } from 'node:http'
+import path from 'node:path'
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
 import { APP_GUARD } from '@nestjs/core'
+import { I18nModule } from 'nestjs-i18n'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
 import { AuthGuard } from './modules/auth/auth.guard'
@@ -92,6 +94,15 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
         },
       },
     }),
+
+    I18nModule.forRoot({
+      fallbackLanguage: 'fr',
+      loaderOptions: {
+        path: path.join(__dirname, '/i18n/'),
+        watch: true,
+      },
+    }),
+
     DbModule,
     AuthModule,
     EmailModule,

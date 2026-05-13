@@ -55,17 +55,20 @@ export class EmailService {
       return
     }
 
+    const { subject, ...rest } = variables
+
     try {
       this.logger.log(`Sending email ${template.name} to ${recipient.name}: ${recipient.email}`)
       this.logger.log(`Variables: ${JSON.stringify(variables)}`)
 
       await this.mailjetClient.post('send', { version: 'v3.1' }).request({
         Messages: [{
+          Subject: subject,
           From: { Email: config.email.fromEmail, Name: config.email.fromName },
           To: [{ Email: recipient.email, Name: recipient.name }],
           TemplateID: template.id,
           TemplateLanguage: true,
-          Variables: variables,
+          Variables: rest,
         }],
       })
 
