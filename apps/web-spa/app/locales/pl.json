@@ -307,7 +307,6 @@
     "title": "Statystyki",
     "members": "członkowie",
     "generations": "generacje",
-    "live": "Na żywo",
     "oldest": "Najstarszy",
     "youngest": "Najmłodszy",
     "add-member": "Dodaj członka"
@@ -508,6 +507,13 @@
   },
   "notification": {
     "new-comment": "<author>{{author}}</author> skomentował twoją publikację",
-    "mentioned-in-comment": "<author>{{author}}</author> wspomniał cię w komentarzu"
+    "mentioned-in-comment": "<author>{{author}}</author> wspomniał cię w komentarzu",
+    "mentioned-in-post": "<author>{{author}}</author> wspomniał cię w poście",
+    "mentioned-in-event": "<author>{{author}}</author> wspomniał cię w wydarzeniu <event>{{event-title}}</event>",
+    "invited-to-event": "<author>{{author}}</author> zaprosił cię do wydarzenia <event>{{event-title}}</event>",
+    "new-reaction-post_one": "<author>{{author}}</author> reagował na twój post <reaction />",
+    "new-reaction-post_some": "<count>{{count}}</count> osób reagowało na twój post",
+    "new-reaction-comment_one": "<author>{{author}}</author> reagował na twój komentarz <reaction />",
+    "new-reaction-comment_some": "<count>{{count}}</count> osób reagowało na twój komentarz"
   }
 }

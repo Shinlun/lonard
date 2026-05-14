@@ -124,11 +124,11 @@ export class EventsService {
 
     const description = event.description
     if (description) {
-      await this.createMentionsNotifications(description, event.id)
+      await this.createMentionsNotifications(description, event.id, input.createdById)
     }
 
     for (const guestId of input.guestIds ?? []) {
-      await this.createInvitedToEventNotifications(event.id, guestId)
+      await this.createInvitedToEventNotifications(event.id, guestId, input.createdById)
     }
 
     return this.getById(event.id, input.createdById)
@@ -165,7 +165,7 @@ export class EventsService {
     }
 
     for (const guestId of input.guestIds ?? []) {
-      await this.createInvitedToEventNotifications(event.id, guestId)
+      await this.createInvitedToEventNotifications(event.id, guestId, event.createdBy.id)
     }
 
     return this.getEventDto(event)
@@ -178,6 +178,10 @@ export class EventsService {
       throw new NotFoundException('Event not found')
     }
 
+    const notifications = await this.notificationsService.getNotificationsByTargetId(event.id)
+    for (const notification of notifications) {
+      await this.notificationsService.remove(notification.id)
+    }
     await this.em.removeAndFlush(event)
   }
 
@@ -215,11 +219,15 @@ export class EventsService {
     })
   }
 
-  private async createMentionsNotifications(content: string, eventId: string): Promise<void> {
+  private async createMentionsNotifications(content: string, eventId: string, authorId?: string): Promise<void> {
     const mentions = content?.match(/\[(@[^\]]+)\]\([^)]+\)/g) ?? []
     const mentionIds = mentions.map(mention => mention.match(/\/members\/([^\]]+)\)/)?.[1]).filter(Boolean) as string[]
 
     for (const mentionId of mentionIds) {
+      if (authorId && mentionId === authorId) {
+        continue
+      }
+
       await this.notificationsService.create({
         type: NotificationType.MENTIONED_IN_EVENT,
         targetId: eventId,
@@ -228,7 +236,11 @@ export class EventsService {
     }
   }
 
-  private async createInvitedToEventNotifications(eventId: string, memberId: string): Promise<void> {
+  private async createInvitedToEventNotifications(eventId: string, memberId: string, authorId?: string): Promise<void> {
+    if (authorId && memberId === authorId) {
+      return
+    }
+
     await this.notificationsService.create({
       type: NotificationType.INVITED_TO_EVENT,
       targetId: eventId,

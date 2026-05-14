@@ -507,6 +507,13 @@
   },
   "notification": {
     "new-comment": "<author>{{author}}</author> ha commentato la tua pubblicazione",
-    "mentioned-in-comment": "<author>{{author}}</author> ti ha menzionato in un commento"
+    "mentioned-in-comment": "<author>{{author}}</author> ti ha menzionato in un commento",
+    "mentioned-in-post": "<author>{{author}}</author> ti ha menzionato in una pubblicazione",
+    "mentioned-in-event": "<author>{{author}}</author> ti ha menzionato in <event>{{event-title}}</event>",
+    "invited-to-event": "<author>{{author}}</author> ti ha invitato a <event>{{event-title}}</event>",
+    "new-reaction-post_one": "<author>{{author}}</author> ha reagito alla tua pubblicazione <reaction />",
+    "new-reaction-post_some": "<count>{{count}}</count> persone hanno reagito alla tua pubblicazione",
+    "new-reaction-comment_one": "<author>{{author}}</author> ha reagito al tuo commento <reaction />",
+    "new-reaction-comment_some": "<count>{{count}}</count> persone hanno reagito al tuo commento"
   }
 }
