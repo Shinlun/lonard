@@ -25,6 +25,13 @@
     "email-placeholder": "twoj@email.com",
     "send-reset-link": "Wyślij Link Resetujący"
   },
+  "auth-change-password-form": {
+    "current-password": "Aktualne hasło",
+    "new-password": "Nowe hasło",
+    "confirm-password": "Potwierdź nowe hasło",
+    "passwords-do-not-match": "Hasła nie są zgodne",
+    "submit": "Zmień hasło"
+  },
   "error-boundary": {
     "message": {
       "default": "Ups!",
@@ -257,7 +264,16 @@
     "root-member-label": "Punkt początkowy"
   },
   "settings-page": {
-    "title": "Ustawienia"
+    "title": "Ustawienia",
+    "auth-change-password": {
+      "title": "Zmiana hasła",
+      "description": "Inne sesje zostaną wylogowane po zmianie.",
+      "success": "Hasło zostało pomyślnie zmienione",
+      "errors": {
+        "invalid-password": "Aktualne hasło jest nieprawidłowe",
+        "generic": "Nie udało się zmienić hasła"
+      }
+    }
   },
   "upcoming-events": {
     "title": "Kalendarz",
