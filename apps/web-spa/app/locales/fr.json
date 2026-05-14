@@ -25,6 +25,13 @@
     "email-placeholder": "votre@email.com",
     "send-reset-link": "Envoyer le lien de réinitialisation"
   },
+  "auth-change-password-form": {
+    "current-password": "Mot de passe actuel",
+    "new-password": "Nouveau mot de passe",
+    "confirm-password": "Confirmer le nouveau mot de passe",
+    "passwords-do-not-match": "Les mots de passe ne correspondent pas",
+    "submit": "Modifier le mot de passe"
+  },
   "error-boundary": {
     "message": {
       "default": "Oops!",
@@ -257,7 +264,16 @@
     "root-member-label": "Point de départ"
   },
   "settings-page": {
-    "title": "Paramètres"
+    "title": "Paramètres",
+    "auth-change-password": {
+      "title": "Modifier le mot de passe",
+      "description": "Vos autres sessions seront déconnectées après la modification.",
+      "success": "Mot de passe modifié avec succès",
+      "errors": {
+        "invalid-password": "Le mot de passe actuel est incorrect",
+        "generic": "Erreur lors de la modification du mot de passe"
+      }
+    }
   },
   "upcoming-events": {
     "title": "Calendrier",

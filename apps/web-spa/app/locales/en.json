@@ -25,6 +25,13 @@
     "email-placeholder": "your@email.com",
     "send-reset-link": "Send Reset Link"
   },
+  "auth-change-password-form": {
+    "current-password": "Current password",
+    "new-password": "New password",
+    "confirm-password": "Confirm new password",
+    "passwords-do-not-match": "Passwords do not match",
+    "submit": "Change password"
+  },
   "error-boundary": {
     "message": {
       "default": "Oops!",
@@ -257,7 +264,16 @@
     "root-member-label": "Starting point"
   },
   "settings-page": {
-    "title": "Settings"
+    "title": "Settings",
+    "auth-change-password": {
+      "title": "Change password",
+      "description": "Your other sessions will be signed out after the change.",
+      "success": "Password updated successfully",
+      "errors": {
+        "invalid-password": "Current password is incorrect",
+        "generic": "Failed to change password"
+      }
+    }
   },
   "upcoming-events": {
     "title": "Calendar",

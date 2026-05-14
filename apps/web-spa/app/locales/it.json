@@ -25,6 +25,13 @@
     "email-placeholder": "tua@email.com",
     "send-reset-link": "Invia Link di Reimpostazione"
   },
+  "auth-change-password-form": {
+    "current-password": "Password attuale",
+    "new-password": "Nuova password",
+    "confirm-password": "Conferma nuova password",
+    "passwords-do-not-match": "Le password non corrispondono",
+    "submit": "Modifica password"
+  },
   "error-boundary": {
     "message": {
       "default": "Ops!",
@@ -257,7 +264,16 @@
     "root-member-label": "Punto di partenza"
   },
   "settings-page": {
-    "title": "Impostazioni"
+    "title": "Impostazioni",
+    "auth-change-password": {
+      "title": "Modifica password",
+      "description": "Le altre sessioni verranno disconnesse dopo la modifica.",
+      "success": "Password modificata con successo",
+      "errors": {
+        "invalid-password": "La password attuale non è corretta",
+        "generic": "Errore durante la modifica della password"
+      }
+    }
   },
   "upcoming-events": {
     "title": "Calendario",

@@ -25,6 +25,13 @@
     "email-placeholder": "your@email.com",
     "send-reset-link": "재설정 링크 전송"
   },
+  "auth-change-password-form": {
+    "current-password": "현재 비밀번호",
+    "new-password": "새 비밀번호",
+    "confirm-password": "새 비밀번호 확인",
+    "passwords-do-not-match": "비밀번호가 일치하지 않습니다",
+    "submit": "비밀번호 변경"
+  },
   "error-boundary": {
     "message": {
       "default": "앗!",
@@ -257,7 +264,16 @@
     "root-member-label": "시작점"
   },
   "settings-page": {
-    "title": "설정"
+    "title": "설정",
+    "auth-change-password": {
+      "title": "비밀번호 변경",
+      "description": "변경 후 다른 세션은 모두 로그아웃됩니다.",
+      "success": "비밀번호가 성공적으로 변경되었습니다",
+      "errors": {
+        "invalid-password": "현재 비밀번호가 올바르지 않습니다",
+        "generic": "비밀번호 변경에 실패했습니다"
+      }
+    }
   },
   "upcoming-events": {
     "title": "캘린더",

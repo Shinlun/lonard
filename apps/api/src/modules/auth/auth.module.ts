@@ -22,6 +22,7 @@ import { UsersModule } from '../users/users.module'
 import { AFTER_HOOK_KEY, BEFORE_HOOK_KEY, HOOK_KEY } from './auth.decorator'
 import { Account, Session, User, Verification } from './auth.entity'
 import { AuthGuard } from './auth.guard'
+import { AuthHooks } from './auth.hooks'
 import { AuthService } from './auth.service'
 
 @Global()
@@ -36,6 +37,7 @@ import { AuthService } from './auth.service'
   providers: [
     AuthService,
     AuthGuard,
+    AuthHooks,
   ],
   exports: [
     AuthService,
@@ -99,7 +101,7 @@ export class AuthModule implements NestModule, OnModuleInit {
           responseHeaders?: Headers
         }
       >
-    ) => Promise<void>,
+    ) => Promise<unknown>,
     providerInstance: unknown,
   ) {
     const auth = this.authService.auth
@@ -115,7 +117,7 @@ export class AuthModule implements NestModule, OnModuleInit {
         }
 
         if (hookPath === ctx.path) {
-          await providerMethod.call(providerInstance, ctx)
+          return await providerMethod.call(providerInstance, ctx)
         }
       },
     )
