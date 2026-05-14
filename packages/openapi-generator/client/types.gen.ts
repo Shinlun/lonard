@@ -167,7 +167,8 @@ export type UpdateMemberSchema = {
          * Schema for a role
          */
         role?: "user" | "admin";
-        password: string;
+        password?: string;
+        language?: "fr" | "en" | "it" | "kr" | "pl";
       }
     | {
         email?: string;
@@ -176,6 +177,7 @@ export type UpdateMemberSchema = {
          * Schema for a role
          */
         role?: "user" | "admin";
+        language?: "fr" | "en" | "it" | "kr" | "pl";
       };
 };
 
@@ -804,6 +806,7 @@ export type AuthUserSchema = {
     theme: "dark" | "light";
     language: "fr" | "en" | "it" | "kr" | "pl" | "system";
   };
+  passwordModified: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -953,7 +956,8 @@ export type CreateAuthUserSchema = {
    * Schema for a role
    */
   role?: "user" | "admin";
-  password: string;
+  password?: string;
+  language?: "fr" | "en" | "it" | "kr" | "pl";
 };
 
 /**
@@ -1160,7 +1164,8 @@ export type MembersControllerCreateData = {
        * Schema for a role
        */
       role?: "user" | "admin";
-      password: string;
+      password?: string;
+      language?: "fr" | "en" | "it" | "kr" | "pl";
     };
   };
   path?: never;
@@ -1281,7 +1286,8 @@ export type MembersControllerUpdateData = {
            * Schema for a role
            */
           role?: "user" | "admin";
-          password: string;
+          password?: string;
+          language?: "fr" | "en" | "it" | "kr" | "pl";
         }
       | {
           email?: string;
@@ -1290,6 +1296,7 @@ export type MembersControllerUpdateData = {
            * Schema for a role
            */
           role?: "user" | "admin";
+          language?: "fr" | "en" | "it" | "kr" | "pl";
         };
   };
   path: {

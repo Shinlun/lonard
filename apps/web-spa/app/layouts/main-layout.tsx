@@ -26,6 +26,7 @@ import {
   Settings,
   Sun,
   Trash2,
+  TriangleAlert,
   UserCog,
   Users,
 } from 'lucide-react'
@@ -305,6 +306,17 @@ export default function MainLayout() {
         </Menu>
 
         <div ref={mainContentRef} className="flex-1 p-4 overflow-y-auto">
+          {sessionData?.user && sessionData.user.passwordModified === false && (
+            <div className="mb-4 flex items-center justify-between gap-4 rounded-md border border-amber-300 bg-amber-100 px-4 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200">
+              <div className="flex items-center gap-2">
+                <TriangleAlert className="size-4 shrink-0" />
+                <span>{t('change-password-warning')}</span>
+              </div>
+              <Link to="/settings" className="font-medium underline whitespace-nowrap">
+                {t('change-password-cta')}
+              </Link>
+            </div>
+          )}
           <Outlet />
         </div>
       </main>

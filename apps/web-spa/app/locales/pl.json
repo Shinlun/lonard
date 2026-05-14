@@ -64,7 +64,9 @@
       "genealogy": "Genealogia"
     },
     "no-notifications": "Brak powiadomień",
-    "archive-notifications": "Wszystko archiwizować"
+    "archive-notifications": "Wszystko archiwizować",
+    "change-password-warning": "Używasz tymczasowego hasła. Prosimy o jego zmianę jak najszybciej.",
+    "change-password-cta": "Zmień hasło"
   },
   "breadcrumbs": {
     "timeline": "Oś czasu",
@@ -431,10 +433,8 @@
     "error": "Błąd podczas tworzenia konta",
     "email": "Email",
     "email-placeholder": "twoj@email.com",
-    "password": "Hasło",
-    "password-placeholder": "••••••••",
-    "confirm-password": "Potwierdź hasło",
-    "confirm-password-placeholder": "••••••••"
+    "language": "Preferowany język konta",
+    "language-help": "E-mail powitalny zostanie wysłany w wybranym języku."
   },
   "member-delete-form": {
     "title": "Usuń członka",

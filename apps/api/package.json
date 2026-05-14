@@ -46,6 +46,7 @@
     "better-auth-mikro-orm": "^0.4.3",
     "date-fns": "^4.1.0",
     "minio": "^8.0.5",
+    "nanoid": "^3",
     "nestjs-i18n": "^10.8.4",
     "nestjs-pino": "^4.4.0",
     "node-mailjet": "^6.0.9",

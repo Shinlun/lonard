@@ -1,7 +1,10 @@
 {
   "subject": "Welcome to Lonard !",
   "tagline": "Welcome to Lonard ! :)",
-  "p1": "Welcome to Lonard, <strong>{name}</strong> !",
-  "p2": "To finalize your registration, verify your email by clicking the button below:",
+  "paragraphs": [
+    "Welcome to Lonard, <strong>{name}</strong> !",
+    "To finalize your registration, verify your email by clicking the button below:",
+    "Your temporary password is <strong>{password}</strong>. Please change it as soon as possible after logging in."
+  ],
   "button": "VERIFY MY EMAIL"
 }

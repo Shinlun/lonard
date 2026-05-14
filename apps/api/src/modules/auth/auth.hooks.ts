@@ -3,8 +3,10 @@ import type {
   MiddlewareContext,
   MiddlewareOptions,
 } from 'better-auth'
+import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable } from '@nestjs/common'
-import { BeforeHook, Hook } from './auth.decorator'
+import { AfterHook, BeforeHook, Hook } from './auth.decorator'
+import { User } from './auth.entity'
 
 type BetterAuthHookContext = MiddlewareContext<
   MiddlewareOptions,
@@ -17,6 +19,8 @@ type BetterAuthHookContext = MiddlewareContext<
 @Injectable()
 @Hook()
 export class AuthHooks {
+  constructor(private readonly em: EntityManager) {}
+
   /**
    * Force `revokeOtherSessions: true` on every change-password request so
    * the policy cannot be bypassed by a client that omits or lies about the
@@ -24,7 +28,7 @@ export class AuthHooks {
    * "return new context" pattern.
    */
   @BeforeHook('/change-password')
-  async forceRevokeOtherSessionsOnPasswordChange(ctx: BetterAuthHookContext) {
+  async forceRevokeOtherSessionsOnPasswordChange(ctx: BetterAuthHookContext): Promise<{ context: unknown }> {
     return {
       context: {
         ...ctx,
@@ -34,5 +38,21 @@ export class AuthHooks {
         },
       },
     }
+  }
+
+  /**
+   * After a successful password change, mark the user as having modified
+   * their password so the "please change your password" banner stops
+   * showing on the SPA.
+   */
+  @AfterHook('/change-password')
+  async markPasswordModified(ctx: BetterAuthHookContext): Promise<void> {
+    const session = ctx.context.session as { user?: { id?: string } } | undefined
+    const newSession = ctx.context.newSession as { user?: { id?: string } } | undefined
+    const userId = session?.user?.id ?? newSession?.user?.id
+    if (!userId)
+      return
+
+    await this.em.nativeUpdate(User, { id: userId }, { passwordModified: true })
   }
 }

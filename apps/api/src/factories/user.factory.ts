@@ -21,6 +21,7 @@ export async function createUserData(em: EntityManager, overrides?: Partial<User
     banned: overrides?.banned ?? false,
     banReason: overrides?.banReason ?? null,
     banExpires: overrides?.banExpires ?? null,
+    passwordModified: overrides?.passwordModified ?? true,
     createdAt: new Date(),
     updatedAt: new Date(),
     ...overrides,

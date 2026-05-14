@@ -64,7 +64,9 @@
       "genealogy": "Genealogy"
     },
     "no-notifications": "No notifications",
-    "archive-notifications": "Archive all"
+    "archive-notifications": "Archive all",
+    "change-password-warning": "You're using a temporary password. Please change it as soon as possible.",
+    "change-password-cta": "Change password"
   },
   "breadcrumbs": {
     "timeline": "Timeline",
@@ -430,10 +432,8 @@
     "error": "Error creating account",
     "email": "Email",
     "email-placeholder": "your@email.com",
-    "password": "Password",
-    "password-placeholder": "••••••••",
-    "confirm-password": "Confirm password",
-    "confirm-password-placeholder": "••••••••"
+    "language": "Preferred account language",
+    "language-help": "Welcome email will be sent in selected language."
   },
   "member-delete-form": {
     "title": "Delete member",

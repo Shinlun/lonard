@@ -12,7 +12,6 @@ import { PaginatedPostDto, PostPagination } from '../posts/contracts/posts.contr
 import { PostsService } from '../posts/posts.service'
 import { Relation, RelationType } from '../relations/relations.entity'
 import { RelationsService } from '../relations/relations.service'
-import { UsersService } from '../users/users.service'
 import {
   CreateMemberDto,
   GenealogyTreeDto,
@@ -48,7 +47,6 @@ export class MembersService {
     private readonly em: EntityManager,
     private readonly relationsService: RelationsService,
     private readonly mediaService: MediaService,
-    private readonly usersService: UsersService,
     private readonly postsService: PostsService,
     private readonly eventsService: EventsService,
   ) {}
@@ -249,13 +247,8 @@ export class MembersService {
       const user = await this.authService.createUser({
         name: `${data.firstName} ${data.lastName}`,
         email: data.authUser.email,
-        password: data.authUser.password,
         role: data.authUser.role as Role,
-      })
-
-      this.usersService.updateUiPreferences(user.id, {
-        theme: 'dark',
-        language: 'fr',
+        language: data.authUser.language,
       })
 
       this.em.assign(member, {
@@ -350,13 +343,8 @@ export class MembersService {
       const user = await this.authService.createUser({
         name: `${member.firstName} ${member.lastName}`,
         email: payload.email,
-        password: payload.password,
         role: payload.role as Role,
-      })
-
-      this.usersService.updateUiPreferences(user.id, {
-        theme: 'dark',
-        language: 'fr',
+        language: payload.language,
       })
 
       this.em.assign(member, {

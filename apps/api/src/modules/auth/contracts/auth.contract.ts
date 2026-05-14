@@ -22,6 +22,7 @@ export const authUserSchema = z.object({
   banReason: z.string().nullable(),
   banExpires: z.date().nullable(),
   uiPreferences: uiPreferencesSchema,
+  passwordModified: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
 }).meta({
@@ -33,7 +34,8 @@ export const createAuthUserSchema = authUserSchema.pick({
   email: true,
 }).extend({
   role: authUserRoleSchema.default(Role.USER).optional(),
-  password: z.string(),
+  password: z.string().optional(),
+  language: uiPreferencesSchema.shape.language.exclude(['system']).optional(),
 }).meta({
   title: 'CreateAuthUserSchema',
   description: 'Create auth user',

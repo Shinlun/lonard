@@ -36,6 +36,9 @@ export class User {
   @Property({ fieldName: 'emailVerified' })
   emailVerified: boolean = false
 
+  @Property({ type: 'boolean', default: false })
+  passwordModified: boolean = false
+
   @Enum({ items: () => Role, default: Role.USER })
   role!: Role
 
