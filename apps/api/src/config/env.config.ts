@@ -40,8 +40,7 @@ export const configValidationSchema = z.object({
   FROM_NAME: z.string(),
 
   // Mailjet templates
-  MAILJET_REGISTRATION_TEMPLATE_ID: z.coerce.number(),
-  MAILJET_RESET_PASSWORD_TEMPLATE_ID: z.coerce.number(),
+  MAILJET_BASE_TEMPLATE_ID: z.coerce.number(),
 
   // File storage
   STORAGE_ENDPOINT: z.string(),
@@ -96,8 +95,7 @@ export const config = {
     fromEmail: configParsed.data.FROM_EMAIL,
     fromName: configParsed.data.FROM_NAME,
     templates: {
-      registration: configParsed.data.MAILJET_REGISTRATION_TEMPLATE_ID,
-      resetPassword: configParsed.data.MAILJET_RESET_PASSWORD_TEMPLATE_ID,
+      base: configParsed.data.MAILJET_BASE_TEMPLATE_ID,
     },
   },
   clients: {
