@@ -48,7 +48,7 @@ export class ReactionsService {
     const reactedOnAuthorId = reactedOn?.author?.id
 
     if (reactedOnAuthorId) {
-      await this.createNotification(reaction.id, reactedOnAuthorId)
+      await this.createNotification(reaction.id, reactedOnAuthorId, data.memberId)
     }
 
     return reaction
@@ -74,7 +74,11 @@ export class ReactionsService {
     await this.em.removeAndFlush(reaction)
   }
 
-  private async createNotification(targetId: string, memberId: string) {
+  private async createNotification(targetId: string, memberId: string, authorId?: string) {
+    if (authorId && memberId === authorId) {
+      return
+    }
+
     return this.notificationsService.create({
       type: NotificationType.NEW_REACTION,
       targetId,

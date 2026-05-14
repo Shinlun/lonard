@@ -126,9 +126,11 @@ export default function MainLayout() {
                     <Bell className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-80">
+                <DropdownMenuContent align="end" className="w-84">
                   <DropdownMenuLabel className="flex items-center justify-between">
-                    <span>{t('notifications')}</span>
+                    <span className="whitespace-nowrap">
+                      {t('notifications')}
+                    </span>
                     {((notifications || []).length > 0) && (
                       <div className="flex w-full items-center justify-end text-foreground">
                         <Button

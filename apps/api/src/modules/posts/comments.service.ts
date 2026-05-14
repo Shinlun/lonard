@@ -98,13 +98,13 @@ export class CommentsService {
     // Add new comment notification
     const postAuthorId = post.author?.id
     if (postAuthorId) {
-      await this.createNewCommentNotification(comment.id, postAuthorId)
+      await this.createNewCommentNotification(comment.id, postAuthorId, authorId)
     }
 
     // Add mentions notifications
     const content = comment.content
     if (content) {
-      await this.createMentionsNotifications(content, comment.id)
+      await this.createMentionsNotifications(content, comment.id, authorId)
     }
 
     return this.getById(comment.id, authorId)
@@ -136,7 +136,7 @@ export class CommentsService {
     // Add mentions notifications
     const content = comment.content
     if (content) {
-      await this.createMentionsNotifications(content, comment.id)
+      await this.createMentionsNotifications(content, comment.id, comment.author?.id)
     }
 
     const authorAvatarUrl = comment.author?.avatar
@@ -160,11 +160,15 @@ export class CommentsService {
     await this.em.removeAndFlush(comment)
   }
 
-  private async createMentionsNotifications(content: string, commentId: string): Promise<void> {
+  private async createMentionsNotifications(content: string, commentId: string, authorId?: string): Promise<void> {
     const mentions = content?.match(/\[(@[^\]]+)\]\([^)]+\)/g) ?? []
-    const mentionIds = mentions.map(mention => mention.match(/\/members\/([^\]]+)\)/)?.[1]).filter(Boolean) as string[]
+    const mentionIds = [...new Set(mentions.map(mention => mention.match(/\/members\/([^\]]+)\)/)?.[1]).filter(Boolean) as string[])]
 
     for (const mentionId of mentionIds) {
+      if (authorId && mentionId === authorId) {
+        continue
+      }
+
       await this.notificationsService.create({
         type: NotificationType.MENTIONED_IN_COMMENT,
         targetId: commentId,
@@ -173,7 +177,11 @@ export class CommentsService {
     }
   }
 
-  private async createNewCommentNotification(commentId: string, memberId: string): Promise<void> {
+  private async createNewCommentNotification(commentId: string, memberId: string, authorId?: string): Promise<void> {
+    if (authorId && memberId === authorId) {
+      return
+    }
+
     await this.notificationsService.create({
       type: NotificationType.NEW_COMMENT,
       targetId: commentId,

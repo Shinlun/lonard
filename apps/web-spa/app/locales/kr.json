@@ -507,6 +507,13 @@
   },
   "notification": {
     "new-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다"
+    "mentioned-in-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
+    "mentioned-in-post": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
+    "mentioned-in-event": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
+    "invited-to-event": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
+    "new-reaction-post_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
+    "new-reaction-post_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다",
+    "new-reaction-comment_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
+    "new-reaction-comment_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다"
   }
 }

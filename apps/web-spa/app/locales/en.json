@@ -507,6 +507,13 @@
   },
   "notification": {
     "new-comment": "<author>{{author}}</author> commented on your post",
-    "mentioned-in-comment": "<author>{{author}}</author> mentioned you in a comment"
+    "mentioned-in-comment": "<author>{{author}}</author> mentioned you in a comment",
+    "mentioned-in-post": "<author>{{author}}</author> mentioned you in a post",
+    "mentioned-in-event": "<author>{{author}}</author> mentioned you in <event>{{event-title}}</event>",
+    "invited-to-event": "<author>{{author}}</author> invited you to <event>{{event-title}}</event>",
+    "new-reaction-post_one": "<author>{{author}}</author> reacted to your post <reaction />",
+    "new-reaction-post_some": "<count>{{count}}</count> people reacted to your post",
+    "new-reaction-comment_one": "<author>{{author}}</author> reacted to your comment <reaction />",
+    "new-reaction-comment_some": "<count>{{count}}</count> people reacted to your comment"
   }
 }
