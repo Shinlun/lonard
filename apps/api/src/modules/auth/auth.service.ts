@@ -45,13 +45,13 @@ export class AuthService implements OnModuleInit {
 
         return this.emailService.sendEmail(
           {
-            id: config.email.templates.resetPassword,
+            id: config.email.templates.base,
             name: 'RESET_PASSWORD',
           },
           {
             subject: this.i18n.t('reset-password.subject', { lang }),
             tagLine: this.i18n.t('reset-password.tagline', { lang }),
-            p1: this.i18n.t('reset-password.p1', { lang, args: { name: data.user.name } }),
+            paragraphs: this.i18n.t('reset-password.paragraphs', { lang, args: { name: data.user.name } }),
             button: this.i18n.t('reset-password.button', { lang }),
             url,
           },
@@ -70,15 +70,14 @@ export class AuthService implements OnModuleInit {
 
         return this.emailService.sendEmail(
           {
-            id: config.email.templates.registration,
+            id: config.email.templates.base,
             name: 'EMAIL_VERIFICATION',
           },
           {
             subject: this.i18n.t('email-verification.subject', { lang }),
             url,
             tagLine: this.i18n.t('email-verification.tagline', { lang }),
-            p1: this.i18n.t('email-verification.p1', { lang, args: { name: data.user.name } }),
-            p2: this.i18n.t('email-verification.p2', { lang }),
+            paragraphs: this.i18n.t('email-verification.paragraphs', { lang, args: { name: data.user.name } }),
             button: this.i18n.t('email-verification.button', { lang }),
           },
           {

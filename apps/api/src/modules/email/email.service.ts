@@ -39,7 +39,7 @@ export class EmailService {
 
   async sendEmail(
     template: MailjetTemplate,
-    variables: { [key: string]: string },
+    variables: { [key: string]: string | string[] },
     recipient: Recipient,
   ): Promise<void> {
     if (!config.email.sendEmail) {
