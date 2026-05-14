@@ -64,7 +64,9 @@
       "genealogy": "가족사"
     },
     "no-notifications": "알림 없음",
-    "archive-notifications": "모두 아카이브"
+    "archive-notifications": "모두 아카이브",
+    "change-password-warning": "임시 비밀번호를 사용 중입니다. 가능한 한 빨리 변경해 주세요.",
+    "change-password-cta": "비밀번호 변경"
   },
   "breadcrumbs": {
     "timeline": "타임라인",
@@ -430,10 +432,8 @@
     "error": "계정 생성 오류",
     "email": "이메일",
     "email-placeholder": "your@email.com",
-    "password": "비밀번호",
-    "password-placeholder": "••••••••",
-    "confirm-password": "비밀번호 확인",
-    "confirm-password-placeholder": "••••••••"
+    "language": "선호하는 계정 언어",
+    "language-help": "환영 이메일은 선택한 언어로 전송됩니다."
   },
   "member-delete-form": {
     "title": "멤버 삭제",

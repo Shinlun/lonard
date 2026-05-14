@@ -64,7 +64,9 @@
       "genealogy": "Genealogia"
     },
     "no-notifications": "Nessuna notifica",
-    "archive-notifications": "Tutto archiviare"
+    "archive-notifications": "Tutto archiviare",
+    "change-password-warning": "Stai utilizzando una password temporanea. Ti preghiamo di modificarla il prima possibile.",
+    "change-password-cta": "Modifica password"
   },
   "breadcrumbs": {
     "timeline": "Notizie",
@@ -430,10 +432,8 @@
     "error": "Errore durante la creazione dell'account",
     "email": "Email",
     "email-placeholder": "tua@email.com",
-    "password": "Password",
-    "password-placeholder": "••••••••",
-    "confirm-password": "Conferma password",
-    "confirm-password-placeholder": "••••••••"
+    "language": "Lingua preferita dell'account",
+    "language-help": "L'email di benvenuto sarà inviata nella lingua selezionata."
   },
   "member-delete-form": {
     "title": "Eliminare il membro",

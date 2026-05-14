@@ -52,6 +52,7 @@ export class MockAuthGuard implements CanActivate {
           role: Role.USER,
           banReason: null,
           banExpires: null,
+          passwordModified: true,
           createdAt: new Date(),
           updatedAt: new Date(),
         },

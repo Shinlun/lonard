@@ -3,7 +3,8 @@
   "tagline": "Bienvenue sur Lonard ! :)",
   "paragraphs": [
     "Bienvenue sur Lonard, <strong>{name}</strong> !",
-    "Pour valider votre inscription, vérifiez votre email en cliquant sur le bouton ci-dessous:"
+    "Pour valider votre inscription, vérifiez votre email en cliquant sur le bouton ci-dessous :",
+    "Votre mot de passe temporaire est <strong>{password}</strong>. Merci de le modifier dès que possible après votre première connexion."
   ],
   "button": "VÉRIFIER MON EMAIL"
 }

@@ -16,6 +16,8 @@ export const handle = {
 export default function SettingsPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'settings-page' })
 
+  const { refetch: refetchSession } = authClient.useSession()
+
   const { mutate: changePasswordMutate, isPending, error } = useMutation({
     mutationFn: async (data: AuthChangePasswordFormData) => {
       const response = await authClient.changePassword({
@@ -31,8 +33,12 @@ export default function SettingsPage() {
 
       return response.data
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       toast.success(t('auth-change-password.success'))
+      // Refresh the session so consumers (e.g. the change-password warning
+      // banner in the main layout) see the updated `passwordModified` flag
+      // without requiring a full page reload.
+      await refetchSession()
     },
   })
 

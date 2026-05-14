@@ -1,5 +1,6 @@
 import { forwardRef, Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import { User } from 'better-auth'
+import { nanoid } from 'nanoid'
 import { I18nService } from 'nestjs-i18n'
 import { BetterAuthType, createBetterAuth } from '../../config/better-auth.config'
 import { config } from '../../config/env.config'
@@ -12,6 +13,12 @@ import { CreateAuthUserDto } from './contracts/auth.contract'
 export class AuthService implements OnModuleInit {
   private _auth: BetterAuthType | null = null
   private static initPromise: Promise<void> | null = null
+
+  // Temporary plain-text passwords keyed by email, populated by `createUser`
+  // immediately before triggering the verification email and consumed
+  // (then deleted) inside the `sendVerificationEmail` callback so the
+  // generated password can be included in the email body.
+  private readonly pendingTempPasswords = new Map<string, string>()
 
   constructor(
     private emailService: EmailService,
@@ -68,6 +75,8 @@ export class AuthService implements OnModuleInit {
 
         const lang = userPreferences?.language ?? 'fr'
 
+        const tempPassword = this.pendingTempPasswords.get(data.user.email) ?? ''
+
         return this.emailService.sendEmail(
           {
             id: config.email.templates.base,
@@ -77,7 +86,7 @@ export class AuthService implements OnModuleInit {
             subject: this.i18n.t('email-verification.subject', { lang }),
             url,
             tagLine: this.i18n.t('email-verification.tagline', { lang }),
-            paragraphs: this.i18n.t('email-verification.paragraphs', { lang, args: { name: data.user.name } }),
+            paragraphs: this.i18n.t('email-verification.paragraphs', { lang, args: { name: data.user.name, password: tempPassword } }),
             button: this.i18n.t('email-verification.button', { lang }),
           },
           {
@@ -93,17 +102,35 @@ export class AuthService implements OnModuleInit {
   }
 
   async createUser(data: CreateAuthUserDto & { name: string }): Promise<User> {
+    const { language, password: providedPassword, ...rest } = data
+    const passwordWasGenerated = !providedPassword
+    const plainPassword = providedPassword ?? nanoid(8)
+
     const { user } = await this.auth.api.createUser({
       body: {
-        ...data,
+        ...rest,
+        password: plainPassword,
       },
     })
 
-    await this.auth.api.sendVerificationEmail({
-      body: {
-        email: data.email,
-      },
-    })
+    if (language) {
+      await this.usersService.updateUiPreferences(user.id, { language })
+    }
+
+    if (passwordWasGenerated) {
+      this.pendingTempPasswords.set(data.email, plainPassword)
+    }
+
+    try {
+      await this.auth.api.sendVerificationEmail({
+        body: {
+          email: data.email,
+        },
+      })
+    }
+    finally {
+      this.pendingTempPasswords.delete(data.email)
+    }
 
     return user
   }

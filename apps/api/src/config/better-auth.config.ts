@@ -99,6 +99,11 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
           type: 'string',
           input: false,
         },
+        passwordModified: {
+          type: 'boolean',
+          input: false,
+          defaultValue: false,
+        },
       },
     },
     session: {
@@ -121,6 +126,7 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
           user: {
             ...user,
             uiPreferences: fullUser?.uiPreferences,
+            passwordModified: fullUser?.passwordModified ?? false,
             member,
           },
         }

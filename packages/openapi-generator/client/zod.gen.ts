@@ -192,7 +192,8 @@ export const zCreateAuthUserSchema = z.object({
       /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
     ),
   role: z.optional(z.enum(["user", "admin"])),
-  password: z.string(),
+  password: z.optional(z.string()),
+  language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
 });
 
 /**
@@ -291,7 +292,8 @@ export const zUpdateMemberSchema = z.object({
             /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
           ),
         role: z.optional(z.enum(["user", "admin"])),
-        password: z.string(),
+        password: z.optional(z.string()),
+        language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
       }),
       z.object({
         email: z.optional(
@@ -302,6 +304,7 @@ export const zUpdateMemberSchema = z.object({
             ),
         ),
         role: z.optional(z.enum(["user", "admin"])),
+        language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
       }),
     ]),
   ),
@@ -1015,6 +1018,7 @@ export const zAuthUserSchema = z.object({
     theme: z.enum(["dark", "light"]),
     language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
   }),
+  passwordModified: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -1513,7 +1517,8 @@ export const zMembersControllerCreateData = z.object({
             /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
           ),
         role: z.optional(z.enum(["user", "admin"])),
-        password: z.string(),
+        password: z.optional(z.string()),
+        language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
       }),
     ),
   }),
@@ -1615,7 +1620,8 @@ export const zMembersControllerUpdateData = z.object({
               /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
             ),
           role: z.optional(z.enum(["user", "admin"])),
-          password: z.string(),
+          password: z.optional(z.string()),
+          language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
         }),
         z.object({
           email: z.optional(
@@ -1626,6 +1632,7 @@ export const zMembersControllerUpdateData = z.object({
               ),
           ),
           role: z.optional(z.enum(["user", "admin"])),
+          language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
         }),
       ]),
     ),
