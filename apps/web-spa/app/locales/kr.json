@@ -285,6 +285,19 @@
       },
       "success": "설정이 업데이트되었습니다",
       "error": "설정 업데이트에 실패했습니다"
+    },
+    "theme": {
+      "title": "테마",
+      "description": "기본 색상을 선택하세요.",
+      "success": "색상이 업데이트되었습니다",
+      "error": "색상 업데이트에 실패했습니다",
+      "colors": {
+        "emerald": "에메랄드",
+        "blue": "파랑",
+        "violet": "보라",
+        "amber": "호박색",
+        "rose": "장미"
+      }
     }
   },
   "upcoming-events": {

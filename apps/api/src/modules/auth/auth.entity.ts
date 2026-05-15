@@ -19,6 +19,7 @@ export enum Role {
 export interface UiPreferences {
   theme: 'dark' | 'light'
   language: 'fr' | 'en' | 'it' | 'kr' | 'pl' | 'system'
+  primaryColor: 'emerald' | 'blue' | 'violet' | 'amber' | 'rose'
 }
 
 export interface EmailPreferences {
@@ -62,11 +63,13 @@ export class User {
     default: JSON.stringify({
       theme: 'dark',
       language: 'fr',
+      primaryColor: 'emerald',
     }),
   })
   uiPreferences: UiPreferences = {
     theme: 'dark',
     language: 'system',
+    primaryColor: 'emerald',
   }
 
   @Property({

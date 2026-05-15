@@ -47,6 +47,7 @@ export class MockAuthGuard implements CanActivate {
           uiPreferences: {
             theme: 'dark',
             language: 'fr',
+            primaryColor: 'emerald',
           },
           banned: false,
           role: Role.USER,

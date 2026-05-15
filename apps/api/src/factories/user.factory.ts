@@ -17,6 +17,7 @@ export async function createUserData(em: EntityManager, overrides?: Partial<User
     uiPreferences: overrides?.uiPreferences ?? {
       theme: 'dark',
       language: 'fr',
+      primaryColor: 'emerald',
     },
     banned: overrides?.banned ?? false,
     banReason: overrides?.banReason ?? null,

@@ -285,6 +285,19 @@
       },
       "success": "Preferencja zaktualizowana",
       "error": "Nie udało się zaktualizować preferencji"
+    },
+    "theme": {
+      "title": "Motyw",
+      "description": "Wybierz swój główny kolor.",
+      "success": "Kolor zaktualizowany",
+      "error": "Nie udało się zaktualizować koloru",
+      "colors": {
+        "emerald": "Szmaragdowy",
+        "blue": "Niebieski",
+        "violet": "Fioletowy",
+        "amber": "Bursztynowy",
+        "rose": "Różowy"
+      }
     }
   },
   "upcoming-events": {

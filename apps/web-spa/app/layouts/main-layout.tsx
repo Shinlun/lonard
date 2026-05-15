@@ -16,7 +16,6 @@ import { Toaster } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
 import {
   Bell,
-  Brush,
   Calendar,
   ChartGantt,
   House,
@@ -35,6 +34,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
+import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH } from '@/lib/primary-colors'
 import { useArchiveNotifications, useGetNotifications, useNotificationsSocket } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './breadcrumbs'
@@ -62,6 +62,7 @@ export default function MainLayout() {
 
   const theme = uiPreferences?.theme || 'dark'
   const language = uiPreferences?.language || 'fr'
+  const primaryColor = uiPreferences?.primaryColor ?? DEFAULT_PRIMARY_COLOR
 
   const { i18n: { language: i18nLanguage } } = useTranslation()
 
@@ -76,6 +77,10 @@ export default function MainLayout() {
     document.body.classList.toggle('dark', theme === 'dark')
     setStoreTheme(theme)
   }, [theme, setStoreTheme])
+
+  useEffect(() => {
+    document.body.style.setProperty('--primary', PRIMARY_COLOR_OKLCH[primaryColor])
+  }, [primaryColor])
 
   useEffect(() => {
     setStoreLanguage(language)

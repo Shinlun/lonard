@@ -110,6 +110,7 @@ export type BanAuthUserSchema = {
 export type UpdateUserUiPreferencesSchema = {
   theme?: "dark" | "light";
   language?: "fr" | "en" | "it" | "kr" | "pl" | "system";
+  primaryColor?: "emerald" | "blue" | "violet" | "amber" | "rose";
 };
 
 /**
@@ -722,6 +723,7 @@ export type RelationTypeSchema =
 export type UiPreferencesSchema = {
   theme: "dark" | "light";
   language: "fr" | "en" | "it" | "kr" | "pl" | "system";
+  primaryColor: "emerald" | "blue" | "violet" | "amber" | "rose";
 };
 
 /**
@@ -833,6 +835,7 @@ export type AuthUserSchema = {
   uiPreferences: {
     theme: "dark" | "light";
     language: "fr" | "en" | "it" | "kr" | "pl" | "system";
+    primaryColor: "emerald" | "blue" | "violet" | "amber" | "rose";
   };
   passwordModified: boolean;
   /**
@@ -1590,6 +1593,7 @@ export type UsersControllerUpdateUiPreferencesData = {
   body: {
     theme?: "dark" | "light";
     language?: "fr" | "en" | "it" | "kr" | "pl" | "system";
+    primaryColor?: "emerald" | "blue" | "violet" | "amber" | "rose";
   };
   path: {
     id: string;

@@ -285,6 +285,19 @@
       },
       "success": "Preference updated",
       "error": "Failed to update preference"
+    },
+    "theme": {
+      "title": "Theme",
+      "description": "Choose your primary color.",
+      "success": "Color updated",
+      "error": "Failed to update color",
+      "colors": {
+        "emerald": "Emerald",
+        "blue": "Blue",
+        "violet": "Violet",
+        "amber": "Amber",
+        "rose": "Rose"
+      }
     }
   },
   "upcoming-events": {
