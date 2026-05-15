@@ -53,6 +53,11 @@ export class MockAuthGuard implements CanActivate {
           banReason: null,
           banExpires: null,
           passwordModified: true,
+          emailPreferences: {
+            newContent: true,
+            eventsReminders: true,
+            recaps: true,
+          },
           createdAt: new Date(),
           updatedAt: new Date(),
         },

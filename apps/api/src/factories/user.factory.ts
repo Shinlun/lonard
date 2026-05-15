@@ -22,6 +22,11 @@ export async function createUserData(em: EntityManager, overrides?: Partial<User
     banReason: overrides?.banReason ?? null,
     banExpires: overrides?.banExpires ?? null,
     passwordModified: overrides?.passwordModified ?? true,
+    emailPreferences: overrides?.emailPreferences ?? {
+      newContent: true,
+      eventsReminders: true,
+      recaps: true,
+    },
     createdAt: new Date(),
     updatedAt: new Date(),
     ...overrides,

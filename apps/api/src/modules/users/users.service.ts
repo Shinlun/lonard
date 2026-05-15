@@ -1,7 +1,7 @@
 import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { User } from '../auth/auth.entity'
-import { BanAuthUserDto, UpdateUserUiPreferencesDto } from '../auth/contracts/auth.contract'
+import { BanAuthUserDto, UpdateUserEmailPreferencesDto, UpdateUserUiPreferencesDto } from '../auth/contracts/auth.contract'
 
 @Injectable()
 export class UsersService {
@@ -24,6 +24,32 @@ export class UsersService {
       uiPreferences: {
         theme: data.theme || user.uiPreferences.theme,
         language: data.language || user.uiPreferences.language,
+      },
+    })
+
+    await this.em.flush()
+
+    return user
+  }
+
+  async getEmailPreferences(userId: string) {
+    const user = await this.em.findOne(User, userId)
+
+    return user?.emailPreferences
+  }
+
+  async updateEmailPreferences(userId: string, data: UpdateUserEmailPreferencesDto) {
+    const user = await this.em.findOne(User, userId)
+
+    if (!user) {
+      throw new NotFoundException('User not found')
+    }
+
+    this.em.assign(user, {
+      emailPreferences: {
+        newContent: data.newContent ?? user.emailPreferences.newContent,
+        eventsReminders: data.eventsReminders ?? user.emailPreferences.eventsReminders,
+        recaps: data.recaps ?? user.emailPreferences.recaps,
       },
     })
 

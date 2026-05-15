@@ -275,6 +275,16 @@
         "invalid-password": "Le mot de passe actuel est incorrect",
         "generic": "Erreur lors de la modification du mot de passe"
       }
+    },
+    "email-preferences": {
+      "title": "Emails de Lonard",
+      "options": {
+        "new-content": "Nouvelles publications et albums",
+        "events-reminders": "Rappels d'événements",
+        "recaps": "Récapitulatifs périodiques"
+      },
+      "success": "Préférence mise à jour",
+      "error": "Erreur lors de la mise à jour de la préférence"
     }
   },
   "upcoming-events": {

@@ -113,6 +113,16 @@ export type UpdateUserUiPreferencesSchema = {
 };
 
 /**
+ * UpdateUserEmailPreferencesSchema
+ * Schema for updating a user's email preferences
+ */
+export type UpdateUserEmailPreferencesSchema = {
+  newContent?: boolean;
+  eventsReminders?: boolean;
+  recaps?: boolean;
+};
+
+/**
  * CreateMemberSchema
  * Schema for creating a member
  */
@@ -169,6 +179,15 @@ export type UpdateMemberSchema = {
         role?: "user" | "admin";
         password?: string;
         language?: "fr" | "en" | "it" | "kr" | "pl";
+        /**
+         * EmailPreferencesSchema
+         * Schema for a user's email preferences
+         */
+        emailPreferences?: {
+          newContent: boolean;
+          eventsReminders: boolean;
+          recaps: boolean;
+        };
       }
     | {
         email?: string;
@@ -178,6 +197,15 @@ export type UpdateMemberSchema = {
          */
         role?: "user" | "admin";
         language?: "fr" | "en" | "it" | "kr" | "pl";
+        /**
+         * EmailPreferencesSchema
+         * Schema for a user's email preferences
+         */
+        emailPreferences?: {
+          newContent: boolean;
+          eventsReminders: boolean;
+          recaps: boolean;
+        };
       };
 };
 
@@ -807,6 +835,15 @@ export type AuthUserSchema = {
     language: "fr" | "en" | "it" | "kr" | "pl" | "system";
   };
   passwordModified: boolean;
+  /**
+   * EmailPreferencesSchema
+   * Schema for a user's email preferences
+   */
+  emailPreferences: {
+    newContent: boolean;
+    eventsReminders: boolean;
+    recaps: boolean;
+  };
   createdAt: string;
   updatedAt: string;
 };
@@ -826,6 +863,16 @@ export const AuthUserRoleSchema = {
  */
 export type AuthUserRoleSchema =
   (typeof AuthUserRoleSchema)[keyof typeof AuthUserRoleSchema];
+
+/**
+ * EmailPreferencesSchema
+ * Schema for a user's email preferences
+ */
+export type EmailPreferencesSchema = {
+  newContent: boolean;
+  eventsReminders: boolean;
+  recaps: boolean;
+};
 
 /**
  * MemberRelationSchema
@@ -958,6 +1005,15 @@ export type CreateAuthUserSchema = {
   role?: "user" | "admin";
   password?: string;
   language?: "fr" | "en" | "it" | "kr" | "pl";
+  /**
+   * EmailPreferencesSchema
+   * Schema for a user's email preferences
+   */
+  emailPreferences?: {
+    newContent: boolean;
+    eventsReminders: boolean;
+    recaps: boolean;
+  };
 };
 
 /**
@@ -1166,6 +1222,15 @@ export type MembersControllerCreateData = {
       role?: "user" | "admin";
       password?: string;
       language?: "fr" | "en" | "it" | "kr" | "pl";
+      /**
+       * EmailPreferencesSchema
+       * Schema for a user's email preferences
+       */
+      emailPreferences?: {
+        newContent: boolean;
+        eventsReminders: boolean;
+        recaps: boolean;
+      };
     };
   };
   path?: never;
@@ -1288,6 +1353,15 @@ export type MembersControllerUpdateData = {
           role?: "user" | "admin";
           password?: string;
           language?: "fr" | "en" | "it" | "kr" | "pl";
+          /**
+           * EmailPreferencesSchema
+           * Schema for a user's email preferences
+           */
+          emailPreferences?: {
+            newContent: boolean;
+            eventsReminders: boolean;
+            recaps: boolean;
+          };
         }
       | {
           email?: string;
@@ -1297,6 +1371,15 @@ export type MembersControllerUpdateData = {
            */
           role?: "user" | "admin";
           language?: "fr" | "en" | "it" | "kr" | "pl";
+          /**
+           * EmailPreferencesSchema
+           * Schema for a user's email preferences
+           */
+          emailPreferences?: {
+            newContent: boolean;
+            eventsReminders: boolean;
+            recaps: boolean;
+          };
         };
   };
   path: {
@@ -1516,6 +1599,27 @@ export type UsersControllerUpdateUiPreferencesData = {
 };
 
 export type UsersControllerUpdateUiPreferencesResponses = {
+  200: unknown;
+};
+
+export type UsersControllerUpdateEmailPreferencesData = {
+  /**
+   * UpdateUserEmailPreferencesSchema
+   * Schema for updating a user's email preferences
+   */
+  body: {
+    newContent?: boolean;
+    eventsReminders?: boolean;
+    recaps?: boolean;
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/users/{id}/email-preferences";
+};
+
+export type UsersControllerUpdateEmailPreferencesResponses = {
   200: unknown;
 };
 

@@ -4,7 +4,7 @@ import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Admin, CurrentUser } from '../auth/auth.decorator'
 import { UiPreferences } from '../auth/auth.entity'
-import { BanAuthUserDto, banAuthUserSchema, uiPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
+import { BanAuthUserDto, banAuthUserSchema, uiPreferencesSchema, UpdateUserEmailPreferencesDto, updateUserEmailPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
 import { UsersService } from './users.service'
 
 @Controller('users')
@@ -39,5 +39,14 @@ export class UsersController {
     @TypedBody(updateUserUiPreferencesSchema) data: UpdateUserUiPreferencesDto,
   ) {
     return this.usersService.updateUiPreferences(id, data)
+  }
+
+  @TypedRoute.Patch(':id/email-preferences')
+  @CurrentUser({ source: 'params', key: 'id' })
+  async updateEmailPreferences(
+    @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(updateUserEmailPreferencesSchema) data: UpdateUserEmailPreferencesDto,
+  ) {
+    return this.usersService.updateEmailPreferences(id, data)
   }
 }

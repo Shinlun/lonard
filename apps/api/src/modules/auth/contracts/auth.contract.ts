@@ -9,6 +9,15 @@ export const uiPreferencesSchema = z.object({
   description: 'Schema for a member\'s ui preferences',
 })
 
+export const emailPreferencesSchema = z.object({
+  newContent: z.boolean(),
+  eventsReminders: z.boolean(),
+  recaps: z.boolean(),
+}).meta({
+  title: 'EmailPreferencesSchema',
+  description: 'Schema for a user\'s email preferences',
+})
+
 export const authUserRoleSchema = z.enum(Role).meta({
   title: 'AuthUserRoleSchema',
   description: 'Schema for a role',
@@ -23,6 +32,7 @@ export const authUserSchema = z.object({
   banExpires: z.date().nullable(),
   uiPreferences: uiPreferencesSchema,
   passwordModified: z.boolean(),
+  emailPreferences: emailPreferencesSchema,
   createdAt: z.date(),
   updatedAt: z.date(),
 }).meta({
@@ -36,6 +46,7 @@ export const createAuthUserSchema = authUserSchema.pick({
   role: authUserRoleSchema.default(Role.USER).optional(),
   password: z.string().optional(),
   language: uiPreferencesSchema.shape.language.exclude(['system']).optional(),
+  emailPreferences: emailPreferencesSchema.optional(),
 }).meta({
   title: 'CreateAuthUserSchema',
   description: 'Create auth user',
@@ -61,8 +72,17 @@ export const updateUserUiPreferencesSchema = uiPreferencesSchema.partial().meta(
   description: 'Schema for updating a user\'s ui preferences',
 })
 
+export const updateUserEmailPreferencesSchema = emailPreferencesSchema.partial().meta({
+  title: 'UpdateUserEmailPreferencesSchema',
+  description: 'Schema for updating a user\'s email preferences',
+}).meta({
+  title: 'UpdateUserEmailPreferencesSchema',
+  description: 'Schema for updating a user\'s email preferences',
+})
+
 export type AuthUserDto = z.infer<typeof authUserSchema>
 export type CreateAuthUserDto = z.infer<typeof createAuthUserSchema>
 export type UpdateAuthUserDto = z.infer<typeof updateAuthUserSchema>
 export type BanAuthUserDto = z.infer<typeof banAuthUserSchema>
 export type UpdateUserUiPreferencesDto = z.infer<typeof updateUserUiPreferencesSchema>
+export type UpdateUserEmailPreferencesDto = z.infer<typeof updateUserEmailPreferencesSchema>

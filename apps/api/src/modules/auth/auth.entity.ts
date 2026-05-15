@@ -21,6 +21,12 @@ export interface UiPreferences {
   language: 'fr' | 'en' | 'it' | 'kr' | 'pl' | 'system'
 }
 
+export interface EmailPreferences {
+  newContent: boolean
+  eventsReminders: boolean
+  recaps: boolean
+}
+
 @Entity({ tableName: 'auth_user' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
@@ -61,6 +67,20 @@ export class User {
   uiPreferences: UiPreferences = {
     theme: 'dark',
     language: 'system',
+  }
+
+  @Property({
+    type: 'jsonb',
+    default: JSON.stringify({
+      newContent: true,
+      eventsReminders: true,
+      recaps: true,
+    }),
+  })
+  emailPreferences: EmailPreferences = {
+    newContent: true,
+    eventsReminders: true,
+    recaps: true,
   }
 
   @Property({ fieldName: 'createdAt' })
