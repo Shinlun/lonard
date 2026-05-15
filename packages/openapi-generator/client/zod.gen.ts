@@ -171,6 +171,16 @@ export const zUpdateUserUiPreferencesSchema = z.object({
 });
 
 /**
+ * UpdateUserEmailPreferencesSchema
+ * Schema for updating a user's email preferences
+ */
+export const zUpdateUserEmailPreferencesSchema = z.object({
+  newContent: z.optional(z.boolean()),
+  eventsReminders: z.optional(z.boolean()),
+  recaps: z.optional(z.boolean()),
+});
+
+/**
  * MemberGenderSchema
  * Schema for a member's gender
  */
@@ -194,6 +204,13 @@ export const zCreateAuthUserSchema = z.object({
   role: z.optional(z.enum(["user", "admin"])),
   password: z.optional(z.string()),
   language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+  emailPreferences: z.optional(
+    z.object({
+      newContent: z.boolean(),
+      eventsReminders: z.boolean(),
+      recaps: z.boolean(),
+    }),
+  ),
 });
 
 /**
@@ -294,6 +311,13 @@ export const zUpdateMemberSchema = z.object({
         role: z.optional(z.enum(["user", "admin"])),
         password: z.optional(z.string()),
         language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+        emailPreferences: z.optional(
+          z.object({
+            newContent: z.boolean(),
+            eventsReminders: z.boolean(),
+            recaps: z.boolean(),
+          }),
+        ),
       }),
       z.object({
         email: z.optional(
@@ -305,6 +329,13 @@ export const zUpdateMemberSchema = z.object({
         ),
         role: z.optional(z.enum(["user", "admin"])),
         language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+        emailPreferences: z.optional(
+          z.object({
+            newContent: z.boolean(),
+            eventsReminders: z.boolean(),
+            recaps: z.boolean(),
+          }),
+        ),
       }),
     ]),
   ),
@@ -1019,6 +1050,11 @@ export const zAuthUserSchema = z.object({
     language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
   }),
   passwordModified: z.boolean(),
+  emailPreferences: z.object({
+    newContent: z.boolean(),
+    eventsReminders: z.boolean(),
+    recaps: z.boolean(),
+  }),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -1126,6 +1162,16 @@ export const zMemberPaginatedSchema = z.object({
  * Schema for a role
  */
 export const zAuthUserRoleSchema = z.enum(["user", "admin"]);
+
+/**
+ * EmailPreferencesSchema
+ * Schema for a user's email preferences
+ */
+export const zEmailPreferencesSchema = z.object({
+  newContent: z.boolean(),
+  eventsReminders: z.boolean(),
+  recaps: z.boolean(),
+});
 
 /**
  * MemberLightSchema
@@ -1519,6 +1565,13 @@ export const zMembersControllerCreateData = z.object({
         role: z.optional(z.enum(["user", "admin"])),
         password: z.optional(z.string()),
         language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+        emailPreferences: z.optional(
+          z.object({
+            newContent: z.boolean(),
+            eventsReminders: z.boolean(),
+            recaps: z.boolean(),
+          }),
+        ),
       }),
     ),
   }),
@@ -1622,6 +1675,13 @@ export const zMembersControllerUpdateData = z.object({
           role: z.optional(z.enum(["user", "admin"])),
           password: z.optional(z.string()),
           language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+          emailPreferences: z.optional(
+            z.object({
+              newContent: z.boolean(),
+              eventsReminders: z.boolean(),
+              recaps: z.boolean(),
+            }),
+          ),
         }),
         z.object({
           email: z.optional(
@@ -1633,6 +1693,13 @@ export const zMembersControllerUpdateData = z.object({
           ),
           role: z.optional(z.enum(["user", "admin"])),
           language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+          emailPreferences: z.optional(
+            z.object({
+              newContent: z.boolean(),
+              eventsReminders: z.boolean(),
+              recaps: z.boolean(),
+            }),
+          ),
         }),
       ]),
     ),
@@ -1794,6 +1861,22 @@ export const zUsersControllerUpdateUiPreferencesData = z.object({
   body: z.object({
     theme: z.optional(z.enum(["dark", "light"])),
     language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerUpdateEmailPreferencesData = z.object({
+  body: z.object({
+    newContent: z.optional(z.boolean()),
+    eventsReminders: z.optional(z.boolean()),
+    recaps: z.optional(z.boolean()),
   }),
   path: z.object({
     id: z

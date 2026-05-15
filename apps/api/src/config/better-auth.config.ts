@@ -104,6 +104,10 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
           input: false,
           defaultValue: false,
         },
+        emailPreferences: {
+          type: 'string',
+          input: false,
+        },
       },
     },
     session: {
@@ -126,6 +130,7 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
           user: {
             ...user,
             uiPreferences: fullUser?.uiPreferences,
+            emailPreferences: fullUser?.emailPreferences,
             passwordModified: fullUser?.passwordModified ?? false,
             member,
           },

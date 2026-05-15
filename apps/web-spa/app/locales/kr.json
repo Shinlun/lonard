@@ -275,6 +275,16 @@
         "invalid-password": "현재 비밀번호가 올바르지 않습니다",
         "generic": "비밀번호 변경에 실패했습니다"
       }
+    },
+    "email-preferences": {
+      "title": "Lonard에서 보내는 이메일",
+      "options": {
+        "new-content": "새 게시물 및 앨범",
+        "events-reminders": "이벤트 알림",
+        "recaps": "주기적인 요약"
+      },
+      "success": "설정이 업데이트되었습니다",
+      "error": "설정 업데이트에 실패했습니다"
     }
   },
   "upcoming-events": {

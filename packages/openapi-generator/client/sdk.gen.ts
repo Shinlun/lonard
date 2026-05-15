@@ -43,6 +43,8 @@ import type {
   UsersControllerUnbanResponses,
   UsersControllerUpdateUiPreferencesData,
   UsersControllerUpdateUiPreferencesResponses,
+  UsersControllerUpdateEmailPreferencesData,
+  UsersControllerUpdateEmailPreferencesResponses,
   PostsControllerGetPostsData,
   PostsControllerGetPostsResponses,
   PostsControllerCreateData,
@@ -373,6 +375,25 @@ export const usersControllerUpdateUiPreferences = <
     ThrowOnError
   >({
     url: "/api/users/{id}/ui-preferences",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const usersControllerUpdateEmailPreferences = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UsersControllerUpdateEmailPreferencesData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    UsersControllerUpdateEmailPreferencesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/{id}/email-preferences",
     ...options,
     headers: {
       "Content-Type": "application/json",

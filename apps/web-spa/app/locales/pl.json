@@ -275,6 +275,16 @@
         "invalid-password": "Aktualne hasło jest nieprawidłowe",
         "generic": "Nie udało się zmienić hasła"
       }
+    },
+    "email-preferences": {
+      "title": "E-maile od Lonard",
+      "options": {
+        "new-content": "Nowe posty i albumy",
+        "events-reminders": "Przypomnienia o wydarzeniach",
+        "recaps": "Okresowe podsumowania"
+      },
+      "success": "Preferencja zaktualizowana",
+      "error": "Nie udało się zaktualizować preferencji"
     }
   },
   "upcoming-events": {

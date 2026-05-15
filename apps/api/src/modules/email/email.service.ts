@@ -1,6 +1,8 @@
+import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, Logger } from '@nestjs/common'
 import Mailjet from 'node-mailjet'
 import { config } from '../../config/env.config'
+import { EmailPreferences, User } from '../auth/auth.entity'
 
 interface MailjetTemplate {
   id: number
@@ -30,11 +32,36 @@ export class EmailService {
   private readonly logger = new Logger(EmailService.name)
   private readonly mailjetClient!: Mailjet
 
-  constructor() {
+  constructor(private readonly em: EntityManager) {
     this.mailjetClient = new Mailjet({
       apiKey: config.email.apiKey,
       apiSecret: config.email.apiSecret,
     })
+  }
+
+  /**
+   * Sends a non-critical transactional email to the given user, but only if
+   * they have not opted out via their `emailPreferences` flag. Critical
+   * auth emails (verification, password reset) should keep using
+   * {@link EmailService.sendEmail} directly so they always go out.
+   */
+  async sendTransactionalEmail(
+    userId: string,
+    template: MailjetTemplate,
+    variables: { [key: string]: string | string[] },
+    recipient: Recipient,
+    topic: keyof EmailPreferences,
+  ): Promise<void> {
+    const user = await this.em.findOne(User, userId, { fields: ['emailPreferences'] })
+
+    if (user && user.emailPreferences[topic as keyof EmailPreferences] === false) {
+      this.logger.debug(
+        `Skipping transactional email "${template.name}" (${template.id}) to ${recipient.email}: user ${userId} opted out`,
+      )
+      return
+    }
+
+    return this.sendEmail(template, variables, recipient)
   }
 
   async sendEmail(

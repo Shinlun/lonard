@@ -275,6 +275,16 @@
         "invalid-password": "Current password is incorrect",
         "generic": "Failed to change password"
       }
+    },
+    "email-preferences": {
+      "title": "Emails from Lonard",
+      "options": {
+        "new-content": "New posts and albums",
+        "events-reminders": "Event reminders",
+        "recaps": "Periodic recaps"
+      },
+      "success": "Preference updated",
+      "error": "Failed to update preference"
     }
   },
   "upcoming-events": {
