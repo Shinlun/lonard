@@ -168,6 +168,9 @@ export const zBanAuthUserSchema = z.object({
 export const zUpdateUserUiPreferencesSchema = z.object({
   theme: z.optional(z.enum(["dark", "light"])),
   language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
+  primaryColor: z.optional(
+    z.enum(["emerald", "blue", "violet", "amber", "rose"]),
+  ),
 });
 
 /**
@@ -995,6 +998,7 @@ export const zRelationSchema = z.object({
 export const zUiPreferencesSchema = z.object({
   theme: z.enum(["dark", "light"]),
   language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
+  primaryColor: z.enum(["emerald", "blue", "violet", "amber", "rose"]),
 });
 
 /**
@@ -1048,6 +1052,7 @@ export const zAuthUserSchema = z.object({
   uiPreferences: z.object({
     theme: z.enum(["dark", "light"]),
     language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
+    primaryColor: z.enum(["emerald", "blue", "violet", "amber", "rose"]),
   }),
   passwordModified: z.boolean(),
   emailPreferences: z.object({
@@ -1861,6 +1866,9 @@ export const zUsersControllerUpdateUiPreferencesData = z.object({
   body: z.object({
     theme: z.optional(z.enum(["dark", "light"])),
     language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
+    primaryColor: z.optional(
+      z.enum(["emerald", "blue", "violet", "amber", "rose"]),
+    ),
   }),
   path: z.object({
     id: z

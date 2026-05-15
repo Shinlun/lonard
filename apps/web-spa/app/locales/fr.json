@@ -285,6 +285,19 @@
       },
       "success": "Préférence mise à jour",
       "error": "Erreur lors de la mise à jour de la préférence"
+    },
+    "theme": {
+      "title": "Thème",
+      "description": "Choisissez votre couleur principale.",
+      "success": "Couleur mise à jour",
+      "error": "Erreur lors de la mise à jour de la couleur",
+      "colors": {
+        "emerald": "Émeraude",
+        "blue": "Bleu",
+        "violet": "Violet",
+        "amber": "Ambre",
+        "rose": "Rose"
+      }
     }
   },
   "upcoming-events": {

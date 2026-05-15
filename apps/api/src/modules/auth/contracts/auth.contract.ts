@@ -4,6 +4,7 @@ import { Role } from '../auth.entity'
 export const uiPreferencesSchema = z.object({
   theme: z.enum(['dark', 'light']),
   language: z.enum(['fr', 'en', 'it', 'kr', 'pl', 'system']),
+  primaryColor: z.enum(['emerald', 'blue', 'violet', 'amber', 'rose']),
 }).meta({
   title: 'UiPreferencesSchema',
   description: 'Schema for a member\'s ui preferences',

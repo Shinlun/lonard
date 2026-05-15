@@ -285,6 +285,19 @@
       },
       "success": "Preferenza aggiornata",
       "error": "Errore durante l'aggiornamento della preferenza"
+    },
+    "theme": {
+      "title": "Tema",
+      "description": "Scegli il tuo colore principale.",
+      "success": "Colore aggiornato",
+      "error": "Errore durante l'aggiornamento del colore",
+      "colors": {
+        "emerald": "Smeraldo",
+        "blue": "Blu",
+        "violet": "Viola",
+        "amber": "Ambra",
+        "rose": "Rosa"
+      }
     }
   },
   "upcoming-events": {

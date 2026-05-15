@@ -1,7 +1,29 @@
 import type { UiPreferencesSchema, UpdateUserEmailPreferencesSchema, UpdateUserUiPreferencesSchema } from '@lonestone/openapi-generator'
 import { usersControllerGetUiPreferences, usersControllerUpdateEmailPreferences, usersControllerUpdateUiPreferences } from '@lonestone/openapi-generator'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { authClient } from '@/lib/auth-client'
 import { queryClient } from '@/lib/query-client'
+
+export interface ChangePasswordPayload {
+  currentPassword: string
+  newPassword: string
+}
+
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: async ({ currentPassword, newPassword }: ChangePasswordPayload) => {
+      // `revokeOtherSessions` is enforced server-side by the AuthHooks
+      // before-hook, so we intentionally do not send it here.
+      const response = await authClient.changePassword({ currentPassword, newPassword })
+
+      if (response.error) {
+        throw new Error(response.error.code ?? response.error.message)
+      }
+
+      return response.data
+    },
+  })
+}
 
 export function useGetUiPreferences() {
   return useQuery({
@@ -33,6 +55,7 @@ export function useUpdateUiPreferences(id: string) {
         ...old,
         theme: data.theme || old.theme,
         language: data.language || old.language,
+        primaryColor: data.primaryColor || old.primaryColor,
       }))
 
       return { prevData }

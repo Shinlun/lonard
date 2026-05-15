@@ -24,6 +24,7 @@ export class UsersService {
       uiPreferences: {
         theme: data.theme || user.uiPreferences.theme,
         language: data.language || user.uiPreferences.language,
+        primaryColor: data.primaryColor || user.uiPreferences.primaryColor,
       },
     })
 
