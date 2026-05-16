@@ -1,0 +1,9 @@
+{
+  "subject": "New post",
+  "tagline": "New post",
+  "paragraphs": [
+    "A new post by <strong>{{author}}</strong> has just been posted on Lonard.",
+    "<p>{{content}}</p>"
+  ],
+  "button": "View post"
+}

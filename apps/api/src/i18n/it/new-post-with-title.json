@@ -1,0 +1,10 @@
+{
+  "subject": "Nuova pubblicazione",
+  "tagline": "Nuova pubblicazione",
+  "paragraphs": [
+    "Una nuova pubblicazione di <strong>{{author}}</strong> è stata appena pubblicata su Lonard.",
+    "<h3>{{title}}</h3>",
+    "<p>{{content}}</p>"
+  ],
+  "button": "Vedi la pubblicazione"
+}

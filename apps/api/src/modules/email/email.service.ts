@@ -1,109 +1,177 @@
 import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, Logger } from '@nestjs/common'
+import { I18nService } from 'nestjs-i18n'
 import Mailjet from 'node-mailjet'
 import { config } from '../../config/env.config'
-import { EmailPreferences, User } from '../auth/auth.entity'
+import { UiPreferences, User } from '../auth/auth.entity'
+import { EmailOpts, EmailTemplates, EmailVariables } from './email.types'
 
-interface MailjetTemplate {
-  id: number
-  name: string
-  data?: {
-    [key: string]: string
-  }
-}
-interface Recipient {
-  email: string
-  name?: string
+function sleep(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms))
 }
 
-interface EmailOptions {
-  recipient: Recipient
-}
+const MAX_RETRIES = 5
 
-export type RegistrationEmailInput = EmailOptions & {
-  url: string
-}
-
-export type ResetPasswordEmailInput = EmailOptions & {
-  url: string
-}
 @Injectable()
 export class EmailService {
   private readonly logger = new Logger(EmailService.name)
   private readonly mailjetClient!: Mailjet
 
-  constructor(private readonly em: EntityManager) {
+  constructor(private readonly em: EntityManager, private readonly i18n: I18nService) {
     this.mailjetClient = new Mailjet({
       apiKey: config.email.apiKey,
       apiSecret: config.email.apiSecret,
     })
   }
 
-  /**
-   * Sends a non-critical transactional email to the given user, but only if
-   * they have not opted out via their `emailPreferences` flag. Critical
-   * auth emails (verification, password reset) should keep using
-   * {@link EmailService.sendEmail} directly so they always go out.
-   */
-  async sendTransactionalEmail(
-    userId: string,
-    template: MailjetTemplate,
-    variables: { [key: string]: string | string[] },
-    recipient: Recipient,
-    topic: keyof EmailPreferences,
-  ): Promise<void> {
-    const user = await this.em.findOne(User, userId, { fields: ['emailPreferences'] })
-
-    if (user && user.emailPreferences[topic as keyof EmailPreferences] === false) {
-      this.logger.debug(
-        `Skipping transactional email "${template.name}" (${template.id}) to ${recipient.email}: user ${userId} opted out`,
-      )
-      return
+  async sendEmails(opts: EmailOpts[], retryCount = 0): Promise<void> {
+    const messages = []
+    for (const opt of opts) {
+      if (await this.checkOptOut(opt)) {
+        this.logger.warn(`Skipping email "${opt.template}" (${opt.recipient.email}): user opted out`)
+        continue
+      }
+      messages.push(this.prepareMessage(opt))
     }
-
-    return this.sendEmail(template, variables, recipient)
-  }
-
-  async sendEmail(
-    template: MailjetTemplate,
-    variables: { [key: string]: string | string[] },
-    recipient: Recipient,
-  ): Promise<void> {
-    if (!config.email.sendEmail) {
-      this.logger.debug(
-        `Email sending is disabled, not sending email "${
-          template.name
-        }" (${template.id}) to ${recipient.email} (variables: ${Object.entries(
-          variables,
-        )
-          .map(([key, value]) => `${key}: ${value}`)
-          .join(', ')})`,
-      )
-      return
-    }
-
-    const { subject, ...rest } = variables
 
     try {
-      this.logger.log(`Sending email ${template.name} to ${recipient.name}: ${recipient.email}`)
-      this.logger.log(`Variables: ${JSON.stringify(variables)}`)
+      await this.mailjetClient
+        .post('send', { version: 'v3.1' })
+        .request({
+          Messages: messages,
+        })
 
-      await this.mailjetClient.post('send', { version: 'v3.1' }).request({
-        Messages: [{
-          Subject: subject,
-          From: { Email: config.email.fromEmail, Name: config.email.fromName },
-          To: [{ Email: recipient.email, Name: recipient.name }],
-          TemplateID: template.id,
-          TemplateLanguage: true,
-          Variables: rest,
-        }],
-      })
+      this.logger.log('Emails sent successfully')
+    }
+    // eslint-disable-next-line ts/no-explicit-any
+    catch (error: any) {
+      const statusCode
+      = error?.statusCode
+        || error?.response?.status
+        || error?.response?.statusCode
 
-      this.logger.log(`Email ${template.name} sent successfully to ${recipient.email}`)
+      if (statusCode === 429) {
+        if (retryCount >= MAX_RETRIES) {
+          this.logger.error('Max retry attempts reached')
+          throw error
+        }
+
+        // Retry-After header if available
+        const retryAfter
+        = Number(error?.response?.headers?.['retry-after']) || 0
+
+        // Fallback exponential backoff
+        const delay
+        = retryAfter > 0
+          ? retryAfter * 1000
+          : Math.min(1000 * 2 ** retryCount, 30000)
+
+        this.logger.warn(
+          `Mailjet rate limited (429). Retrying in ${delay}ms...`,
+        )
+
+        await sleep(delay)
+
+        return this.sendEmails(opts, retryCount + 1)
+      }
+
+      this.logger.error('Failed to send emails', error)
+
+      throw error
     }
-    catch (error) {
-      this.logger.error(`Failed to send email to ${recipient.email}:`, error)
-      throw new Error(`Failed to send email: ${error instanceof Error ? error.message : 'Unknown error'}`)
+  }
+
+  private async checkOptOut(opt: EmailOpts) {
+    // Cannot opt out of critical emails
+    if (['registration', 'reset-password'].includes(opt.template)) {
+      return false
     }
+
+    // Cannot check opt out for anonymous recipients
+    if (!opt.recipient.id) {
+      this.logger.warn(`Cannot check opt out for anonymous recipient: ${opt.recipient.email}`)
+      return false
+    }
+
+    const user = await this.em.findOne(User, opt.recipient.id, { fields: ['emailPreferences'] })
+
+    if (!user) {
+      return false
+    }
+
+    let optIn = false
+    switch (opt.template) {
+      case 'new-post-with-title':
+      case 'new-post-without-title':
+      case 'new-album':
+        optIn = user.emailPreferences.newContent
+        break
+      case 'event-reminder':
+        optIn = user.emailPreferences.eventsReminders
+        break
+      case 'recap':
+        optIn = user.emailPreferences.recaps
+        break
+      default:
+        this.logger.warn(`Cannot check opt out for unknown template: ${opt.template}`)
+        return false
+    }
+
+    return !optIn
+  }
+
+  private prepareMessage(opt: EmailOpts) {
+    const { template, variables, recipient } = opt
+
+    const templateId = this.getTemplateId(template)
+
+    const templateVariables = this.getTemplateVariables(templateId, template, opt.recipient.language, variables)
+
+    return {
+      Subject: templateVariables.subject ?? 'Lonard',
+      From: { Email: config.email.fromEmail, Name: config.email.fromName },
+      To: [{ Email: recipient.email, Name: recipient.name }],
+      TemplateID: templateId,
+      TemplateLanguage: true,
+      Variables: templateVariables,
+    }
+  }
+
+  private getTemplateId(template: EmailTemplates) {
+    switch (template) {
+      case 'registration':
+      case 'reset-password':
+      case 'new-post-with-title':
+      case 'new-post-without-title':
+      case 'new-album':
+      case 'event-reminder':
+      case 'recap':
+      default:
+        return config.email.templates.base
+    }
+  }
+
+  private getTemplateVariables(
+    templateId: number,
+    template: EmailTemplates,
+    lang: UiPreferences['language'],
+    customArgs: EmailVariables,
+  ): Record<string, string | string[]> {
+    let variables: Record<string, string | string[]>
+    switch (templateId) {
+      case config.email.templates.base:
+      default:
+        // eslint-disable-next-line no-case-declarations
+        const { url, ...rest } = customArgs
+        variables = {
+          subject: this.i18n.t(`${template}.subject`, { lang }),
+          tagline: this.i18n.t(`${template}.tagline`, { lang }),
+          paragraphs: this.i18n.t(`${template}.paragraphs`, { lang, args: { ...rest } }),
+          button: this.i18n.t(`${template}.button`, { lang }),
+          url,
+        }
+        break
+    }
+    return variables
   }
 }

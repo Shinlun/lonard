@@ -1,0 +1,8 @@
+{
+  "subject": "Nuovo album",
+  "tagline": "Nuovo album",
+  "paragraphs": [
+    "Un nuovo album di <strong>{{author}}</strong> è stato appena pubblicato su Lonard."
+  ],
+  "button": "Vedi l'album"
+}
