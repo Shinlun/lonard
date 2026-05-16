@@ -2,7 +2,7 @@
   "subject": "Nouvel album",
   "tagline": "Nouvel album",
   "paragraphs": [
-    "Un nouvel album par <strong>{{author}}</strong> vient d'être postée sur Lonard."
+    "Un nouvel album par <strong>{author}</strong> vient d'être posté sur Lonard."
   ],
   "button": "Voir l'album"
 }

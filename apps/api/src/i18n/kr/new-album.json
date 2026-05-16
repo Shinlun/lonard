@@ -2,7 +2,7 @@
   "subject": "새 앨범",
   "tagline": "새 앨범",
   "paragraphs": [
-    "<strong>{{author}}</strong>님의 새 앨범이 방금 Lonard에 게시되었습니다."
+    "<strong>{author}</strong>님의 새 앨범이 방금 Lonard에 게시되었습니다."
   ],
   "button": "앨범 보기"
 }
