@@ -1,7 +1,6 @@
 import { forwardRef, Inject, Injectable, OnModuleInit } from '@nestjs/common'
 import { User } from 'better-auth'
 import { nanoid } from 'nanoid'
-import { I18nService } from 'nestjs-i18n'
 import { BetterAuthType, createBetterAuth } from '../../config/better-auth.config'
 import { config } from '../../config/env.config'
 import { EmailService } from '../email/email.service'
@@ -25,7 +24,6 @@ export class AuthService implements OnModuleInit {
     @Inject(forwardRef(() => MembersService))
     private membersService: MembersService,
     private usersService: UsersService,
-    private i18n: I18nService,
   ) { }
 
   async onModuleInit() {
@@ -50,23 +48,17 @@ export class AuthService implements OnModuleInit {
 
         const lang = userPreferences?.language ?? 'fr'
 
-        return this.emailService.sendEmail(
-          {
-            id: config.email.templates.base,
-            name: 'RESET_PASSWORD',
-          },
-          {
-            subject: this.i18n.t('reset-password.subject', { lang }),
-            tagLine: this.i18n.t('reset-password.tagline', { lang }),
-            paragraphs: this.i18n.t('reset-password.paragraphs', { lang, args: { name: data.user.name } }),
-            button: this.i18n.t('reset-password.button', { lang }),
+        return this.emailService.sendEmails([{
+          template: 'reset-password',
+          variables: {
             url,
           },
-          {
+          recipient: {
             email: data.user.email,
             name: data.user.name,
+            language: lang,
           },
-        )
+        }])
       },
       sendVerificationEmail: async (data) => {
         const url = `${config.clients.webApp.url}/verify-email?token=${data.token}`
@@ -77,23 +69,19 @@ export class AuthService implements OnModuleInit {
 
         const tempPassword = this.pendingTempPasswords.get(data.user.email) ?? ''
 
-        return this.emailService.sendEmail(
-          {
-            id: config.email.templates.base,
-            name: 'EMAIL_VERIFICATION',
-          },
-          {
-            subject: this.i18n.t('email-verification.subject', { lang }),
+        return this.emailService.sendEmails([{
+          template: 'registration',
+          variables: {
+            name: data.user.name,
+            password: tempPassword,
             url,
-            tagLine: this.i18n.t('email-verification.tagline', { lang }),
-            paragraphs: this.i18n.t('email-verification.paragraphs', { lang, args: { name: data.user.name, password: tempPassword } }),
-            button: this.i18n.t('email-verification.button', { lang }),
           },
-          {
+          recipient: {
             email: data.user.email,
             name: data.user.name,
+            language: lang,
           },
-        )
+        }])
       },
       getMember: async (userId: string) => {
         return this.membersService.getByAuthUserId(userId)
