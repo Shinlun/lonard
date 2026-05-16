@@ -2,8 +2,8 @@
   "subject": "New post",
   "tagline": "New post",
   "paragraphs": [
-    "A new post by <strong>{{author}}</strong> has just been posted on Lonard.",
-    "<p>{{content}}</p>"
+    "A new post by <strong>{author}</strong> has just been posted on Lonard.",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{content}</p></div>"
   ],
   "button": "View post"
 }

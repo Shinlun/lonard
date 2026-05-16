@@ -1,5 +1,9 @@
 import { EntityManager, FilterQuery, wrap } from '@mikro-orm/core'
 import { Injectable, Logger, NotFoundException } from '@nestjs/common'
+import { config } from '../../config/env.config'
+import { User } from '../auth/auth.entity'
+import { EmailService } from '../email/email.service'
+import { NewPostEmailOpts } from '../email/email.types'
 import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { NotificationType } from '../notifications/notifications.entity'
@@ -41,6 +45,7 @@ export class PostsService {
     private readonly em: EntityManager,
     private readonly mediaService: MediaService,
     private readonly notificationsService: NotificationsService,
+    private readonly emailService: EmailService,
   ) {}
 
   async getById(id: string, authorId?: string, memberId?: string): Promise<PostDto> {
@@ -185,6 +190,10 @@ export class PostsService {
       await this.createMentionsNotifications(content, post.id)
     }
 
+    if (!data.draft) {
+      await this.notifyNewPost(post)
+    }
+
     return post
   }
 
@@ -196,9 +205,11 @@ export class PostsService {
     }
 
     const { mediaIds, draft, ...payload } = data
+    const wasPublished = post.publishedAt !== null
 
     this.em.assign(post, {
       ...payload,
+      updatedAt: new Date(),
       publishedAt: draft ? null : post.publishedAt ?? new Date(),
     })
 
@@ -212,6 +223,10 @@ export class PostsService {
     const content = post.content
     if (!draft && content) {
       await this.createMentionsNotifications(content, post.id)
+    }
+
+    if (!wasPublished && post.publishedAt !== null) {
+      await this.notifyNewPost(post)
     }
 
     return post
@@ -265,6 +280,7 @@ export class PostsService {
       throw new NotFoundException('Post not found')
     }
 
+    const wasPublished = post.publishedAt !== null
     post.publishedAt = new Date()
 
     await this.em.flush()
@@ -273,6 +289,10 @@ export class PostsService {
     const content = post.content
     if (content) {
       await this.createMentionsNotifications(content, post.id)
+    }
+
+    if (!wasPublished) {
+      await this.notifyNewPost(post)
     }
 
     return this.getPostDto(post)
@@ -319,6 +339,72 @@ export class PostsService {
         targetId: postId,
         memberId: mentionId,
       }, true)
+    }
+  }
+
+  private getNewPostTemplate(post: Post): NewPostEmailOpts['template'] | null {
+    if (post.content) {
+      return post.title ? 'new-post-with-title' : 'new-post-without-title'
+    }
+    if (post.medias.length > 0) {
+      return 'new-album'
+    }
+    return null
+  }
+
+  private async notifyNewPost(post: Post): Promise<void> {
+    try {
+      await this.em.populate(post, ['author', 'author.authUser', 'medias'])
+
+      const template = this.getNewPostTemplate(post)
+      if (!template) {
+        this.logger.warn(`Post ${post.id} has neither content nor media; skipping new-post emails`)
+        return
+      }
+
+      if (!post.author) {
+        this.logger.warn(`Post ${post.id} has no author; skipping new-post emails`)
+        return
+      }
+
+      const authorName = post.author.nickname || post.author.firstName
+      const authorAuthUserId = post.author.authUser?.id
+
+      const users = await this.em.find(
+        User,
+        authorAuthUserId ? { id: { $ne: authorAuthUserId } } : {},
+        { fields: ['id', 'email', 'name', 'uiPreferences', 'emailPreferences'] },
+      )
+
+      const recipients = users.filter(user => user.emailPreferences.newContent)
+      if (recipients.length === 0) {
+        return
+      }
+
+      const url = `${config.clients.webApp.url}/posts/${post.id}`
+
+      const opts: NewPostEmailOpts[] = recipients.map(user => ({
+        template,
+        variables: {
+          url,
+          author: authorName,
+          title: post.title ?? undefined,
+          content: post.content
+            ? post.content.slice(0, 200) + (post.content.length > 200 ? '...' : '')
+            : undefined,
+        },
+        recipient: {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          language: user.uiPreferences.language,
+        },
+      }))
+
+      await this.emailService.sendEmails(opts)
+    }
+    catch (error) {
+      this.logger.error(`Failed to send new-post emails for post ${post.id}`, error)
     }
   }
 }
