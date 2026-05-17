@@ -40,7 +40,15 @@ export interface NewPostEmailVariables extends BaseEmailVariables {
 
 export interface EventReminderEmailVariables extends BaseEmailVariables {}
 
-export interface RecapEmailVariables extends BaseEmailVariables {}
+export interface RecapEmailVariables extends BaseEmailVariables {
+  postsCount?: number
+  eventsCount?: number
+  birthdaysCount?: number
+  notificationsCount?: number
+  postsUrl?: string
+  calendarUrl?: string
+  notificationsUrl?: string
+}
 
 export type EmailVariables = RegistrationEmailVariables | ResetPasswordEmailVariables | NewPostEmailVariables | EventReminderEmailVariables | RecapEmailVariables
 
