@@ -1,0 +1,26 @@
+{
+  "subject": "Récapitulatif hebdomadaire",
+  "tagline": "Récapitulatif hebdomadaire",
+  "lastWeekHeading": "La semaine dernière sur Lonard",
+  "lastWeekBody": {
+    "one": "{count} publication a été postée",
+    "other": "{count} publications ont été postées"
+  },
+  "thisWeekSeePosts": "Voir",
+  "thisWeekHeading": "Cette semaine sur Lonard",
+  "thisWeekEvents": {
+    "one": "{count} événement à venir",
+    "other": "{count} événements à venir"
+  },
+  "thisWeekBirthdays": {
+    "one": "{count} personne fête son anniversaire",
+    "other": "{count} personnes fêtent leur anniversaire"
+  },
+  "thisWeekSeeCalendar": "Voir",
+  "notificationsHeading": "Notifications",
+  "notificationsBody": {
+    "one": "Vous avez {count} notification non lue",
+    "other": "Vous avez {count} notifications non lues"
+  },
+  "thisWeekSeeNotifications": "Voir"
+}

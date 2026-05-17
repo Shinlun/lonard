@@ -3,6 +3,7 @@ import path from 'node:path'
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
 import { APP_GUARD } from '@nestjs/core'
+import { ScheduleModule } from '@nestjs/schedule'
 import { I18nModule } from 'nestjs-i18n'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
@@ -16,6 +17,7 @@ import { MembersModule } from './modules/members/members.module'
 import { NotificationsModule } from './modules/notifications/notifications.module'
 import { PostsModule } from './modules/posts/posts.module'
 import { ReactionsModule } from './modules/reactions/reactions.module'
+import { RecapModule } from './modules/recap/recap.module'
 import { RelationsModule } from './modules/relations/relations.module'
 import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
@@ -103,6 +105,8 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
       },
     }),
 
+    ScheduleModule.forRoot(),
+
     DbModule,
     AuthModule,
     EmailModule,
@@ -117,6 +121,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     ReactionsModule,
     EventsModule,
     NotificationsModule,
+    RecapModule,
   ],
   controllers: [AppController],
   providers: [

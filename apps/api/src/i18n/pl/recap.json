@@ -1,0 +1,30 @@
+{
+  "subject": "Cotygodniowe podsumowanie",
+  "tagline": "Cotygodniowe podsumowanie",
+  "lastWeekHeading": "W zeszłym tygodniu na Lonard",
+  "lastWeekBody": {
+    "one": "Opublikowano {count} post",
+    "few": "Opublikowano {count} posty",
+    "many": "Opublikowano {count} postów"
+  },
+  "thisWeekSeePosts": "Zobacz",
+  "thisWeekHeading": "W tym tygodniu na Lonard",
+  "thisWeekEvents": {
+    "one": "{count} nadchodzące wydarzenie",
+    "few": "{count} nadchodzące wydarzenia",
+    "many": "{count} nadchodzących wydarzeń"
+  },
+  "thisWeekBirthdays": {
+    "one": "{count} osoba obchodzi urodziny",
+    "few": "{count} osoby obchodzą urodziny",
+    "many": "{count} osób obchodzi urodziny"
+  },
+  "thisWeekSeeCalendar": "Zobacz",
+  "notificationsHeading": "Powiadomienia",
+  "notificationsBody": {
+    "one": "Masz {count} nieprzeczytane powiadomienie",
+    "few": "Masz {count} nieprzeczytane powiadomienia",
+    "many": "Masz {count} nieprzeczytanych powiadomień"
+  },
+  "thisWeekSeeNotifications": "Zobacz"
+}
