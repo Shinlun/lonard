@@ -164,17 +164,25 @@ export class EmailService {
         variables = this.getRecapTemplateVariables(lang, customArgs as RecapEmailVariables)
         break
       case config.email.templates.base:
-      default:
-        // eslint-disable-next-line no-case-declarations
+      default: {
         const { url, ...rest } = customArgs
+        // Coerce nullish placeholder values to '' so optional variables don't
+        // surface as the literal string "undefined" in interpolated output.
+        const safeArgs = Object.fromEntries(
+          Object.entries(rest).map(([k, v]) => [k, v ?? '']),
+        )
+        const paragraphs = this.i18n.t(`${template}.paragraphs`, { lang, args: safeArgs }) as string[]
         variables = {
-          subject: this.i18n.t(`${template}.subject`, { lang }),
-          tagline: this.i18n.t(`${template}.tagline`, { lang }),
-          paragraphs: this.i18n.t(`${template}.paragraphs`, { lang, args: { ...rest } }),
+          subject: this.i18n.t(`${template}.subject`, { lang, args: safeArgs }),
+          tagline: this.i18n.t(`${template}.tagline`, { lang, args: safeArgs }),
+          // Skip paragraphs whose placeholders resolved to empty content so
+          // wrapper markup around an empty optional value doesn't render.
+          paragraphs: paragraphs.filter(p => p.replace(/<[^>]*>/g, '').trim().length > 0),
           button: this.i18n.t(`${template}.button`, { lang }),
           url,
         }
         break
+      }
     }
     return variables
   }

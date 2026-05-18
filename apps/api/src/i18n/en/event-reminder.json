@@ -1,0 +1,15 @@
+{
+  "subject": "{title} is coming up tomorrow",
+  "tagline": "{title} is coming up",
+  "paragraphs": [
+    "{content}",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{description}</p></div>"
+  ],
+  "button": "See event",
+  "allDay": "all day",
+  "timeRange": "from {start} to {end}",
+  "whenLabel": "🕓  {time}",
+  "privateLabel": "🔒  private event",
+  "guestsLabel": "👥  {names}",
+  "andMore": "and {count} more"
+}
