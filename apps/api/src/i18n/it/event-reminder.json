@@ -1,0 +1,15 @@
+{
+  "subject": "{title} è in programma domani",
+  "tagline": "{title} sta arrivando",
+  "paragraphs": [
+    "{content}",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{description}</p></div>"
+  ],
+  "button": "Vedi l'evento",
+  "allDay": "tutto il giorno",
+  "timeRange": "dalle {start} alle {end}",
+  "whenLabel": "🕓  {time}",
+  "privateLabel": "🔒  evento privato",
+  "guestsLabel": "👥  {names}",
+  "andMore": "e altri {count}"
+}

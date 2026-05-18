@@ -6,13 +6,13 @@ import { Event } from '../events/events.entity'
 import { Member } from '../members/members.entity'
 import { Notification } from '../notifications/notifications.entity'
 import { Post } from '../posts/entities/posts.entity'
-import { RecapService } from './recap.service'
+import { ScheduledEmailsService } from './scheduled-emails.service'
 
 @Module({
   imports: [
     MikroOrmModule.forFeature([User, Post, Event, Notification, Member]),
     EmailModule,
   ],
-  providers: [RecapService],
+  providers: [ScheduledEmailsService],
 })
-export class RecapModule {}
+export class ScheduledEmailsModule {}

@@ -43,8 +43,9 @@ export const configValidationSchema = z.object({
   MAILJET_BASE_TEMPLATE_ID: z.coerce.number(),
   MAILJET_PERIODIC_RECAP_TEMPLATE_ID: z.coerce.number(),
 
-  // Recap (weekly digest) cron expression - server-local TZ
+  // Scheduled email cron expressions - server-local TZ
   RECAP_CRON: z.string().default('0 18 * * 0'),
+  EVENT_REMINDERS_CRON: z.string().default('0 17 * * *'),
 
   // File storage
   STORAGE_ENDPOINT: z.string(),
@@ -108,7 +109,12 @@ export const config = {
       url: configParsed.data.CLIENTS_WEB_APP_URL,
     },
   },
-  recap: {
-    cron: configParsed.data.RECAP_CRON,
+  scheduledEmails: {
+    weeklyRecap: {
+      cron: configParsed.data.RECAP_CRON,
+    },
+    eventReminders: {
+      cron: configParsed.data.EVENT_REMINDERS_CRON,
+    },
   },
 } as const

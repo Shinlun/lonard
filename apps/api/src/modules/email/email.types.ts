@@ -38,7 +38,11 @@ export interface NewPostEmailVariables extends BaseEmailVariables {
   content?: string
 }
 
-export interface EventReminderEmailVariables extends BaseEmailVariables {}
+export interface EventReminderEmailVariables extends BaseEmailVariables {
+  title: string
+  content: string
+  description?: string
+}
 
 export interface RecapEmailVariables extends BaseEmailVariables {
   postsCount?: number
