@@ -91,9 +91,9 @@ export function useUpdatePost(id: string) {
   })
 }
 
-export function usePublishPost(id: string) {
+export function usePublishPost() {
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (id: string) => {
       const { data: post, error } = await postsControllerPublish({ path: { id } })
 
       if (error) {
@@ -102,7 +102,7 @@ export function usePublishPost(id: string) {
 
       return post
     },
-    onSuccess: () => {
+    onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['posts'] })
       queryClient.invalidateQueries({ queryKey: ['posts', 'id', id] })
       queryClient.invalidateQueries({ queryKey: ['posts', 'draft'] })
