@@ -20,6 +20,7 @@ import {
   ChartGantt,
   House,
   LogOut,
+  Menu as MenuIcon,
   MoonStar,
   Network,
   Settings,
@@ -29,7 +30,7 @@ import {
   UserCog,
   Users,
 } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
@@ -37,7 +38,8 @@ import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH } from '@/lib/primary-colors'
 import { useArchiveNotifications, useGetNotifications, useNotificationsSocket } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
-import { Breadcrumbs } from './breadcrumbs'
+import { Breadcrumbs } from './components/breadcrumbs'
+import { MobileMenu } from './components/mobile-menu'
 import Notification from './components/notification'
 
 export default function MainLayout() {
@@ -45,6 +47,7 @@ export default function MainLayout() {
   const navigate = useNavigate()
   const location = useLocation()
   const mainContentRef = useRef<HTMLDivElement>(null)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const { t } = useTranslation('translation', { keyPrefix: 'main-layout' })
 
@@ -106,13 +109,24 @@ export default function MainLayout() {
       <Header className="bg-background">
         <div className="w-full flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-6">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              onClick={() => setIsMobileMenuOpen(prev => !prev)}
+              aria-label={t('open-menu')}
+              aria-expanded={isMobileMenuOpen}
+            >
+              <MenuIcon className="h-5 w-5" />
+            </Button>
             <Link
               to="/"
               className="flex items-center gap-2 font-bold hover:text-primary"
             >
               <span>{t('header-title')}</span>
             </Link>
-            <Breadcrumbs className="bg-gradient-to-br from-muted-foreground/10 to-muted-foreground/2 rounded-md px-4 py-1" />
+            <Breadcrumbs className="hidden lg:flex bg-gradient-to-br from-muted-foreground/10 to-muted-foreground/2 rounded-md px-4 py-1" />
           </div>
 
           <div className="flex items-center gap-2">
@@ -287,6 +301,8 @@ export default function MainLayout() {
           </div>
         </div>
       </Header>
+
+      <MobileMenu open={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
 
       <main className="flex w-full h-[calc(100vh-var(--header-height))]">
         <Menu className="bg-background">
