@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
 import useDebounce from '@/hooks/useDebounce'
+import { queryClient } from '@/lib/query-client'
 import { useUploadFiles } from '@/queries/media'
 import { useSearchMembers } from '@/queries/members'
 import { useCreatePost, useDeletePost, useGetDraft, usePublishPost, useUpdatePost } from '@/queries/posts'
@@ -72,6 +73,7 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
 
   const {
     mutate: createPost,
+    mutateAsync: createPostAsync,
     isPending: isCreatingPost,
     isSuccess: isCreatingPostSuccess,
     isError: isCreatingPostError,
@@ -99,15 +101,15 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
   })
 
   const {
-    mutate: publishPost,
+    mutateAsync: publishPostAsync,
     isPending: isPublishingPost,
     isSuccess: isPublishingPostSuccess,
     isError: isPublishingPostError,
     error: publishingPostError,
-  } = usePublishPost(draftPost?.id ?? '')
+  } = usePublishPost()
 
   const {
-    mutate: deletePost,
+    mutateAsync: deletePostAsync,
     isPending: isDeletingPost,
     isSuccess: isDeletingPostSuccess,
     isError: isDeletingPostError,
@@ -115,20 +117,37 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
   } = useDeletePost(draftPost?.id ?? '')
 
   const handleSubmit = useCallback(async (data: CreatePostSchema | UpdatePostSchema) => {
-    if (!draftPost) {
-      await createPost(data as CreatePostSchema)
-    }
+    try {
+      let postId = draftPost?.id
+      if (!postId) {
+        const created = await createPostAsync(data as CreatePostSchema)
+        postId = created?.id
+      }
 
-    await publishPost()
-    form.reset({
-      title: '',
-      content: '',
-      mediaIds: [],
-    })
-    setTimeout(() => {
+      if (!postId) {
+        return
+      }
+
+      await publishPostAsync(postId)
+
+      queryClient.setQueryData(['posts', 'draft'], null)
+      lastSavedState.current = JSON.stringify({
+        title: '',
+        content: '',
+        mediaIds: [],
+        draft: true,
+      })
+      form.reset({
+        title: '',
+        content: '',
+        mediaIds: [],
+      })
       onOpenChange(false)
-    }, 100)
-  }, [draftPost, createPost, publishPost, form, onOpenChange])
+    }
+    catch {
+      // Errors are surfaced through the toast effect via isError flags.
+    }
+  }, [draftPost, createPostAsync, publishPostAsync, form, onOpenChange])
 
   const handleAutoSave = useCallback(async (data: CreatePostSchema | UpdatePostSchema) => {
     if (draftPost) {
@@ -140,15 +159,26 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
   }, [draftPost, updatePost, createPost])
 
   const handleDiscardDraft = async () => {
-    await deletePost()
-    form.reset({
-      title: '',
-      content: '',
-      mediaIds: [],
-    })
-    setTimeout(() => {
+    try {
+      await deletePostAsync()
+
+      queryClient.setQueryData(['posts', 'draft'], null)
+      lastSavedState.current = JSON.stringify({
+        title: '',
+        content: '',
+        mediaIds: [],
+        draft: true,
+      })
+      form.reset({
+        title: '',
+        content: '',
+        mediaIds: [],
+      })
       onOpenChange(false)
-    }, 100)
+    }
+    catch {
+      // Errors are surfaced through the toast effect via isError flags.
+    }
   }
 
   const handleUploadFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {

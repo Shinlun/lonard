@@ -34,7 +34,7 @@ function MediaPreviewWrapper({ children, className, ...props }: React.HTMLAttrib
     <div
       className={
         cn(
-          'w-60 h-70 bg-background grid place-items-center',
+          'w-60 max-w-full h-70 bg-background grid place-items-center',
           'overflow-hidden',
           className,
         )
@@ -74,7 +74,38 @@ export function VideoPreview({
   const ref = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
-  const [displayControls, setDisplayControls] = useState(false)
+  const [controlsHidden, setControlsHidden] = useState(false)
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const HIDE_DELAY_MS = 2000
+
+  const showControlsTemporarily = useCallback(() => {
+    setControlsHidden(false)
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current)
+    }
+    if (isPlaying) {
+      hideTimerRef.current = setTimeout(() => setControlsHidden(true), HIDE_DELAY_MS)
+    }
+  }, [isPlaying])
+
+  useEffect(() => {
+    if (isPlaying) {
+      hideTimerRef.current = setTimeout(() => setControlsHidden(true), HIDE_DELAY_MS)
+    }
+    else {
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current)
+      }
+      // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+      setControlsHidden(false)
+    }
+    return () => {
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current)
+      }
+    }
+  }, [isPlaying])
 
   const handlePlay = useCallback(() => {
     if (!activeControls) {
@@ -135,12 +166,12 @@ export function VideoPreview({
         cn(
           'relative',
           size === 'small' && 'w-30 h-35',
-          size === 'large' && 'w-180 h-210',
+          size === 'large' && 'w-full max-w-180 h-auto max-h-[90vh]',
           className,
         )
       }
-      onMouseEnter={() => setDisplayControls(false)}
-      onMouseLeave={() => setDisplayControls(true)}
+      onPointerMove={showControlsTemporarily}
+      onPointerDown={showControlsTemporarily}
       {...props}
     >
       <div className="relative w-full h-full">
@@ -149,7 +180,7 @@ export function VideoPreview({
             src={src}
             className={
               cn(
-                'w-full h-fi',
+                'w-full h-auto max-w-full',
                 size === 'large' ? 'max-h-[90vh]' : 'max-h-50',
                 isOverlay ? 'bg-transparent' : 'bg-muted-foreground/10',
               )
@@ -171,7 +202,7 @@ export function VideoPreview({
             activeControls && 'hover:opacity-100',
             size === 'large' && 'w-20 h-20',
             'text-foreground',
-            (displayControls && isPlaying) && 'hidden',
+            (controlsHidden && isPlaying) && 'hidden',
           )}
         >
           {isPlaying
@@ -321,7 +352,7 @@ export default function MediaPreview({ medias, size = 'default', className, ...p
           'grid gap-px grid-cols-1 rounded-lg',
           'border border-foreground bg-foreground',
           'overflow-hidden',
-          `lg:grid-cols-${Math.min(displayedMedias.length, 2)}`,
+          `md:grid-cols-${Math.min(displayedMedias.length, 2)}`,
           `xl:grid-cols-${Math.min(xlGridCols, 3)}`,
           className,
         )
