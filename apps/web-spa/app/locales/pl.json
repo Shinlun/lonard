@@ -439,6 +439,10 @@
     "partner_neutral": "Partner / Partnerka",
     "child": "Dziecko",
     "optional": "(opcjonalny)",
+    "started-at": "Od",
+    "ended-at": "Do",
+    "select-date": "Wybierz datę",
+    "clear-date": "Wyczyść datę",
     "success": "Zmiany zapisane",
     "error": "Błąd podczas modyfikacji"
   },

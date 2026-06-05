@@ -95,6 +95,15 @@ export type CreateRelationSchema = {
 };
 
 /**
+ * UpdateRelationSchema
+ * Schema for updating a relation (dates only)
+ */
+export type UpdateRelationSchema = {
+  startedAt?: string | null;
+  endedAt?: string | null;
+};
+
+/**
  * BanAuthUserSchema
  * Schema for banning a user
  */
@@ -1492,6 +1501,32 @@ export type RelationsControllerRemoveData = {
 export type RelationsControllerRemoveResponses = {
   200: unknown;
 };
+
+export type RelationsControllerUpdateData = {
+  /**
+   * UpdateRelationSchema
+   * Schema for updating a relation (dates only)
+   */
+  body: {
+    startedAt?: string | null;
+    endedAt?: string | null;
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/relations/{id}";
+};
+
+export type RelationsControllerUpdateResponses = {
+  /**
+   * Schema for a relation
+   */
+  200: RelationSchema;
+};
+
+export type RelationsControllerUpdateResponse =
+  RelationsControllerUpdateResponses[keyof RelationsControllerUpdateResponses];
 
 export type MediaControllerUploadSingleFileData = {
   body: {

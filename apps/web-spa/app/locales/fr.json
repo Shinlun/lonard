@@ -439,6 +439,10 @@
     "partner_neutral": "Conjoint·e",
     "child": "Enfant",
     "optional": "(optionnel)",
+    "started-at": "Depuis le",
+    "ended-at": "Jusqu'au",
+    "select-date": "Sélectionner une date",
+    "clear-date": "Effacer la date",
     "success": "Modifications enregistrées",
     "error": "Erreur lors de la modification"
   },

@@ -1,12 +1,14 @@
 import type { CreateRelationSchema, MemberSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
 import { RelationTypeSchema } from '@lonestone/openapi-generator'
+import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
+import { Form, FormControl, FormItem, FormLabel } from '@lonestone/ui/components/primitives/form'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect, useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useCreateRelation } from '@/queries/relations'
 import MemberAutocomplete from '../../components/member-autocomplete'
@@ -67,6 +69,8 @@ export default function MemberCreateRelationForm({ member, onOpenChange, relatio
     ), member.id]
   }, [member.relations, member.id])
 
+  const hasDateFields = relationType === RelationTypeSchema.SPOUSE || relationType === RelationTypeSchema.PARTNER
+
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -76,26 +80,75 @@ export default function MemberCreateRelationForm({ member, onOpenChange, relatio
           </DialogTitle>
         </DialogHeader>
 
-        <MemberAutocomplete
-          excludedIds={currentRelationMemberIds}
-          onSelect={(value) => {
-            if (!value)
-              return
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+            <MemberAutocomplete
+              excludedIds={currentRelationMemberIds}
+              onSelect={(value) => {
+                if (!value)
+                  return
 
-            form.setValue(KEY, value.id)
-          }}
-        />
+                form.setValue(KEY, value.id)
+              }}
+            />
 
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isPending} type="button">
-            {t('cancel')}
-          </Button>
-          <Button disabled={isPending} type="button" onClick={() => form.handleSubmit(handleSubmit)()}>
-            {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
-            {t('save')}
-          </Button>
-        </DialogFooter>
+            {hasDateFields && (
+              <>
+                <Controller
+                  control={form.control}
+                  name="startedAt"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel required={false} optionalText={t('optional')}>
+                        {t('started-at')}
+                      </FormLabel>
+                      <FormControl>
+                        <DatePicker
+                          value={field.value ? new Date(field.value) : undefined}
+                          onChange={date => field.onChange(date ?? null)}
+                          clearable
+                          clearableTooltip={t('clear-date')}
+                          placeholder={t('select-date')}
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
 
+                <Controller
+                  control={form.control}
+                  name="endedAt"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel required={false} optionalText={t('optional')}>
+                        {t('ended-at')}
+                      </FormLabel>
+                      <FormControl>
+                        <DatePicker
+                          value={field.value ? new Date(field.value) : undefined}
+                          onChange={date => field.onChange(date ?? null)}
+                          clearable
+                          clearableTooltip={t('clear-date')}
+                          placeholder={t('select-date')}
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+              </>
+            )}
+
+            <DialogFooter>
+              <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={isPending} type="button">
+                {t('cancel')}
+              </Button>
+              <Button disabled={isPending} type="submit">
+                {isPending && <Loader2 className="w-4 h-4 animate-spin" />}
+                {t('save')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
       </DialogContent>
     </Dialog>
   )

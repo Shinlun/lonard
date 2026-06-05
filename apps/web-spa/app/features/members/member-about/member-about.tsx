@@ -18,6 +18,7 @@ import MemberAddAccountForm from './forms/member-add-account-form'
 import MemberContactInfosEditForm from './forms/member-contact-infos-edit-form'
 import MemberCreateRelationForm from './forms/member-create-relation-form'
 import MemberDeleteForm from './forms/member-delete-form'
+import MemberEditRelationForm from './forms/member-edit-relation-form'
 import MemberGeneralInfosEditForm from './forms/member-general-infos-edit-form'
 
 interface MemberAboutProps {
@@ -67,11 +68,13 @@ function RelationsItem({
   relations,
   children,
   onDelete,
+  onEdit,
 }: {
   label: string
   relations: MemberRelationSchema[]
   children?: React.ReactNode
   onDelete?: (relationId: string) => void
+  onEdit?: (relation: MemberRelationSchema) => void
 }) {
   return (
     <InfoItem
@@ -81,6 +84,22 @@ function RelationsItem({
           {relations.map(relation => (
             <div key={relation.id} className="relative">
               <AvatarLink relation={relation.member} />
+              {onEdit && (
+                <Button
+                  variant="ghost"
+                  className={
+                    cn(
+                      'absolute -top-2 -left-2 w-6 h-6',
+                      'bg-background border border-muted-foreground rounded-full',
+                      'hover:bg-primary hover:text-primary-foreground',
+                    )
+                  }
+                  size="icon"
+                  onClick={() => onEdit(relation)}
+                >
+                  <Pencil className="!w-3 !h-3" />
+                </Button>
+              )}
               {onDelete && (
                 <Button
                   variant="ghost"
@@ -166,6 +185,8 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
     setRelationType(relationType)
     setDisplayFamilyEditForm(true)
   }, [])
+
+  const [editingRelation, setEditingRelation] = useState<{ relation: MemberRelationSchema, title: string } | null>(null)
 
   const age = useMemo(() => {
     if (member.deathDate && member.birthDate) {
@@ -308,6 +329,14 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
                 })}
                 relations={spouse ? [spouse] : []}
                 onDelete={isManager ? onDeleteRelation : undefined}
+                onEdit={isManager
+                  ? relation => setEditingRelation({
+                    relation,
+                    title: t('spouse', {
+                      context: relation.member.gender === MemberGenderSchema.FEMALE ? 'female' : 'male',
+                    }),
+                  })
+                  : undefined}
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.SPOUSE)} />}
               </RelationsItem>
@@ -322,6 +351,14 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
                 })}
                 relations={partner ? [partner] : []}
                 onDelete={isManager ? onDeleteRelation : undefined}
+                onEdit={isManager
+                  ? relation => setEditingRelation({
+                    relation,
+                    title: t('partner', {
+                      context: relation.member.gender === MemberGenderSchema.FEMALE ? 'female' : 'male',
+                    }),
+                  })
+                  : undefined}
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.PARTNER)} />}
               </RelationsItem>
@@ -388,6 +425,18 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
 
       {displayFamilyEditForm && relationType && (
         <MemberCreateRelationForm member={member} relationType={relationType} onOpenChange={setDisplayFamilyEditForm} open={displayFamilyEditForm} />
+      )}
+
+      {editingRelation && (
+        <MemberEditRelationForm
+          relation={editingRelation.relation}
+          title={editingRelation.title}
+          open={!!editingRelation}
+          onOpenChange={(open) => {
+            if (!open)
+              setEditingRelation(null)
+          }}
+        />
       )}
 
       {displayAddAccountForm && (

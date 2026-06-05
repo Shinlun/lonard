@@ -31,6 +31,8 @@ import type {
   RelationsControllerCreateResponses,
   RelationsControllerRemoveData,
   RelationsControllerRemoveResponses,
+  RelationsControllerUpdateData,
+  RelationsControllerUpdateResponses,
   MediaControllerUploadSingleFileData,
   MediaControllerUploadSingleFileResponses,
   MediaControllerUploadMultipleFilesData,
@@ -276,6 +278,23 @@ export const relationsControllerRemove = <ThrowOnError extends boolean = false>(
   >({
     url: "/api/relations/{id}",
     ...options,
+  });
+};
+
+export const relationsControllerUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<RelationsControllerUpdateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    RelationsControllerUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/relations/{id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };
 

@@ -9,8 +9,8 @@ export const relationTypeSchema = z.enum(RelationType).meta({
 export const relationSchema = z.object({
   id: z.uuid(),
   type: relationTypeSchema,
-  startedAt: z.date().nullable().optional(),
-  endedAt: z.date().nullable().optional(),
+  startedAt: z.coerce.date().nullable().optional(),
+  endedAt: z.coerce.date().nullable().optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
   member1: z.object({
@@ -40,5 +40,14 @@ export const createRelationSchema = relationSchema.pick({
   description: 'Schema for creating a relation',
 })
 
+export const updateRelationSchema = relationSchema.pick({
+  startedAt: true,
+  endedAt: true,
+}).partial().meta({
+  title: 'UpdateRelationSchema',
+  description: 'Schema for updating a relation (dates only)',
+})
+
 export type RelationDto = z.infer<typeof relationSchema>
 export type CreateRelationDto = z.infer<typeof createRelationSchema>
+export type UpdateRelationDto = z.infer<typeof updateRelationSchema>

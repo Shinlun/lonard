@@ -439,6 +439,10 @@
     "partner_neutral": "Partner",
     "child": "Child",
     "optional": "(optional)",
+    "started-at": "Started at",
+    "ended-at": "Ended at",
+    "select-date": "Select date",
+    "clear-date": "Clear date",
     "success": "Changes saved",
     "error": "Error when modifying"
   },
