@@ -439,6 +439,10 @@
     "partner_neutral": "남편 / 아내",
     "child": "자녀",
     "optional": "(선택사항)",
+    "started-at": "시작일",
+    "ended-at": "종료일",
+    "select-date": "날짜 선택",
+    "clear-date": "날짜 지우기",
     "success": "변경 사항 저장",
     "error": "변경 사항 저장 오류"
   },

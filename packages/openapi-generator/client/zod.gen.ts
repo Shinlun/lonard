@@ -153,6 +153,15 @@ export const zCreateRelationSchema = z.object({
 });
 
 /**
+ * UpdateRelationSchema
+ * Schema for updating a relation (dates only)
+ */
+export const zUpdateRelationSchema = z.object({
+  startedAt: z.optional(z.union([z.string(), z.null()])),
+  endedAt: z.optional(z.union([z.string(), z.null()])),
+});
+
+/**
  * BanAuthUserSchema
  * Schema for banning a user
  */
@@ -1793,6 +1802,26 @@ export const zRelationsControllerRemoveData = z.object({
   }),
   query: z.optional(z.never()),
 });
+
+export const zRelationsControllerUpdateData = z.object({
+  body: z.object({
+    startedAt: z.optional(z.union([z.string(), z.null()])),
+    endedAt: z.optional(z.union([z.string(), z.null()])),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a relation
+ */
+export const zRelationsControllerUpdateResponse = zRelationSchema;
 
 export const zMediaControllerUploadSingleFileData = z.object({
   body: z.object({

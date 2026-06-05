@@ -1,7 +1,7 @@
 import { EntityManager } from '@mikro-orm/postgresql'
 
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { CreateRelationDto, RelationDto } from './contracts/relations.contract'
+import { CreateRelationDto, RelationDto, UpdateRelationDto } from './contracts/relations.contract'
 import { relationToDto } from './mappers/relations.mapper'
 import { Relation, RelationType } from './relations.entity'
 
@@ -37,6 +37,25 @@ export class RelationsService {
       createdAt: new Date(),
       updatedAt: new Date(),
     })
+
+    await this.em.persistAndFlush(relation)
+
+    return relation
+  }
+
+  async update(id: string, data: UpdateRelationDto): Promise<Relation> {
+    const relation = await this.em.findOne(Relation, { id })
+
+    if (!relation) {
+      throw new NotFoundException('Relation not found')
+    }
+
+    if (data.startedAt !== undefined) {
+      relation.startedAt = data.startedAt ?? null
+    }
+    if (data.endedAt !== undefined) {
+      relation.endedAt = data.endedAt ?? null
+    }
 
     await this.em.persistAndFlush(relation)
 
