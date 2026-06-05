@@ -33,10 +33,26 @@ import type {
   RelationsControllerRemoveResponses,
   RelationsControllerUpdateData,
   RelationsControllerUpdateResponses,
+  EventsControllerGetAllData,
+  EventsControllerGetAllResponses,
+  EventsControllerCreateData,
+  EventsControllerCreateResponses,
+  EventsControllerRemoveData,
+  EventsControllerRemoveResponses,
+  EventsControllerGetByIdData,
+  EventsControllerGetByIdResponses,
+  EventsControllerUpdateData,
+  EventsControllerUpdateResponses,
   MediaControllerUploadSingleFileData,
   MediaControllerUploadSingleFileResponses,
   MediaControllerUploadMultipleFilesData,
   MediaControllerUploadMultipleFilesResponses,
+  NotificationsControllerGetNotificationsData,
+  NotificationsControllerGetNotificationsResponses,
+  NotificationsControllerArchiveNotificationData,
+  NotificationsControllerArchiveNotificationResponses,
+  NotificationsControllerArchiveNotificationsData,
+  NotificationsControllerArchiveNotificationsResponses,
   UsersControllerGetUiPreferencesData,
   UsersControllerGetUiPreferencesResponses,
   UsersControllerBanData,
@@ -71,22 +87,6 @@ import type {
   CommentsControllerRemoveResponses,
   CommentsControllerUpdateData,
   CommentsControllerUpdateResponses,
-  NotificationsControllerGetNotificationsData,
-  NotificationsControllerGetNotificationsResponses,
-  NotificationsControllerArchiveNotificationData,
-  NotificationsControllerArchiveNotificationResponses,
-  NotificationsControllerArchiveNotificationsData,
-  NotificationsControllerArchiveNotificationsResponses,
-  EventsControllerGetAllData,
-  EventsControllerGetAllResponses,
-  EventsControllerCreateData,
-  EventsControllerCreateResponses,
-  EventsControllerRemoveData,
-  EventsControllerRemoveResponses,
-  EventsControllerGetByIdData,
-  EventsControllerGetByIdResponses,
-  EventsControllerUpdateData,
-  EventsControllerUpdateResponses,
   ReactionsControllerRemoveData,
   ReactionsControllerRemoveResponses,
   ReactionsControllerCreateData,
@@ -298,6 +298,79 @@ export const relationsControllerUpdate = <ThrowOnError extends boolean = false>(
   });
 };
 
+export const eventsControllerGetAll = <ThrowOnError extends boolean = false>(
+  options?: Options<EventsControllerGetAllData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    EventsControllerGetAllResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events",
+    ...options,
+  });
+};
+
+export const eventsControllerCreate = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerCreateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    EventsControllerCreateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const eventsControllerRemove = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerRemoveData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).delete<
+    EventsControllerRemoveResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events/{id}",
+    ...options,
+  });
+};
+
+export const eventsControllerGetById = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerGetByIdData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).get<
+    EventsControllerGetByIdResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events/{id}",
+    ...options,
+  });
+};
+
+export const eventsControllerUpdate = <ThrowOnError extends boolean = false>(
+  options: Options<EventsControllerUpdateData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    EventsControllerUpdateResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/events/{id}",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
 export const mediaControllerUploadSingleFile = <
   ThrowOnError extends boolean = false,
 >(
@@ -335,6 +408,57 @@ export const mediaControllerUploadMultipleFiles = <
       "Content-Type": null,
       ...options.headers,
     },
+  });
+};
+
+export const notificationsControllerGetNotifications = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<NotificationsControllerGetNotificationsData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    NotificationsControllerGetNotificationsResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/notifications",
+    ...options,
+  });
+};
+
+export const notificationsControllerArchiveNotification = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<
+    NotificationsControllerArchiveNotificationData,
+    ThrowOnError
+  >,
+) => {
+  return (options.client ?? _heyApiClient).patch<
+    NotificationsControllerArchiveNotificationResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/notifications/{id}/archive",
+    ...options,
+  });
+};
+
+export const notificationsControllerArchiveNotifications = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<
+    NotificationsControllerArchiveNotificationsData,
+    ThrowOnError
+  >,
+) => {
+  return (options?.client ?? _heyApiClient).patch<
+    NotificationsControllerArchiveNotificationsResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/notifications/archive",
+    ...options,
   });
 };
 
@@ -587,130 +711,6 @@ export const commentsControllerUpdate = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api/posts/{postId}/comments/{id}",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-};
-
-export const notificationsControllerGetNotifications = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<NotificationsControllerGetNotificationsData, ThrowOnError>,
-) => {
-  return (options?.client ?? _heyApiClient).get<
-    NotificationsControllerGetNotificationsResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/notifications",
-    ...options,
-  });
-};
-
-export const notificationsControllerArchiveNotification = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<
-    NotificationsControllerArchiveNotificationData,
-    ThrowOnError
-  >,
-) => {
-  return (options.client ?? _heyApiClient).patch<
-    NotificationsControllerArchiveNotificationResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/notifications/{id}/archive",
-    ...options,
-  });
-};
-
-export const notificationsControllerArchiveNotifications = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<
-    NotificationsControllerArchiveNotificationsData,
-    ThrowOnError
-  >,
-) => {
-  return (options?.client ?? _heyApiClient).patch<
-    NotificationsControllerArchiveNotificationsResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/notifications/archive",
-    ...options,
-  });
-};
-
-export const eventsControllerGetAll = <ThrowOnError extends boolean = false>(
-  options?: Options<EventsControllerGetAllData, ThrowOnError>,
-) => {
-  return (options?.client ?? _heyApiClient).get<
-    EventsControllerGetAllResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/events",
-    ...options,
-  });
-};
-
-export const eventsControllerCreate = <ThrowOnError extends boolean = false>(
-  options: Options<EventsControllerCreateData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).post<
-    EventsControllerCreateResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/events",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-};
-
-export const eventsControllerRemove = <ThrowOnError extends boolean = false>(
-  options: Options<EventsControllerRemoveData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).delete<
-    EventsControllerRemoveResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/events/{id}",
-    ...options,
-  });
-};
-
-export const eventsControllerGetById = <ThrowOnError extends boolean = false>(
-  options: Options<EventsControllerGetByIdData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).get<
-    EventsControllerGetByIdResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/events/{id}",
-    ...options,
-  });
-};
-
-export const eventsControllerUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<EventsControllerUpdateData, ThrowOnError>,
-) => {
-  return (options.client ?? _heyApiClient).patch<
-    EventsControllerUpdateResponses,
-    unknown,
-    ThrowOnError
-  >({
-    url: "/api/events/{id}",
     ...options,
     headers: {
       "Content-Type": "application/json",

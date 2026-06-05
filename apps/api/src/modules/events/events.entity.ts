@@ -1,5 +1,6 @@
 import { Collection, Entity, Enum, Index, ManyToMany, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
 import { Member } from '../members/members.entity'
+import { Relation } from '../relations/relations.entity'
 
 export interface EventRecurrence {
   freq: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY'
@@ -12,6 +13,7 @@ export interface EventRecurrence {
 export enum EventType {
   BIRTHDAY = 'BIRTHDAY',
   EVENT = 'EVENT',
+  ANNIVERSARY = 'ANNIVERSARY',
 }
 
 @Entity({ tableName: 'event' })
@@ -49,6 +51,9 @@ export class Event {
 
   @ManyToOne(() => Member, { fieldName: 'memberId', deleteRule: 'cascade' })
   createdBy!: Member
+
+  @ManyToOne(() => Relation, { fieldName: 'relationId', nullable: true, deleteRule: 'set null' })
+  relation: Relation | null = null
 
   @ManyToMany(() => Member)
   guests = new Collection<Member>(this)
