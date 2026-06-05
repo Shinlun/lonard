@@ -145,6 +145,7 @@
     "calendars": "Calendriers",
     "local-time": "Heure locale",
     "birthdays": "Anniversaires",
+    "anniversaries": "Anniversaires de mariage",
     "public": "Événements publics",
     "private": "Événements privés"
   },
@@ -228,7 +229,8 @@
     "private-event": "Événement privé",
     "close": "Fermer",
     "author-mention": "(auteur)",
-    "birthday": "Anniversaire"
+    "birthday": "Anniversaire",
+    "anniversary": "Anniversaire de mariage"
   },
   "members-page": {
     "title": "Membres",

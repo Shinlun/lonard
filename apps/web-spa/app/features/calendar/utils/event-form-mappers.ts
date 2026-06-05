@@ -99,9 +99,11 @@ export function eventSchemaToCalendarEvent(event: EventSchema, calendars: {
 }[]): CalendarEvent {
   const eventCalendar = event.type === 'BIRTHDAY'
     ? calendars.find(calendar => calendar.id === 'birthdays')
-    : event.public
-      ? calendars.find(calendar => calendar.id === 'public')
-      : calendars.find(calendar => calendar.id === 'private')
+    : event.type === 'ANNIVERSARY'
+      ? calendars.find(calendar => calendar.id === 'anniversaries')
+      : event.public
+        ? calendars.find(calendar => calendar.id === 'public')
+        : calendars.find(calendar => calendar.id === 'private')
 
   return {
     id: event.id,

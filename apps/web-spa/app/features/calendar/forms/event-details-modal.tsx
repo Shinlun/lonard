@@ -4,7 +4,7 @@ import MarkdownViewer from '@lonestone/ui/components/layout/MarkdownViewer'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
-import { AlignLeft, Cake, Calendar, Lock, User, Users } from 'lucide-react'
+import { AlignLeft, Cake, Calendar, Heart, Lock, User, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { formatDate, formatDateWithTime } from '@/utils/date'
@@ -108,6 +108,14 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
                     {' '}
                   </span>
                 )}
+              {event.type === 'ANNIVERSARY'
+                && (
+                  <span className="flex items-center gap-2">
+                    <Heart className="size-4 text-pink-400 fill-pink-400" />
+                    {t('anniversary')}
+                    {' '}
+                  </span>
+                )}
               {event.title}
             </p>
             {!event.public && (
@@ -125,7 +133,7 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
             {dateRangeLabel}
           </p>
 
-          {event.public && (
+          {event.public && event.type !== 'ANNIVERSARY' && (
             <div className="border-t pt-4">
               <div className="flex items-start gap-2">
                 {event.type === 'EVENT' && <User className="mt-0.5 size-4 shrink-0 text-muted-foreground" />}
@@ -163,7 +171,7 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
               </div>
             )}
 
-          {!event.public && guestsWithAuthor.length > 0 && (
+          {(event.type === 'ANNIVERSARY' || !event.public) && guestsWithAuthor.length > 0 && (
             <div className="border-t pt-4">
               <div className="flex items-start gap-2">
                 <Users className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
@@ -182,7 +190,7 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
                         <div className="flex flex-col">
                           <p className="text-sm font-medium">
                             {getMemberName(guest)}
-                            {!event.public && guest.id === event.createdBy.id && (
+                            {!event.public && event.type !== 'ANNIVERSARY' && guest.id === event.createdBy.id && (
                               <span className="ml-1 text-xs font-normal text-muted-foreground">{t('author-mention')}</span>
                             )}
                           </p>

@@ -98,6 +98,7 @@ export default function Calendar() {
   }, [normalizedLanguage])
 
   const [showBirthdays, setShowBirthdays] = useState(true)
+  const [showAnniversaries, setShowAnniversaries] = useState(true)
   const [showPublicEvents, setShowPublicEvents] = useState(true)
   const [showPrivateEvents, setShowPrivateEvents] = useState(true)
 
@@ -106,6 +107,11 @@ export default function Calendar() {
     label: t('calendar-scheduler.birthdays'),
     color: eventColors.BIRTHDAY,
     active: showBirthdays,
+  }, {
+    id: 'anniversaries',
+    label: t('calendar-scheduler.anniversaries'),
+    color: eventColors.ANNIVERSARY,
+    active: showAnniversaries,
   }, {
     id: 'public',
     label: t('calendar-scheduler.public'),
@@ -118,6 +124,7 @@ export default function Calendar() {
     active: showPrivateEvents,
   }], [
     showBirthdays,
+    showAnniversaries,
     showPublicEvents,
     showPrivateEvents,
     t,
@@ -237,6 +244,9 @@ export default function Calendar() {
           if (calendarId === 'birthdays') {
             setShowBirthdays(active)
           }
+          else if (calendarId === 'anniversaries') {
+            setShowAnniversaries(active)
+          }
           else if (calendarId === 'public') {
             setShowPublicEvents(active)
           }
@@ -283,7 +293,7 @@ export default function Calendar() {
             const displayedEvent = currentEvent
             const isEventAuthor = displayedEvent.createdBy.id === currentMemberId
 
-            if (!isEventAuthor || displayedEvent.type === 'BIRTHDAY') {
+            if (!isEventAuthor || displayedEvent.type === 'BIRTHDAY' || displayedEvent.type === 'ANNIVERSARY') {
               return (
                 <EventDetailsModal
                   open={isOpen}

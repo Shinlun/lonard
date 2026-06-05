@@ -4,6 +4,7 @@ import { endOfMonth, startOfMonth } from 'date-fns'
 import { MediaService } from '../media/media.service'
 import { NotificationType } from '../notifications/notifications.entity'
 import { NotificationsService } from '../notifications/notifications.service'
+import { Relation } from '../relations/relations.entity'
 import { CreateEventDto, EventDto, UpdateEventDto } from './contracts/events.contract'
 import { Event, EventType } from './events.entity'
 import { eventToDto } from './mappers/events.mapper'
@@ -103,7 +104,16 @@ export class EventsService {
     return birthday ? this.getEventDto(birthday) : undefined
   }
 
-  async create(input: CreateEventDto & { createdById: string }): Promise<EventDto> {
+  async findRelationAnniversary(relationId: string) {
+    const anniversary = await this.em.findOne(Event, {
+      relation: { id: relationId },
+      type: EventType.ANNIVERSARY,
+    }, { populate: eventPopulate })
+
+    return anniversary ? this.getEventDto(anniversary) : undefined
+  }
+
+  async create(input: CreateEventDto & { createdById: string, relationId?: string }): Promise<EventDto> {
     this.validateDates(input.startDate, input.endDate)
 
     const event = this.em.create(Event, {
@@ -116,6 +126,7 @@ export class EventsService {
       recurrence: input.recurrence ?? null,
       public: input.public ?? true,
       createdBy: input.createdById,
+      relation: input.relationId ? this.em.getReference(Relation, input.relationId) : null,
       guests: input.guestIds ?? [],
       createdAt: new Date(),
     })
@@ -127,8 +138,10 @@ export class EventsService {
       await this.createMentionsNotifications(description, event.id, input.createdById)
     }
 
-    for (const guestId of input.guestIds ?? []) {
-      await this.createInvitedToEventNotifications(event.id, guestId, input.createdById)
+    if (input.type !== EventType.ANNIVERSARY) {
+      for (const guestId of input.guestIds ?? []) {
+        await this.createInvitedToEventNotifications(event.id, guestId, input.createdById)
+      }
     }
 
     return this.getById(event.id, input.createdById)
@@ -164,8 +177,10 @@ export class EventsService {
       await this.createMentionsNotifications(description, event.id)
     }
 
-    for (const guestId of input.guestIds ?? []) {
-      await this.createInvitedToEventNotifications(event.id, guestId, event.createdBy.id)
+    if (event.type !== EventType.ANNIVERSARY) {
+      for (const guestId of input.guestIds ?? []) {
+        await this.createInvitedToEventNotifications(event.id, guestId, event.createdBy.id)
+      }
     }
 
     return this.getEventDto(event)

@@ -145,6 +145,7 @@
     "calendars": "캘린더",
     "local-time": "현지 시간",
     "birthdays": "생일",
+    "anniversaries": "결혼 기념일",
     "public": "공개 이벤트",
     "private": "비공개 이벤트"
   },
@@ -228,7 +229,8 @@
     "private-event": "비공개 이벤트",
     "close": "닫기",
     "author-mention": "(작성자)",
-    "birthday": "생일"
+    "birthday": "생일",
+    "anniversary": "결혼 기념일"
   },
   "members-page": {
     "title": "멤버",

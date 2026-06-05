@@ -176,7 +176,7 @@ export class ScheduledEmailsService {
     const events = await this.em.find(
       Event,
       {
-        type: { $ne: EventType.BIRTHDAY },
+        type: { $nin: [EventType.BIRTHDAY, EventType.ANNIVERSARY] },
         startDate: { $gte: from, $lte: to },
       },
       { populate: ['createdBy', 'guests'] },

@@ -12,7 +12,7 @@ export const zCreateEventSchema = z.object({
   startDate: z.string(),
   endDate: z.string(),
   allDay: z.optional(z.boolean()),
-  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
   recurrence: z.optional(
     z.union([
       z.object({
@@ -47,7 +47,7 @@ export const zUpdateEventSchema = z.object({
   startDate: z.optional(z.string()),
   endDate: z.optional(z.string()),
   allDay: z.optional(z.boolean()),
-  type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
   recurrence: z.optional(
     z.union([
       z.object({
@@ -638,7 +638,7 @@ export const zEventSchema = z.object({
   endDate: z.string(),
   createdAt: z.string(),
   allDay: z.boolean(),
-  type: z.enum(["BIRTHDAY", "EVENT"]),
+  type: z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"]),
   recurrence: z.union([
     z.object({
       freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
@@ -1823,6 +1823,136 @@ export const zRelationsControllerUpdateData = z.object({
  */
 export const zRelationsControllerUpdateResponse = zRelationSchema;
 
+export const zEventsControllerGetAllData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(
+    z.object({
+      date: z.optional(z.string()),
+    }),
+  ),
+});
+
+/**
+ * Successful response
+ */
+export const zEventsControllerGetAllResponse = zGetDefault;
+
+export const zEventsControllerCreateData = z.object({
+  body: z.object({
+    title: z.string().min(1),
+    description: z.optional(z.union([z.string(), z.null()])),
+    startDate: z.string(),
+    endDate: z.string(),
+    allDay: z.optional(z.boolean()),
+    type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
+    recurrence: z.optional(
+      z.union([
+        z.object({
+          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+          count: z.optional(z.int().gt(0).lte(9007199254740991)),
+          until: z.optional(z.string()),
+          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+        }),
+        z.null(),
+      ]),
+    ),
+    public: z.optional(z.boolean()),
+    guestIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerCreateResponse = zEventSchema;
+
+export const zEventsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zEventsControllerGetByIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerGetByIdResponse = zEventSchema;
+
+export const zEventsControllerUpdateData = z.object({
+  body: z.object({
+    title: z.optional(z.string().min(1)),
+    description: z.optional(z.union([z.string(), z.null()])),
+    startDate: z.optional(z.string()),
+    endDate: z.optional(z.string()),
+    allDay: z.optional(z.boolean()),
+    type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
+    recurrence: z.optional(
+      z.union([
+        z.object({
+          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+          count: z.optional(z.int().gt(0).lte(9007199254740991)),
+          until: z.optional(z.string()),
+          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+        }),
+        z.null(),
+      ]),
+    ),
+    public: z.optional(z.boolean()),
+    guestIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerUpdateResponse = zEventSchema;
+
 export const zMediaControllerUploadSingleFileData = z.object({
   body: z.object({
     file: z.optional(z.string()),
@@ -1852,6 +1982,36 @@ export const zMediaControllerUploadMultipleFilesData = z.object({
  * Successful response
  */
 export const zMediaControllerUploadMultipleFilesResponse = zPostMultiple;
+
+export const zNotificationsControllerGetNotificationsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a list of notifications
+ */
+export const zNotificationsControllerGetNotificationsResponse =
+  zNotificationsSchema;
+
+export const zNotificationsControllerArchiveNotificationData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zNotificationsControllerArchiveNotificationsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
 
 export const zUsersControllerGetUiPreferencesData = z.object({
   body: z.optional(z.never()),
@@ -2146,166 +2306,6 @@ export const zCommentsControllerUpdateData = z.object({
  * Schema for a comment
  */
 export const zCommentsControllerUpdateResponse = zCommentSchema;
-
-export const zNotificationsControllerGetNotificationsData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a list of notifications
- */
-export const zNotificationsControllerGetNotificationsResponse =
-  zNotificationsSchema;
-
-export const zNotificationsControllerArchiveNotificationData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zNotificationsControllerArchiveNotificationsData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-export const zEventsControllerGetAllData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(
-    z.object({
-      date: z.optional(z.string()),
-    }),
-  ),
-});
-
-/**
- * Successful response
- */
-export const zEventsControllerGetAllResponse = zGetDefault;
-
-export const zEventsControllerCreateData = z.object({
-  body: z.object({
-    title: z.string().min(1),
-    description: z.optional(z.union([z.string(), z.null()])),
-    startDate: z.string(),
-    endDate: z.string(),
-    allDay: z.optional(z.boolean()),
-    type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
-    recurrence: z.optional(
-      z.union([
-        z.object({
-          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
-          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
-          count: z.optional(z.int().gt(0).lte(9007199254740991)),
-          until: z.optional(z.string()),
-          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
-        }),
-        z.null(),
-      ]),
-    ),
-    public: z.optional(z.boolean()),
-    guestIds: z.optional(
-      z.array(
-        z
-          .uuid()
-          .regex(
-            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-          ),
-      ),
-    ),
-  }),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for an event
- */
-export const zEventsControllerCreateResponse = zEventSchema;
-
-export const zEventsControllerRemoveData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zEventsControllerGetByIdData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for an event
- */
-export const zEventsControllerGetByIdResponse = zEventSchema;
-
-export const zEventsControllerUpdateData = z.object({
-  body: z.object({
-    title: z.optional(z.string().min(1)),
-    description: z.optional(z.union([z.string(), z.null()])),
-    startDate: z.optional(z.string()),
-    endDate: z.optional(z.string()),
-    allDay: z.optional(z.boolean()),
-    type: z.optional(z.enum(["BIRTHDAY", "EVENT"])),
-    recurrence: z.optional(
-      z.union([
-        z.object({
-          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
-          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
-          count: z.optional(z.int().gt(0).lte(9007199254740991)),
-          until: z.optional(z.string()),
-          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
-        }),
-        z.null(),
-      ]),
-    ),
-    public: z.optional(z.boolean()),
-    guestIds: z.optional(
-      z.array(
-        z
-          .uuid()
-          .regex(
-            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-          ),
-      ),
-    ),
-  }),
-  path: z.object({
-    id: z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for an event
- */
-export const zEventsControllerUpdateResponse = zEventSchema;
 
 export const zReactionsControllerRemoveData = z.object({
   body: z.object({

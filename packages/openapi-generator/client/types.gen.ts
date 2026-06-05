@@ -10,7 +10,7 @@ export type CreateEventSchema = {
   startDate: string;
   endDate: string;
   allDay?: boolean;
-  type?: "BIRTHDAY" | "EVENT";
+  type?: "BIRTHDAY" | "EVENT" | "ANNIVERSARY";
   recurrence?: {
     freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
     interval?: number;
@@ -32,7 +32,7 @@ export type UpdateEventSchema = {
   startDate?: string;
   endDate?: string;
   allDay?: boolean;
-  type?: "BIRTHDAY" | "EVENT";
+  type?: "BIRTHDAY" | "EVENT" | "ANNIVERSARY";
   recurrence?: {
     freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
     interval?: number;
@@ -379,7 +379,7 @@ export type EventSchema = {
   endDate: string;
   createdAt: string;
   allDay: boolean;
-  type: "BIRTHDAY" | "EVENT";
+  type: "BIRTHDAY" | "EVENT" | "ANNIVERSARY";
   recurrence: {
     freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
     interval?: number;
@@ -1528,6 +1528,133 @@ export type RelationsControllerUpdateResponses = {
 export type RelationsControllerUpdateResponse =
   RelationsControllerUpdateResponses[keyof RelationsControllerUpdateResponses];
 
+export type EventsControllerGetAllData = {
+  body?: never;
+  path?: never;
+  query?: {
+    date?: string;
+  };
+  url: "/api/events";
+};
+
+export type EventsControllerGetAllResponses = {
+  /**
+   * Successful response
+   */
+  200: GetDefault;
+};
+
+export type EventsControllerGetAllResponse =
+  EventsControllerGetAllResponses[keyof EventsControllerGetAllResponses];
+
+export type EventsControllerCreateData = {
+  /**
+   * CreateEventSchema
+   * Schema for creating an event
+   */
+  body: {
+    title: string;
+    description?: string | null;
+    startDate: string;
+    endDate: string;
+    allDay?: boolean;
+    type?: "BIRTHDAY" | "EVENT" | "ANNIVERSARY";
+    recurrence?: {
+      freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+      interval?: number;
+      count?: number;
+      until?: string;
+      byweekday?: Array<number>;
+    } | null;
+    public?: boolean;
+    guestIds?: Array<string>;
+  };
+  path?: never;
+  query?: never;
+  url: "/api/events";
+};
+
+export type EventsControllerCreateResponses = {
+  /**
+   * Schema for an event
+   */
+  200: EventSchema;
+};
+
+export type EventsControllerCreateResponse =
+  EventsControllerCreateResponses[keyof EventsControllerCreateResponses];
+
+export type EventsControllerRemoveData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/events/{id}";
+};
+
+export type EventsControllerRemoveResponses = {
+  200: unknown;
+};
+
+export type EventsControllerGetByIdData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/events/{id}";
+};
+
+export type EventsControllerGetByIdResponses = {
+  /**
+   * Schema for an event
+   */
+  200: EventSchema;
+};
+
+export type EventsControllerGetByIdResponse =
+  EventsControllerGetByIdResponses[keyof EventsControllerGetByIdResponses];
+
+export type EventsControllerUpdateData = {
+  /**
+   * UpdateEventSchema
+   * Schema for updating an event
+   */
+  body: {
+    title?: string;
+    description?: string | null;
+    startDate?: string;
+    endDate?: string;
+    allDay?: boolean;
+    type?: "BIRTHDAY" | "EVENT" | "ANNIVERSARY";
+    recurrence?: {
+      freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
+      interval?: number;
+      count?: number;
+      until?: string;
+      byweekday?: Array<number>;
+    } | null;
+    public?: boolean;
+    guestIds?: Array<string>;
+  };
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/events/{id}";
+};
+
+export type EventsControllerUpdateResponses = {
+  /**
+   * Schema for an event
+   */
+  200: EventSchema;
+};
+
+export type EventsControllerUpdateResponse =
+  EventsControllerUpdateResponses[keyof EventsControllerUpdateResponses];
+
 export type MediaControllerUploadSingleFileData = {
   body: {
     file?: Blob | File;
@@ -1569,6 +1696,47 @@ export type MediaControllerUploadMultipleFilesResponses = {
 
 export type MediaControllerUploadMultipleFilesResponse =
   MediaControllerUploadMultipleFilesResponses[keyof MediaControllerUploadMultipleFilesResponses];
+
+export type NotificationsControllerGetNotificationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/notifications";
+};
+
+export type NotificationsControllerGetNotificationsResponses = {
+  /**
+   * Schema for a list of notifications
+   */
+  200: NotificationsSchema;
+};
+
+export type NotificationsControllerGetNotificationsResponse =
+  NotificationsControllerGetNotificationsResponses[keyof NotificationsControllerGetNotificationsResponses];
+
+export type NotificationsControllerArchiveNotificationData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/notifications/{id}/archive";
+};
+
+export type NotificationsControllerArchiveNotificationResponses = {
+  200: unknown;
+};
+
+export type NotificationsControllerArchiveNotificationsData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/notifications/archive";
+};
+
+export type NotificationsControllerArchiveNotificationsResponses = {
+  200: unknown;
+};
 
 export type UsersControllerGetUiPreferencesData = {
   body?: never;
@@ -1939,174 +2107,6 @@ export type CommentsControllerUpdateResponses = {
 
 export type CommentsControllerUpdateResponse =
   CommentsControllerUpdateResponses[keyof CommentsControllerUpdateResponses];
-
-export type NotificationsControllerGetNotificationsData = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: "/api/notifications";
-};
-
-export type NotificationsControllerGetNotificationsResponses = {
-  /**
-   * Schema for a list of notifications
-   */
-  200: NotificationsSchema;
-};
-
-export type NotificationsControllerGetNotificationsResponse =
-  NotificationsControllerGetNotificationsResponses[keyof NotificationsControllerGetNotificationsResponses];
-
-export type NotificationsControllerArchiveNotificationData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/notifications/{id}/archive";
-};
-
-export type NotificationsControllerArchiveNotificationResponses = {
-  200: unknown;
-};
-
-export type NotificationsControllerArchiveNotificationsData = {
-  body?: never;
-  path?: never;
-  query?: never;
-  url: "/api/notifications/archive";
-};
-
-export type NotificationsControllerArchiveNotificationsResponses = {
-  200: unknown;
-};
-
-export type EventsControllerGetAllData = {
-  body?: never;
-  path?: never;
-  query?: {
-    date?: string;
-  };
-  url: "/api/events";
-};
-
-export type EventsControllerGetAllResponses = {
-  /**
-   * Successful response
-   */
-  200: GetDefault;
-};
-
-export type EventsControllerGetAllResponse =
-  EventsControllerGetAllResponses[keyof EventsControllerGetAllResponses];
-
-export type EventsControllerCreateData = {
-  /**
-   * CreateEventSchema
-   * Schema for creating an event
-   */
-  body: {
-    title: string;
-    description?: string | null;
-    startDate: string;
-    endDate: string;
-    allDay?: boolean;
-    type?: "BIRTHDAY" | "EVENT";
-    recurrence?: {
-      freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
-      interval?: number;
-      count?: number;
-      until?: string;
-      byweekday?: Array<number>;
-    } | null;
-    public?: boolean;
-    guestIds?: Array<string>;
-  };
-  path?: never;
-  query?: never;
-  url: "/api/events";
-};
-
-export type EventsControllerCreateResponses = {
-  /**
-   * Schema for an event
-   */
-  200: EventSchema;
-};
-
-export type EventsControllerCreateResponse =
-  EventsControllerCreateResponses[keyof EventsControllerCreateResponses];
-
-export type EventsControllerRemoveData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/events/{id}";
-};
-
-export type EventsControllerRemoveResponses = {
-  200: unknown;
-};
-
-export type EventsControllerGetByIdData = {
-  body?: never;
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/events/{id}";
-};
-
-export type EventsControllerGetByIdResponses = {
-  /**
-   * Schema for an event
-   */
-  200: EventSchema;
-};
-
-export type EventsControllerGetByIdResponse =
-  EventsControllerGetByIdResponses[keyof EventsControllerGetByIdResponses];
-
-export type EventsControllerUpdateData = {
-  /**
-   * UpdateEventSchema
-   * Schema for updating an event
-   */
-  body: {
-    title?: string;
-    description?: string | null;
-    startDate?: string;
-    endDate?: string;
-    allDay?: boolean;
-    type?: "BIRTHDAY" | "EVENT";
-    recurrence?: {
-      freq: "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY";
-      interval?: number;
-      count?: number;
-      until?: string;
-      byweekday?: Array<number>;
-    } | null;
-    public?: boolean;
-    guestIds?: Array<string>;
-  };
-  path: {
-    id: string;
-  };
-  query?: never;
-  url: "/api/events/{id}";
-};
-
-export type EventsControllerUpdateResponses = {
-  /**
-   * Schema for an event
-   */
-  200: EventSchema;
-};
-
-export type EventsControllerUpdateResponse =
-  EventsControllerUpdateResponses[keyof EventsControllerUpdateResponses];
 
 export type ReactionsControllerRemoveData = {
   /**
