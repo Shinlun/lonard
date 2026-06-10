@@ -1,4 +1,4 @@
-import { Collection, Entity, ManyToOne, OneToMany, PrimaryKey, Property } from '@mikro-orm/core'
+import { Collection, Entity, Index, ManyToOne, OneToMany, PrimaryKey, Property, Unique } from '@mikro-orm/core'
 import { Member } from 'src/modules/members/members.entity'
 import { Reaction } from '../../reactions/entities/reactions.entity'
 import { Post } from './posts.entity'
@@ -7,6 +7,11 @@ import { Post } from './posts.entity'
 export class Comment {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
+
+  @Property({ type: 'uuid', fieldName: 'legacy_id', nullable: true })
+  @Unique()
+  @Index()
+  legacyId: string | null = null
 
   @Property({ type: 'text' })
   content!: string

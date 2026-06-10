@@ -1,4 +1,4 @@
-import { Collection, Entity, Enum, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Collection, Entity, Enum, Index, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property, Unique } from '@mikro-orm/core'
 import { User } from '../auth/auth.entity'
 import { Media } from '../media/media.entity'
 import { Notification } from '../notifications/notifications.entity'
@@ -15,6 +15,11 @@ export enum MemberGender {
 export class Member {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
+
+  @Property({ type: 'uuid', fieldName: 'legacy_id', nullable: true })
+  @Unique()
+  @Index()
+  legacyId: string | null = null
 
   @Property()
   @Index()

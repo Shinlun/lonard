@@ -244,11 +244,11 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
                 <span className="flex items-center gap-2">
                   {formatDate(new Date(member.deathDate), i18n.language)}
                   {member.birthDate
-                    && age
+                    && typeof age === 'number'
                     && (
                       <span className="text-xs text-muted-foreground">
                         (
-                        {t('age', { age, context: age === 1 ? 'one' : age < 5 ? 'some' : 'many' })}
+                        {t('age', { age, context: age <= 1 ? 'one' : age < 5 ? 'some' : 'many' })}
                         )
                       </span>
                     )}
