@@ -3,7 +3,7 @@ import { MemberGenderSchema, RelationTypeSchema } from '@lonestone/openapi-gener
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { BookOpenText, Cake, KeyRound, OctagonAlert, Pencil, Phone, Plus, Trash, UsersRound, X } from '@lonestone/ui/icons'
+import { ArrowLeftRight, BookOpenText, Cake, KeyRound, OctagonAlert, Pencil, Phone, Plus, Trash, UsersRound, X } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { differenceInYears, isToday } from 'date-fns'
 import { useCallback, useMemo, useState } from 'react'
@@ -20,6 +20,7 @@ import MemberCreateRelationForm from './forms/member-create-relation-form'
 import MemberDeleteForm from './forms/member-delete-form'
 import MemberEditRelationForm from './forms/member-edit-relation-form'
 import MemberGeneralInfosEditForm from './forms/member-general-infos-edit-form'
+import MemberTransferManagementForm from './forms/member-transfer-management-form'
 
 interface MemberAboutProps {
   member: MemberSchema
@@ -178,6 +179,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
   const [displayFamilyEditForm, setDisplayFamilyEditForm] = useState(false)
   const [displayAddAccountForm, setDisplayAddAccountForm] = useState(false)
+  const [displayTransferManagementForm, setDisplayTransferManagementForm] = useState(false)
   const [displayDeleteMemberForm, setDisplayDeleteMemberForm] = useState(false)
 
   const [relationType, setRelationType] = useState<RelationTypeSchema | 'child' | null>(null)
@@ -386,16 +388,28 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       {isManager && (
         <Section title={t('danger-zone')} icon={<OctagonAlert className="w-4 h-4" />} className="text-destructive">
           {!member.authUser && (
-            <div className="flex gap-4 justify-between items-center text-foreground p-4 border border-primary rounded-md mb-2">
-              <div className="flex flex-col gap-1">
-                <h3>{t('add-account-title')}</h3>
-                <p className="text-sm text-muted-foreground">{t('add-account-description', { name: member.firstName })}</p>
+            <>
+              <div className="flex gap-4 justify-between items-center text-foreground p-4 border border-primary rounded-md mb-2">
+                <div className="flex flex-col gap-1">
+                  <h3>{t('add-account-title')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('add-account-description', { name: member.firstName })}</p>
+                </div>
+                <Button variant="default" className="w-fit" onClick={() => setDisplayAddAccountForm(true)}>
+                  <KeyRound className="w-4 h-4" />
+                  {t('add-account-button')}
+                </Button>
               </div>
-              <Button variant="default" className="w-fit" onClick={() => setDisplayAddAccountForm(true)}>
-                <KeyRound className="w-4 h-4" />
-                {t('add-account-button')}
-              </Button>
-            </div>
+              <div className="flex gap-4 justify-between items-center text-foreground p-4 border border-orange-300 rounded-md mb-2">
+                <div className="flex flex-col gap-1">
+                  <h3>{t('transfer-management-title')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('transfer-management-description', { name: member.firstName })}</p>
+                </div>
+                <Button variant="default" className="w-fit bg-orange-300 hover:bg-orange-200" onClick={() => setDisplayTransferManagementForm(true)}>
+                  <ArrowLeftRight className="w-4 h-4" />
+                  {t('transfer-management-button')}
+                </Button>
+              </div>
+            </>
           )}
           <div className="flex gap-4 justify-between items-center text-foreground p-4 border border-destructive-foreground rounded-md">
             <div className="flex flex-col gap-1">
@@ -441,6 +455,10 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
 
       {displayAddAccountForm && (
         <MemberAddAccountForm member={member} onOpenChange={setDisplayAddAccountForm} open={displayAddAccountForm} />
+      )}
+
+      {displayTransferManagementForm && (
+        <MemberTransferManagementForm member={member} onOpenChange={setDisplayTransferManagementForm} open={displayTransferManagementForm} />
       )}
 
       {displayDeleteMemberForm && (

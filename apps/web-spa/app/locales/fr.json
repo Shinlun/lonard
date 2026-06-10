@@ -374,6 +374,9 @@
     "add-account-title": "Créer un compte Lonard",
     "add-account-description": "Une fois le compte créé, {{name}} pourra se connecter à l'application et vous ne pourrez plus modifier son profil.",
     "add-account-button": "Créer un compte",
+    "transfer-management-title": "Transférer la gestion du membre",
+    "transfer-management-description": "Transférez la gestion de {{name}} à un autre membre disposant d'un compte. Vous ne pourrez plus modifier son profil.",
+    "transfer-management-button": "Transférer la gestion",
     "delete-member-title_me": "Supprimer mon compte",
     "delete-member-title_other": "Supprimer le membre",
     "delete-member-description_me": "Supprimer définitivement le compte. Vous serez déconnecté et ne pourrez plus accéder à l'application.",
@@ -464,6 +467,15 @@
     "email-placeholder": "votre@email.com",
     "language": "Langue préférée du compte",
     "language-help": "L'email de bienvenue sera envoyé dans la langue choisie."
+  },
+  "member-transfer-management-form": {
+    "title": "Transférer la gestion du membre",
+    "description": "Transférez la gestion de {{name}} à un autre membre disposant d'un compte.",
+    "member-label": "Membre",
+    "cancel": "Annuler",
+    "save": "Transférer",
+    "success": "Gestion transférée à {{name}}",
+    "error": "Erreur lors du transfert de la gestion"
   },
   "member-delete-form": {
     "title": "Supprimer le membre",

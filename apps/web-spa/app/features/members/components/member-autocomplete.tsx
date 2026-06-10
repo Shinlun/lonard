@@ -15,14 +15,15 @@ interface MemberAutocompleteProps {
     id: string
     label: string
   }
+  onlyWithAccount?: boolean
 }
 
-export default function MemberAutocomplete({ excludedIds, onSelect, defaultSelectedMember }: MemberAutocompleteProps) {
+export default function MemberAutocomplete({ excludedIds, onSelect, defaultSelectedMember, onlyWithAccount }: MemberAutocompleteProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-autocomplete' })
 
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 500)
-  const { data: members, isLoading: isLoadingMembers } = useSearchMembers(debouncedSearch ?? '', 0, PAGE_SIZE)
+  const { data: members, isLoading: isLoadingMembers } = useSearchMembers(debouncedSearch ?? '', 0, PAGE_SIZE, onlyWithAccount)
 
   const items = useMemo(() => {
     const mappedItems = members?.data.filter(member => !excludedIds?.includes(member.id)).map(member => ({

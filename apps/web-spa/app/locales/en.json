@@ -374,6 +374,9 @@
     "add-account-title": "Create a Lonard account",
     "add-account-description": "Once the account is created, {{name}} will be able to connect to the application and you will no longer be able to modify their profile.",
     "add-account-button": "Create account",
+    "transfer-management-title": "Transfer member management",
+    "transfer-management-description": "Transfer the management of {{name}} to another member who has an account. You will no longer be able to modify their profile.",
+    "transfer-management-button": "Transfer management",
     "delete-member-title_me": "Delete my account",
     "delete-member-title_other": "Delete member",
     "delete-member-description_me": "Delete account permanently. You will be disconnected and will no longer be able to access the application.",
@@ -464,6 +467,15 @@
     "email-placeholder": "your@email.com",
     "language": "Preferred account language",
     "language-help": "Welcome email will be sent in selected language."
+  },
+  "member-transfer-management-form": {
+    "title": "Transfer member management",
+    "description": "Transfer the management of {{name}} to another member who has an account.",
+    "member-label": "Member",
+    "cancel": "Cancel",
+    "save": "Transfer",
+    "success": "Management transferred to {{name}}",
+    "error": "Error transferring management"
   },
   "member-delete-form": {
     "title": "Delete member",

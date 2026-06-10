@@ -4,9 +4,9 @@ import { membersControllerCreate, membersControllerGetById, membersControllerGet
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
-export function useSearchMembers(search: string, offset: number, pageSize: number) {
+export function useSearchMembers(search: string, offset: number, pageSize: number, hasAccount?: boolean) {
   return useQuery({
-    queryKey: ['members', search, offset, pageSize],
+    queryKey: ['members', search, offset, pageSize, hasAccount],
     queryFn: async () => {
       const { data: members, error } = await membersControllerSearch({
         query: {
@@ -17,6 +17,7 @@ export function useSearchMembers(search: string, offset: number, pageSize: numbe
           ]),
           offset,
           pageSize,
+          hasAccount,
         },
       })
 
