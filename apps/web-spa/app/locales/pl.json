@@ -374,6 +374,9 @@
     "add-account-title": "Stwórz konto Lonard",
     "add-account-description": "Po utworzeniu konta, {{name}} będzie mógł się zalogować do aplikacji i nie będziesz mógł ich modyfikować.",
     "add-account-button": "Stwórz konto",
+    "transfer-management-title": "Przekaż zarządzanie członkiem",
+    "transfer-management-description": "Przekaż zarządzanie {{name}} innemu członkowi posiadającemu konto. Nie będziesz już mógł modyfikować jego profilu.",
+    "transfer-management-button": "Przekaż zarządzanie",
     "delete-member-title_me": "Usuń mój konto",
     "delete-member-title_other": "Usuń członka",
     "delete-member-description_me": "Usuń konto na zawsze. Nie będziesz mógł go znaleźć.",
@@ -464,6 +467,15 @@
     "email-placeholder": "twoj@email.com",
     "language": "Preferowany język konta",
     "language-help": "E-mail powitalny zostanie wysłany w wybranym języku."
+  },
+  "member-transfer-management-form": {
+    "title": "Przekaż zarządzanie członkiem",
+    "description": "Przekaż zarządzanie {{name}} innemu członkowi, który posiada konto.",
+    "member-label": "Członek",
+    "cancel": "Anuluj",
+    "save": "Przekaż",
+    "success": "Zarządzanie przekazane do {{name}}",
+    "error": "Błąd podczas przekazywania zarządzania"
   },
   "member-delete-form": {
     "title": "Usuń członka",

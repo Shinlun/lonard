@@ -351,6 +351,13 @@ export const zUpdateMemberSchema = z.object({
       }),
     ]),
   ),
+  createdBy: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
 });
 
 /**
@@ -1602,6 +1609,7 @@ export const zMembersControllerSearchData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
+    hasAccount: z.optional(z.boolean()),
     search: z.string(),
     sort: z.optional(z.string()),
     offset: z.int().gte(0).lte(9007199254740991).default(0),
@@ -1716,6 +1724,13 @@ export const zMembersControllerUpdateData = z.object({
           ),
         }),
       ]),
+    ),
+    createdBy: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
     ),
   }),
   path: z.object({

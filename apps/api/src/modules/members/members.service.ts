@@ -103,7 +103,7 @@ export class MembersService {
     }
   }
 
-  async search(pagination: MemberPagination, sort: MemberSorting, search: string): Promise<PaginatedMemberDto> {
+  async search(pagination: MemberPagination, sort: MemberSorting, search: string, hasAccount?: boolean): Promise<PaginatedMemberDto> {
     const where: FilterQuery<Member> = {}
     const orderBy: Record<string, 'ASC' | 'DESC'> = {}
 
@@ -115,6 +115,10 @@ export class MembersService {
         { nicknameFull2: { $ilike: `%${search}%` } },
         { authUser: { email: { $ilike: `%${search}%` } } },
       ]
+    }
+
+    if (hasAccount) {
+      where.authUser = { $ne: null }
     }
 
     if (sort?.length) {

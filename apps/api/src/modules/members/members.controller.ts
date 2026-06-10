@@ -49,8 +49,9 @@ export class MembersController {
     @PaginationParams(memberPaginationQuerySchema) pagination: MemberPagination,
     @SortingParams(memberSortingSchema) sort: MemberSorting,
     @TypedQuery('search', z.string()) search: string,
+    @TypedQuery('hasAccount', z.coerce.boolean().optional()) hasAccount?: boolean,
   ): Promise<PaginatedMemberDto> {
-    return this.membersService.search(pagination, sort, search)
+    return this.membersService.search(pagination, sort, search, hasAccount)
   }
 
   @TypedRoute.Get(':id', memberSchema)

@@ -217,6 +217,7 @@ export type UpdateMemberSchema = {
           recaps: boolean;
         };
       };
+  createdBy?: string;
 };
 
 /**
@@ -1264,6 +1265,7 @@ export type MembersControllerSearchData = {
   body?: never;
   path?: never;
   query: {
+    hasAccount?: boolean;
     search: string;
     /**
      * SortingQueryStringSchema
@@ -1393,6 +1395,7 @@ export type MembersControllerUpdateData = {
             recaps: boolean;
           };
         };
+    createdBy?: string;
   };
   path: {
     id: string;

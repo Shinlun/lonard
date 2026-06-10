@@ -374,6 +374,9 @@
     "add-account-title": "로나르 계정 생성",
     "add-account-description": "계정이 생성되면 {{name}}이 애플리케이션에 로그인할 수 있고 더 이상 수정할 수 없습니다.",
     "add-account-button": "계정 생성",
+    "transfer-management-title": "멤버 관리 권한 이전",
+    "transfer-management-description": "{{name}}의 관리 권한을 계정이 있는 다른 멤버에게 이전합니다. 이후에는 해당 프로필을 수정할 수 없습니다.",
+    "transfer-management-button": "관리 권한 이전",
     "delete-member-title_me": "내 계정 삭제",
     "delete-member-title_other": "멤버 삭제",
     "delete-member-description_me": "계정을 영구적으로 삭제합니다. 더 이상 애플리케이션에 접근할 수 없습니다.",
@@ -464,6 +467,15 @@
     "email-placeholder": "your@email.com",
     "language": "선호하는 계정 언어",
     "language-help": "환영 이메일은 선택한 언어로 전송됩니다."
+  },
+  "member-transfer-management-form": {
+    "title": "멤버 관리 권한 이전",
+    "description": "{{name}}의 관리 권한을 계정이 있는 다른 멤버에게 이전합니다.",
+    "member-label": "멤버",
+    "cancel": "취소",
+    "save": "이전",
+    "success": "관리 권한이 {{name}}에게 이전되었습니다",
+    "error": "관리 권한 이전 오류"
   },
   "member-delete-form": {
     "title": "멤버 삭제",
