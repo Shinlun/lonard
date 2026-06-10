@@ -92,7 +92,12 @@ export class PostsService {
       orderBy.publishedAt = 'DESC'
     }
 
-    const [posts, total] = await this.em.findAndCount(Post, { publishedAt: { $ne: null } }, { orderBy, populate: postPopulate })
+    const [posts, total] = await this.em.findAndCount(Post, { publishedAt: { $ne: null } }, {
+      orderBy,
+      limit: pagination.pageSize,
+      offset: pagination.offset,
+      populate: postPopulate,
+    })
 
     return {
       data: await this.getPostsDtos(posts, memberId),
@@ -100,7 +105,7 @@ export class PostsService {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
         itemCount: total,
-        hasMore: total > (pagination.offset + 1) * pagination.pageSize,
+        hasMore: pagination.offset + pagination.pageSize < total,
       },
     }
   }
@@ -150,13 +155,17 @@ export class PostsService {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
         itemCount: total,
-        hasMore: total > (pagination.offset + 1) * pagination.pageSize,
+        hasMore: pagination.offset + pagination.pageSize < total,
       },
     }
   }
 
   async getByAuthorId(authorId: string, pagination: PostPagination): Promise<PaginatedPostDto> {
-    const [posts, total] = await this.em.findAndCount(Post, { author: { id: authorId } }, { populate: postPopulate })
+    const [posts, total] = await this.em.findAndCount(Post, { author: { id: authorId } }, {
+      limit: pagination.pageSize,
+      offset: pagination.offset,
+      populate: postPopulate,
+    })
 
     return {
       data: await this.getPostsDtos(posts, authorId),
@@ -164,7 +173,7 @@ export class PostsService {
         offset: pagination.offset,
         pageSize: pagination.pageSize,
         itemCount: total,
-        hasMore: total > (pagination.offset + 1) * pagination.pageSize,
+        hasMore: pagination.offset + pagination.pageSize < total,
       },
     }
   }

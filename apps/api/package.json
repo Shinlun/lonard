@@ -16,6 +16,8 @@
     "db:fresh": "npx mikro-orm schema:fresh --run",
     "db:fresh:seed": "npx mikro-orm schema:fresh --run --seed",
     "db:sync": "npx mikro-orm schema:update --run",
+    "import:legacy:restore": "bash src/scripts/restore-legacy-db.sh",
+    "import:legacy": "ts-node src/scripts/import-legacy.ts",
     "test": "pnpm run db:migrate:fresh && NODE_ENV=test jest",
     "test:watch": "NODE_ENV=test jest --watch",
     "typecheck": "tsc --noEmit"
@@ -49,6 +51,7 @@
     "nanoid": "^3",
     "nestjs-i18n": "^10.8.4",
     "nestjs-pino": "^4.4.0",
+    "node-html-markdown": "^2.0.0",
     "node-mailjet": "^6.0.9",
     "pg": "^8.16.3",
     "pino": "^9.9.0",

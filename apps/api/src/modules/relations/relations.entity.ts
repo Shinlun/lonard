@@ -13,6 +13,11 @@ export class Relation {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
 
+  @Property({ type: 'uuid', fieldName: 'legacy_id', nullable: true })
+  @Unique()
+  @Index()
+  legacyId: string | null = null
+
   @Enum(() => RelationType)
   type!: RelationType
 

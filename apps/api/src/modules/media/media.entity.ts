@@ -1,4 +1,4 @@
-import { Entity, Enum, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Entity, Enum, Index, ManyToOne, PrimaryKey, Property, Unique } from '@mikro-orm/core'
 import { Member } from '../members/members.entity'
 
 export enum MediaType {
@@ -11,6 +11,11 @@ export enum MediaType {
 export class Media {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
+
+  @Property({ type: 'uuid', fieldName: 'legacy_id', nullable: true })
+  @Unique()
+  @Index()
+  legacyId: string | null = null
 
   @Enum(() => MediaType)
   type!: MediaType
