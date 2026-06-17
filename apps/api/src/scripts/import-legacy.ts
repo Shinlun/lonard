@@ -27,6 +27,7 @@ import { Client } from 'pg'
 import { config } from '../config/env.config'
 import createMikroOrmOptions from '../config/mikro-orm.config'
 import { User } from '../modules/auth/auth.entity'
+import { Event, EventType } from '../modules/events/events.entity'
 import { Media, MediaType } from '../modules/media/media.entity'
 import { Member, MemberGender } from '../modules/members/members.entity'
 import { Comment } from '../modules/posts/entities/comments.entity'
@@ -190,6 +191,7 @@ async function main(): Promise<void> {
     media: 0,
     mediaMissing: 0,
     avatars: 0,
+    birthdayEvents: 0,
     posts: 0,
     comments: 0,
     relations: 0,
@@ -288,6 +290,37 @@ async function main(): Promise<void> {
       for (const member of existingMembers) {
         member.createdBy = createdByUser
       }
+    }
+    await em.flush()
+
+    // ---------------------------------------------------------------------
+    // Phase 1b - birthday events (recurring yearly), mirroring MembersService.
+    // Members are created directly here, so the BIRTHDAY events the calendar
+    // and recap rely on must be created explicitly. Skip members that already
+    // have one so re-runs stay idempotent.
+    // ---------------------------------------------------------------------
+    const existingBirthdays = await em.find(
+      Event,
+      { type: EventType.BIRTHDAY },
+      { fields: ['createdBy'] },
+    )
+    const memberIdsWithBirthday = new Set(existingBirthdays.map(event => event.createdBy.id))
+    for (const member of existingMembers) {
+      if (!member.birthDate || memberIdsWithBirthday.has(member.id)) {
+        continue
+      }
+      em.create(Event, {
+        title: `${member.firstName} ${member.lastName}`,
+        startDate: member.birthDate,
+        endDate: member.birthDate,
+        allDay: true,
+        type: EventType.BIRTHDAY,
+        recurrence: { freq: 'YEARLY' },
+        public: true,
+        createdBy: member,
+        createdAt: new Date(),
+      })
+      stats.birthdayEvents++
     }
     await em.flush()
 
