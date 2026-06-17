@@ -120,11 +120,12 @@ export class ScheduledEmailsService {
   }
 
   private async countUpcomingBirthdays(from: Date): Promise<number> {
-    // App-side mm-dd filter: member count stays small in a family graph.
-    const members = await this.em.find(
-      Member,
-      { birthDate: { $ne: null } },
-      { fields: ['id', 'birthDate'] },
+    // Birthdays on the calendar are BIRTHDAY events (recurring yearly), not
+    // Member.birthDate. Count from the same source so the recap matches the calendar.
+    const events = await this.em.find(
+      Event,
+      { type: EventType.BIRTHDAY },
+      { fields: ['id', 'startDate'] },
     )
 
     const window = new Set<string>()
@@ -133,11 +134,8 @@ export class ScheduledEmailsService {
       window.add(`${d.getMonth() + 1}-${d.getDate()}`)
     }
 
-    return members.filter((m) => {
-      if (!m.birthDate) {
-        return false
-      }
-      const key = `${m.birthDate.getMonth() + 1}-${m.birthDate.getDate()}`
+    return events.filter((e) => {
+      const key = `${e.startDate.getMonth() + 1}-${e.startDate.getDate()}`
       return window.has(key)
     }).length
   }
