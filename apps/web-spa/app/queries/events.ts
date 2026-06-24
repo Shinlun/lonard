@@ -121,6 +121,7 @@ export function useCreateEvent() {
           avatar: undefined,
         },
         guests: [],
+        post: null,
       }
 
       queryClient.setQueryData<EventSchema[]>(

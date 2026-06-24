@@ -80,6 +80,21 @@ export type UpdatePostSchema = {
   content?: string;
   mediaIds?: Array<string>;
   draft?: boolean;
+  event?: {
+    startDate: string;
+    endDate: string;
+  } | null;
+};
+
+/**
+ * PublishPostSchema
+ * Schema for publishing a post with an optional linked event
+ */
+export type PublishPostSchema = {
+  event?: {
+    startDate: string;
+    endDate: string;
+  } | null;
 };
 
 /**
@@ -391,6 +406,10 @@ export type EventSchema = {
   public: boolean;
   createdBy: EventMemberSchema;
   guests: Array<EventMemberSchema>;
+  post: {
+    id: string;
+    title: string | null;
+  } | null;
 };
 
 /**
@@ -621,6 +640,11 @@ export type PostSchema = {
     hasFrowned: boolean;
     hasCommented: boolean;
   };
+  event: {
+    id: string;
+    startDate: string;
+    endDate: string;
+  } | null;
 };
 
 /**
@@ -937,6 +961,7 @@ export type MemberLightSchema = {
 export type GenealogyTreeItemSchema = {
   id: string;
   partners: Array<string>;
+  pastPartners: Array<string>;
   siblings: Array<string>;
   parents: Array<string>;
   children: Array<string>;
@@ -1981,6 +2006,10 @@ export type PostsControllerUpdateData = {
     content?: string;
     mediaIds?: Array<string>;
     draft?: boolean;
+    event?: {
+      startDate: string;
+      endDate: string;
+    } | null;
   };
   path: {
     id: string;
@@ -2000,7 +2029,16 @@ export type PostsControllerUpdateResponse =
   PostsControllerUpdateResponses[keyof PostsControllerUpdateResponses];
 
 export type PostsControllerPublishData = {
-  body?: never;
+  /**
+   * PublishPostSchema
+   * Schema for publishing a post with an optional linked event
+   */
+  body: {
+    event?: {
+      startDate: string;
+      endDate: string;
+    } | null;
+  };
   path: {
     id: string;
   };

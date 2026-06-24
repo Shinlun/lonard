@@ -107,7 +107,8 @@
     "delete-comment": "Usuń",
     "save-edit": "Zapisz",
     "cancel-edit": "Anuluj",
-    "delete-comment-confirm": "Usunąć ten komentarz?"
+    "delete-comment-confirm": "Usunąć ten komentarz?",
+    "view-calendar-event": "Zobacz wydarzenie w kalendarzu"
   },
   "calendar-page": {
     "title": "Kalendarz"
@@ -230,7 +231,8 @@
     "close": "Zamknij",
     "author-mention": "(autor)",
     "birthday": "Urodziny",
-    "anniversary": "Rocznica ślubu"
+    "anniversary": "Rocznica ślubu",
+    "view-linked-post": "Zobacz powiązany post"
   },
   "members-page": {
     "title": "Członkowie",
@@ -368,6 +370,7 @@
     "partner_neutral": "Partner / Partnerka",
     "children": "Dzieci",
     "siblings": "Rodzeństwo",
+    "past-relationships": "Poprzednie związki",
     "edit": "Edytuj",
     "add-infos": "Dodaj",
     "danger-zone": "Zona niebezpieczna",
@@ -511,7 +514,12 @@
     "upload-success": "Media dodane",
     "discard-success": "Wersja robocza usunięta",
     "publish-success": "Post opublikowany",
-    "error": "Błąd podczas zapisywania posta"
+    "error": "Błąd podczas zapisywania posta",
+    "add-calendar-event": "Dodaj wydarzenie do kalendarza",
+    "calendar-event": "Wydarzenie",
+    "remove-calendar-event": "Usuń wydarzenie",
+    "event-start-date": "Od",
+    "event-end-date": "Do"
   },
   "post-edit-form": {
     "title": "Edytuj post",
@@ -527,7 +535,12 @@
     "optional": "(opcjonalny)",
     "upload-success": "Media dodane",
     "update-success": "Post zaktualizowany",
-    "error": "Błąd podczas aktualizacji posta"
+    "error": "Błąd podczas aktualizacji posta",
+    "add-calendar-event": "Dodaj wydarzenie do kalendarza",
+    "calendar-event": "Wydarzenie",
+    "remove-calendar-event": "Usuń wydarzenie",
+    "event-start-date": "Od",
+    "event-end-date": "Do"
   },
   "post-delete-form": {
     "title": "Usuń post",

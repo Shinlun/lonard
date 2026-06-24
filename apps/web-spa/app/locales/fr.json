@@ -107,7 +107,8 @@
     "delete-comment": "Supprimer",
     "save-edit": "Enregistrer",
     "cancel-edit": "Annuler",
-    "delete-comment-confirm": "Supprimer ce commentaire ?"
+    "delete-comment-confirm": "Supprimer ce commentaire ?",
+    "view-calendar-event": "Voir l'événement"
   },
   "calendar-page": {
     "title": "Calendrier"
@@ -230,7 +231,8 @@
     "close": "Fermer",
     "author-mention": "(auteur)",
     "birthday": "Anniversaire",
-    "anniversary": "Anniversaire de mariage"
+    "anniversary": "Anniversaire de mariage",
+    "view-linked-post": "Voir la publication liée"
   },
   "members-page": {
     "title": "Membres",
@@ -368,6 +370,7 @@
     "partner_neutral": "Conjoint·e",
     "children": "Enfants",
     "siblings": "Fratrie",
+    "past-relationships": "Anciennes relations",
     "edit": "Éditer",
     "add-infos": "Compléter",
     "danger-zone": "Zone de danger",
@@ -511,7 +514,12 @@
     "upload-success": "Médias ajoutés",
     "discard-success": "Brouillon supprimé",
     "publish-success": "Publication enregistrée",
-    "error": "Une erreur est survenue"
+    "error": "Une erreur est survenue",
+    "add-calendar-event": "Ajouter un événement",
+    "calendar-event": "Événement",
+    "remove-calendar-event": "Supprimer l'événement",
+    "event-start-date": "Du",
+    "event-end-date": "Au"
   },
   "post-edit-form": {
     "title": "Éditer la publication",
@@ -527,7 +535,12 @@
     "optional": "(optionnel)",
     "upload-success": "Médias ajoutés",
     "update-success": "Publication modifiée",
-    "error": "Une erreur est survenue"
+    "error": "Une erreur est survenue",
+    "add-calendar-event": "Ajouter un événement",
+    "calendar-event": "Événement",
+    "remove-calendar-event": "Supprimer l'événement",
+    "event-start-date": "Du",
+    "event-end-date": "Au"
   },
   "post-delete-form": {
     "title": "Supprimer la publication",

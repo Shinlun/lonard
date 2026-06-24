@@ -23,6 +23,14 @@ export const eventRecurrenceSchema = z.object({
   description: 'Schema for event recurrence',
 })
 
+export const eventPostSchema = z.object({
+  id: z.uuid(),
+  title: z.string().nullable(),
+}).meta({
+  title: 'EventPostSchema',
+  description: 'Schema for a post linked to an event',
+})
+
 export const eventSchema = z.object({
   id: z.uuid(),
   title: z.string(),
@@ -36,6 +44,7 @@ export const eventSchema = z.object({
   public: z.boolean(),
   createdBy: eventMemberSchema,
   guests: z.array(eventMemberSchema),
+  post: eventPostSchema.nullable(),
 }).meta({
   title: 'EventSchema',
   description: 'Schema for an event',
@@ -62,6 +71,7 @@ export const updateEventSchema = createEventSchema.partial().meta({
 })
 
 export type EventMemberDto = z.infer<typeof eventMemberSchema>
+export type EventPostDto = z.infer<typeof eventPostSchema>
 export type EventRecurrenceDto = z.infer<typeof eventRecurrenceSchema>
 export type EventDto = z.infer<typeof eventSchema>
 export type CreateEventDto = z.infer<typeof createEventSchema>

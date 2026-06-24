@@ -69,6 +69,7 @@ export const memberSchema = z.object({
 export const genealogyTreeItemSchema = z.object({
   id: z.uuid(),
   partners: z.array(z.uuid()),
+  pastPartners: z.array(z.uuid()),
   siblings: z.array(z.uuid()),
   parents: z.array(z.uuid()),
   children: z.array(z.uuid()),

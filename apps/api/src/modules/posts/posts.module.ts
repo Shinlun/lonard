@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common'
 import { EmailModule } from '../email/email.module'
+import { EventsModule } from '../events/events.module'
 import { MediaModule } from '../media/media.module'
 import { NotificationsModule } from '../notifications/notifications.module'
 import { CommentsController } from './comments.controller'
@@ -12,6 +13,7 @@ import { PostsService } from './posts.service'
     MediaModule,
     NotificationsModule,
     EmailModule,
+    EventsModule,
   ],
   controllers: [PostsController, CommentsController],
   providers: [PostsService, CommentsService],

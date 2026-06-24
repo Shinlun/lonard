@@ -1,4 +1,4 @@
-import type { CreatePostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
+import type { CreatePostSchema, PublishPostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
 import type { ApiError } from '@/types/errors'
 import { postsControllerCreate, postsControllerGetById, postsControllerGetDraft, postsControllerGetPosts, postsControllerPublish, postsControllerRemove, postsControllerSearch, postsControllerUpdate } from '@lonestone/openapi-generator'
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
@@ -91,10 +91,15 @@ export function useUpdatePost(id: string) {
   })
 }
 
+interface PublishPostParams {
+  postId: string
+  event?: PublishPostSchema['event']
+}
+
 export function usePublishPost() {
   return useMutation({
-    mutationFn: async (id: string) => {
-      const { data: post, error } = await postsControllerPublish({ path: { id } })
+    mutationFn: async ({ postId, event }: PublishPostParams) => {
+      const { data: post, error } = await postsControllerPublish({ path: { id: postId }, body: { event } })
 
       if (error) {
         throw error
@@ -102,10 +107,11 @@ export function usePublishPost() {
 
       return post
     },
-    onSuccess: (_, id) => {
+    onSuccess: (_, { postId }) => {
       queryClient.invalidateQueries({ queryKey: ['posts'] })
-      queryClient.invalidateQueries({ queryKey: ['posts', 'id', id] })
+      queryClient.invalidateQueries({ queryKey: ['posts', 'id', postId] })
       queryClient.invalidateQueries({ queryKey: ['posts', 'draft'] })
+      queryClient.invalidateQueries({ queryKey: ['events'] })
     },
   })
 }

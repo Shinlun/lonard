@@ -4,11 +4,13 @@ import { config } from '../../config/env.config'
 import { User } from '../auth/auth.entity'
 import { EmailService } from '../email/email.service'
 import { NewPostEmailOpts } from '../email/email.types'
+import { EventType } from '../events/events.entity'
+import { EventsService } from '../events/events.service'
 import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { NotificationType } from '../notifications/notifications.entity'
 import { NotificationsService } from '../notifications/notifications.service'
-import { CreatePostDto, PaginatedPostDto, PostDto, PostPagination, PostSorting, UpdatePostDto } from './contracts/posts.contracts'
+import { CreatePostDto, PaginatedPostDto, PostDto, PostPagination, PostSorting, PublishPostDto, UpdatePostDto } from './contracts/posts.contracts'
 import { Comment } from './entities/comments.entity'
 import { Post } from './entities/posts.entity'
 import { commentToDto } from './mappers/comments.mapper'
@@ -26,6 +28,7 @@ const postPopulate = [
   'reactions',
   'reactions.member',
   'reactions.member.avatar',
+  'event',
 ] as const
 
 const postPopulateWithoutComments = [
@@ -35,6 +38,7 @@ const postPopulateWithoutComments = [
   'reactions',
   'reactions.member',
   'reactions.member.avatar',
+  'event',
 ] as const
 
 @Injectable()
@@ -46,6 +50,7 @@ export class PostsService {
     private readonly mediaService: MediaService,
     private readonly notificationsService: NotificationsService,
     private readonly emailService: EmailService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async getById(id: string, authorId?: string, memberId?: string): Promise<PostDto> {
@@ -213,7 +218,7 @@ export class PostsService {
       throw new NotFoundException('Post not found')
     }
 
-    const { mediaIds, draft, ...payload } = data
+    const { mediaIds, draft, event, ...payload } = data
     const wasPublished = post.publishedAt !== null
 
     this.em.assign(post, {
@@ -227,6 +232,8 @@ export class PostsService {
     }
 
     await this.em.flush()
+
+    await this.syncLinkedEvent(post, event)
 
     // Add mentions notifications
     const content = post.content
@@ -282,7 +289,7 @@ export class PostsService {
     })
   }
 
-  async publish(id: string): Promise<PostDto> {
+  async publish(id: string, event?: PublishPostDto['event']): Promise<PostDto> {
     const post = await this.em.findOne(Post, { id }, { populate: postPopulate })
 
     if (!post) {
@@ -294,6 +301,10 @@ export class PostsService {
 
     await this.em.flush()
 
+    if (event && !post.event && post.author) {
+      await this.createLinkedEvent(post, event)
+    }
+
     // Add mentions notifications
     const content = post.content
     if (content) {
@@ -304,7 +315,50 @@ export class PostsService {
       await this.notifyNewPost(post)
     }
 
-    return this.getPostDto(post)
+    return this.getById(post.id, post.author?.id, post.author?.id)
+  }
+
+  private async createLinkedEvent(post: Post, event: NonNullable<PublishPostDto['event']>): Promise<void> {
+    if (!post.author) {
+      return
+    }
+
+    const title = post.title?.trim() || `${post.author.firstName} ${post.author.lastName}`
+
+    await this.eventsService.create({
+      title,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      allDay: false,
+      type: EventType.EVENT,
+      public: true,
+      createdById: post.author.id,
+      postId: post.id,
+    })
+  }
+
+  private async syncLinkedEvent(post: Post, event: UpdatePostDto['event']): Promise<void> {
+    if (event === undefined) {
+      return
+    }
+
+    if (event === null) {
+      if (post.event) {
+        await this.em.removeAndFlush(post.event)
+      }
+      return
+    }
+
+    if (post.event) {
+      this.em.assign(post.event, {
+        startDate: event.startDate,
+        endDate: event.endDate,
+      })
+      await this.em.flush()
+      return
+    }
+
+    await this.createLinkedEvent(post, event)
   }
 
   private async getPostDto(

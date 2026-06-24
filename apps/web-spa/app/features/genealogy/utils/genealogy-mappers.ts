@@ -12,10 +12,16 @@ function mapGenealogyTreeItemToNode(item: GenealogyTreeItemSchema, itemsIds: str
   return {
     id: item.id,
     gender: (item.member.gender === MemberGenderSchema.MALE ? 'male' : 'female') as Gender,
-    spouses: item.partners.filter(pid => itemsIds.includes(pid)).map(pid => ({
-      id: pid,
-      type: 'married' as RelType,
-    })),
+    spouses: [
+      ...item.partners.filter(pid => itemsIds.includes(pid)).map(pid => ({
+        id: pid,
+        type: 'married' as RelType,
+      })),
+      ...item.pastPartners.filter(pid => itemsIds.includes(pid)).map(pid => ({
+        id: pid,
+        type: 'divorced' as RelType,
+      })),
+    ],
     siblings: item.siblings.filter(sid => itemsIds.includes(sid)).map(sid => ({
       id: sid,
       type: 'blood' as RelType,

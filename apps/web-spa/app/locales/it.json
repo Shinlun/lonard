@@ -107,7 +107,8 @@
     "delete-comment": "Elimina",
     "save-edit": "Salva",
     "cancel-edit": "Annulla",
-    "delete-comment-confirm": "Eliminare questo commento?"
+    "delete-comment-confirm": "Eliminare questo commento?",
+    "view-calendar-event": "Vedi evento del calendario"
   },
   "calendar-page": {
     "title": "Calendario"
@@ -230,7 +231,8 @@
     "close": "Chiudi",
     "author-mention": "(autore)",
     "birthday": "Anniversario",
-    "anniversary": "Anniversario di matrimonio"
+    "anniversary": "Anniversario di matrimonio",
+    "view-linked-post": "Vedi post collegato"
   },
   "members-page": {
     "title": "Membri",
@@ -368,6 +370,7 @@
     "partner_neutral": "Coniuge",
     "children": "Figli",
     "siblings": "Fratelli e sorelle",
+    "past-relationships": "Relazioni passate",
     "edit": "Modifica",
     "add-infos": "Completare",
     "danger-zone": "Zona pericolosa",
@@ -511,7 +514,12 @@
     "upload-success": "Media aggiunti",
     "discard-success": "Bozza eliminata",
     "publish-success": "Pubblicazione salvata",
-    "error": "Errore durante la pubblicazione"
+    "error": "Errore durante la pubblicazione",
+    "add-calendar-event": "Aggiungi un evento",
+    "calendar-event": "Evento",
+    "remove-calendar-event": "Rimuovi evento",
+    "event-start-date": "Da",
+    "event-end-date": "A"
   },
   "post-edit-form": {
     "title": "Modifica pubblicazione",
@@ -527,7 +535,12 @@
     "optional": "(opzionale)",
     "upload-success": "Media aggiunti",
     "update-success": "Pubblicazione modificata",
-    "error": "Errore durante la modifica"
+    "error": "Errore durante la modifica",
+    "add-calendar-event": "Aggiungi un evento",
+    "calendar-event": "Evento",
+    "remove-calendar-event": "Rimuovi evento",
+    "event-start-date": "Da",
+    "event-end-date": "A"
   },
   "post-delete-form": {
     "title": "Elimina pubblicazione",

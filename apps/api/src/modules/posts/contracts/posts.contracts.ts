@@ -65,6 +65,15 @@ export const postStatsSchema = z.object({
   description: 'Schema for a post stats',
 })
 
+export const postEventSchema = z.object({
+  id: z.uuid(),
+  startDate: z.coerce.date(),
+  endDate: z.coerce.date(),
+}).meta({
+  title: 'PostEventSchema',
+  description: 'Schema for an event linked to a post',
+})
+
 export const postSchema = z.object({
   id: z.uuid(),
   title: z.string().nullable(),
@@ -77,6 +86,7 @@ export const postSchema = z.object({
   reactions: z.array(postReactionSchema),
   medias: z.array(postMediaSchema),
   stats: postStatsSchema,
+  event: postEventSchema.nullable(),
 }).meta({
   title: 'PostSchema',
   description: 'Schema for a post',
@@ -97,9 +107,24 @@ export const updatePostSchema = createPostSchema.pick({
   content: true,
   mediaIds: true,
   draft: true,
+}).extend({
+  event: z.object({
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date(),
+  }).nullish(),
 }).meta({
   title: 'UpdatePostSchema',
   description: 'Schema for updating a post',
+})
+
+export const publishPostSchema = z.object({
+  event: z.object({
+    startDate: z.coerce.date(),
+    endDate: z.coerce.date(),
+  }).nullish(),
+}).meta({
+  title: 'PublishPostSchema',
+  description: 'Schema for publishing a post with an optional linked event',
 })
 
 export const postPaginatedSchema = paginatedSchema(postSchema).meta({
@@ -133,5 +158,6 @@ export type PostFiltering = z.infer<typeof postFilteringSchema>
 
 export type CreatePostDto = z.infer<typeof createPostSchema>
 export type UpdatePostDto = z.infer<typeof updatePostSchema>
+export type PublishPostDto = z.infer<typeof publishPostSchema>
 export type PostDto = z.infer<typeof postSchema>
 export type PaginatedPostDto = z.infer<typeof postPaginatedSchema>

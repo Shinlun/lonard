@@ -43,6 +43,13 @@ export function postToDto(
       : null,
     comments,
     medias,
+    event: post.event
+      ? {
+          id: post.event.id,
+          startDate: post.event.startDate,
+          endDate: post.event.endDate,
+        }
+      : null,
     reactions: post.reactions.map(reactionToDto),
     stats: {
       likes: post.reactions.filter(reaction => reaction.type === ReactionType.LIKE).length,

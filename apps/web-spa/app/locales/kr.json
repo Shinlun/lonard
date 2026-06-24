@@ -107,7 +107,8 @@
     "delete-comment": "삭제",
     "save-edit": "저장",
     "cancel-edit": "취소",
-    "delete-comment-confirm": "이 댓글을 삭제하시겠습니까?"
+    "delete-comment-confirm": "이 댓글을 삭제하시겠습니까?",
+    "view-calendar-event": "캘린더 일정 보기"
   },
   "calendar-page": {
     "title": "캘린더"
@@ -230,7 +231,8 @@
     "close": "닫기",
     "author-mention": "(작성자)",
     "birthday": "생일",
-    "anniversary": "결혼 기념일"
+    "anniversary": "결혼 기념일",
+    "view-linked-post": "연결된 게시물 보기"
   },
   "members-page": {
     "title": "멤버",
@@ -368,6 +370,7 @@
     "partner_neutral": "남편 / 아내",
     "children": "자녀",
     "siblings": "형제자매",
+    "past-relationships": "과거 관계",
     "edit": "수정",
     "add-infos": "추가",
     "danger-zone": "위험 지역",
@@ -511,7 +514,12 @@
     "upload-success": "미디어 추가",
     "discard-success": "초안 삭제",
     "publish-success": "게시물 저장",
-    "error": "게시물 저장 오류"
+    "error": "게시물 저장 오류",
+    "add-calendar-event": "캘린더 일정 추가",
+    "calendar-event": "캘린더 일정",
+    "remove-calendar-event": "일정 제거",
+    "event-start-date": "시작",
+    "event-end-date": "종료"
   },
   "post-edit-form": {
     "title": "게시물 수정",
@@ -527,7 +535,12 @@
     "optional": "(선택사항)",
     "upload-success": "미디어 추가",
     "update-success": "게시물 수정",
-    "error": "게시물 수정 오류"
+    "error": "게시물 수정 오류",
+    "add-calendar-event": "캘린더 일정 추가",
+    "calendar-event": "캘린더 일정",
+    "remove-calendar-event": "일정 제거",
+    "event-start-date": "시작",
+    "event-end-date": "종료"
   },
   "post-delete-form": {
     "title": "게시물 삭제",

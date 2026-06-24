@@ -34,5 +34,11 @@ export function eventToDto(event: Event, avatars?: EventMemberAvatarUrls): Event
       nickname: guest.nickname,
       avatar: guestAvatarUrlsById[guest.id],
     })),
+    post: event.post
+      ? {
+          id: event.post.id,
+          title: event.post.title,
+        }
+      : null,
   }
 }

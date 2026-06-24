@@ -107,7 +107,8 @@
     "delete-comment": "Delete",
     "save-edit": "Save",
     "cancel-edit": "Cancel",
-    "delete-comment-confirm": "Delete this comment?"
+    "delete-comment-confirm": "Delete this comment?",
+    "view-calendar-event": "View calendar event"
   },
   "calendar-page": {
     "title": "Calendar"
@@ -230,7 +231,8 @@
     "close": "Close",
     "author-mention": "(author)",
     "birthday": "Birthday",
-    "anniversary": "Wedding anniversary"
+    "anniversary": "Wedding anniversary",
+    "view-linked-post": "View linked post"
   },
   "members-page": {
     "title": "Members",
@@ -368,6 +370,7 @@
     "partner_neutral": "Partner",
     "children": "Children",
     "siblings": "Siblings",
+    "past-relationships": "Past relationships",
     "edit": "Edit",
     "add-infos": "Fill out",
     "danger-zone": "Danger zone",
@@ -511,7 +514,12 @@
     "upload-success": "Media added",
     "discard-success": "Draft discarded",
     "publish-success": "Post published",
-    "error": "An error occurred"
+    "error": "An error occurred",
+    "add-calendar-event": "Add a calendar event",
+    "calendar-event": "Calendar event",
+    "remove-calendar-event": "Remove calendar event",
+    "event-start-date": "From",
+    "event-end-date": "To"
   },
   "post-edit-form": {
     "title": "Edit post",
@@ -527,7 +535,12 @@
     "optional": "(optional)",
     "upload-success": "Media added",
     "update-success": "Post updated",
-    "error": "An error occurred"
+    "error": "An error occurred",
+    "add-calendar-event": "Add a calendar event",
+    "calendar-event": "Calendar event",
+    "remove-calendar-event": "Remove calendar event",
+    "event-start-date": "From",
+    "event-end-date": "To"
   },
   "post-delete-form": {
     "title": "Delete post",
