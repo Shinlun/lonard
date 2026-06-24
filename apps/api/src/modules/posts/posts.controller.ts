@@ -14,6 +14,8 @@ import {
   postSchema,
   PostSorting,
   postSortingSchema,
+  PublishPostDto,
+  publishPostSchema,
   UpdatePostDto,
   updatePostSchema,
 } from './contracts/posts.contracts'
@@ -96,8 +98,9 @@ export class PostsController {
   @PostAuthor({ source: 'params', key: 'id' })
   async publish(
     @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(publishPostSchema) body: PublishPostDto,
   ): Promise<PostDto> {
-    return this.postsService.publish(id)
+    return this.postsService.publish(id, body.event)
   }
 
   @TypedRoute.Delete(':id')

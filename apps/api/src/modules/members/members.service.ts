@@ -203,7 +203,7 @@ export class MembersService {
     const rootMemberTree = await this.getMemberGenealogyTree(rootId)
     tree.push(rootMemberTree)
 
-    for (const member of [...rootMemberTree.partners, ...rootMemberTree.children]) {
+    for (const member of [...rootMemberTree.partners, ...rootMemberTree.pastPartners, ...rootMemberTree.children]) {
       if (inspectedMemberIds.includes(member)) {
         continue
       }
@@ -699,6 +699,7 @@ export class MembersService {
   private async getExtendedRelationsLight(member: Member): Promise<{
     parents: string[]
     partners: string[]
+    pastPartners: string[]
     children: string[]
     siblings: string[]
   }> {
@@ -713,6 +714,11 @@ export class MembersService {
       .map(relation => relation.member1.id) || []
 
     const partners = baseRelations.filter(relation => relation.type === RelationType.PARTNER || relation.type === RelationType.SPOUSE)
+      .filter(relation => relation.endedAt === null)
+      .map(relation => relation.member1.id === member.id ? relation.member2.id : relation.member1.id) || []
+
+    const pastPartners = baseRelations.filter(relation => relation.type === RelationType.PARTNER || relation.type === RelationType.SPOUSE)
+      .filter(relation => relation.endedAt !== null)
       .map(relation => relation.member1.id === member.id ? relation.member2.id : relation.member1.id) || []
 
     const children = baseRelations.filter(relation => relation.type === RelationType.PARENT && relation.member1.id === member.id)
@@ -729,6 +735,7 @@ export class MembersService {
     return {
       parents,
       partners,
+      pastPartners,
       children,
       siblings,
     }
@@ -741,12 +748,13 @@ export class MembersService {
       throw new NotFoundException(`Member not found: ${id}`)
     }
 
-    const { parents, partners, children, siblings } = await this.getExtendedRelationsLight(member)
+    const { parents, partners, pastPartners, children, siblings } = await this.getExtendedRelationsLight(member)
 
     return {
       id: member.id,
       parents,
       partners,
+      pastPartners,
       children,
       siblings,
       member: memberToLightDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined),

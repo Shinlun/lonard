@@ -2,7 +2,6 @@ import type { MemberLightSchema } from '@lonestone/openapi-generator'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Loader2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 import { useMemo } from 'react'
-import ReactFamilyTree from 'react-family-tree'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch'
@@ -10,6 +9,7 @@ import MemberAutocomplete from '@/features/members/components/member-autocomplet
 import { authClient } from '@/lib/auth-client'
 import { useGetGenealogyTree } from '@/queries/members'
 import { mapGenealogyTreeToNodes } from '../utils/genealogy-mappers'
+import FamilyTree from './family-tree'
 import GenealogyNode from './genealogy-node'
 
 const WIDTH = 200
@@ -40,6 +40,7 @@ export default function GenealogyTree() {
   }, [genealogyTree])
 
   const nodes = mapGenealogyTreeToNodes(genealogyTree || [])
+
   const defaultAutocompleteMember = useMemo(() => {
     if (selectedRootMemberId) {
       const rootMember = memberById?.[selectedRootMemberId]
@@ -122,7 +123,7 @@ export default function GenealogyTree() {
                   wrapperStyle={{ width: '100%', height: '100%' }}
                   contentStyle={{ width: '100%', height: '100%' }}
                 >
-                  <ReactFamilyTree
+                  <FamilyTree
                     key={rootMemberId}
                     nodes={nodes}
                     rootId={rootMemberId}

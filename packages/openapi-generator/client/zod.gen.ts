@@ -124,6 +124,31 @@ export const zUpdatePostSchema = z.object({
     ),
   ),
   draft: z.optional(z.boolean()),
+  event: z.optional(
+    z.union([
+      z.object({
+        startDate: z.string(),
+        endDate: z.string(),
+      }),
+      z.null(),
+    ]),
+  ),
+});
+
+/**
+ * PublishPostSchema
+ * Schema for publishing a post with an optional linked event
+ */
+export const zPublishPostSchema = z.object({
+  event: z.optional(
+    z.union([
+      z.object({
+        startDate: z.string(),
+        endDate: z.string(),
+      }),
+      z.null(),
+    ]),
+  ),
 });
 
 /**
@@ -659,6 +684,17 @@ export const zEventSchema = z.object({
   public: z.boolean(),
   createdBy: zEventMemberSchema,
   guests: z.array(zEventMemberSchema),
+  post: z.union([
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      title: z.union([z.string(), z.null()]),
+    }),
+    z.null(),
+  ]),
 });
 
 export const zGetDefault = z.array(zEventSchema);
@@ -882,6 +918,18 @@ export const zPostSchema = z.object({
     hasFrowned: z.boolean().default(false),
     hasCommented: z.boolean().default(false),
   }),
+  event: z.union([
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      startDate: z.string(),
+      endDate: z.string(),
+    }),
+    z.null(),
+  ]),
 });
 
 /**
@@ -1224,6 +1272,13 @@ export const zGenealogyTreeItemSchema = z.object({
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
   partners: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  pastPartners: z.array(
     z
       .uuid()
       .regex(
@@ -2209,6 +2264,15 @@ export const zPostsControllerUpdateData = z.object({
       ),
     ),
     draft: z.optional(z.boolean()),
+    event: z.optional(
+      z.union([
+        z.object({
+          startDate: z.string(),
+          endDate: z.string(),
+        }),
+        z.null(),
+      ]),
+    ),
   }),
   path: z.object({
     id: z
@@ -2226,7 +2290,17 @@ export const zPostsControllerUpdateData = z.object({
 export const zPostsControllerUpdateResponse = zPostSchema;
 
 export const zPostsControllerPublishData = z.object({
-  body: z.optional(z.never()),
+  body: z.object({
+    event: z.optional(
+      z.union([
+        z.object({
+          startDate: z.string(),
+          endDate: z.string(),
+        }),
+        z.null(),
+      ]),
+    ),
+  }),
   path: z.object({
     id: z
       .uuid()

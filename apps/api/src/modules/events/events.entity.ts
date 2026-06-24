@@ -1,5 +1,6 @@
-import { Collection, Entity, Enum, Index, ManyToMany, ManyToOne, PrimaryKey, Property } from '@mikro-orm/core'
+import { Collection, Entity, Enum, Index, ManyToMany, ManyToOne, OneToOne, PrimaryKey, Property } from '@mikro-orm/core'
 import { Member } from '../members/members.entity'
+import { Post } from '../posts/entities/posts.entity'
 import { Relation } from '../relations/relations.entity'
 
 export interface EventRecurrence {
@@ -54,6 +55,9 @@ export class Event {
 
   @ManyToOne(() => Relation, { fieldName: 'relationId', nullable: true, deleteRule: 'set null' })
   relation: Relation | null = null
+
+  @OneToOne(() => Post, post => post.event, { owner: true, fieldName: 'postId', nullable: true, deleteRule: 'cascade' })
+  post: Post | null = null
 
   @ManyToMany(() => Member)
   guests = new Collection<Member>(this)

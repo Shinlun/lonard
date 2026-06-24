@@ -654,6 +654,10 @@ export const postsControllerPublish = <ThrowOnError extends boolean = false>(
   >({
     url: "/api/posts/{id}/publish",
     ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };
 

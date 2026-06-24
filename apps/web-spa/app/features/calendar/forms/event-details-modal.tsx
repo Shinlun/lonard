@@ -160,13 +160,23 @@ export default function EventDetailsModal({ event, onOpenChange, ...props }: Eve
           )}
 
           {event.description
-            && (
+            ? (
+                <div className="border-t pt-4">
+                  <div className="flex items-start gap-2">
+                    <AlignLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <div className="text-sm whitespace-pre-wrap">
+                      <MarkdownViewer markdown={event.description} />
+                    </div>
+                  </div>
+                </div>
+              )
+            : event.post && (
               <div className="border-t pt-4">
                 <div className="flex items-start gap-2">
                   <AlignLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                  <div className="text-sm whitespace-pre-wrap">
-                    <MarkdownViewer markdown={event.description} />
-                  </div>
+                  <Link to={`/posts/${event.post.id}`} className="text-sm text-primary hover:underline">
+                    {t('view-linked-post')}
+                  </Link>
                 </div>
               </div>
             )}

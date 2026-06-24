@@ -1,5 +1,6 @@
 import type { PostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
 import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
 import { MarkdownEditor } from '@lonestone/ui/components/layout/MarkdownEditor'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
@@ -7,8 +8,9 @@ import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
+import { Label } from '@lonestone/ui/components/primitives/label'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
-import { Clapperboard, Image, Loader2, Music } from '@lonestone/ui/icons'
+import { CalendarPlus, Clapperboard, Image, Loader2, Music, X } from '@lonestone/ui/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
@@ -41,6 +43,10 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
     },
   })
 
+  const [addEvent, setAddEvent] = useState(false)
+  const [eventStartDate, setEventStartDate] = useState<Date | undefined>(undefined)
+  const [eventEndDate, setEventEndDate] = useState<Date | undefined>(undefined)
+
   const [formLoaded, setFormLoaded] = useState(false)
   useEffect(() => {
     if (isLoadingPost) {
@@ -53,6 +59,12 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
         content: post.content ?? '',
         mediaIds: post.medias.map(media => media.id) ?? [],
       })
+
+      if (post.event) {
+        setAddEvent(true)
+        setEventStartDate(new Date(post.event.startDate))
+        setEventEndDate(new Date(post.event.endDate))
+      }
     }
     // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setFormLoaded(true)
@@ -79,7 +91,17 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
   })
 
   const handleSubmit = async (data: UpdatePostSchema) => {
-    const updatedPost = await updatePost(data)
+    const hadEvent = !!post?.event
+
+    let event: UpdatePostSchema['event']
+    if (addEvent && eventStartDate && eventEndDate) {
+      event = { startDate: eventStartDate.toISOString(), endDate: eventEndDate.toISOString() }
+    }
+    else if (hadEvent) {
+      event = null
+    }
+
+    const updatedPost = await updatePost({ ...data, event })
     form.reset({
       title: '',
       content: '',
@@ -222,12 +244,75 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
                   {postMedias.length > 0 && (
                     <MediaPreview medias={postMedias} className="mx-auto" />
                   )}
+
+                  <div className="space-y-3">
+                    {!addEvent && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="w-fit"
+                        onClick={() => {
+                          const now = new Date()
+                          setEventStartDate(now)
+                          setEventEndDate(new Date(now.getTime() + 2 * 60 * 60 * 1000))
+                          setAddEvent(true)
+                        }}
+                      >
+                        <CalendarPlus className="w-4 h-4" />
+                        {t('add-calendar-event')}
+                      </Button>
+                    )}
+
+                    {addEvent && (
+                      <div className="space-y-4 rounded-md border p-3">
+                        <div className="flex items-center justify-between">
+                          <Label>{t('calendar-event')}</Label>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => {
+                              setAddEvent(false)
+                              setEventStartDate(undefined)
+                              setEventEndDate(undefined)
+                            }}
+                            aria-label={t('remove-calendar-event')}
+                          >
+                            <X className="w-4 h-4" />
+                          </Button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
+                          <div className="space-y-2">
+                            <Label>{t('event-start-date')}</Label>
+                            <DatePicker
+                              value={eventStartDate}
+                              pickerMode="datetime"
+                              clearable
+                              onChange={setEventStartDate}
+                            />
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label>{t('event-end-date')}</Label>
+                            <DatePicker
+                              value={eventEndDate}
+                              pickerMode="datetime"
+                              clearable
+                              onChange={setEventEndDate}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   <DialogFooter>
                     <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={loading} type="button">
                       {t('cancel')}
                     </Button>
 
-                    <Button disabled={loading} type="submit">
+                    <Button disabled={loading || (addEvent && (!eventStartDate || !eventEndDate))} type="submit">
                       {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                       {t('save')}
                     </Button>

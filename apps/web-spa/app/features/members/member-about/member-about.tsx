@@ -40,14 +40,14 @@ function InfoItem({ label, value, className }: { label: string, value: React.Rea
   )
 }
 
-function AvatarLink({ relation }: { relation: MemberLightSchema }) {
+function AvatarLink({ relation, isPast }: { relation: MemberLightSchema, isPast?: boolean }) {
   return (
     <Link to={`/members/${relation.id}`}>
-      <div className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary">
+      <div className={cn('flex w-14 flex-col items-center gap-2 text-muted-foreground hover:text-primary', isPast && 'opacity-60')}>
         <Avatar
           className={cn(
             'h-14 w-14',
-            `border border-${genderColors[relation.gender]}`,
+            isPast ? 'border border-dashed border-muted-foreground' : `border border-${genderColors[relation.gender]}`,
           )}
         >
           <AvatarImage src={relation.avatar} />
@@ -56,7 +56,7 @@ function AvatarLink({ relation }: { relation: MemberLightSchema }) {
             {relation.lastName.charAt(0)}
           </AvatarFallback>
         </Avatar>
-        <span className="text-xs">
+        <span className="w-full text-center text-xs break-words">
           {relation.firstName}
         </span>
       </div>
@@ -70,12 +70,14 @@ function RelationsItem({
   children,
   onDelete,
   onEdit,
+  isPast,
 }: {
   label: string
   relations: MemberRelationSchema[]
   children?: React.ReactNode
   onDelete?: (relationId: string) => void
   onEdit?: (relation: MemberRelationSchema) => void
+  isPast?: boolean
 }) {
   return (
     <InfoItem
@@ -84,7 +86,7 @@ function RelationsItem({
         <div className="flex gap-4">
           {relations.map(relation => (
             <div key={relation.id} className="relative">
-              <AvatarLink relation={relation.member} />
+              <AvatarLink relation={relation.member} isPast={isPast} />
               {onEdit && (
                 <Button
                   variant="ghost"
@@ -167,13 +169,18 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   const hasGeneralInfos = member.birthName || member.birthDate || member.deathDate
   const hasContactInfos = member.email || member.phoneNumber || member.address || member.city || member.zip || member.country
   const hasAddress = member.address || member.city || member.zip || member.country
-  const hasFamily = member.parents?.length || member.spouse || member.partner || member.children?.length || member.siblings?.length
-
   const parents = member.parents
   const spouse = member.spouse
   const partner = member.partner
   const children = member.children
   const siblings = member.siblings
+
+  const pastPartners = useMemo(
+    () => (member.partners ?? []).filter(relation => relation.endedAt !== null),
+    [member.partners],
+  )
+
+  const hasFamily = member.parents?.length || member.spouse || member.partner || pastPartners.length || member.children?.length || member.siblings?.length
 
   const [displayGeneralInfosEditForm, setDisplayGeneralInfosEditForm] = useState(false)
   const [displayContactInfosEditForm, setDisplayContactInfosEditForm] = useState(false)
@@ -364,6 +371,21 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
               >
                 {isManager && <MemberRelationPlaceholder onClick={() => addRelation(RelationTypeSchema.PARTNER)} />}
               </RelationsItem>
+            )}
+
+            {pastPartners.length > 0 && (
+              <RelationsItem
+                label={t('past-relationships')}
+                relations={pastPartners}
+                isPast
+                onDelete={isManager ? onDeleteRelation : undefined}
+                onEdit={isManager
+                  ? relation => setEditingRelation({
+                    relation,
+                    title: t('past-relationships'),
+                  })
+                  : undefined}
+              />
             )}
 
             {(children?.length || isManager) && (

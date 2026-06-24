@@ -109,7 +109,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
           : (
               <Tabs
                 defaultValue="birthdays"
-                className="w-full self-start h-[190px] flex flex-col"
+                className="w-full self-start h-[390px] flex flex-col"
               >
                 <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent ml-0.5">
                   <TabsTrigger value="birthdays" className="gap-2">
@@ -159,7 +159,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
                                   {event.createdBy.lastName}
                                 </p>
 
-                                <p className={cn('text-xs text-muted-foreground', formatBirthday(new Date(event.startDate)).isToday && 'text-orange-300')}>
+                                <p className={cn('text-xs text-muted-foreground', formatBirthday(new Date(event.startDate)).isToday && 'text-primary')}>
                                   {formatBirthday(new Date(event.startDate)).formattedDate}
                                 </p>
                               </div>

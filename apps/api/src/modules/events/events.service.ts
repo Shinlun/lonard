@@ -4,12 +4,13 @@ import { endOfMonth, startOfMonth } from 'date-fns'
 import { MediaService } from '../media/media.service'
 import { NotificationType } from '../notifications/notifications.entity'
 import { NotificationsService } from '../notifications/notifications.service'
+import { Post } from '../posts/entities/posts.entity'
 import { Relation } from '../relations/relations.entity'
 import { CreateEventDto, EventDto, UpdateEventDto } from './contracts/events.contract'
 import { Event, EventType } from './events.entity'
 import { eventToDto } from './mappers/events.mapper'
 
-const eventPopulate = ['createdBy', 'createdBy.avatar', 'guests', 'guests.avatar'] as const
+const eventPopulate = ['createdBy', 'createdBy.avatar', 'guests', 'guests.avatar', 'post'] as const
 
 @Injectable()
 export class EventsService {
@@ -113,7 +114,7 @@ export class EventsService {
     return anniversary ? this.getEventDto(anniversary) : undefined
   }
 
-  async create(input: CreateEventDto & { createdById: string, relationId?: string }): Promise<EventDto> {
+  async create(input: CreateEventDto & { createdById: string, relationId?: string, postId?: string }): Promise<EventDto> {
     this.validateDates(input.startDate, input.endDate)
 
     const event = this.em.create(Event, {
@@ -127,6 +128,7 @@ export class EventsService {
       public: input.public ?? true,
       createdBy: input.createdById,
       relation: input.relationId ? this.em.getReference(Relation, input.relationId) : null,
+      post: input.postId ? this.em.getReference(Post, input.postId) : null,
       guests: input.guestIds ?? [],
       createdAt: new Date(),
     })

@@ -1,4 +1,5 @@
-import { Collection, Entity, Index, ManyToMany, ManyToOne, OneToMany, PrimaryKey, Property, Unique } from '@mikro-orm/core'
+import { Collection, Entity, Index, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryKey, Property, Unique } from '@mikro-orm/core'
+import { Event } from '../../events/events.entity'
 import { Media } from '../../media/media.entity'
 import { Member } from '../../members/members.entity'
 import { Reaction } from '../../reactions/entities/reactions.entity'
@@ -40,4 +41,7 @@ export class Post {
 
   @OneToMany(() => Reaction, reaction => reaction.post)
   reactions = new Collection<Reaction>(this)
+
+  @OneToOne(() => Event, event => event.post, { nullable: true })
+  event: Event | null = null
 }

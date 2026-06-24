@@ -1,5 +1,6 @@
-import type { CreatePostSchema, PostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
+import type { CreatePostSchema, PostSchema, PublishPostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import { DatePicker } from '@lonestone/ui/components/layout/inputs/DatePicker'
 import { FileInput } from '@lonestone/ui/components/layout/inputs/FileInput'
 import { MarkdownEditor } from '@lonestone/ui/components/layout/MarkdownEditor'
 import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
@@ -7,8 +8,9 @@ import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@lonestone/ui/components/primitives/form'
 import { Input } from '@lonestone/ui/components/primitives/input'
+import { Label } from '@lonestone/ui/components/primitives/label'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
-import { Clapperboard, Image, Loader2, Music, Trash2 } from '@lonestone/ui/icons'
+import { CalendarPlus, Clapperboard, Image, Loader2, Music, Trash2, X } from '@lonestone/ui/icons'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
@@ -40,6 +42,10 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
       mediaIds: [],
     },
   })
+
+  const [addEvent, setAddEvent] = useState(false)
+  const [eventStartDate, setEventStartDate] = useState<Date | undefined>(undefined)
+  const [eventEndDate, setEventEndDate] = useState<Date | undefined>(undefined)
 
   const isFirstRender = useRef(true)
   const lastSavedState = useRef<string>(JSON.stringify({
@@ -128,7 +134,11 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
         return
       }
 
-      await publishPostAsync(postId)
+      const event: PublishPostSchema['event'] = addEvent && eventStartDate && eventEndDate
+        ? { startDate: eventStartDate.toISOString(), endDate: eventEndDate.toISOString() }
+        : undefined
+
+      await publishPostAsync({ postId, event })
 
       queryClient.setQueryData(['posts', 'draft'], null)
       lastSavedState.current = JSON.stringify({
@@ -142,12 +152,15 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
         content: '',
         mediaIds: [],
       })
+      setAddEvent(false)
+      setEventStartDate(undefined)
+      setEventEndDate(undefined)
       onOpenChange(false)
     }
     catch {
       // Errors are surfaced through the toast effect via isError flags.
     }
-  }, [draftPost, createPostAsync, publishPostAsync, form, onOpenChange])
+  }, [draftPost, createPostAsync, publishPostAsync, form, onOpenChange, addEvent, eventStartDate, eventEndDate])
 
   const handleAutoSave = useCallback(async (data: CreatePostSchema | UpdatePostSchema) => {
     if (draftPost) {
@@ -359,6 +372,69 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
                   {postMedias.length > 0 && (
                     <MediaPreview medias={postMedias} className="mx-auto" />
                   )}
+
+                  <div className="space-y-3">
+                    {!addEvent && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="w-fit"
+                        onClick={() => {
+                          const now = new Date()
+                          setEventStartDate(now)
+                          setEventEndDate(new Date(now.getTime() + 2 * 60 * 60 * 1000))
+                          setAddEvent(true)
+                        }}
+                      >
+                        <CalendarPlus className="w-4 h-4" />
+                        {t('add-calendar-event')}
+                      </Button>
+                    )}
+
+                    {addEvent && (
+                      <div className="space-y-4 rounded-md border p-3">
+                        <div className="flex items-center justify-between">
+                          <Label>{t('calendar-event')}</Label>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => {
+                              setAddEvent(false)
+                              setEventStartDate(undefined)
+                              setEventEndDate(undefined)
+                            }}
+                            aria-label={t('remove-calendar-event')}
+                          >
+                            <X className="w-4 h-4" />
+                          </Button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
+                          <div className="space-y-2">
+                            <Label>{t('event-start-date')}</Label>
+                            <DatePicker
+                              value={eventStartDate}
+                              pickerMode="datetime"
+                              clearable
+                              onChange={setEventStartDate}
+                            />
+                          </div>
+
+                          <div className="space-y-2">
+                            <Label>{t('event-end-date')}</Label>
+                            <DatePicker
+                              value={eventEndDate}
+                              pickerMode="datetime"
+                              clearable
+                              onChange={setEventEndDate}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   <DialogFooter>
                     <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={loading} type="button">
                       {t('cancel')}
@@ -374,7 +450,7 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
                       )}
 
                       <Button
-                        disabled={loading || (!form.getValues('title') && !form.getValues('content') && !form.getValues('mediaIds')?.length)}
+                        disabled={loading || (!form.getValues('title') && !form.getValues('content') && !form.getValues('mediaIds')?.length) || (addEvent && (!eventStartDate || !eventEndDate))}
                         type="submit"
                         className="bg-gradient-to-br from-primary to-primary/80 hover:from-primary/80 hover:to-primary"
                       >

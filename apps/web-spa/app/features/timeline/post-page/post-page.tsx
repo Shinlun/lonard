@@ -6,7 +6,7 @@ import MediaPreview from '@lonestone/ui/components/layout/MediaPreview'
 import { Avatar, AvatarFallback, AvatarImage } from '@lonestone/ui/components/primitives/avatar'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
-import { Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
+import { CalendarDays, Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, Trash } from '@lonestone/ui/icons'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -201,10 +201,24 @@ export default function PostPage() {
 
       <div className="text-justify">
         <div className="flex flex-col gap-1 mb-4">
-          {post.title && (
-            <p className="text-2xl font-bold">
-              {post.title}
-            </p>
+          {(post.title || post.event) && (
+            <div className="flex items-center gap-2">
+              {post.title && (
+                <p className="text-2xl font-bold">
+                  {post.title}
+                </p>
+              )}
+              {post.event && (
+                <Link
+                  to={`/calendar?event=${post.event.id}&date=${formatDate(new Date(post.event.startDate), i18n.language, 'yyyy-MM-dd')}`}
+                  aria-label={t('view-calendar-event')}
+                  title={t('view-calendar-event')}
+                  className="text-muted-foreground hover:text-primary"
+                >
+                  <CalendarDays className="w-6 h-6" />
+                </Link>
+              )}
+            </div>
           )}
           <div className="flex flex-col gap-0 text-muted-foreground">
             <div className="flex items-center gap-2 text-sm">
