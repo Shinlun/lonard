@@ -1,18 +1,20 @@
-import { useCallback, useEffect, useState } from "react"
-import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link"
+import type {
+  BaseSelection,
+} from 'lexical'
+import { $isLinkNode, TOGGLE_LINK_COMMAND } from '@lexical/link'
+import { useToolbarContext } from '@lonestone/ui/components/editor/context/toolbar-context'
+import { useUpdateToolbarHandler } from '@lonestone/ui/components/editor/editor-hooks/use-update-toolbar'
+
+import { getSelectedNode } from '@lonestone/ui/components/editor/utils/get-selected-node'
+import { sanitizeUrl } from '@lonestone/ui/components/editor/utils/url'
+import { Toggle } from '@lonestone/ui/components/primitives/toggle'
 import {
   $isRangeSelection,
-  BaseSelection,
   COMMAND_PRIORITY_NORMAL,
   KEY_MODIFIER_COMMAND,
-} from "lexical"
-import { LinkIcon } from "lucide-react"
-
-import { useToolbarContext } from "@lonestone/ui/components/editor/context/toolbar-context"
-import { useUpdateToolbarHandler } from "@lonestone/ui/components/editor/editor-hooks/use-update-toolbar"
-import { getSelectedNode } from "@lonestone/ui/components/editor/utils/get-selected-node"
-import { sanitizeUrl } from "@lonestone/ui/components/editor/utils/url"
-import { Toggle } from "@lonestone/ui/components/primitives/toggle"
+} from 'lexical'
+import { LinkIcon } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
 
 export function LinkToolbarPlugin({
   setIsLinkEditMode,
@@ -28,7 +30,8 @@ export function LinkToolbarPlugin({
       const parent = node.getParent()
       if ($isLinkNode(parent) || $isLinkNode(node)) {
         setIsLink(true)
-      } else {
+      }
+      else {
         setIsLink(false)
       }
     }
@@ -43,13 +46,14 @@ export function LinkToolbarPlugin({
         const event: KeyboardEvent = payload
         const { code, ctrlKey, metaKey } = event
 
-        if (code === "KeyK" && (ctrlKey || metaKey)) {
+        if (code === 'KeyK' && (ctrlKey || metaKey)) {
           event.preventDefault()
           let url: string | null
           if (!isLink) {
             setIsLinkEditMode(true)
-            url = sanitizeUrl("https://")
-          } else {
+            url = sanitizeUrl('https://')
+          }
+          else {
             setIsLinkEditMode(false)
             url = null
           }
@@ -57,15 +61,16 @@ export function LinkToolbarPlugin({
         }
         return false
       },
-      COMMAND_PRIORITY_NORMAL
+      COMMAND_PRIORITY_NORMAL,
     )
   }, [activeEditor, isLink, setIsLinkEditMode])
 
   const insertLink = useCallback(() => {
     if (!isLink) {
       setIsLinkEditMode(true)
-      activeEditor.dispatchCommand(TOGGLE_LINK_COMMAND, sanitizeUrl("https://"))
-    } else {
+      activeEditor.dispatchCommand(TOGGLE_LINK_COMMAND, sanitizeUrl('https://'))
+    }
+    else {
       setIsLinkEditMode(false)
       activeEditor.dispatchCommand(TOGGLE_LINK_COMMAND, null)
     }
@@ -73,7 +78,7 @@ export function LinkToolbarPlugin({
 
   return (
     <Toggle
-      variant={"outline"}
+      variant="outline"
       size="sm"
       className="!h-8 !w-8"
       aria-label="Toggle link"

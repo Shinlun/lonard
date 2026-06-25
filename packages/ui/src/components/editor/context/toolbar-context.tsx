@@ -1,7 +1,8 @@
-"use client"
+'use client'
 
-import { createContext, JSX, useContext } from "react"
-import { LexicalEditor } from "lexical"
+import type { LexicalEditor } from 'lexical'
+import type { JSX } from 'react'
+import { createContext, use } from 'react'
 
 const Context = createContext<{
   activeEditor: LexicalEditor
@@ -15,7 +16,7 @@ const Context = createContext<{
 }>({
   activeEditor: {} as LexicalEditor,
   $updateToolbar: () => {},
-  blockType: "paragraph",
+  blockType: 'paragraph',
   setBlockType: () => {},
   showModal: () => {},
 })
@@ -39,7 +40,7 @@ export function ToolbarContext({
   children: React.ReactNode
 }) {
   return (
-    <Context.Provider
+    <Context
       value={{
         activeEditor,
         $updateToolbar,
@@ -49,10 +50,10 @@ export function ToolbarContext({
       }}
     >
       {children}
-    </Context.Provider>
+    </Context>
   )
 }
 
 export function useToolbarContext() {
-  return useContext(Context)
+  return use(Context)
 }

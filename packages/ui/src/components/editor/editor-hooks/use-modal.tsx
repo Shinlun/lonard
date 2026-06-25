@@ -1,12 +1,13 @@
-import { JSX, useCallback, useMemo, useState } from "react"
-import * as React from "react"
-
+import type { JSX } from 'react'
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@lonestone/ui/components/primitives/dialog"
+} from '@lonestone/ui/components/primitives/dialog'
+import { useCallback, useMemo, useState } from 'react'
+
+import * as React from 'react'
 
 export function useEditorModal(): [
   JSX.Element | null,
@@ -43,7 +44,7 @@ export function useEditorModal(): [
     (
       title: string,
       getContent: (onClose: () => void) => JSX.Element,
-      closeOnClickOutside = false
+      closeOnClickOutside = false,
     ) => {
       setModalContent({
         closeOnClickOutside,
@@ -51,7 +52,7 @@ export function useEditorModal(): [
         title,
       })
     },
-    [onClose]
+    [onClose],
   )
 
   return [modal, showModal]
