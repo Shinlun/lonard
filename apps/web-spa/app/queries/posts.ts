@@ -1,8 +1,29 @@
-import type { CreatePostSchema, PublishPostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
+import type { CreatePostSchema, PostPaginatedSchema, PublishPostSchema, UpdatePostSchema } from '@lonestone/openapi-generator'
+import type { InfiniteData } from '@tanstack/react-query'
 import type { ApiError } from '@/types/errors'
 import { postsControllerCreate, postsControllerGetById, postsControllerGetDraft, postsControllerGetPosts, postsControllerPublish, postsControllerRemove, postsControllerSearch, postsControllerUpdate } from '@lonestone/openapi-generator'
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
+
+function removePostFromTimelineCache(id: string): void {
+  queryClient.setQueriesData<InfiniteData<PostPaginatedSchema>>(
+    { queryKey: ['posts', 'search'] },
+    (old) => {
+      if (!old) {
+        return old
+      }
+
+      return {
+        ...old,
+        pages: old.pages.map(page =>
+          page
+            ? { ...page, data: page.data.filter(post => post.id !== id) }
+            : page,
+        ),
+      }
+    },
+  )
+}
 
 export function useGetPosts(offset: number, pageSize: number) {
   return useQuery({
@@ -126,6 +147,7 @@ export function useDeletePost(id: string) {
       }
     },
     onSuccess: () => {
+      removePostFromTimelineCache(id)
       queryClient.invalidateQueries({ queryKey: ['posts'] })
       queryClient.invalidateQueries({ queryKey: ['posts', 'id', id] })
       queryClient.invalidateQueries({ queryKey: ['posts', 'draft'] })
