@@ -1,20 +1,25 @@
 import { z } from 'zod'
 import { RelationType } from '../relations.entity'
 
+export const relationTypeSchema = z.enum(RelationType).meta({
+  title: 'RelationTypeSchema',
+  description: 'Schema for a relation type',
+})
+
 export const relationSchema = z.object({
   id: z.uuid(),
-  type: z.enum(RelationType),
+  type: relationTypeSchema,
+  startedAt: z.coerce.date().nullable().optional(),
+  endedAt: z.coerce.date().nullable().optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
-  user1: z.object({
+  member1: z.object({
     id: z.uuid(),
-    name: z.string(),
     firstName: z.string().nullable(),
     lastName: z.string().nullable(),
   }),
-  user2: z.object({
+  member2: z.object({
     id: z.uuid(),
-    name: z.string(),
     firstName: z.string().nullable(),
     lastName: z.string().nullable(),
   }),
@@ -25,13 +30,24 @@ export const relationSchema = z.object({
 
 export const createRelationSchema = relationSchema.pick({
   type: true,
+  startedAt: true,
+  endedAt: true,
 }).extend({
-  user1Id: z.uuid(),
-  user2Id: z.uuid(),
+  member1Id: z.uuid(),
+  member2Id: z.uuid(),
 }).meta({
   title: 'CreateRelationSchema',
   description: 'Schema for creating a relation',
 })
 
+export const updateRelationSchema = relationSchema.pick({
+  startedAt: true,
+  endedAt: true,
+}).partial().meta({
+  title: 'UpdateRelationSchema',
+  description: 'Schema for updating a relation (dates only)',
+})
+
 export type RelationDto = z.infer<typeof relationSchema>
 export type CreateRelationDto = z.infer<typeof createRelationSchema>
+export type UpdateRelationDto = z.infer<typeof updateRelationSchema>

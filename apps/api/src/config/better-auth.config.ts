@@ -1,6 +1,7 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
-import { admin, openAPI, username } from 'better-auth/plugins'
+import { admin, customSession, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
+import { MemberDto } from 'src/modules/members/contracts/members.contract'
 
 interface BetterAuthOptionsDynamic {
   secret: string
@@ -18,6 +19,7 @@ interface BetterAuthOptionsDynamic {
   beforeHook?: ((inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<unknown>)
   afterHook?: ((inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<unknown>)
   databaseHooks?: BetterAuthOptions['databaseHooks']
+  getMember?: (userId: string) => Promise<MemberDto | null>
 }
 
 // We should use this, but sadly we do not have our custom fields in the session object (only the plugin added fields)
@@ -29,6 +31,7 @@ export type BetterAuthSession = Awaited<ReturnType<ReturnType<typeof createBette
 export type LoggedInBetterAuthSession = NonNullable<BetterAuthSession>
 
 export type BetterAuthType = ReturnType<typeof createBetterAuth>
+
 /**
  * The context type for BetterAuth middleware.
  * This type is derived from the first parameter of the $context method of BetterAuthType.
@@ -41,6 +44,7 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
     trustedOrigins: options.trustedOrigins,
     emailAndPassword: {
       enabled: true,
+      requireEmailVerification: true,
       autoSignIn: false,
       sendResetPassword: async (data, request) => {
         if (!options?.sendResetPassword)
@@ -79,10 +83,6 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
         defaultRole: 'user',
         adminRoles: ['admin'],
       }),
-      username({
-        minUsernameLength: 3,
-        maxUsernameLength: 20,
-      }),
       openAPI(),
     ],
   } satisfies BetterAuthOptions
@@ -93,21 +93,49 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
   return betterAuth({
     ...authOptions,
     user: {
+      modelName: 'auth_user',
       additionalFields: {
-        firstName: {
+        uiPreferences: {
           type: 'string',
-          required: true,
-          input: true,
+          input: false,
         },
-        lastName: {
+        passwordModified: {
+          type: 'boolean',
+          input: false,
+          defaultValue: false,
+        },
+        emailPreferences: {
           type: 'string',
-          required: true,
-          input: true,
+          input: false,
         },
       },
     },
+    session: {
+      modelName: 'auth_session',
+    },
+    account: {
+      modelName: 'auth_account',
+    },
+    verification: {
+      modelName: 'auth_verification',
+    },
     plugins: [
       ...(authOptions.plugins ?? []),
+      customSession(async ({ user, session }) => {
+        const member = await options?.getMember?.(user.id)
+        const fullUser = member?.authUser
+
+        return {
+          session,
+          user: {
+            ...user,
+            uiPreferences: fullUser?.uiPreferences,
+            emailPreferences: fullUser?.emailPreferences,
+            passwordModified: fullUser?.passwordModified ?? false,
+            member,
+          },
+        }
+      }, authOptions),
     ],
   })
 }

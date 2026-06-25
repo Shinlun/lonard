@@ -1,0 +1,15 @@
+{
+  "subject": "{title} odbywa się jutro",
+  "tagline": "{title} już wkrótce",
+  "paragraphs": [
+    "{content}",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{description}</p></div>"
+  ],
+  "button": "Zobacz wydarzenie",
+  "allDay": "cały dzień",
+  "timeRange": "od {start} do {end}",
+  "whenLabel": "🕓  {time}",
+  "privateLabel": "🔒  wydarzenie prywatne",
+  "guestsLabel": "👥  {names}",
+  "andMore": "i jeszcze {count}"
+}

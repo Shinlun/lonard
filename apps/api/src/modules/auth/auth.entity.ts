@@ -4,18 +4,31 @@ import {
   Enum,
   ManyToOne,
   OneToMany,
+  OneToOne,
   PrimaryKey,
   Property,
   Unique,
 } from '@mikro-orm/core'
-import { Relation } from '../relations/relations.entity'
+import { Member } from '../members/members.entity'
 
 export enum Role {
   USER = 'user',
   ADMIN = 'admin',
 }
 
-@Entity({ tableName: 'user' })
+export interface UiPreferences {
+  theme: 'dark' | 'light'
+  language: 'fr' | 'en' | 'it' | 'kr' | 'pl' | 'system'
+  primaryColor: 'emerald' | 'blue' | 'violet' | 'amber' | 'rose'
+}
+
+export interface EmailPreferences {
+  newContent: boolean
+  eventsReminders: boolean
+  recaps: boolean
+}
+
+@Entity({ tableName: 'auth_user' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -23,29 +36,15 @@ export class User {
   @Property()
   name!: string
 
-  @Property({ nullable: true })
-  firstName: string | null = null
-
-  @Property({ nullable: true })
-  lastName: string | null = null
-
   @Property()
   @Unique()
   email!: string
 
-  @Property({ nullable: true })
-  @Unique()
-  username: string | null = null
-
-  @Property({ nullable: true })
-  @Unique()
-  displayUsername: string | null = null
-
   @Property({ fieldName: 'emailVerified' })
   emailVerified: boolean = false
 
-  @Property({ nullable: true })
-  image?: string
+  @Property({ type: 'boolean', default: false })
+  passwordModified: boolean = false
 
   @Enum({ items: () => Role, default: Role.USER })
   role!: Role
@@ -59,24 +58,48 @@ export class User {
   @Property({ fieldName: 'banExpires', nullable: true })
   banExpires: Date | null = null
 
+  @Property({
+    type: 'jsonb',
+    default: JSON.stringify({
+      theme: 'dark',
+      language: 'fr',
+      primaryColor: 'emerald',
+    }),
+  })
+  uiPreferences: UiPreferences = {
+    theme: 'dark',
+    language: 'system',
+    primaryColor: 'emerald',
+  }
+
+  @Property({
+    type: 'jsonb',
+    default: JSON.stringify({
+      newContent: true,
+      eventsReminders: true,
+      recaps: true,
+    }),
+  })
+  emailPreferences: EmailPreferences = {
+    newContent: true,
+    eventsReminders: true,
+    recaps: true,
+  }
+
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()
 
   @Property({ fieldName: 'updatedAt', onUpdate: () => new Date() })
   updatedAt: Date = new Date()
 
-  @OneToMany(() => Relation, relation => relation.user1)
-  incomingRelations = new Collection<Relation>(this)
+  @OneToOne(() => Member, { nullable: true, deleteRule: 'cascade' })
+  member?: Member
 
-  @OneToMany(() => Relation, relation => relation.user2)
-  outgoingRelations = new Collection<Relation>(this)
-
-  get relations() {
-    return new Collection<Relation>(this, [...this.incomingRelations.getItems(), ...this.outgoingRelations.getItems()])
-  }
+  @OneToMany(() => Member, member => member.createdBy)
+  createdMembers = new Collection<Member>(this)
 }
 
-@Entity({ tableName: 'session' })
+@Entity({ tableName: 'auth_session' })
 export class Session {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -107,7 +130,7 @@ export class Session {
   user!: User
 }
 
-@Entity({ tableName: 'account' })
+@Entity({ tableName: 'auth_account' })
 export class Account {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string
@@ -149,7 +172,7 @@ export class Account {
   updatedAt: Date = new Date()
 }
 
-@Entity({ tableName: 'verification' })
+@Entity({ tableName: 'auth_verification' })
 export class Verification {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
   id!: string

@@ -88,8 +88,13 @@ function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
 
 function FormLabel({
   className,
+  required,
+  optionalText,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+}: React.ComponentProps<typeof LabelPrimitive.Root> & {
+  required?: boolean
+  optionalText?: string
+}) {
   const { error, formItemId } = useFormField()
 
   return (
@@ -98,6 +103,8 @@ function FormLabel({
       data-error={!!error}
       className={cn('data-[error=true]:text-destructive', className)}
       htmlFor={formItemId}
+      required={required}
+      optionalText={optionalText}
       {...props}
     />
   )
@@ -128,7 +135,11 @@ function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn('text-muted-foreground text-sm', className)}
+      className={cn(
+        'text-muted-foreground text-sm',
+        'text-muted-foreground/60 text-xs',
+        className,
+      )}
       {...props}
     />
   )

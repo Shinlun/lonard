@@ -18,7 +18,7 @@ const defaultTransition: Transition = { duration: 3, repeat: Infinity, ease: 'li
 function GradientText({
   text,
   className,
-  gradient = 'linear-gradient(90deg, oklch(0.73 0.18 150.0) 0%, oklch(0.8 0.18 150) 20%, oklch(0.66 0.18 150) 50%, oklch(0.8 0.18 150) 80%, oklch(0.73 0.18 150.0) 100%)',
+  gradient = 'linear-gradient(90deg, var(--primary) 0%, color-mix(in oklab, var(--primary), white 15%) 20%, color-mix(in oklab, var(--primary), black 15%) 50%, color-mix(in oklab, var(--primary), white 15%) 80%, var(--primary) 100%)',
   neon = false,
   transition = defaultTransition,
   ...props

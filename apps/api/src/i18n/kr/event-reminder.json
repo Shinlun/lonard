@@ -1,0 +1,15 @@
+{
+  "subject": "{title} 일정이 내일 있습니다",
+  "tagline": "{title} 일정이 곧 다가옵니다",
+  "paragraphs": [
+    "{content}",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{description}</p></div>"
+  ],
+  "button": "이벤트 보기",
+  "allDay": "종일",
+  "timeRange": "{start}부터 {end}까지",
+  "whenLabel": "🕓  {time}",
+  "privateLabel": "🔒 비공개 이벤트",
+  "guestsLabel": "👥  {names}",
+  "andMore": "외 {count}명"
+}

@@ -32,13 +32,28 @@ export const configValidationSchema = z.object({
   // Clients
   CLIENTS_WEB_APP_URL: z.string(),
 
-  // Email
-  EMAIL_HOST: z.string().default('localhost'),
-  EMAIL_PORT: z.coerce.number().default(1025),
-  EMAIL_SECURE: z.coerce.boolean().default(false),
-  EMAIL_USER: z.string().optional(),
-  EMAIL_PASSWORD: z.string().optional(),
-  EMAIL_FROM: z.email().default('noreply@lonestone.io'),
+  // Email - Mailjet
+  SEND_EMAILS: z.coerce.boolean().default(false),
+  MAILJET_API_KEY: z.string(),
+  MAILJET_SECRET_KEY: z.string(),
+  FROM_EMAIL: z.string(),
+  FROM_NAME: z.string(),
+
+  // Mailjet templates
+  MAILJET_BASE_TEMPLATE_ID: z.coerce.number(),
+  MAILJET_PERIODIC_RECAP_TEMPLATE_ID: z.coerce.number(),
+
+  // Scheduled email cron expressions - server-local TZ
+  RECAP_CRON: z.string().default('0 18 * * 0'),
+  EVENT_REMINDERS_CRON: z.string().default('0 17 * * *'),
+
+  // File storage
+  STORAGE_ENDPOINT: z.string(),
+  STORAGE_ACCESS_KEY: z.string(),
+  STORAGE_SECRET_KEY: z.string(),
+  STORAGE_BUCKET: z.string(),
+  STORAGE_PORT: z.coerce.number().optional(),
+  STORAGE_REGION: z.string().default('fr-par'),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
@@ -70,17 +85,36 @@ export const config = {
     port: configParsed.data.DATABASE_PORT,
     connectionStringUrl: `postgresql://${configParsed.data.DATABASE_USER}:${configParsed.data.DATABASE_PASSWORD}@${configParsed.data.DATABASE_HOST}:${configParsed.data.DATABASE_PORT}/${configParsed.data.DATABASE_NAME}`,
   },
+  storage: {
+    endpoint: configParsed.data.STORAGE_ENDPOINT,
+    accessKey: configParsed.data.STORAGE_ACCESS_KEY,
+    secretKey: configParsed.data.STORAGE_SECRET_KEY,
+    bucket: configParsed.data.STORAGE_BUCKET,
+    region: configParsed.data.STORAGE_REGION,
+    port: configParsed.data.STORAGE_PORT,
+  },
   email: {
-    host: configParsed.data.EMAIL_HOST,
-    port: configParsed.data.EMAIL_PORT,
-    secure: configParsed.data.EMAIL_SECURE,
-    user: configParsed.data.EMAIL_USER,
-    password: configParsed.data.EMAIL_PASSWORD,
-    from: configParsed.data.EMAIL_FROM,
+    sendEmail: configParsed.data.SEND_EMAILS,
+    apiKey: configParsed.data.MAILJET_API_KEY,
+    apiSecret: configParsed.data.MAILJET_SECRET_KEY,
+    fromEmail: configParsed.data.FROM_EMAIL,
+    fromName: configParsed.data.FROM_NAME,
+    templates: {
+      base: configParsed.data.MAILJET_BASE_TEMPLATE_ID,
+      recap: configParsed.data.MAILJET_PERIODIC_RECAP_TEMPLATE_ID,
+    },
   },
   clients: {
     webApp: {
       url: configParsed.data.CLIENTS_WEB_APP_URL,
+    },
+  },
+  scheduledEmails: {
+    weeklyRecap: {
+      cron: configParsed.data.RECAP_CRON,
+    },
+    eventReminders: {
+      cron: configParsed.data.EVENT_REMINDERS_CRON,
     },
   },
 } as const

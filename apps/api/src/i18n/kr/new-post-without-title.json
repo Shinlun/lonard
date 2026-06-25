@@ -1,0 +1,9 @@
+{
+  "subject": "새 게시물",
+  "tagline": "새 게시물",
+  "paragraphs": [
+    "<strong>{author}</strong>님의 새 게시물이 방금 Lonard에 게시되었습니다.",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{content}</p></div>"
+  ],
+  "button": "게시물 보기"
+}

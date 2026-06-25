@@ -1,15 +1,30 @@
-import { EntityManager } from '@mikro-orm/postgresql'
-import { Injectable, OnModuleInit } from '@nestjs/common'
+import { forwardRef, Inject, Injectable, OnModuleInit } from '@nestjs/common'
+import { User } from 'better-auth'
+import { nanoid } from 'nanoid'
 import { BetterAuthType, createBetterAuth } from '../../config/better-auth.config'
 import { config } from '../../config/env.config'
 import { EmailService } from '../email/email.service'
+import { MembersService } from '../members/members.service'
+import { UsersService } from '../users/users.service'
+import { CreateAuthUserDto } from './contracts/auth.contract'
 
 @Injectable()
 export class AuthService implements OnModuleInit {
   private _auth: BetterAuthType | null = null
   private static initPromise: Promise<void> | null = null
 
-  constructor(private emailService: EmailService, private em: EntityManager) { }
+  // Temporary plain-text passwords keyed by email, populated by `createUser`
+  // immediately before triggering the verification email and consumed
+  // (then deleted) inside the `sendVerificationEmail` callback so the
+  // generated password can be included in the email body.
+  private readonly pendingTempPasswords = new Map<string, string>()
+
+  constructor(
+    private emailService: EmailService,
+    @Inject(forwardRef(() => MembersService))
+    private membersService: MembersService,
+    private usersService: UsersService,
+  ) { }
 
   async onModuleInit() {
     if (!AuthService.initPromise) {
@@ -28,21 +43,84 @@ export class AuthService implements OnModuleInit {
       connectionStringUrl: config.database.connectionStringUrl,
       sendResetPassword: async (data) => {
         const url = `${config.clients.webApp.url}/reset-password?token=${data.token}`
-        return this.emailService.sendEmail({
-          to: data.user.email,
-          subject: 'Reset your password',
-          content: `Hello ${data.user.name}, please reset your password by clicking on the link below: <a href="${url}">${url}</a>`,
-        })
+
+        const userPreferences = await this.usersService.getUiPreferences(data.user.id)
+
+        const lang = userPreferences?.language ?? 'fr'
+
+        return this.emailService.sendEmails([{
+          template: 'reset-password',
+          variables: {
+            url,
+          },
+          recipient: {
+            email: data.user.email,
+            name: data.user.name,
+            language: lang,
+          },
+        }])
       },
       sendVerificationEmail: async (data) => {
         const url = `${config.clients.webApp.url}/verify-email?token=${data.token}`
-        return this.emailService.sendEmail({
-          to: data.user.email,
-          subject: 'Verify your email',
-          content: `Hello ${data.user.name}, please verify your email by clicking on the link below: <a href="${url}">${url}</a>`,
-        })
+
+        const userPreferences = await this.usersService.getUiPreferences(data.user.id)
+
+        const lang = userPreferences?.language ?? 'fr'
+
+        const tempPassword = this.pendingTempPasswords.get(data.user.email) ?? ''
+
+        return this.emailService.sendEmails([{
+          template: 'registration',
+          variables: {
+            name: data.user.name,
+            password: tempPassword,
+            url,
+          },
+          recipient: {
+            email: data.user.email,
+            name: data.user.name,
+            language: lang,
+          },
+        }])
+      },
+      getMember: async (userId: string) => {
+        return this.membersService.getByAuthUserId(userId)
       },
     })
+  }
+
+  async createUser(data: CreateAuthUserDto & { name: string }): Promise<User> {
+    const { language, password: providedPassword, ...rest } = data
+    const passwordWasGenerated = !providedPassword
+    const plainPassword = providedPassword ?? nanoid(8)
+
+    const { user } = await this.auth.api.createUser({
+      body: {
+        ...rest,
+        password: plainPassword,
+      },
+    })
+
+    if (language) {
+      await this.usersService.updateUiPreferences(user.id, { language })
+    }
+
+    if (passwordWasGenerated) {
+      this.pendingTempPasswords.set(data.email, plainPassword)
+    }
+
+    try {
+      await this.auth.api.sendVerificationEmail({
+        body: {
+          email: data.email,
+        },
+      })
+    }
+    finally {
+      this.pendingTempPasswords.delete(data.email)
+    }
+
+    return user
   }
 
   get auth(): BetterAuthType {

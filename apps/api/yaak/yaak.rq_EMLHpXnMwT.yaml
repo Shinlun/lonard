@@ -1,0 +1,22 @@
+type: http_request
+model: http_request
+id: rq_EMLHpXnMwT
+createdAt: 2025-09-07T21:39:26.736730
+updatedAt: 2025-09-07T21:39:50.931905
+workspaceId: wk_R2mpdheU2k
+folderId: fl_uQYzvgxbQJ
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: application/json
+description: ''
+headers:
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HEU8Y58MKV
+method: GET
+name: get ui preferences
+sortPriority: 0.0
+url: ${[ api_url ]}/api/users/me/ui-preferences
+urlParameters: []

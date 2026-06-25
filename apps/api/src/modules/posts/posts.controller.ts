@@ -1,124 +1,118 @@
-import {
-  FilteringParams,
-  PaginationParams,
-  SortingParams,
-  TypedBody,
-  TypedController,
-  TypedParam,
-  TypedRoute,
-} from '@lonestone/nzoth/server'
-import {
-  Param,
-} from '@nestjs/common'
+import { PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
+import { Controller, NotFoundException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
+import z from 'zod'
+import { PostAuthor } from '../auth/auth.decorator'
 import {
-  CreatePostInput,
+  CreatePostDto,
   createPostSchema,
-  PostFiltering,
-  postFilteringSchema,
+  PaginatedPostDto,
+  PostDto,
+  postPaginatedSchema,
   PostPagination,
-  postPaginationSchema,
+  postPaginationQuerySchema,
+  postSchema,
   PostSorting,
   postSortingSchema,
-  publicPostSchema,
-  publicPostsSchema,
-  UpdatePostInput,
+  PublishPostDto,
+  publishPostSchema,
+  UpdatePostDto,
   updatePostSchema,
-  UserPost,
-  userPostSchema,
-  userPostsSchema,
-} from 'src/modules/posts/contracts/posts.contract'
-import { z } from 'zod'
-import { Session } from '../auth/auth.decorator'
-import { PostService } from './posts.service'
+} from './contracts/posts.contracts'
+import { PostsService } from './posts.service'
 
-@TypedController('admin/posts', undefined, {
-  tags: ['Admin Posts'],
-})
-export class PostController {
-  constructor(private readonly postService: PostService) {}
+@Controller('posts')
+export class PostsController {
+  constructor(private readonly postsService: PostsService) {}
 
-  @TypedRoute.Post('', userPostSchema)
-  async createPost(
-    @Session() session: LoggedInBetterAuthSession,
-    @TypedBody(createPostSchema) body: CreatePostInput,
-  ): Promise<UserPost> {
-    return await this.postService.createPost(
-      session.user.id,
-      body,
-    )
-  }
-
-  @TypedRoute.Put(':id', userPostSchema)
-  async updatePost(
-    @Session() session: LoggedInBetterAuthSession,
-    @TypedParam('id', z.string()) id: string,
-    @TypedBody(updatePostSchema) body: UpdatePostInput,
-  ) {
-    return await this.postService.updatePost(
-      id,
-      session.user.id,
-      body,
-    )
-  }
-
-  @TypedRoute.Patch(':id/publish')
-  async publishPost(
-    @Session() session: LoggedInBetterAuthSession,
-    @Param('id') id: string,
-  ) {
-    return await this.postService.publishPost(session.user.id, id)
-  }
-
-  @TypedRoute.Patch(':id/unpublish')
-  async unpublishPost(
-    @Session() session: LoggedInBetterAuthSession,
-    @Param('id') id: string,
-  ) {
-    return await this.postService.unpublishPost(session.user.id, id)
-  }
-
-  @TypedRoute.Get('', userPostsSchema)
-  async getUserPosts(
-    @Session() session: LoggedInBetterAuthSession,
-    @PaginationParams(postPaginationSchema) pagination: PostPagination,
-    @SortingParams(postSortingSchema) sort?: PostSorting,
-    @FilteringParams(postFilteringSchema) filter?: PostFiltering,
-  ) {
-    return await this.postService.getUserPosts(session.user.id, pagination, sort, filter)
-  }
-
-  @TypedRoute.Get(':id', userPostSchema)
-  async getUserPost(
-    @Session() session: LoggedInBetterAuthSession,
-    @Param('id') id: string,
-  ) {
-    return await this.postService.getUserPost(id, session.user.id)
-  }
-}
-
-@TypedController('public/posts', undefined, {
-  tags: ['Public Posts'],
-})
-export class PublicPostController {
-  constructor(private readonly postService: PostService) {}
-
-  @TypedRoute.Get('random', publicPostSchema)
-  async getRandomPost() {
-    return await this.postService.getRandomPublicPost()
-  }
-
-  @TypedRoute.Get(':slug', publicPostSchema)
-  async getPost(@TypedParam('slug', z.string()) slug: string) {
-    return await this.postService.getPublicPost(slug)
-  }
-
-  @TypedRoute.Get('', publicPostsSchema)
+  @TypedRoute.Get('', postPaginatedSchema)
   async getPosts(
-    @PaginationParams(postPaginationSchema) pagination: PostPagination,
-    @SortingParams(postSortingSchema) sort?: PostSorting,
-    @FilteringParams(postFilteringSchema) filter?: PostFiltering,
-  ) {
-    return await this.postService.getPublicPosts(pagination, sort, filter)
+    @PaginationParams(postPaginationQuerySchema) pagination: PostPagination,
+    @SortingParams(postSortingSchema) sort: PostSorting,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PaginatedPostDto> {
+    return this.postsService.getPosts(pagination, sort, session.user.member!.id)
+  }
+
+  @TypedRoute.Get('draft', postSchema)
+  async getDraft(
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PostDto | null> {
+    if (!session.user.member) {
+      throw new NotFoundException('MEMBER_NOT_FOUND')
+    }
+
+    const draft = await this.postsService.getDraft(session.user.member.id, session.user.member.id)
+
+    if (!draft) {
+      throw new NotFoundException('POST_NOT_FOUND')
+    }
+
+    return draft
+  }
+
+  @TypedRoute.Get('search', postPaginatedSchema)
+  async search(
+    @PaginationParams(postPaginationQuerySchema) pagination: PostPagination,
+    @SortingParams(postSortingSchema) sort: PostSorting,
+    @TypedQuery('search', z.string()) search: string,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PaginatedPostDto> {
+    return this.postsService.search(pagination, sort, search, session.user.member!.id)
+  }
+
+  @TypedRoute.Get(':id', postSchema)
+  async getById(
+    @TypedParam('id', z.uuid()) id: string,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PostDto> {
+    return this.postsService.getById(id, session.user.member!.id, session.user.member!.id)
+  }
+
+  @TypedRoute.Post('', postSchema)
+  async create(
+    @TypedBody(createPostSchema) body: CreatePostDto,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PostDto> {
+    const post = await this.postsService.create({
+      ...body,
+      authorId: session.user.member!.id,
+    })
+
+    return this.postsService.getById(post.id, session.user.member!.id, session.user.member!.id)
+  }
+
+  @TypedRoute.Patch(':id', postSchema)
+  @PostAuthor({ source: 'params', key: 'id' })
+  async update(
+    @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(updatePostSchema) body: UpdatePostDto,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<PostDto> {
+    const post = await this.postsService.update(id, body)
+
+    return this.postsService.getById(post.id, session.user.member!.id, session.user.member!.id)
+  }
+
+  @TypedRoute.Patch(':id/publish', postSchema)
+  @PostAuthor({ source: 'params', key: 'id' })
+  async publish(
+    @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(publishPostSchema) body: PublishPostDto,
+  ): Promise<PostDto> {
+    return this.postsService.publish(id, body.event)
+  }
+
+  @TypedRoute.Delete(':id')
+  @PostAuthor({ source: 'params', key: 'id' })
+  async remove(
+    @TypedParam('id', z.uuid()) id: string,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<void> {
+    if (!session.user.member) {
+      throw new NotFoundException('MEMBER_NOT_FOUND')
+    }
+
+    return this.postsService.remove(id)
   }
 }

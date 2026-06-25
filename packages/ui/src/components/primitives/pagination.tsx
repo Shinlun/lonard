@@ -56,9 +56,11 @@ function PaginationLink({
       data-active={isActive}
       className={cn(
         buttonVariants({
-          variant: isActive ? 'outline' : 'ghost',
+          variant: 'ghost',
           size,
         }),
+        isActive && 'text-primary font-semibold',
+        'hover:bg-transparent hover:text-primary/80',
         className,
       )}
       {...props}
@@ -68,33 +70,43 @@ function PaginationLink({
 
 function PaginationPrevious({
   className,
+  label,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: React.ComponentProps<typeof PaginationLink> & { label?: string }) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn('gap-1 px-2.5 sm:pl-2.5', className)}
+      className={cn(
+        'gap-1 px-2.5 sm:pl-2.5',
+        'hover:bg-transparent hover:text-primary',
+        className,
+      )}
       {...props}
     >
       <ChevronLeftIcon />
-      <span className="hidden sm:block">Previous</span>
+      <span className="hidden md:flex">{label}</span>
     </PaginationLink>
   )
 }
 
 function PaginationNext({
   className,
+  label,
   ...props
-}: React.ComponentProps<typeof PaginationLink>) {
+}: React.ComponentProps<typeof PaginationLink> & { label?: string }) {
   return (
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn('gap-1 px-2.5 sm:pr-2.5', className)}
+      className={cn(
+        'gap-1 px-2.5 sm:pr-2.5',
+        'hover:bg-transparent hover:text-primary',
+        className,
+      )}
       {...props}
     >
-      <span className="hidden sm:block">Next</span>
+      <span className="hidden md:flex">{label}</span>
       <ChevronRightIcon />
     </PaginationLink>
   )

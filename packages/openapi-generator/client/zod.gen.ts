@@ -3,12 +3,380 @@
 import { z } from "zod";
 
 /**
+ * CreateEventSchema
+ * Schema for creating an event
+ */
+export const zCreateEventSchema = z.object({
+  title: z.string().min(1),
+  description: z.optional(z.union([z.string(), z.null()])),
+  startDate: z.string(),
+  endDate: z.string(),
+  allDay: z.optional(z.boolean()),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
+  recurrence: z.optional(
+    z.union([
+      z.object({
+        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+        count: z.optional(z.int().gt(0).lte(9007199254740991)),
+        until: z.optional(z.string()),
+        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+      }),
+      z.null(),
+    ]),
+  ),
+  public: z.optional(z.boolean()),
+  guestIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+});
+
+/**
+ * UpdateEventSchema
+ * Schema for updating an event
+ */
+export const zUpdateEventSchema = z.object({
+  title: z.optional(z.string().min(1)),
+  description: z.optional(z.union([z.string(), z.null()])),
+  startDate: z.optional(z.string()),
+  endDate: z.optional(z.string()),
+  allDay: z.optional(z.boolean()),
+  type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
+  recurrence: z.optional(
+    z.union([
+      z.object({
+        freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+        interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+        count: z.optional(z.int().gt(0).lte(9007199254740991)),
+        until: z.optional(z.string()),
+        byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+      }),
+      z.null(),
+    ]),
+  ),
+  public: z.optional(z.boolean()),
+  guestIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+});
+
+/**
  * CreateCommentSchema
  * Schema for creating a comment
  */
 export const zCreateCommentSchema = z.object({
-  content: z.string().min(1).max(1000),
-  parentId: z.optional(
+  content: z.string(),
+});
+
+/**
+ * UpdateCommentSchema
+ * Schema for updating a comment
+ */
+export const zUpdateCommentSchema = z.object({
+  content: z.string(),
+});
+
+/**
+ * CreatePostSchema
+ * Schema for creating a post
+ */
+export const zCreatePostSchema = z.object({
+  title: z.optional(z.string()),
+  content: z.optional(z.string()),
+  mediaIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+  draft: z.optional(z.boolean()),
+});
+
+/**
+ * UpdatePostSchema
+ * Schema for updating a post
+ */
+export const zUpdatePostSchema = z.object({
+  title: z.optional(z.string()),
+  content: z.optional(z.string()),
+  mediaIds: z.optional(
+    z.array(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  ),
+  draft: z.optional(z.boolean()),
+  event: z.optional(
+    z.union([
+      z.object({
+        startDate: z.string(),
+        endDate: z.string(),
+      }),
+      z.null(),
+    ]),
+  ),
+});
+
+/**
+ * PublishPostSchema
+ * Schema for publishing a post with an optional linked event
+ */
+export const zPublishPostSchema = z.object({
+  event: z.optional(
+    z.union([
+      z.object({
+        startDate: z.string(),
+        endDate: z.string(),
+      }),
+      z.null(),
+    ]),
+  ),
+});
+
+/**
+ * RelationTypeSchema
+ * Schema for a relation type
+ */
+export const zRelationTypeSchema = z.enum(["parent", "spouse", "partner"]);
+
+/**
+ * CreateRelationSchema
+ * Schema for creating a relation
+ */
+export const zCreateRelationSchema = z.object({
+  type: zRelationTypeSchema,
+  startedAt: z.optional(z.union([z.string(), z.null()])),
+  endedAt: z.optional(z.union([z.string(), z.null()])),
+  member1Id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  member2Id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+});
+
+/**
+ * UpdateRelationSchema
+ * Schema for updating a relation (dates only)
+ */
+export const zUpdateRelationSchema = z.object({
+  startedAt: z.optional(z.union([z.string(), z.null()])),
+  endedAt: z.optional(z.union([z.string(), z.null()])),
+});
+
+/**
+ * BanAuthUserSchema
+ * Schema for banning a user
+ */
+export const zBanAuthUserSchema = z.object({
+  banReason: z.union([z.string(), z.null()]),
+  banExpires: z.union([z.string(), z.null()]),
+});
+
+/**
+ * UpdateUserUiPreferencesSchema
+ * Schema for updating a user's ui preferences
+ */
+export const zUpdateUserUiPreferencesSchema = z.object({
+  theme: z.optional(z.enum(["dark", "light"])),
+  language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
+  primaryColor: z.optional(
+    z.enum(["emerald", "blue", "violet", "amber", "rose"]),
+  ),
+});
+
+/**
+ * UpdateUserEmailPreferencesSchema
+ * Schema for updating a user's email preferences
+ */
+export const zUpdateUserEmailPreferencesSchema = z.object({
+  newContent: z.optional(z.boolean()),
+  eventsReminders: z.optional(z.boolean()),
+  recaps: z.optional(z.boolean()),
+});
+
+/**
+ * MemberGenderSchema
+ * Schema for a member's gender
+ */
+export const zMemberGenderSchema = z.enum([
+  "male",
+  "female",
+  "other",
+  "unknown",
+]);
+
+/**
+ * CreateAuthUserSchema
+ * Pass an auth user create input if the member should also have an account
+ */
+export const zCreateAuthUserSchema = z.object({
+  email: z
+    .email()
+    .regex(
+      /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+    ),
+  role: z.optional(z.enum(["user", "admin"])),
+  password: z.optional(z.string()),
+  language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+  emailPreferences: z.optional(
+    z.object({
+      newContent: z.boolean(),
+      eventsReminders: z.boolean(),
+      recaps: z.boolean(),
+    }),
+  ),
+});
+
+/**
+ * CreateMemberSchema
+ * Schema for creating a member
+ */
+export const zCreateMemberSchema = z.object({
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  gender: zMemberGenderSchema,
+  birthName: z.optional(z.union([z.string(), z.null()])),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  address: z.optional(z.union([z.string(), z.null()])),
+  city: z.optional(z.union([z.string(), z.null()])),
+  zip: z.optional(z.union([z.string(), z.null()])),
+  country: z.optional(z.union([z.string(), z.null()])),
+  phoneNumber: z.optional(z.union([z.string(), z.null()])),
+  email: z.optional(
+    z.union([
+      z.union([
+        z.literal(""),
+        z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+      ]),
+      z.null(),
+    ]),
+  ),
+  birthDate: z.optional(z.union([z.string(), z.null()])),
+  deathDate: z.optional(z.union([z.string(), z.null()])),
+  relations: z.optional(
+    z.array(
+      z.object({
+        type: zRelationTypeSchema,
+        memberId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+    ),
+  ),
+  authUser: z.optional(zCreateAuthUserSchema),
+});
+
+/**
+ * UpdateMemberSchema
+ * Schema for updating a member
+ */
+export const zUpdateMemberSchema = z.object({
+  firstName: z.optional(z.string().min(1)),
+  lastName: z.optional(z.string().min(1)),
+  gender: z.optional(zMemberGenderSchema),
+  birthName: z.optional(z.union([z.string(), z.null()])),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  address: z.optional(z.union([z.string(), z.null()])),
+  city: z.optional(z.union([z.string(), z.null()])),
+  zip: z.optional(z.union([z.string(), z.null()])),
+  country: z.optional(z.union([z.string(), z.null()])),
+  phoneNumber: z.optional(z.union([z.string(), z.null()])),
+  email: z.optional(
+    z.union([
+      z.union([
+        z.literal(""),
+        z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+      ]),
+      z.null(),
+    ]),
+  ),
+  birthDate: z.optional(z.union([z.string(), z.null()])),
+  deathDate: z.optional(z.union([z.string(), z.null()])),
+  relations: z.optional(
+    z.array(
+      z.object({
+        type: zRelationTypeSchema,
+        memberId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+    ),
+  ),
+  authUser: z.optional(
+    z.union([
+      z.object({
+        email: z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+        role: z.optional(z.enum(["user", "admin"])),
+        password: z.optional(z.string()),
+        language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+        emailPreferences: z.optional(
+          z.object({
+            newContent: z.boolean(),
+            eventsReminders: z.boolean(),
+            recaps: z.boolean(),
+          }),
+        ),
+      }),
+      z.object({
+        email: z.optional(
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ),
+        role: z.optional(z.enum(["user", "admin"])),
+        language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+        emailPreferences: z.optional(
+          z.object({
+            newContent: z.boolean(),
+            eventsReminders: z.boolean(),
+            recaps: z.boolean(),
+          }),
+        ),
+      }),
+    ]),
+  ),
+  createdBy: z.optional(
     z
       .uuid()
       .regex(
@@ -18,40 +386,363 @@ export const zCreateCommentSchema = z.object({
 });
 
 /**
- * PostContentSchema
- * Schema for content items (text, image, video)
+ * ReactionTypeSchema
+ * Schema for a reaction type
  */
-export const zPostContentSchema = z.union([
+export const zReactionTypeSchema = z.enum(["like", "love", "smile", "frown"]);
+
+/**
+ * CreateReactionSchema
+ * Schema for creating a reaction
+ */
+export const zCreateReactionSchema = z.object({
+  type: zReactionTypeSchema,
+  postId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  commentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+});
+
+/**
+ * RemoveReactionSchema
+ * Schema for removing a reaction
+ */
+export const zRemoveReactionSchema = z.object({
+  postId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  commentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  type: zReactionTypeSchema,
+});
+
+/**
+ * MediaSchema
+ * Schema for a media
+ */
+export const zMediaSchema = z.object({
+  id: z.string(),
+  type: z.enum(["image", "video", "audio"]),
+  url: z.string(),
+  uploadedBy: z.union([
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    z.null(),
+  ]),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/**
+ * MediaTypeSchema
+ * Schema for a media type
+ */
+export const zMediaTypeSchema = z.enum(["image", "video", "audio"]);
+
+export const zPostMultiple = z.array(zMediaSchema);
+
+/**
+ * NotificationSchema
+ * Schema for a notification
+ */
+export const zNotificationSchema = z.union([
   z.object({
-    type: z.literal("text"),
-    data: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    targetId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    archivedAt: z.union([z.string(), z.null()]),
+    type: z.enum(["MENTIONED_IN_POST"]),
+    post: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      title: z.union([z.string(), z.null()]),
+      author: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        firstName: z.string(),
+        lastName: z.string(),
+        nickname: z.union([z.string(), z.null()]),
+      }),
+    }),
   }),
   z.object({
-    type: z.literal("image"),
-    data: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    targetId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    archivedAt: z.union([z.string(), z.null()]),
+    type: z.enum(["MENTIONED_IN_COMMENT", "NEW_COMMENT"]),
+    comment: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      post: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        title: z.union([z.string(), z.null()]),
+      }),
+      author: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        firstName: z.string(),
+        lastName: z.string(),
+        nickname: z.union([z.string(), z.null()]),
+      }),
+    }),
   }),
   z.object({
-    type: z.literal("video"),
-    data: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    targetId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    archivedAt: z.union([z.string(), z.null()]),
+    type: z.enum(["MENTIONED_IN_EVENT", "INVITED_TO_EVENT"]),
+    event: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      title: z.string(),
+      date: z.string(),
+      author: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        firstName: z.string(),
+        lastName: z.string(),
+        nickname: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+  z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    targetId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    archivedAt: z.union([z.string(), z.null()]),
+    type: z.enum(["NEW_REACTION"]),
+    reaction: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      type: z.enum(["like", "love", "smile", "frown"]),
+      author: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        firstName: z.string(),
+        lastName: z.string(),
+        nickname: z.union([z.string(), z.null()]),
+      }),
+      post: z.union([
+        z.object({
+          id: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          title: z.union([z.string(), z.null()]),
+        }),
+        z.null(),
+      ]),
+      comment: z.union([
+        z.object({
+          id: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          postId: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+        z.null(),
+      ]),
+    }),
   }),
 ]);
 
 /**
- * CreatePostSchema
- * Schema for creating/updating a post
+ * NotificationsSchema
+ * Schema for a list of notifications
  */
-export const zCreatePostSchema = z.object({
-  title: z.string().min(1),
-  content: z.array(zPostContentSchema),
+export const zNotificationsSchema = z.array(zNotificationSchema);
+
+/**
+ * EventMemberSchema
+ * Schema for event member references
+ */
+export const zEventMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string(),
+  lastName: z.string(),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
 });
 
 /**
- * UpdatePostSchema
- * Schema for updating a post
+ * EventSchema
+ * Schema for an event
  */
-export const zUpdatePostSchema = z.object({
-  title: z.optional(z.string().min(1)),
-  content: z.optional(z.array(zPostContentSchema)),
+export const zEventSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  title: z.string(),
+  description: z.union([z.string(), z.null()]),
+  startDate: z.string(),
+  endDate: z.string(),
+  createdAt: z.string(),
+  allDay: z.boolean(),
+  type: z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"]),
+  recurrence: z.union([
+    z.object({
+      freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+      interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+      count: z.optional(z.int().gt(0).lte(9007199254740991)),
+      until: z.optional(z.string()),
+      byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+    }),
+    z.null(),
+  ]),
+  public: z.boolean(),
+  createdBy: zEventMemberSchema,
+  guests: z.array(zEventMemberSchema),
+  post: z.union([
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      title: z.union([z.string(), z.null()]),
+    }),
+    z.null(),
+  ]),
+});
+
+export const zGetDefault = z.array(zEventSchema);
+
+/**
+ * ReactionMemberSchema
+ * Schema for a reaction member
+ */
+export const zReactionMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+});
+
+/**
+ * CommentReactionSchema
+ * Schema for a comment reaction
+ */
+export const zCommentReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: zReactionTypeSchema,
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  member: zReactionMemberSchema,
+});
+
+/**
+ * CommentStatsSchema
+ * Schema for comment reaction stats
+ */
+export const zCommentStatsSchema = z.object({
+  likes: z.number().default(0),
+  loves: z.number().default(0),
+  smiles: z.number().default(0),
+  frowns: z.number().default(0),
+  hasLiked: z.boolean().default(false),
+  hasLoved: z.boolean().default(false),
+  hasSmiled: z.boolean().default(false),
+  hasFrowned: z.boolean().default(false),
 });
 
 /**
@@ -65,44 +756,31 @@ export const zCommentSchema = z.object({
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
   content: z.string(),
-  authorName: z.union([z.string(), z.null()]),
   createdAt: z.string(),
-  user: z.union([
+  updatedAt: z.union([z.string(), z.null()]),
+  author: z.union([
     z.object({
       id: z
         .uuid()
         .regex(
           /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
         ),
-      name: z.string(),
+      firstName: z.string().min(1),
+      lastName: z.string().min(1),
+      nickname: z.optional(z.union([z.string(), z.null()])),
+      avatar: z.optional(z.string()),
     }),
     z.null(),
   ]),
-  parentId: z.union([
-    z
-      .uuid()
-      .regex(
-        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-      ),
-    z.null(),
-  ]),
-  replyIds: z.optional(
-    z.array(
-      z
-        .uuid()
-        .regex(
-          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-        ),
-    ),
-  ),
-  replyCount: z.optional(z.number()),
+  reactions: z.array(zCommentReactionSchema),
+  stats: zCommentStatsSchema,
 });
 
 /**
- * CommentsSchema
- * Schema for a paginated list of comments
+ * CommentPaginatedSchema
+ * Schema for a paginated comment
  */
-export const zCommentsSchema = z.object({
+export const zCommentPaginatedSchema = z.object({
   data: z.array(zCommentSchema),
   meta: z.object({
     offset: z.number(),
@@ -113,105 +791,233 @@ export const zCommentsSchema = z.object({
 });
 
 /**
- * PostVersionSchema
- * Schema for a post version
+ * PostSchema
+ * Schema for a post
  */
-export const zPostVersionSchema = z.object({
+export const zPostSchema = z.object({
   id: z
     .uuid()
     .regex(
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
-  title: z.string(),
+  title: z.union([z.string(), z.null()]),
+  content: z.union([z.string(), z.null()]),
+  publishedAt: z.union([z.string(), z.null()]),
   createdAt: z.string(),
-});
-
-/**
- * UserPostSchema
- * Schema for a user's post
- */
-export const zUserPostSchema = z.object({
-  id: z
-    .uuid()
-    .regex(
-      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
-    ),
-  slug: z.optional(z.union([z.string(), z.null()])),
-  title: z.string(),
-  content: z.array(zPostContentSchema),
-  versions: z.array(zPostVersionSchema),
-  publishedAt: z.optional(z.union([z.string(), z.null()])),
-  type: z.enum(["published", "draft"]),
-  commentCount: z.optional(z.number()),
-});
-
-/**
- * UserPostsSchema
- * Schema for a list of user's posts
- */
-export const zUserPostsSchema = z.object({
-  data: z.array(
+  updatedAt: z.union([z.string(), z.null()]),
+  author: z.union([
     z.object({
       id: z
         .uuid()
         .regex(
           /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
         ),
-      slug: z.optional(z.union([z.string(), z.null()])),
-      title: z.string(),
-      versions: z.array(zPostVersionSchema),
-      publishedAt: z.optional(z.union([z.string(), z.null()])),
-      type: z.enum(["published", "draft"]),
-      commentCount: z.optional(z.number()),
-      contentPreview: zPostContentSchema,
+      firstName: z.string().min(1),
+      lastName: z.string().min(1),
+      nickname: z.optional(z.union([z.string(), z.null()])),
+      avatar: z.optional(z.string()),
     }),
-  ),
-  meta: z.object({
-    offset: z.number(),
-    pageSize: z.number(),
-    itemCount: z.number(),
-    hasMore: z.boolean(),
-  }),
-});
-
-/**
- * PublicPostSchema
- * A public post
- */
-export const zPublicPostSchema = z.object({
-  title: z.string(),
-  author: z.object({
-    name: z.string(),
-  }),
-  content: z.array(zPostContentSchema),
-  publishedAt: z.string(),
-  slug: z.optional(z.string()),
-  commentCount: z.optional(z.number()),
-});
-
-/**
- * PublicPostsSchema
- * A list of public posts
- */
-export const zPublicPostsSchema = z.object({
-  data: z.array(
+    z.null(),
+  ]),
+  comments: z.array(
     z.object({
-      title: z.string(),
-      author: z.object({
-        name: z.string(),
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      content: z.string(),
+      createdAt: z.string(),
+      updatedAt: z.union([z.string(), z.null()]),
+      author: z.union([
+        z.object({
+          id: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          firstName: z.string().min(1),
+          lastName: z.string().min(1),
+          nickname: z.optional(z.union([z.string(), z.null()])),
+          avatar: z.optional(z.string()),
+        }),
+        z.null(),
+      ]),
+      reactions: z.array(
+        z.object({
+          id: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+          type: z.enum(["like", "love", "smile", "frown"]),
+          createdAt: z.string(),
+          updatedAt: z.union([z.string(), z.null()]),
+          member: z.object({
+            id: z
+              .uuid()
+              .regex(
+                /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+              ),
+            firstName: z.string().min(1),
+            lastName: z.string().min(1),
+            nickname: z.optional(z.union([z.string(), z.null()])),
+          }),
+        }),
+      ),
+      stats: z.object({
+        likes: z.number().default(0),
+        loves: z.number().default(0),
+        smiles: z.number().default(0),
+        frowns: z.number().default(0),
+        hasLiked: z.boolean().default(false),
+        hasLoved: z.boolean().default(false),
+        hasSmiled: z.boolean().default(false),
+        hasFrowned: z.boolean().default(false),
       }),
-      publishedAt: z.string(),
-      slug: z.optional(z.string()),
-      commentCount: z.optional(z.number()),
-      contentPreview: zPostContentSchema,
     }),
   ),
+  reactions: z.array(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      type: z.enum(["like", "love", "smile", "frown"]),
+      createdAt: z.string(),
+      updatedAt: z.union([z.string(), z.null()]),
+      member: z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        firstName: z.string().min(1),
+        lastName: z.string().min(1),
+        nickname: z.optional(z.union([z.string(), z.null()])),
+      }),
+    }),
+  ),
+  medias: z.array(
+    z.object({
+      id: z.string(),
+      type: z.enum(["image", "video", "audio"]),
+      url: z.string(),
+    }),
+  ),
+  stats: z.object({
+    likes: z.number().default(0),
+    loves: z.number().default(0),
+    smiles: z.number().default(0),
+    frowns: z.number().default(0),
+    comments: z.number().default(0),
+    hasLiked: z.boolean().default(false),
+    hasLoved: z.boolean().default(false),
+    hasSmiled: z.boolean().default(false),
+    hasFrowned: z.boolean().default(false),
+    hasCommented: z.boolean().default(false),
+  }),
+  event: z.union([
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      startDate: z.string(),
+      endDate: z.string(),
+    }),
+    z.null(),
+  ]),
+});
+
+/**
+ * PostPaginatedSchema
+ * Schema for a paginated list of posts
+ */
+export const zPostPaginatedSchema = z.object({
+  data: z.array(zPostSchema),
   meta: z.object({
     offset: z.number(),
     pageSize: z.number(),
     itemCount: z.number(),
     hasMore: z.boolean(),
   }),
+});
+
+/**
+ * PostCommentSchema
+ * Schema for a post comment
+ */
+export const zPostCommentSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  content: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  author: z.union([
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      firstName: z.string().min(1),
+      lastName: z.string().min(1),
+      nickname: z.optional(z.union([z.string(), z.null()])),
+      avatar: z.optional(z.string()),
+    }),
+    z.null(),
+  ]),
+  reactions: z.array(zCommentReactionSchema),
+  stats: zCommentStatsSchema,
+});
+
+/**
+ * PostReactionSchema
+ * Schema for a post reaction
+ */
+export const zPostReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: zReactionTypeSchema,
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
+  member: zReactionMemberSchema,
+});
+
+/**
+ * PostMediaSchema
+ * Schema for a post media
+ */
+export const zPostMediaSchema = z.object({
+  id: z.string(),
+  type: zMediaTypeSchema,
+  url: z.string(),
+});
+
+/**
+ * PostStatsSchema
+ * Schema for a post stats
+ */
+export const zPostStatsSchema = z.object({
+  likes: z.number().default(0),
+  loves: z.number().default(0),
+  smiles: z.number().default(0),
+  frowns: z.number().default(0),
+  comments: z.number().default(0),
+  hasLiked: z.boolean().default(false),
+  hasLoved: z.boolean().default(false),
+  hasSmiled: z.boolean().default(false),
+  hasFrowned: z.boolean().default(false),
+  hasCommented: z.boolean().default(false),
 });
 
 /**
@@ -225,33 +1031,222 @@ export const zRelationSchema = z.object({
       /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
     ),
   type: z.enum(["parent", "spouse", "partner"]),
+  startedAt: z.optional(z.union([z.string(), z.null()])),
+  endedAt: z.optional(z.union([z.string(), z.null()])),
   createdAt: z.string(),
   updatedAt: z.string(),
-  user: z.object({
+  member1: z.object({
     id: z
       .uuid()
       .regex(
         /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
       ),
-    firstName: z.string(),
-    lastName: z.string(),
+    firstName: z.union([z.string(), z.null()]),
+    lastName: z.union([z.string(), z.null()]),
   }),
-  targetUser: z.object({
+  member2: z.object({
     id: z
       .uuid()
       .regex(
         /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
       ),
-    firstName: z.string(),
-    lastName: z.string(),
+    firstName: z.union([z.string(), z.null()]),
+    lastName: z.union([z.string(), z.null()]),
   }),
 });
 
 /**
- * UserSchema
- * Schema for a user
+ * UiPreferencesSchema
+ * Schema for a member's ui preferences
  */
-export const zUserSchema = z.object({
+export const zUiPreferencesSchema = z.object({
+  theme: z.enum(["dark", "light"]),
+  language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
+  primaryColor: z.enum(["emerald", "blue", "violet", "amber", "rose"]),
+});
+
+/**
+ * MembersStatsSchema
+ * Schema for members stats
+ */
+export const zMembersStatsSchema = z.object({
+  membersCount: z.number(),
+  generationsCount: z.number(),
+  oldestMember: z.optional(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      birthDate: z.string(),
+      name: z.string(),
+      gender: z.optional(zMemberGenderSchema),
+    }),
+  ),
+  youngestMember: z.optional(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      birthDate: z.string(),
+      name: z.string(),
+      gender: z.optional(zMemberGenderSchema),
+    }),
+  ),
+});
+
+/**
+ * AuthUserSchema
+ * Auth user
+ */
+export const zAuthUserSchema = z.object({
+  id: z.string(),
+  email: z
+    .email()
+    .regex(
+      /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+    ),
+  role: z.enum(["user", "admin"]),
+  banned: z.boolean(),
+  banReason: z.union([z.string(), z.null()]),
+  banExpires: z.union([z.string(), z.null()]),
+  uiPreferences: z.object({
+    theme: z.enum(["dark", "light"]),
+    language: z.enum(["fr", "en", "it", "kr", "pl", "system"]),
+    primaryColor: z.enum(["emerald", "blue", "violet", "amber", "rose"]),
+  }),
+  passwordModified: z.boolean(),
+  emailPreferences: z.object({
+    newContent: z.boolean(),
+    eventsReminders: z.boolean(),
+    recaps: z.boolean(),
+  }),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+/**
+ * MemberRelationSchema
+ * Schema for a member relation
+ */
+export const zMemberRelationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  startedAt: z.union([z.string(), z.null()]),
+  endedAt: z.union([z.string(), z.null()]),
+  member: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string(),
+    lastName: z.string(),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+    avatar: z.optional(z.string()),
+    gender: z.enum(["male", "female", "other", "unknown"]),
+    birthDate: z.union([z.string(), z.null()]),
+    deathDate: z.union([z.string(), z.null()]),
+  }),
+});
+
+/**
+ * MemberSchema
+ * Schema for a member
+ */
+export const zMemberSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  birthName: z.optional(z.union([z.string(), z.null()])),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  gender: zMemberGenderSchema,
+  address: z.optional(z.union([z.string(), z.null()])),
+  city: z.optional(z.union([z.string(), z.null()])),
+  zip: z.optional(z.union([z.string(), z.null()])),
+  country: z.optional(z.union([z.string(), z.null()])),
+  phoneNumber: z.optional(z.union([z.string(), z.null()])),
+  email: z.optional(
+    z.union([
+      z.union([
+        z.literal(""),
+        z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+      ]),
+      z.null(),
+    ]),
+  ),
+  birthDate: z.optional(z.union([z.string(), z.null()])),
+  deathDate: z.optional(z.union([z.string(), z.null()])),
+  authUser: z.optional(zAuthUserSchema),
+  avatar: z.optional(z.string()),
+  relations: z.array(zRelationSchema),
+  parents: z.optional(z.array(zMemberRelationSchema)),
+  spouse: z.optional(zMemberRelationSchema),
+  partner: z.optional(zMemberRelationSchema),
+  partners: z.optional(z.array(zMemberRelationSchema)),
+  children: z.optional(z.array(zMemberRelationSchema)),
+  siblings: z.optional(z.array(zMemberRelationSchema)),
+  generation: z.optional(z.number()),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  createdBy: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+});
+
+/**
+ * MemberPaginatedSchema
+ * Schema for a paginated list of members
+ */
+export const zMemberPaginatedSchema = z.object({
+  data: z.array(zMemberSchema),
+  meta: z.object({
+    offset: z.number(),
+    pageSize: z.number(),
+    itemCount: z.number(),
+    hasMore: z.boolean(),
+  }),
+});
+
+/**
+ * AuthUserRoleSchema
+ * Schema for a role
+ */
+export const zAuthUserRoleSchema = z.enum(["user", "admin"]);
+
+/**
+ * EmailPreferencesSchema
+ * Schema for a user's email preferences
+ */
+export const zEmailPreferencesSchema = z.object({
+  newContent: z.boolean(),
+  eventsReminders: z.boolean(),
+  recaps: z.boolean(),
+});
+
+/**
+ * MemberLightSchema
+ * Light schema for a member - used for relations
+ */
+export const zMemberLightSchema = z.object({
   id: z
     .uuid()
     .regex(
@@ -259,36 +1254,104 @@ export const zUserSchema = z.object({
     ),
   firstName: z.string(),
   lastName: z.string(),
-  email: z.union([
-    z
-      .email()
-      .regex(
-        /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
-      ),
-    z.null(),
-  ]),
-  username: z.union([z.string(), z.null()]),
-  role: z.string(),
-  banned: z.boolean(),
-  banReason: z.union([z.string(), z.null()]),
-  banExpires: z.union([z.string(), z.null()]),
-  relations: z.array(zRelationSchema),
-  createdAt: z.string(),
-  updatedAt: z.string(),
+  nickname: z.optional(z.union([z.string(), z.null()])),
+  avatar: z.optional(z.string()),
+  gender: zMemberGenderSchema,
+  birthDate: z.union([z.string(), z.null()]),
+  deathDate: z.union([z.string(), z.null()]),
 });
 
 /**
- * UserPaginatedSchema
- * Schema for a paginated list of users
+ * GenealogyTreeItemSchema
+ * Schema for a genealogy tree
  */
-export const zUserPaginatedSchema = z.object({
-  data: z.array(zUserSchema),
-  meta: z.object({
-    offset: z.number(),
-    pageSize: z.number(),
-    itemCount: z.number(),
-    hasMore: z.boolean(),
+export const zGenealogyTreeItemSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  partners: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  pastPartners: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  siblings: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  parents: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  children: z.array(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  member: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    firstName: z.string(),
+    lastName: z.string(),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+    avatar: z.optional(z.string()),
+    gender: z.enum(["male", "female", "other", "unknown"]),
+    birthDate: z.union([z.string(), z.null()]),
+    deathDate: z.union([z.string(), z.null()]),
   }),
+});
+
+export const zGetIdGenealogyTree = z.array(zGenealogyTreeItemSchema);
+
+/**
+ * ReactionSchema
+ * Schema for a reaction
+ */
+export const zReactionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: zReactionTypeSchema,
+  commentId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  postId: z.optional(
+    z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  ),
+  member: zReactionMemberSchema,
+  createdAt: z.string(),
+  updatedAt: z.union([z.string(), z.null()]),
 });
 
 /**
@@ -304,17 +1367,7 @@ export const zPaginationQuerySchema = z.object({
  * SortingQueryStringSchema
  * Schema for sorting items
  */
-export const zSortingQueryStringSchema = z.array(
-  z.object({
-    property: z.union([
-      z.literal("firstName"),
-      z.literal("lastName"),
-      z.literal("email"),
-      z.literal("createdAt"),
-    ]),
-    direction: z.enum(["asc", "desc"]),
-  }),
-);
+export const zSortingQueryStringSchema = z.string();
 
 /**
  * FilterQueryStringSchema
@@ -322,32 +1375,189 @@ export const zSortingQueryStringSchema = z.array(
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
  * <br> Available properties: firstName, lastName, email
  */
-export const zFilterQueryStringSchema = z.array(
-  z.object({
-    property: z.union([
-      z.literal("firstName"),
-      z.literal("lastName"),
-      z.literal("email"),
-    ]),
-    rule: z.enum([
-      "eq",
-      "neq",
-      "gt",
-      "gte",
-      "lt",
-      "lte",
-      "like",
-      "nlike",
-      "in",
-      "nin",
-      "isnull",
-      "isnotnull",
-    ]),
-    value: z.optional(z.string()),
-  }),
-);
+export const zFilterQueryStringSchema = z.string();
 
-export const zCommentsControllerPostSlug = z.string();
+/**
+ * PostNotificationSchema
+ * Schema for a post notification
+ */
+export const zPostNotificationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  targetId: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  archivedAt: z.union([z.string(), z.null()]),
+  type: z.enum(["MENTIONED_IN_POST"]),
+  post: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    title: z.union([z.string(), z.null()]),
+    author: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      firstName: z.string(),
+      lastName: z.string(),
+      nickname: z.union([z.string(), z.null()]),
+    }),
+  }),
+});
+
+/**
+ * CommentNotificationSchema
+ * Schema for a comment notification
+ */
+export const zCommentNotificationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  targetId: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  archivedAt: z.union([z.string(), z.null()]),
+  type: z.enum(["MENTIONED_IN_COMMENT", "NEW_COMMENT"]),
+  comment: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    post: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      title: z.union([z.string(), z.null()]),
+    }),
+    author: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      firstName: z.string(),
+      lastName: z.string(),
+      nickname: z.union([z.string(), z.null()]),
+    }),
+  }),
+});
+
+/**
+ * EventNotificationSchema
+ * Schema for a event notification
+ */
+export const zEventNotificationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  targetId: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  archivedAt: z.union([z.string(), z.null()]),
+  type: z.enum(["MENTIONED_IN_EVENT", "INVITED_TO_EVENT"]),
+  event: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    title: z.string(),
+    date: z.string(),
+    author: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      firstName: z.string(),
+      lastName: z.string(),
+      nickname: z.union([z.string(), z.null()]),
+    }),
+  }),
+});
+
+/**
+ * ReactionNotificationSchema
+ * Schema for a reaction notification
+ */
+export const zReactionNotificationSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  targetId: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  archivedAt: z.union([z.string(), z.null()]),
+  type: z.enum(["NEW_REACTION"]),
+  reaction: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    type: zReactionTypeSchema,
+    author: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      firstName: z.string(),
+      lastName: z.string(),
+      nickname: z.union([z.string(), z.null()]),
+    }),
+    post: z.union([
+      z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        title: z.union([z.string(), z.null()]),
+      }),
+      z.null(),
+    ]),
+    comment: z.union([
+      z.object({
+        id: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        postId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+      z.null(),
+    ]),
+  }),
+});
 
 export const zAppControllerGetHelloData = z.object({
   body: z.optional(z.never()),
@@ -355,58 +1565,131 @@ export const zAppControllerGetHelloData = z.object({
   query: z.optional(z.never()),
 });
 
-export const zUserControllerGetUsersData = z.object({
+export const zMembersControllerGetStatsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for members stats
+ */
+export const zMembersControllerGetStatsResponse = zMembersStatsSchema;
+
+export const zMembersControllerGetUsersData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.object({
-    filter: z.array(
-      z.object({
-        property: z.union([
-          z.literal("firstName"),
-          z.literal("lastName"),
-          z.literal("email"),
-        ]),
-        rule: z.enum([
-          "eq",
-          "neq",
-          "gt",
-          "gte",
-          "lt",
-          "lte",
-          "like",
-          "nlike",
-          "in",
-          "nin",
-          "isnull",
-          "isnotnull",
-        ]),
-        value: z.optional(z.string()),
-      }),
-    ),
-    sort: z.array(
-      z.object({
-        property: z.union([
-          z.literal("firstName"),
-          z.literal("lastName"),
-          z.literal("email"),
-          z.literal("createdAt"),
-        ]),
-        direction: z.enum(["asc", "desc"]),
-      }),
-    ),
-    pagination: z.object({
-      offset: z.int().gte(0).lte(9007199254740991).default(0),
-      pageSize: z.int().gte(1).lte(100).default(20),
-    }),
+    filter: z.optional(z.string()),
+    sort: z.optional(z.string()),
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
   }),
 });
 
 /**
- * Schema for a paginated list of users
+ * Schema for a paginated list of members
  */
-export const zUserControllerGetUsersResponse = zUserPaginatedSchema;
+export const zMembersControllerGetUsersResponse = zMemberPaginatedSchema;
 
-export const zUserControllerGetByIdData = z.object({
+export const zMembersControllerCreateData = z.object({
+  body: z.object({
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    gender: z.enum(["male", "female", "other", "unknown"]),
+    birthName: z.optional(z.union([z.string(), z.null()])),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+    address: z.optional(z.union([z.string(), z.null()])),
+    city: z.optional(z.union([z.string(), z.null()])),
+    zip: z.optional(z.union([z.string(), z.null()])),
+    country: z.optional(z.union([z.string(), z.null()])),
+    phoneNumber: z.optional(z.union([z.string(), z.null()])),
+    email: z.optional(
+      z.union([
+        z.union([
+          z.literal(""),
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ]),
+        z.null(),
+      ]),
+    ),
+    birthDate: z.optional(z.union([z.string(), z.null()])),
+    deathDate: z.optional(z.union([z.string(), z.null()])),
+    relations: z.optional(
+      z.array(
+        z.object({
+          type: z.enum(["parent", "spouse", "partner"]),
+          memberId: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+      ),
+    ),
+    authUser: z.optional(
+      z.object({
+        email: z
+          .email()
+          .regex(
+            /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+          ),
+        role: z.optional(z.enum(["user", "admin"])),
+        password: z.optional(z.string()),
+        language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+        emailPreferences: z.optional(
+          z.object({
+            newContent: z.boolean(),
+            eventsReminders: z.boolean(),
+            recaps: z.boolean(),
+          }),
+        ),
+      }),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a member
+ */
+export const zMembersControllerCreateResponse = zMemberSchema;
+
+export const zMembersControllerSearchData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.object({
+    hasAccount: z.optional(z.boolean()),
+    search: z.string(),
+    sort: z.optional(z.string()),
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
+  }),
+});
+
+/**
+ * Schema for a paginated list of members
+ */
+export const zMembersControllerSearchResponse = zMemberPaginatedSchema;
+
+export const zMembersControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zMembersControllerGetByIdData = z.object({
   body: z.optional(z.never()),
   path: z.object({
     id: z.string(),
@@ -415,263 +1698,89 @@ export const zUserControllerGetByIdData = z.object({
 });
 
 /**
- * Schema for a user
+ * Schema for a member
  */
-export const zUserControllerGetByIdResponse = zUserSchema;
+export const zMembersControllerGetByIdResponse = zMemberSchema;
 
-export const zPostControllerGetUserPostsData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.object({
-    filter: z.optional(
-      z.array(
-        z.object({
-          property: z.literal("title"),
-          rule: z.enum([
-            "eq",
-            "neq",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "like",
-            "nlike",
-            "in",
-            "nin",
-            "isnull",
-            "isnotnull",
-          ]),
-          value: z.optional(z.string()),
-        }),
-      ),
-    ),
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("title"), z.literal("createdAt")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
-  }),
-});
-
-/**
- * Schema for a list of user's posts
- */
-export const zPostControllerGetUserPostsResponse = zUserPostsSchema;
-
-export const zPostControllerCreatePostData = z.object({
+export const zMembersControllerUpdateData = z.object({
   body: z.object({
-    title: z.string().min(1),
-    content: z.array(
+    firstName: z.optional(z.string().min(1)),
+    lastName: z.optional(z.string().min(1)),
+    gender: z.optional(z.enum(["male", "female", "other", "unknown"])),
+    birthName: z.optional(z.union([z.string(), z.null()])),
+    nickname: z.optional(z.union([z.string(), z.null()])),
+    address: z.optional(z.union([z.string(), z.null()])),
+    city: z.optional(z.union([z.string(), z.null()])),
+    zip: z.optional(z.union([z.string(), z.null()])),
+    country: z.optional(z.union([z.string(), z.null()])),
+    phoneNumber: z.optional(z.union([z.string(), z.null()])),
+    email: z.optional(
+      z.union([
+        z.union([
+          z.literal(""),
+          z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+        ]),
+        z.null(),
+      ]),
+    ),
+    birthDate: z.optional(z.union([z.string(), z.null()])),
+    deathDate: z.optional(z.union([z.string(), z.null()])),
+    relations: z.optional(
+      z.array(
+        z.object({
+          type: z.enum(["parent", "spouse", "partner"]),
+          memberId: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+      ),
+    ),
+    authUser: z.optional(
       z.union([
         z.object({
-          type: z.literal("text"),
-          data: z.string(),
+          email: z
+            .email()
+            .regex(
+              /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+            ),
+          role: z.optional(z.enum(["user", "admin"])),
+          password: z.optional(z.string()),
+          language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+          emailPreferences: z.optional(
+            z.object({
+              newContent: z.boolean(),
+              eventsReminders: z.boolean(),
+              recaps: z.boolean(),
+            }),
+          ),
         }),
         z.object({
-          type: z.literal("image"),
-          data: z.string(),
-        }),
-        z.object({
-          type: z.literal("video"),
-          data: z.string(),
+          email: z.optional(
+            z
+              .email()
+              .regex(
+                /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/,
+              ),
+          ),
+          role: z.optional(z.enum(["user", "admin"])),
+          language: z.optional(z.enum(["fr", "en", "it", "kr", "pl"])),
+          emailPreferences: z.optional(
+            z.object({
+              newContent: z.boolean(),
+              eventsReminders: z.boolean(),
+              recaps: z.boolean(),
+            }),
+          ),
         }),
       ]),
     ),
-  }),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a user's post
- */
-export const zPostControllerCreatePostResponse = zUserPostSchema;
-
-export const zPostControllerGetUserPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a user's post
- */
-export const zPostControllerGetUserPostResponse = zUserPostSchema;
-
-export const zPostControllerUpdatePostData = z.object({
-  body: z.object({
-    title: z.optional(z.string().min(1)),
-    content: z.optional(
-      z.array(
-        z.union([
-          z.object({
-            type: z.literal("text"),
-            data: z.string(),
-          }),
-          z.object({
-            type: z.literal("image"),
-            data: z.string(),
-          }),
-          z.object({
-            type: z.literal("video"),
-            data: z.string(),
-          }),
-        ]),
-      ),
-    ),
-  }),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * Schema for a user's post
- */
-export const zPostControllerUpdatePostResponse = zUserPostSchema;
-
-export const zPostControllerPublishPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zPostControllerUnpublishPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    id: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-export const zPublicPostControllerGetRandomPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.optional(z.never()),
-});
-
-/**
- * A public post
- */
-export const zPublicPostControllerGetRandomPostResponse = zPublicPostSchema;
-
-export const zPublicPostControllerGetPostData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    slug: z.string(),
-  }),
-  query: z.optional(z.never()),
-});
-
-/**
- * A public post
- */
-export const zPublicPostControllerGetPostResponse = zPublicPostSchema;
-
-export const zPublicPostControllerGetPostsData = z.object({
-  body: z.optional(z.never()),
-  path: z.optional(z.never()),
-  query: z.object({
-    filter: z.optional(
-      z.array(
-        z.object({
-          property: z.literal("title"),
-          rule: z.enum([
-            "eq",
-            "neq",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "like",
-            "nlike",
-            "in",
-            "nin",
-            "isnull",
-            "isnotnull",
-          ]),
-          value: z.optional(z.string()),
-        }),
-      ),
-    ),
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("title"), z.literal("createdAt")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
-  }),
-});
-
-/**
- * A list of public posts
- */
-export const zPublicPostControllerGetPostsResponse = zPublicPostsSchema;
-
-export const zCommentsControllerGetCommentsData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    postSlug: z.string(),
-  }),
-  query: z.object({
-    filter: z.optional(
-      z.array(
-        z.object({
-          property: z.literal("content"),
-          rule: z.enum([
-            "eq",
-            "neq",
-            "gt",
-            "gte",
-            "lt",
-            "lte",
-            "like",
-            "nlike",
-            "in",
-            "nin",
-            "isnull",
-            "isnotnull",
-          ]),
-          value: z.optional(z.string()),
-        }),
-      ),
-    ),
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("createdAt"), z.literal("authorName")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
-      ),
-    ),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
-  }),
-});
-
-/**
- * Schema for a paginated list of comments
- */
-export const zCommentsControllerGetCommentsResponse = zCommentsSchema;
-
-export const zCommentsControllerCreateCommentData = z.object({
-  body: z.object({
-    content: z.string().min(1).max(1000),
-    parentId: z.optional(
+    createdBy: z.optional(
       z
         .uuid()
         .regex(
@@ -680,7 +1789,563 @@ export const zCommentsControllerCreateCommentData = z.object({
     ),
   }),
   path: z.object({
-    postSlug: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a member
+ */
+export const zMembersControllerUpdateResponse = zMemberSchema;
+
+export const zMembersControllerGetPostsData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.object({
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
+  }),
+});
+
+/**
+ * Schema for a paginated list of posts
+ */
+export const zMembersControllerGetPostsResponse = zPostPaginatedSchema;
+
+export const zMembersControllerGetGenealogyTreeData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z.string(),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Successful response
+ */
+export const zMembersControllerGetGenealogyTreeResponse = zGetIdGenealogyTree;
+
+export const zRelationsControllerCreateData = z.object({
+  body: z.object({
+    type: z.enum(["parent", "spouse", "partner"]),
+    startedAt: z.optional(z.union([z.string(), z.null()])),
+    endedAt: z.optional(z.union([z.string(), z.null()])),
+    member1Id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    member2Id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a relation
+ */
+export const zRelationsControllerCreateResponse = zRelationSchema;
+
+export const zRelationsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zRelationsControllerUpdateData = z.object({
+  body: z.object({
+    startedAt: z.optional(z.union([z.string(), z.null()])),
+    endedAt: z.optional(z.union([z.string(), z.null()])),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a relation
+ */
+export const zRelationsControllerUpdateResponse = zRelationSchema;
+
+export const zEventsControllerGetAllData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(
+    z.object({
+      date: z.optional(z.string()),
+    }),
+  ),
+});
+
+/**
+ * Successful response
+ */
+export const zEventsControllerGetAllResponse = zGetDefault;
+
+export const zEventsControllerCreateData = z.object({
+  body: z.object({
+    title: z.string().min(1),
+    description: z.optional(z.union([z.string(), z.null()])),
+    startDate: z.string(),
+    endDate: z.string(),
+    allDay: z.optional(z.boolean()),
+    type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
+    recurrence: z.optional(
+      z.union([
+        z.object({
+          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+          count: z.optional(z.int().gt(0).lte(9007199254740991)),
+          until: z.optional(z.string()),
+          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+        }),
+        z.null(),
+      ]),
+    ),
+    public: z.optional(z.boolean()),
+    guestIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerCreateResponse = zEventSchema;
+
+export const zEventsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zEventsControllerGetByIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerGetByIdResponse = zEventSchema;
+
+export const zEventsControllerUpdateData = z.object({
+  body: z.object({
+    title: z.optional(z.string().min(1)),
+    description: z.optional(z.union([z.string(), z.null()])),
+    startDate: z.optional(z.string()),
+    endDate: z.optional(z.string()),
+    allDay: z.optional(z.boolean()),
+    type: z.optional(z.enum(["BIRTHDAY", "EVENT", "ANNIVERSARY"])),
+    recurrence: z.optional(
+      z.union([
+        z.object({
+          freq: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
+          interval: z.optional(z.int().gt(0).lte(9007199254740991)),
+          count: z.optional(z.int().gt(0).lte(9007199254740991)),
+          until: z.optional(z.string()),
+          byweekday: z.optional(z.array(z.int().gte(0).lte(6))),
+        }),
+        z.null(),
+      ]),
+    ),
+    public: z.optional(z.boolean()),
+    guestIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for an event
+ */
+export const zEventsControllerUpdateResponse = zEventSchema;
+
+export const zMediaControllerUploadSingleFileData = z.object({
+  body: z.object({
+    file: z.optional(z.string()),
+    purpose: z.optional(z.enum(["avatar", "post", "gallery"])),
+    entityId: z.optional(z.string()),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a media
+ */
+export const zMediaControllerUploadSingleFileResponse = zMediaSchema;
+
+export const zMediaControllerUploadMultipleFilesData = z.object({
+  body: z.object({
+    files: z.optional(z.array(z.string())),
+    purpose: z.optional(z.enum(["post", "gallery"])),
+    postId: z.optional(z.string()),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Successful response
+ */
+export const zMediaControllerUploadMultipleFilesResponse = zPostMultiple;
+
+export const zNotificationsControllerGetNotificationsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a list of notifications
+ */
+export const zNotificationsControllerGetNotificationsResponse =
+  zNotificationsSchema;
+
+export const zNotificationsControllerArchiveNotificationData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zNotificationsControllerArchiveNotificationsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerGetUiPreferencesData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a member's ui preferences
+ */
+export const zUsersControllerGetUiPreferencesResponse = zUiPreferencesSchema;
+
+export const zUsersControllerBanData = z.object({
+  body: z.object({
+    banReason: z.union([z.string(), z.null()]),
+    banExpires: z.union([z.string(), z.null()]),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerUnbanData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerUpdateUiPreferencesData = z.object({
+  body: z.object({
+    theme: z.optional(z.enum(["dark", "light"])),
+    language: z.optional(z.enum(["fr", "en", "it", "kr", "pl", "system"])),
+    primaryColor: z.optional(
+      z.enum(["emerald", "blue", "violet", "amber", "rose"]),
+    ),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zUsersControllerUpdateEmailPreferencesData = z.object({
+  body: z.object({
+    newContent: z.optional(z.boolean()),
+    eventsReminders: z.optional(z.boolean()),
+    recaps: z.optional(z.boolean()),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zPostsControllerGetPostsData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.object({
+    sort: z.optional(z.string()),
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
+  }),
+});
+
+/**
+ * Schema for a paginated list of posts
+ */
+export const zPostsControllerGetPostsResponse = zPostPaginatedSchema;
+
+export const zPostsControllerCreateData = z.object({
+  body: z.object({
+    title: z.optional(z.string()),
+    content: z.optional(z.string()),
+    mediaIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+    draft: z.optional(z.boolean()),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerCreateResponse = zPostSchema;
+
+export const zPostsControllerGetDraftData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerGetDraftResponse = zPostSchema;
+
+export const zPostsControllerSearchData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.object({
+    search: z.string(),
+    sort: z.optional(z.string()),
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
+  }),
+});
+
+/**
+ * Schema for a paginated list of posts
+ */
+export const zPostsControllerSearchResponse = zPostPaginatedSchema;
+
+export const zPostsControllerRemoveData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+export const zPostsControllerGetByIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerGetByIdResponse = zPostSchema;
+
+export const zPostsControllerUpdateData = z.object({
+  body: z.object({
+    title: z.optional(z.string()),
+    content: z.optional(z.string()),
+    mediaIds: z.optional(
+      z.array(
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      ),
+    ),
+    draft: z.optional(z.boolean()),
+    event: z.optional(
+      z.union([
+        z.object({
+          startDate: z.string(),
+          endDate: z.string(),
+        }),
+        z.null(),
+      ]),
+    ),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerUpdateResponse = zPostSchema;
+
+export const zPostsControllerPublishData = z.object({
+  body: z.object({
+    event: z.optional(
+      z.union([
+        z.object({
+          startDate: z.string(),
+          endDate: z.string(),
+        }),
+        z.null(),
+      ]),
+    ),
+  }),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a post
+ */
+export const zPostsControllerPublishResponse = zPostSchema;
+
+export const zCommentsControllerFindByPostIdData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.object({
+    offset: z.int().gte(0).lte(9007199254740991).default(0),
+    pageSize: z.int().gte(1).lte(100).default(20),
+  }),
+});
+
+/**
+ * Schema for a paginated comment
+ */
+export const zCommentsControllerFindByPostIdResponse = zCommentPaginatedSchema;
+
+export const zCommentsControllerCreateData = z.object({
+  body: z.object({
+    content: z.string(),
+  }),
+  path: z.object({
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
   }),
   query: z.optional(z.never()),
 });
@@ -688,46 +2353,94 @@ export const zCommentsControllerCreateCommentData = z.object({
 /**
  * Schema for a comment
  */
-export const zCommentsControllerCreateCommentResponse = zCommentSchema;
+export const zCommentsControllerCreateResponse = zCommentSchema;
 
-export const zCommentsControllerGetCommentCountData = z.object({
+export const zCommentsControllerRemoveData = z.object({
   body: z.optional(z.never()),
   path: z.object({
-    postSlug: z.string(),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
   }),
   query: z.optional(z.never()),
 });
 
-export const zCommentsControllerGetCommentRepliesData = z.object({
-  body: z.optional(z.never()),
+export const zCommentsControllerUpdateData = z.object({
+  body: z.object({
+    content: z.string(),
+  }),
   path: z.object({
-    commentId: z.string(),
-    postSlug: z.string(),
-  }),
-  query: z.object({
-    sort: z.optional(
-      z.array(
-        z.object({
-          property: z.union([z.literal("createdAt"), z.literal("authorName")]),
-          direction: z.enum(["asc", "desc"]),
-        }),
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
       ),
-    ),
-    offset: z.int().gte(0).lte(9007199254740991).default(0),
-    pageSize: z.int().gte(1).lte(100).default(20),
+    postId: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
   }),
+  query: z.optional(z.never()),
 });
 
 /**
- * Schema for a paginated list of comments
+ * Schema for a comment
  */
-export const zCommentsControllerGetCommentRepliesResponse = zCommentsSchema;
+export const zCommentsControllerUpdateResponse = zCommentSchema;
 
-export const zCommentsControllerDeleteCommentData = z.object({
-  body: z.optional(z.never()),
-  path: z.object({
-    commentId: z.string(),
-    postSlug: z.string(),
+export const zReactionsControllerRemoveData = z.object({
+  body: z.object({
+    postId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    commentId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    type: z.enum(["like", "love", "smile", "frown"]),
   }),
+  path: z.optional(z.never()),
   query: z.optional(z.never()),
 });
+
+export const zReactionsControllerCreateData = z.object({
+  body: z.object({
+    type: z.enum(["like", "love", "smile", "frown"]),
+    postId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+    commentId: z.optional(
+      z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+    ),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Schema for a reaction
+ */
+export const zReactionsControllerCreateResponse = zReactionSchema;

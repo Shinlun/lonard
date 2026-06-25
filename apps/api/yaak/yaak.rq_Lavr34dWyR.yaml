@@ -1,0 +1,35 @@
+type: http_request
+model: http_request
+id: rq_Lavr34dWyR
+createdAt: 2025-10-26T22:38:56.028056
+updatedAt: 2025-10-26T22:39:28.828432
+workspaceId: wk_R2mpdheU2k
+folderId: fl_fzgxBUTxQj
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "title": "Awesome post",
+      "content": "This is an awesome **markdown** post. [lonard](https://lonard.fr) is coming back."
+    }
+bodyType: application/json
+description: ''
+headers:
+  - enabled: true
+    name: Content-Type
+    value: application/json
+    id: HDU4eEktur
+method: POST
+name: create
+sortPriority: 0.001
+url: ${[ api_url ]}/api/posts
+urlParameters:
+  - enabled: false
+    name: :id
+    value: b421e1a8-3f4a-4d64-9da5-bf0e9fde8634
+    id: Gq6EHSZcTp
+  - enabled: true
+    name: ''
+    value: ''
+    id: D4zZXnNiSk

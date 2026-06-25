@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "type": "post",
+      "date": "2025-09-22T12:37:21Z",
+      "post": {
+        "id": "1",
+        "title": "Post 1",
+        "content": "This is the content of [post 1](https://www.google.com) 😘",
+        "publishedAt": "2025-09-22T12:37:21Z",
+        "editedAt": "2025-09-26T14:21:48Z",
+        "author": {
+          "id": "1",
+          "firstName": "James",
+          "lastName": "Doe",
+          "avatar": "https://avatars.githubusercontent.com/u/123456789?v=4"
+        },
+        "stats": {
+          "likes": 10,
+          "loves": 2,
+          "comments": 5
+        }
+      }
+    },
+    {
+      "type": "post",
+      "date": "2025-09-23T12:37:21Z",
+      "post": {
+        "id": "2",
+        "title": "Post 2",
+        "content": "Cake apple pie caramels icing jelly toffee fruitcake. **Soufflé jelly-o jujubes bear claw topping ice cream fruitcake.** Pie candy bonbon pudding apple pie liquorice sugar plum macaroon. Soufflé gummies marzipan chocolate icing tiramisu. Danish muffin marzipan liquorice bonbon soufflé tootsie roll cake. Gummies caramels tart tootsie roll halvah. Sugar plum jelly beans biscuit chocolate biscuit lemon drops bonbon oat cake chocolate. Dessert lollipop macaroon gingerbread muffin croissant sugar plum powder apple pie. Gummies pastry jelly beans marzipan cheesecake cotton candy. Danish lemon drops bear claw liquorice chupa chups soufflé candy canes chocolate cake pie. Bear claw carrot cake jelly sweet roll muffin muffin gingerbread fruitcake. Candy canes marshmallow topping ice cream ice cream. Pastry tootsie roll carrot cake sesame snaps jelly beans. Dragée cupcake chocolate bar toffee apple pie chocolate. Croissant cheesecake bear claw cookie cake bonbon pie carrot cake sesame snaps. Apple pie lemon drops jelly beans chupa chups fruitcake jelly danish liquorice. Bonbon sweet croissant icing apple pie pudding sweet. Biscuit pudding sesame snaps marzipan pastry candy canes jelly powder. Sweet roll pudding carrot cake halvah chocolate cake muffin cotton candy. Tiramisu sugar plum gummi bears cake chocolate toffee. Lemon drops bonbon muffin lemon drops jelly beans jujubes. Wafer danish chocolate lollipop croissant dragée fruitcake. Pie cotton candy lollipop cheesecake liquorice. Sugar plum jujubes dessert wafer cake marshmallow apple pie. Brownie tart macaroon tart ice cream chocolate fruitcake pastry pastry. Tiramisu cookie muffin sweet sweet icing cake. Candy canes brownie tiramisu lemon drops cake gummies. Tootsie roll shortbread gummies lollipop icing shortbread bear claw. Powder marshmallow jujubes fruitcake toffee shortbread pie chupa chups chocolate bar. Pie candy canes jujubes chocolate cake cotton candy shortbread sugar plum sweet roll. Chocolate cake powder jelly beans wafer tart ice cream soufflé topping. Marzipan tiramisu biscuit tart pastry. Gingerbread sesame snaps cake muffin biscuit. Soufflé jelly chocolate apple pie candy lemon drops sweet croissant tootsie roll. Muffin bear claw apple pie tart macaroon bonbon soufflé. Gingerbread candy canes apple pie jelly beans marzipan donut candy canes biscuit. Sesame snaps brownie topping oat cake gummi bears tootsie roll carrot cake pie pie. Sugar plum gingerbread toffee cotton candy jujubes. Cake sweet cake muffin chocolate cake donut pudding. Sweet cookie pie dragée muffin icing. Jelly beans bear claw sweet sugar plum cupcake. Topping jelly icing lollipop jelly muffin lollipop sesame snaps. Toffee cotton candy gummies marzipan candy canes. Bonbon tootsie roll muffin marzipan chocolate cake brownie. Croissant oat cake pie oat cake chupa chups gummi bears macaroon sweet roll. Icing powder cheesecake pudding powder biscuit. Ice cream sugar plum cupcake sweet pastry sesame snaps lemon drops. Caramels powder cake croissant cake pudding bear claw. Cotton candy dessert pastry cheesecake apple pie fruitcake chupa chups. Fruitcake gummi bears cheesecake lemon drops carrot cake cake jelly bonbon chocolate cake. Jujubes toffee brownie pastry carrot cake. Lollipop gummi bears bonbon pastry candy canes gummi bears macaroon jujubes brownie. Gummi bears soufflé tootsie roll gummies fruitcake. Chocolate cake cake tootsie roll cake tart powder caramels dessert. Apple pie apple pie croissant macaroon cheesecake cake apple pie. Wafer gingerbread toffee jujubes croissant croissant cookie. Brownie croissant carrot cake jelly-o gummies topping jelly-o. Bonbon lemon drops cookie oat cake jelly-o ice cream macaroon gummi bears cupcake. Danish ice cream macaroon lemon drops carrot cake gummies. Brownie chupa chups danish soufflé gingerbread. Tiramisu jelly beans fruitcake jelly-o dragée marzipan dessert candy canes. Cake jelly-o chocolate cake bear claw sweet roll pastry gummies toffee. Candy marshmallow candy gummi bears sesame snaps dessert pudding jelly ice cream. Tiramisu sweet jelly gummies cheesecake dessert carrot cake jelly-o gummi bears. Cotton candy tiramisu pudding liquorice jelly-o liquorice. Lollipop topping chocolate cake tiramisu apple pie fruitcake wafer jelly. Lemon drops bear claw jelly pie jujubes chupa chups biscuit.",
+        "publishedAt": "2025-09-23T12:37:21Z",
+        "editedAt": "2025-09-26T14:21:48Z",
+        "author": {
+          "id": "2",
+          "firstName": "Barbara",
+          "lastName": "Doe",
+          "nickname": "Barb"
+        },
+        "stats": {
+          "likes": 24,
+          "loves": 41,
+          "comments": 18
+        }
+      }
+    },
+    {
+      "type": "post",
+      "date": "2025-09-25T12:37:21Z",
+      "post": {
+        "id": "3",
+        "title": "Post 3",
+        "content": "This is the content of post 3",
+        "publishedAt": "2025-09-25T09:11:21Z",
+        "editedAt": "2025-09-26T14:21:48Z",
+        "author": {
+          "id": "3",
+          "firstName": "Emily",
+          "lastName": "Miller"
+        },
+        "stats": {
+          "likes": 26,
+          "loves": 12,
+          "comments": 3
+        }
+      }
+    },
+    {
+      "type": "post",
+      "date": "2025-07-25T09:11:21Z",
+      "post": {
+        "id": "4",
+        "title": "Post 4",
+        "content": "This is a post without an author",
+        "publishedAt": "2025-07-25T09:11:21Z",
+        "editedAt": "2025-08-26T14:21:48Z",
+        "stats": {
+          "likes": 8,
+          "loves": 1,
+          "comments": 2
+        }
+      }
+    },
+    {
+      "type": "event",
+      "date": "2025-09-24T08:44:21Z",
+      "event": {
+        "id": "5",
+        "title": "Event 1",
+        "description": "This is the description of event 1 This is the description of event 1 This is the description of event 1 This is the description of event 1 This is the description of event 1",
+        "startDate": "2025-09-24T08:44:21Z",
+        "endDate": "2025-09-24T12:37:21Z"
+      }
+    }
+  ]
+}

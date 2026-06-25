@@ -1,0 +1,9 @@
+{
+  "subject": "Nouvelle publication",
+  "tagline": "Nouvelle publication",
+  "paragraphs": [
+    "Une nouvelle publication par <strong>{author}</strong> vient d'être postée sur Lonard.",
+    "<div style=\"padding-left:5px;border-left:2px solid #ddd;\"><p>{content}</p></div>"
+  ],
+  "button": "Voir la publication"
+}

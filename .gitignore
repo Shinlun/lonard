@@ -48,3 +48,6 @@ temp
 
 ./packages/openapi-generator/client
 openapi-ts-error-*
+
+# MinIO data
+data/

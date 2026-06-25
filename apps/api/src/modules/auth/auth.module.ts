@@ -8,7 +8,7 @@ import type {
   MiddlewareOptions,
 } from 'better-auth'
 import { MikroOrmModule } from '@mikro-orm/nestjs'
-import { Global, Inject, Module, OnModuleInit, RequestMethod } from '@nestjs/common'
+import { forwardRef, Global, Inject, Module, OnModuleInit, RequestMethod } from '@nestjs/common'
 import {
   DiscoveryModule,
   DiscoveryService,
@@ -17,9 +17,12 @@ import {
 import { toNodeHandler } from 'better-auth/node'
 import { createAuthMiddleware } from 'better-auth/plugins'
 import { EmailModule } from '../email/email.module'
+import { MembersModule } from '../members/members.module'
+import { UsersModule } from '../users/users.module'
 import { AFTER_HOOK_KEY, BEFORE_HOOK_KEY, HOOK_KEY } from './auth.decorator'
 import { Account, Session, User, Verification } from './auth.entity'
 import { AuthGuard } from './auth.guard'
+import { AuthHooks } from './auth.hooks'
 import { AuthService } from './auth.service'
 
 @Global()
@@ -28,10 +31,13 @@ import { AuthService } from './auth.service'
     DiscoveryModule,
     EmailModule,
     MikroOrmModule.forFeature([User, Session, Account, Verification]),
+    forwardRef(() => MembersModule),
+    UsersModule,
   ],
   providers: [
     AuthService,
     AuthGuard,
+    AuthHooks,
   ],
   exports: [
     AuthService,
@@ -95,7 +101,7 @@ export class AuthModule implements NestModule, OnModuleInit {
           responseHeaders?: Headers
         }
       >
-    ) => Promise<void>,
+    ) => Promise<unknown>,
     providerInstance: unknown,
   ) {
     const auth = this.authService.auth
@@ -111,7 +117,7 @@ export class AuthModule implements NestModule, OnModuleInit {
         }
 
         if (hookPath === ctx.path) {
-          await providerMethod.call(providerInstance, ctx)
+          return await providerMethod.call(providerInstance, ctx)
         }
       },
     )

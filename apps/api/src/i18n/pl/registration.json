@@ -1,0 +1,10 @@
+{
+  "subject": "Witamy w Lonard!",
+  "tagline": "Witamy w Lonard! :)",
+  "paragraphs": [
+    "Witaj w Lonard, <strong>{name}</strong>!",
+    "Aby dokończyć rejestrację, zweryfikuj swój adres e-mail, klikając przycisk poniżej:",
+    "Twoje tymczasowe hasło to <strong>{password}</strong>. Prosimy o jego zmianę jak najszybciej po zalogowaniu."
+  ],
+  "button": "ZWERYFIKUJ MOJ E-MAIL"
+}

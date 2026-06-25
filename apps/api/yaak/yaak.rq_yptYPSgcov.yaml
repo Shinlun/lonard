@@ -1,0 +1,26 @@
+type: http_request
+model: http_request
+id: rq_yptYPSgcov
+createdAt: 2026-03-08T20:19:17.648488
+updatedAt: 2026-03-08T20:51:43.734232
+workspaceId: wk_R2mpdheU2k
+folderId: fl_Gsb6CfA6it
+authentication: {}
+authenticationType: null
+body: {}
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: get genealogy tree
+sortPriority: 1000.001
+url: ${[ api_url ]}/api/members/:id/genealogy-tree
+urlParameters:
+  - enabled: true
+    name: :id
+    value: dc07cfbf-55f2-494e-b383-a65fef75b776
+    id: Gq6EHSZcTp
+  - enabled: true
+    name: ''
+    value: ''
+    id: MYz5BPQABW

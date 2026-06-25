@@ -1,0 +1,26 @@
+{
+  "subject": "주간 요약",
+  "tagline": "주간 요약",
+  "lastWeekHeading": "지난주 Lonard 소식",
+  "lastWeekBody": {
+    "one": "{count}개의 게시물이 작성되었습니다",
+    "other": "{count}개의 게시물이 작성되었습니다"
+  },
+  "thisWeekSeePosts": "보기",
+  "thisWeekHeading": "이번 주 Lonard 소식",
+  "thisWeekEvents": {
+    "one": "{count}개의 다가오는 이벤트",
+    "other": "{count}개의 다가오는 이벤트"
+  },
+  "thisWeekBirthdays": {
+    "one": "{count}명이 생일을 맞이합니다",
+    "other": "{count}명이 생일을 맞이합니다"
+  },
+  "thisWeekSeeCalendar": "보기",
+  "notificationsHeading": "알림",
+  "notificationsBody": {
+    "one": "{count}개의 읽지 않은 알림이 있습니다",
+    "other": "{count}개의 읽지 않은 알림이 있습니다"
+  },
+  "thisWeekSeeNotifications": "보기"
+}

@@ -2,12 +2,13 @@ type: http_request
 model: http_request
 id: rq_yuY3FZf2bi
 createdAt: 2025-08-31T22:50:53.775262
-updatedAt: 2025-08-31T22:51:30.977202
+updatedAt: 2025-09-08T12:24:45.184776
 workspaceId: wk_R2mpdheU2k
-folderId: fl_uQYzvgxbQJ
+folderId: fl_Gsb6CfA6it
 authentication: {}
 authenticationType: null
-body: {}
+body:
+  text: ''
 bodyType: application/json
 description: ''
 headers:
@@ -17,6 +18,6 @@ headers:
     id: HEU8Y58MKV
 method: GET
 name: find
-sortPriority: -0.0001
-url: ${[ api_url ]}/api/users
+sortPriority: 0.0
+url: ${[ api_url ]}/api/members
 urlParameters: []

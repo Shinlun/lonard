@@ -1,0 +1,26 @@
+{
+  "subject": "Riepilogo settimanale",
+  "tagline": "Riepilogo settimanale",
+  "lastWeekHeading": "La settimana scorsa su Lonard",
+  "lastWeekBody": {
+    "one": "{count} post è stato pubblicato",
+    "other": "{count} post sono stati pubblicati"
+  },
+  "thisWeekSeePosts": "Vedi",
+  "thisWeekHeading": "Questa settimana su Lonard",
+  "thisWeekEvents": {
+    "one": "{count} evento in arrivo",
+    "other": "{count} eventi in arrivo"
+  },
+  "thisWeekBirthdays": {
+    "one": "{count} persona festeggia il suo compleanno",
+    "other": "{count} persone festeggiano il loro compleanno"
+  },
+  "thisWeekSeeCalendar": "Vedi",
+  "notificationsHeading": "Notifiche",
+  "notificationsBody": {
+    "one": "Hai {count} notifica non letta",
+    "other": "Hai {count} notifiche non lette"
+  },
+  "thisWeekSeeNotifications": "Vedi"
+}

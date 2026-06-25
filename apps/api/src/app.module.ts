@@ -1,16 +1,24 @@
 import { IncomingMessage, ServerResponse } from 'node:http'
+import path from 'node:path'
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
 import { APP_GUARD } from '@nestjs/core'
+import { ScheduleModule } from '@nestjs/schedule'
+import { I18nModule } from 'nestjs-i18n'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
 import { AuthGuard } from './modules/auth/auth.guard'
 import { AuthModule } from './modules/auth/auth.module'
-import { CommentsModule } from './modules/comments/comments.module'
 import { DbModule } from './modules/db/db.module'
 import { EmailModule } from './modules/email/email.module'
-import { PostModule } from './modules/posts/posts.module'
+import { EventsModule } from './modules/events/events.module'
+import { MediaModule } from './modules/media/media.module'
+import { MembersModule } from './modules/members/members.module'
+import { NotificationsModule } from './modules/notifications/notifications.module'
+import { PostsModule } from './modules/posts/posts.module'
+import { ReactionsModule } from './modules/reactions/reactions.module'
 import { RelationsModule } from './modules/relations/relations.module'
+import { ScheduledEmailsModule } from './modules/scheduled-emails/scheduled-emails.module'
 import { UsersModule } from './modules/users/users.module'
 // Interface étendue pour les requêtes Express
 interface ExpressRequest extends IncomingMessage {
@@ -88,16 +96,32 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
         },
       },
     }),
+
+    I18nModule.forRoot({
+      fallbackLanguage: 'fr',
+      loaderOptions: {
+        path: path.join(__dirname, '/i18n/'),
+        watch: true,
+      },
+    }),
+
+    ScheduleModule.forRoot(),
+
     DbModule,
     AuthModule,
     EmailModule,
     NestConfigModule,
 
     // Entities modules
+    PostsModule,
+    MembersModule,
     UsersModule,
+    MediaModule,
     RelationsModule,
-    PostModule,
-    CommentsModule,
+    ReactionsModule,
+    EventsModule,
+    NotificationsModule,
+    ScheduledEmailsModule,
   ],
   controllers: [AppController],
   providers: [

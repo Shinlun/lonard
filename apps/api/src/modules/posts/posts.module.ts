@@ -1,10 +1,22 @@
 import { Module } from '@nestjs/common'
-import { PostController, PublicPostController } from './posts.controller'
-import { PostService } from './posts.service'
+import { EmailModule } from '../email/email.module'
+import { EventsModule } from '../events/events.module'
+import { MediaModule } from '../media/media.module'
+import { NotificationsModule } from '../notifications/notifications.module'
+import { CommentsController } from './comments.controller'
+import { CommentsService } from './comments.service'
+import { PostsController } from './posts.controller'
+import { PostsService } from './posts.service'
 
 @Module({
-  controllers: [PostController, PublicPostController],
-  providers: [PostService],
-  exports: [PostService],
+  imports: [
+    MediaModule,
+    NotificationsModule,
+    EmailModule,
+    EventsModule,
+  ],
+  controllers: [PostsController, CommentsController],
+  providers: [PostsService, CommentsService],
+  exports: [PostsService, CommentsService],
 })
-export class PostModule {}
+export class PostsModule {}

@@ -1,169 +1,65 @@
-import { randomUUID } from 'node:crypto'
-import { EntityManager, FilterQuery } from '@mikro-orm/core'
+import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { Account, Session, User } from '../auth/auth.entity'
-import { AuthService } from '../auth/auth.service'
-import { RelationsService } from '../relations/relations.service'
-import { BanUserDto, CreateUserDto, PaginatedUserDTO, UpdateUserDto, UserDto, UserFiltering, UserPagination, UserSorting } from './contracts/users.contract'
-import { userToDto } from './mappers/users.mapper'
-
-const userPopulate = [
-  'incomingRelations',
-  'incomingRelations.user1',
-  'incomingRelations.user2',
-  'outgoingRelations',
-  'outgoingRelations.user1',
-  'outgoingRelations.user2',
-] as const
+import { User } from '../auth/auth.entity'
+import { BanAuthUserDto, UpdateUserEmailPreferencesDto, UpdateUserUiPreferencesDto } from '../auth/contracts/auth.contract'
 
 @Injectable()
 export class UsersService {
-  constructor(
-    private readonly em: EntityManager,
-    private readonly authService: AuthService,
-    private readonly relationsService: RelationsService,
-  ) {}
+  constructor(private readonly em: EntityManager) {}
 
-  async find(pagination: UserPagination, sort?: UserSorting, filter?: UserFiltering): Promise<PaginatedUserDTO> {
-    const where: FilterQuery<User> = {}
-    const orderBy: Record<string, 'ASC' | 'DESC'> = { createdAt: 'DESC' }
+  async getUiPreferences(userId: string) {
+    const user = await this.em.findOne(User, userId)
 
-    if (filter?.length) {
-      filter.forEach((item) => {
-        if (item.property === 'firstName') {
-          where.firstName = { $like: `%${item.value}%` }
-        }
-        if (item.property === 'lastName') {
-          where.lastName = { $like: `%${item.value}%` }
-        }
-        if (item.property === 'email') {
-          where.email = { $like: `%${item.value}%` }
-        }
-      })
-    }
-
-    if (sort?.length) {
-      sort.forEach((sortItem) => {
-        if (sortItem.property !== 'firstName' && sortItem.property !== 'lastName' && sortItem.property !== 'email') {
-          orderBy[sortItem.property] = sortItem.direction.toUpperCase() as
-          | 'ASC'
-          | 'DESC'
-        }
-      })
-    }
-
-    const [users, total] = await this.em.findAndCount(User, where, {
-      orderBy,
-      limit: pagination.pageSize,
-      offset: pagination.offset,
-      fields: [
-        'id',
-        'name',
-        'firstName',
-        'lastName',
-        'email',
-        'username',
-        'displayUsername',
-        'emailVerified',
-        'role',
-        'banned',
-        'banReason',
-        'banExpires',
-        'createdAt',
-        'updatedAt',
-        'relations',
-      ],
-      populate: userPopulate,
-    })
-
-    return {
-      data: users.map(userToDto),
-      meta: {
-        offset: pagination.offset,
-        pageSize: pagination.pageSize,
-        itemCount: total,
-        hasMore: users.length === pagination.pageSize,
-      },
-    }
+    return user?.uiPreferences
   }
 
-  async getById(id: string): Promise<UserDto> {
-    const user = await this.em.findOne(User, { id }, {
-      populate: userPopulate,
-    })
+  async updateUiPreferences(userId: string, data: UpdateUserUiPreferencesDto) {
+    const user = await this.em.findOne(User, userId)
 
     if (!user) {
       throw new NotFoundException('User not found')
     }
 
-    return userToDto(user)
-  }
-
-  async create(data: CreateUserDto): Promise<User> {
-    const { user } = await this.authService.api.createUser({
-      body: {
-        name: `${data.firstName} ${data.lastName}`,
-        email: data.email ?? `${randomUUID()}@lonard.org`,
-        password: data.password,
-        role: data.role as 'admin' | 'user',
+    this.em.assign(user, {
+      uiPreferences: {
+        theme: data.theme || user.uiPreferences.theme,
+        language: data.language || user.uiPreferences.language,
+        primaryColor: data.primaryColor || user.uiPreferences.primaryColor,
       },
     })
-
-    return this.update(user.id, {
-      firstName: data.firstName,
-      lastName: data.lastName,
-      username: data.username,
-      relations: data.relations,
-    })
-  }
-
-  async update(id: string, data: UpdateUserDto): Promise<User> {
-    const user = await this.em.findOne(User, { id })
-
-    if (!user) {
-      throw new NotFoundException('User not found')
-    }
-
-    const { relations, ...payload } = data
-
-    this.em.assign(user, payload)
-
-    if (relations) {
-      await Promise.all(relations.map(relation => this.relationsService.create({
-        ...relation,
-        user1Id: user.id,
-        user2Id: relation.userId,
-      })))
-    }
 
     await this.em.flush()
 
     return user
   }
 
-  async remove(id: string): Promise<void> {
-    await this.em.transactional(async (em) => {
-      const account = await em.findOne(Account, { user: { id } }, { populate: ['user'] })
+  async getEmailPreferences(userId: string) {
+    const user = await this.em.findOne(User, userId)
 
-      const user = account?.user
-
-      const sessions = await em.find(Session, { user: { id } })
-
-      if (sessions.length) {
-        await Promise.all(sessions.map(async session => em.removeAndFlush(session)))
-      }
-
-      if (account) {
-        await em.removeAndFlush(account)
-      }
-
-      if (user) {
-        await em.removeAndFlush(user)
-      }
-    })
+    return user?.emailPreferences
   }
 
-  async ban(id: string, data: BanUserDto): Promise<void> {
+  async updateEmailPreferences(userId: string, data: UpdateUserEmailPreferencesDto) {
+    const user = await this.em.findOne(User, userId)
+
+    if (!user) {
+      throw new NotFoundException('User not found')
+    }
+
+    this.em.assign(user, {
+      emailPreferences: {
+        newContent: data.newContent ?? user.emailPreferences.newContent,
+        eventsReminders: data.eventsReminders ?? user.emailPreferences.eventsReminders,
+        recaps: data.recaps ?? user.emailPreferences.recaps,
+      },
+    })
+
+    await this.em.flush()
+
+    return user
+  }
+
+  async ban(id: string, data: BanAuthUserDto): Promise<void> {
     const user = await this.em.findOne(User, { id })
 
     if (!user) {

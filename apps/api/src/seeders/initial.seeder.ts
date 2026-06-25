@@ -1,6 +1,7 @@
 import { EntityManager } from '@mikro-orm/core'
 import { Seeder } from '@mikro-orm/seeder'
 import { hashPassword } from 'better-auth/crypto'
+import { Member } from 'src/modules/members/members.entity'
 import { Account, Role, User } from '../modules/auth/auth.entity'
 
 /**
@@ -8,17 +9,22 @@ import { Account, Role, User } from '../modules/auth/auth.entity'
  */
 export class InitialSeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {
+    // Create member
+    const member = new Member()
+    member.firstName = 'James'
+    member.lastName = 'Doe'
+    await em.persistAndFlush(member)
+
     // Create user
     const user = new User()
     user.name = 'James Doe'
-    user.firstName = 'James'
-    user.lastName = 'Doe'
     user.email = 'admin@example.com'
     user.role = Role.ADMIN
     user.banned = false
     user.banReason = null
     user.banExpires = null
     user.emailVerified = true
+    user.member = member
     await em.persistAndFlush(user)
 
     // Create account with password

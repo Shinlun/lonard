@@ -1,78 +1,52 @@
-import { TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller } from '@nestjs/common'
+import { TypedBody, TypedParam, TypedRoute } from '@lonestone/nzoth/server'
+import { Controller, NotFoundException, Session } from '@nestjs/common'
+import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
-import { Admin } from '../auth/auth.decorator'
-import {
-  BanUserDto,
-  banUserSchema,
-  CreateUserDto,
-  createUserSchema,
-  PaginatedUserDTO,
-  UpdateUserDto,
-  updateUserSchema,
-  UserDto,
-  UserFiltering,
-  userFilteringSchema,
-  userPaginatedSchema,
-  UserPagination,
-  userPaginationQuerySchema,
-  userSchema,
-  UserSorting,
-  userSortingSchema,
-} from './contracts/users.contract'
+import { Admin, CurrentUser } from '../auth/auth.decorator'
+import { UiPreferences } from '../auth/auth.entity'
+import { BanAuthUserDto, banAuthUserSchema, uiPreferencesSchema, UpdateUserEmailPreferencesDto, updateUserEmailPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
 import { UsersService } from './users.service'
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @TypedRoute.Get('', userPaginatedSchema)
-  async getUsers(
-    @TypedQuery('pagination', userPaginationQuerySchema) pagination: UserPagination,
-    @TypedQuery('sort', userSortingSchema) sort: UserSorting,
-    @TypedQuery('filter', userFilteringSchema) filter: UserFiltering,
-  ): Promise<PaginatedUserDTO> {
-    return this.usersService.find(pagination, sort, filter)
+  @TypedRoute.Get('me/ui-preferences', uiPreferencesSchema)
+  getUiPreferences(@Session() session: LoggedInBetterAuthSession): UiPreferences {
+    if (!session.user.uiPreferences) {
+      throw new NotFoundException('NO_UI_PREFERENCES')
+    }
+
+    return session.user.uiPreferences
   }
 
-  @TypedRoute.Get(':id', userSchema)
-  async getById(@TypedParam('id', z.string()) id: string): Promise<UserDto> {
-    return this.usersService.getById(id)
-  }
-
-  @TypedRoute.Post('', userSchema)
-  async create(@TypedBody(createUserSchema) body: CreateUserDto): Promise<UserDto> {
-    const user = await this.usersService.create(body)
-
-    return this.usersService.getById(user.id)
-  }
-
-  @TypedRoute.Patch(':id', userSchema)
-  async update(@TypedParam('id', z.string()) id: string, @TypedBody(updateUserSchema) body: UpdateUserDto): Promise<UserDto> {
-    const user = await this.usersService.update(id, body)
-
-    return this.usersService.getById(user.id)
-  }
-
-  @TypedRoute.Delete(':id')
+  @TypedRoute.Post(':id/ban')
   @Admin()
-  remove(@TypedParam('id', z.uuid()) id: string) {
-    return this.usersService.remove(id)
+  async ban(@TypedParam('id', z.uuid()) id: string, @TypedBody(banAuthUserSchema) data: BanAuthUserDto) {
+    return this.usersService.ban(id, data)
   }
 
-  @TypedRoute.Post(':id/ban', userSchema)
-  @Admin()
-  async ban(@TypedParam('id', z.uuid()) id: string, @TypedBody(banUserSchema) data: BanUserDto) {
-    await this.usersService.ban(id, data)
-
-    return this.usersService.getById(id)
-  }
-
-  @TypedRoute.Post(':id/unban', userSchema)
+  @TypedRoute.Post(':id/unban')
   @Admin()
   async unban(@TypedParam('id', z.uuid()) id: string) {
-    await this.usersService.unban(id)
+    return this.usersService.unban(id)
+  }
 
-    return this.usersService.getById(id)
+  @TypedRoute.Patch(':id/ui-preferences')
+  @CurrentUser({ source: 'params', key: 'id' })
+  async updateUiPreferences(
+    @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(updateUserUiPreferencesSchema) data: UpdateUserUiPreferencesDto,
+  ) {
+    return this.usersService.updateUiPreferences(id, data)
+  }
+
+  @TypedRoute.Patch(':id/email-preferences')
+  @CurrentUser({ source: 'params', key: 'id' })
+  async updateEmailPreferences(
+    @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(updateUserEmailPreferencesSchema) data: UpdateUserEmailPreferencesDto,
+  ) {
+    return this.usersService.updateEmailPreferences(id, data)
   }
 }
