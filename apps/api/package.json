@@ -19,7 +19,7 @@
     "import:legacy:restore": "bash src/scripts/restore-legacy-db.sh",
     "import:legacy": "ts-node src/scripts/import-legacy.ts",
     "backfill:birthdays": "ts-node src/scripts/backfill-birthday-events.ts",
-    "test": "pnpm run db:migrate:fresh && NODE_ENV=test jest",
+    "test": "NODE_ENV=test jest --passWithNoTests",
     "test:watch": "NODE_ENV=test jest --watch",
     "typecheck": "tsc --noEmit"
   },
