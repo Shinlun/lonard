@@ -108,7 +108,7 @@ export class S3Service implements StorageClient, OnApplicationBootstrap {
         this.logger.warn(`Bucket "${config.storage.bucket}" already exists.`)
       }
       else {
-        this.logger.error('Error initializing MinIO bucket')
+        this.logger.error('Error initializing storage bucket')
         throw err
       }
     }
