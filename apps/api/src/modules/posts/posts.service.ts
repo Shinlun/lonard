@@ -258,6 +258,9 @@ export class PostsService {
 
       if (post.comments) {
         for (const comment of post.comments) {
+          for (const reaction of comment.reactions) {
+            em.remove(reaction)
+          }
           em.remove(comment)
         }
       }
