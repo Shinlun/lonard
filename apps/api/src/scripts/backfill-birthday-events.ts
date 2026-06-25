@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 /**
  * One-off, idempotent backfill for missing member BIRTHDAY events.
  *
@@ -17,7 +15,6 @@
  * Run with: pnpm --filter @lonestone/api backfill:birthdays
  */
 
-import process from 'node:process'
 import { MikroORM } from '@mikro-orm/postgresql'
 import createMikroOrmOptions from '../config/mikro-orm.config'
 import { Event, EventType } from '../modules/events/events.entity'

@@ -16,11 +16,11 @@ name: get genealogy tree
 sortPriority: 1000.001
 url: ${[ api_url ]}/api/members/:id/genealogy-tree
 urlParameters:
-- enabled: true
-  name: :id
-  value: dc07cfbf-55f2-494e-b383-a65fef75b776
-  id: Gq6EHSZcTp
-- enabled: true
-  name: ''
-  value: ''
-  id: MYz5BPQABW
+  - enabled: true
+    name: :id
+    value: dc07cfbf-55f2-494e-b383-a65fef75b776
+    id: Gq6EHSZcTp
+  - enabled: true
+    name: ''
+    value: ''
+    id: MYz5BPQABW

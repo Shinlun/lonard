@@ -1,16 +1,18 @@
-import { useEffect } from "react"
-import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
+import type {
+  BaseSelection,
+} from 'lexical'
+import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext'
+import { useToolbarContext } from '@lonestone/ui/components/editor/context/toolbar-context'
 import {
   $getSelection,
-  BaseSelection,
   COMMAND_PRIORITY_CRITICAL,
   SELECTION_CHANGE_COMMAND,
-} from "lexical"
+} from 'lexical'
 
-import { useToolbarContext } from "@lonestone/ui/components/editor/context/toolbar-context"
+import { useEffect } from 'react'
 
 export function useUpdateToolbarHandler(
-  callback: (selection: BaseSelection) => void
+  callback: (selection: BaseSelection) => void,
 ) {
   const [editor] = useLexicalComposerContext()
   const { activeEditor } = useToolbarContext()
@@ -25,7 +27,7 @@ export function useUpdateToolbarHandler(
         }
         return false
       },
-      COMMAND_PRIORITY_CRITICAL
+      COMMAND_PRIORITY_CRITICAL,
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editor, callback])

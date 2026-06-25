@@ -3,7 +3,8 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import TimelineItemCard from './timeline-item-card'
 
-export default function EventCard({ event }: { event: any }) {
+// eslint-disable-next-line ts/no-explicit-any
+export default function EventCard({ event }: { event: any }) { // TODO: Add event type
   const description = useMemo(() => `${event.description.slice(0, 100)}${event.description.length > 100 ? '...' : ''}`, [event.description])
 
   return (

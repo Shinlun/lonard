@@ -1,5 +1,5 @@
 import { TypedParam, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller, Param } from '@nestjs/common'
+import { Controller } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import z from 'zod'
 import { Session } from '../auth/auth.decorator'

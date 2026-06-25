@@ -1,8 +1,8 @@
-import { $isAtNodeEnd } from "@lexical/selection"
-import { ElementNode, RangeSelection, TextNode } from "lexical"
+import type { ElementNode, RangeSelection, TextNode } from 'lexical'
+import { $isAtNodeEnd } from '@lexical/selection'
 
 export function getSelectedNode(
-  selection: RangeSelection
+  selection: RangeSelection,
 ): TextNode | ElementNode {
   const anchor = selection.anchor
   const focus = selection.focus
@@ -14,7 +14,8 @@ export function getSelectedNode(
   const isBackward = selection.isBackward()
   if (isBackward) {
     return $isAtNodeEnd(focus) ? anchorNode : focusNode
-  } else {
+  }
+  else {
     return $isAtNodeEnd(anchor) ? anchorNode : focusNode
   }
 }

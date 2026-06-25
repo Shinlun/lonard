@@ -1,7 +1,7 @@
-import type { Connector, ExtNode, Node } from 'relatives-tree/lib/types'
 import type { ReactNode } from 'react'
-import calcTree from 'relatives-tree'
+import type { Connector, ExtNode, Node } from 'relatives-tree/lib/types'
 import { useMemo } from 'react'
+import calcTree from 'relatives-tree'
 
 const HALF_SIZE = 1
 const CONNECTOR_COLOR = '#999'

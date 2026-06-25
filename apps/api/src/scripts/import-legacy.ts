@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 /**
  * One-off, idempotent importer for the legacy Lonard database.
  *
@@ -16,10 +14,10 @@
  * (requires the legacy DB restored and `docker compose up db minio`).
  */
 
+import { Buffer } from 'node:buffer'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import process from 'node:process'
 import { MikroORM } from '@mikro-orm/postgresql'
 import * as Minio from 'minio'
 import { NodeHtmlMarkdown } from 'node-html-markdown'
@@ -130,7 +128,7 @@ function htmlToMarkdown(html: string | null): string | null {
   // <iframe>), which survive conversion as literal "&lt;/p&gt;" text. Strip any
   // such leftover encoded tags. Genuine escaped text (e.g. "5 < 10") is already
   // decoded by the converter, so this only matches encoded-tag artifacts.
-  const cleaned = markdown.replace(/&lt;\/?\s*[a-z][a-z0-9]*\b[^&]*?&gt;/gi, '')
+  const cleaned = markdown.replace(/&lt;\/?\s*[a-z][a-z0-9]*\b[^&]*&gt;/gi, '')
   return clean(cleaned)
 }
 

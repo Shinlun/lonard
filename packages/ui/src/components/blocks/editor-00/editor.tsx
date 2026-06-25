@@ -1,20 +1,22 @@
-"use client"
+'use client'
 
-import {
+import type {
   InitialConfigType,
+} from '@lexical/react/LexicalComposer'
+import type { EditorState, SerializedEditorState } from 'lexical'
+import {
   LexicalComposer,
-} from "@lexical/react/LexicalComposer"
-import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin"
-import { EditorState, SerializedEditorState } from "lexical"
+} from '@lexical/react/LexicalComposer'
+import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin'
 
-import { editorTheme } from "@lonestone/ui/components/editor/themes/editor-theme"
-import { TooltipProvider } from "@lonestone/ui/components/primitives/tooltip"
+import { editorTheme } from '@lonestone/ui/components/editor/themes/editor-theme'
+import { TooltipProvider } from '@lonestone/ui/components/primitives/tooltip'
 
-import { nodes } from "./nodes"
-import { Plugins } from "./plugins"
+import { nodes } from './nodes'
+import { Plugins } from './plugins'
 
 const editorConfig: InitialConfigType = {
-  namespace: "Editor",
+  namespace: 'Editor',
   theme: editorTheme,
   nodes,
   onError: (error: Error) => {

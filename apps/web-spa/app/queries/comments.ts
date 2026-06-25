@@ -12,8 +12,9 @@ import { queryClient } from '@/lib/query-client'
 function updateTimelinePostCommentCount(postId: string, delta: 1 | -1, setHasCommented?: boolean) {
   queryClient.setQueriesData<InfiniteData<PostPaginatedSchema>>(
     { queryKey: ['posts', 'search'] },
-    old => {
-      if (!old) return old
+    (old) => {
+      if (!old)
+        return old
       return {
         ...old,
         pages: old.pages.map(page => ({
@@ -107,11 +108,12 @@ export function useUpdateComment(postId: string, commentId: string) {
       }
       return data
     },
-    onSuccess: updated => {
+    onSuccess: (updated) => {
       queryClient.setQueriesData(
         { queryKey: ['posts', postId, 'comments'] },
         (old: { pages: Array<{ data: Array<{ id: string }> }> } | undefined) => {
-          if (!old) return old
+          if (!old)
+            return old
           return {
             ...old,
             pages: old.pages.map(page => ({
@@ -146,7 +148,8 @@ export function useDeleteComment(postId: string) {
       queryClient.setQueriesData(
         { queryKey: ['posts', postId, 'comments'] },
         (old: { pages: Array<{ data: Array<{ id: string }> }> } | undefined) => {
-          if (!old) return old
+          if (!old)
+            return old
           return {
             ...old,
             pages: old.pages.map(page => ({

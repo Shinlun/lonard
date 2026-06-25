@@ -3,17 +3,17 @@ import { Controller, NotFoundException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import z from 'zod'
 import { CommentAuthor } from '../auth/auth.decorator'
+import { CommentsService } from './comments.service'
 import {
   commentPaginatedSchema,
-  commentSchema,
   CommentPaginationQueryDto,
   commentPaginationQuerySchema,
+  commentSchema,
   CreateCommentDto,
   createCommentSchema,
   UpdateCommentDto,
   updateCommentSchema,
 } from './contracts/comments.contract'
-import { CommentsService } from './comments.service'
 
 @Controller('posts')
 export class CommentsController {

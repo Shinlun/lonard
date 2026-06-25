@@ -16,11 +16,11 @@ name: get by id
 sortPriority: 1000.0
 url: ${[ api_url ]}/api/members/:id
 urlParameters:
-- enabled: true
-  name: :id
-  value: dc07cfbf-55f2-494e-b383-a65fef75b776
-  id: Gq6EHSZcTp
-- enabled: true
-  name: ''
-  value: ''
-  id: VvJbdk3JJD
+  - enabled: true
+    name: :id
+    value: dc07cfbf-55f2-494e-b383-a65fef75b776
+    id: Gq6EHSZcTp
+  - enabled: true
+    name: ''
+    value: ''
+    id: VvJbdk3JJD
