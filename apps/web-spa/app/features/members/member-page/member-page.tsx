@@ -120,10 +120,7 @@ export default function MemberPage() {
               <TabsTrigger value="about">{t('about')}</TabsTrigger>
               {member.authUser
                 && (
-                  <>
-                    <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
-                    <TabsTrigger value="media">{t('media')}</TabsTrigger>
-                  </>
+                  <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
                 )}
             </TabsList>
             <TabsContent value="posts" className="stretch mt-4">
@@ -132,7 +129,6 @@ export default function MemberPage() {
             <TabsContent value="about" className="stretch mt-4">
               <MemberAbout member={member} />
             </TabsContent>
-            <TabsContent value="media" className="stretch mt-4">{t('media')}</TabsContent>
           </Tabs>
         </div>
       )}
