@@ -72,10 +72,9 @@ export default function MemberAddAccountForm({ member, onOpenChange, ...props }:
 
   const canSubmit = useMemo(() => {
     return form.formState.isValid
-      && form.formState.isDirty
       && email.length > 0
       && Boolean(language)
-  }, [form.formState.isValid, form.formState.isDirty, email, language])
+  }, [form.formState.isValid, email, language])
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
