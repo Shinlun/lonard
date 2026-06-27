@@ -28,7 +28,7 @@ export default function MembersStats({ ...props }: MembersStatsProps) {
 
   const colors = [useColor(1), useColor(12)]
 
-  if (!stats) {
+  if (!stats && !isLoadingMembersStats) {
     return null
   }
 
@@ -49,20 +49,20 @@ export default function MembersStats({ ...props }: MembersStatsProps) {
           : (
               <div className="flex flex-col justify-between gap-6 h-full">
                 <div className="grid grid-cols-2 gap-6 flex-1">
-                  <MembersStatsLink to="/members" count={stats.membersCount} title={t('members')} color={colors[0]} icon={Users} />
-                  <MembersStatsLink to={genealogyLink} count={stats.generationsCount} title={t('generations')} color={colors[1]} icon={Network} />
+                  <MembersStatsLink to="/members" count={stats!.membersCount} title={t('members')} color={colors[0]} icon={Users} />
+                  <MembersStatsLink to={genealogyLink} count={stats!.generationsCount} title={t('generations')} color={colors[1]} icon={Network} />
                 </div>
 
                 <div className="flex justify-between mt-2">
-                  {stats.oldestMember && stats.youngestMember && (
+                  {stats!.oldestMember && stats!.youngestMember && (
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-col items-start px-3">
                         <div className="mt-1 flex items-center gap-2">
-                          <span className="text-base">{getGenderEmoji(stats.oldestMember.gender)}</span>
+                          <span className="text-base">{getGenderEmoji(stats!.oldestMember.gender)}</span>
                           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-                            {stats.oldestMember.name}
+                            {stats!.oldestMember.name}
                             {' '}
-                            <span className="text-primary">{formatBirthYear(stats.oldestMember.birthDate)}</span>
+                            <span className="text-primary">{formatBirthYear(stats!.oldestMember.birthDate)}</span>
                           </p>
                         </div>
                       </div>
@@ -71,9 +71,9 @@ export default function MembersStats({ ...props }: MembersStatsProps) {
                         <div className="mt-1 flex items-center gap-2">
                           <span className="text-base">👶</span>
                           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground text-ce">
-                            {stats.youngestMember.name}
+                            {stats!.youngestMember.name}
                             {' '}
-                            <span className="text-primary">{formatBirthYear(stats.youngestMember.birthDate)}</span>
+                            <span className="text-primary">{formatBirthYear(stats!.youngestMember.birthDate)}</span>
                           </p>
                         </div>
                       </div>
