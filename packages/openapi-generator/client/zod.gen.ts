@@ -443,6 +443,10 @@ export const zMediaSchema = z.object({
   id: z.string(),
   type: z.enum(["image", "video", "audio"]),
   url: z.string(),
+  thumbnailUrl: z.string().optional(),
+  mediumUrl: z.string().optional(),
+  width: z.union([z.number().int(), z.null()]).optional(),
+  height: z.union([z.number().int(), z.null()]).optional(),
   uploadedBy: z.union([
     z
       .uuid()
@@ -1001,6 +1005,10 @@ export const zPostMediaSchema = z.object({
   id: z.string(),
   type: zMediaTypeSchema,
   url: z.string(),
+  thumbnailUrl: z.string().optional(),
+  mediumUrl: z.string().optional(),
+  width: z.union([z.number().int(), z.null()]).optional(),
+  height: z.union([z.number().int(), z.null()]).optional(),
 });
 
 /**

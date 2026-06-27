@@ -7,10 +7,22 @@ import { StorageClient } from './storage-client.interface'
 
 const useSSL = config.env === 'production'
 
+// S3 presigned URLs cannot live longer than 7 days. We sign for the maximum and
+// reuse the same URL string across requests so the browser can cache the media.
+const PRESIGN_EXPIRY_SECONDS = 7 * 24 * 60 * 60
+// Re-sign once less than a day of validity remains, keeping URLs comfortably fresh.
+const PRESIGN_REFRESH_THRESHOLD_MS = 24 * 60 * 60 * 1000
+
+interface CachedUrl {
+  url: string
+  expiresAt: number
+}
+
 @Injectable()
 export class S3Service implements StorageClient, OnApplicationBootstrap {
   private readonly logger = new Logger(S3Service.name)
   private readonly minioClient: Minio.Client
+  private readonly presignedUrlCache = new Map<string, CachedUrl>()
 
   constructor() {
     this.minioClient = new Minio.Client({
@@ -27,8 +39,19 @@ export class S3Service implements StorageClient, OnApplicationBootstrap {
     await this.initBucket()
   }
 
-  async uploadFile(stream: Readable | Buffer | string, fileName: string, bucket: string): Promise<void> {
-    await this.minioClient.putObject(bucket, fileName, stream)
+  async uploadFile(stream: Readable | Buffer | string, fileName: string, bucket: string, contentType?: string): Promise<void> {
+    const size = Buffer.isBuffer(stream) ? stream.length : undefined
+    const metaData = contentType ? { 'Content-Type': contentType } : undefined
+    await this.minioClient.putObject(bucket, fileName, stream, size, metaData)
+  }
+
+  async downloadFile(fileName: string, bucket: string): Promise<Buffer> {
+    const stream = await this.minioClient.getObject(bucket, fileName)
+    const chunks: Buffer[] = []
+    for await (const chunk of stream) {
+      chunks.push(chunk as Buffer)
+    }
+    return Buffer.concat(chunks)
   }
 
   async uploadFileFromUrl(url: string, fileName: string, bucket: string): Promise<void> {
@@ -60,10 +83,20 @@ export class S3Service implements StorageClient, OnApplicationBootstrap {
 
   async deleteFile(fileName: string, bucket: string): Promise<void> {
     await this.minioClient.removeObject(bucket, fileName)
+    this.presignedUrlCache.delete(`${bucket}/${fileName}`)
   }
 
-  async getFileUrl(fileId: string, bucket: string): Promise<string> {
-    return this.minioClient.presignedGetObject(bucket, fileId)
+  async getFileUrl(fileId: string, bucket: string, expirySeconds: number = PRESIGN_EXPIRY_SECONDS): Promise<string> {
+    const cacheKey = `${bucket}/${fileId}`
+    const cached = this.presignedUrlCache.get(cacheKey)
+
+    if (cached && cached.expiresAt - Date.now() > PRESIGN_REFRESH_THRESHOLD_MS) {
+      return cached.url
+    }
+
+    const url = await this.minioClient.presignedGetObject(bucket, fileId, expirySeconds)
+    this.presignedUrlCache.set(cacheKey, { url, expiresAt: Date.now() + expirySeconds * 1000 })
+    return url
   }
 
   private async readableWebStreamToNodeStream(webStream: ReadableStream<Uint8Array>) {

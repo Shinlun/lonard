@@ -220,13 +220,13 @@ export class EventsService {
 
   private async getEventDto(event: Event): Promise<EventDto> {
     const createdByAvatarUrl = event.createdBy.avatar
-      ? await this.mediaService.getFileUrl(event.createdBy.avatar.id)
+      ? await this.mediaService.getAvatarUrl(event.createdBy.avatar)
       : undefined
     const guestAvatarUrlsById: Record<string, string | undefined> = {}
 
     for (const guest of event.guests) {
       guestAvatarUrlsById[guest.id] = guest.avatar
-        ? await this.mediaService.getFileUrl(guest.avatar.id)
+        ? await this.mediaService.getAvatarUrl(guest.avatar)
         : undefined
     }
 

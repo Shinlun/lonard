@@ -92,7 +92,7 @@ export class MembersService {
       data: await Promise.all(members.map(async member => memberToDto(
         member,
         await this.getGeneration(member),
-        member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+        member.avatar ? await this.mediaService.getAvatarUrl(member.avatar) : undefined,
       ))),
       meta: {
         offset: pagination.offset,
@@ -143,7 +143,7 @@ export class MembersService {
       data: await Promise.all(members.map(async member => memberToDto(
         member,
         await this.getGeneration(member),
-        member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+        member.avatar ? await this.mediaService.getAvatarUrl(member.avatar) : undefined,
       ))),
       meta: {
         offset: pagination.offset,
@@ -168,7 +168,7 @@ export class MembersService {
     return memberToDto(
       member,
       await this.getGeneration(member),
-      member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+      member.avatar ? await this.mediaService.getAvatarUrl(member.avatar) : undefined,
       { parents, spouse, partner, partners, children, siblings },
     )
   }
@@ -183,7 +183,7 @@ export class MembersService {
     return memberToDto(
       member,
       await this.getGeneration(member),
-      member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined,
+      member.avatar ? await this.mediaService.getAvatarUrl(member.avatar) : undefined,
     )
   }
 
@@ -627,7 +627,7 @@ export class MembersService {
               endedAt: parentRelation.endedAt,
               member: memberToLightDto(
                 parentRelation.member,
-                parentRelation.member.avatar ? await this.mediaService.getFileUrl(parentRelation.member.avatar.id) : undefined,
+                parentRelation.member.avatar ? await this.mediaService.getAvatarUrl(parentRelation.member.avatar) : undefined,
               ),
             })),
           )
@@ -639,7 +639,7 @@ export class MembersService {
             endedAt: spouse.endedAt,
             member: memberToLightDto(
               spouse.member,
-              spouse.member.avatar ? await this.mediaService.getFileUrl(spouse.member.avatar.id) : undefined,
+              spouse.member.avatar ? await this.mediaService.getAvatarUrl(spouse.member.avatar) : undefined,
             ),
           }
         : undefined,
@@ -650,7 +650,7 @@ export class MembersService {
             endedAt: partner.endedAt,
             member: memberToLightDto(
               partner.member,
-              partner.member.avatar ? await this.mediaService.getFileUrl(partner.member.avatar.id) : undefined,
+              partner.member.avatar ? await this.mediaService.getAvatarUrl(partner.member.avatar) : undefined,
             ),
           }
         : undefined,
@@ -662,7 +662,7 @@ export class MembersService {
               endedAt: partner.endedAt,
               member: memberToLightDto(
                 partner.member,
-                partner.member.avatar ? await this.mediaService.getFileUrl(partner.member.avatar.id) : undefined,
+                partner.member.avatar ? await this.mediaService.getAvatarUrl(partner.member.avatar) : undefined,
               ),
             })),
           )
@@ -675,7 +675,7 @@ export class MembersService {
               endedAt: child.endedAt,
               member: memberToLightDto(
                 child.member,
-                child.member.avatar ? await this.mediaService.getFileUrl(child.member.avatar.id) : undefined,
+                child.member.avatar ? await this.mediaService.getAvatarUrl(child.member.avatar) : undefined,
               ),
             })),
           )
@@ -688,7 +688,7 @@ export class MembersService {
               endedAt: sibling.endedAt,
               member: memberToLightDto(
                 sibling.member,
-                sibling.member.avatar ? await this.mediaService.getFileUrl(sibling.member.avatar.id) : undefined,
+                sibling.member.avatar ? await this.mediaService.getAvatarUrl(sibling.member.avatar) : undefined,
               ),
             })),
           )
@@ -757,7 +757,7 @@ export class MembersService {
       pastPartners,
       children,
       siblings,
-      member: memberToLightDto(member, member.avatar ? await this.mediaService.getFileUrl(member.avatar.id) : undefined),
+      member: memberToLightDto(member, member.avatar ? await this.mediaService.getAvatarUrl(member.avatar) : undefined),
     }
   }
 }
