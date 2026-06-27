@@ -343,8 +343,7 @@
     "error": "Error loading member",
     "me": "Me",
     "posts": "Publications",
-    "about": "About",
-    "media": "Media"
+    "about": "About"
   },
   "member-about": {
     "infos": "General information",
