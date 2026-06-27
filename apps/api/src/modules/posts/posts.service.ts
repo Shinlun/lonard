@@ -6,7 +6,6 @@ import { EmailService } from '../email/email.service'
 import { NewPostEmailOpts } from '../email/email.types'
 import { EventType } from '../events/events.entity'
 import { EventsService } from '../events/events.service'
-import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { NotificationType } from '../notifications/notifications.entity'
 import { NotificationsService } from '../notifications/notifications.service'
@@ -374,19 +373,15 @@ export class PostsService {
       : await Promise.all(
           post.comments.getItems().map(async (comment) => {
             const authorAvatarUrl = comment?.author?.avatar
-              ? await this.mediaService.getFileUrl(comment.author.avatar.id)
+              ? await this.mediaService.getAvatarUrl(comment.author.avatar)
               : undefined
             return commentToDto(comment, authorAvatarUrl, memberId)
           }),
         )
 
-    const mediaDtos = []
-    for (const media of post.medias) {
-      const mediaUrl = await this.mediaService.getFileUrl(media.id)
-      mediaDtos.push(mediaToDto(media, mediaUrl))
-    }
+    const mediaDtos = await Promise.all(post.medias.getItems().map(media => this.mediaService.toDto(media)))
 
-    const authorAvatarUrl = post?.author?.avatar ? await this.mediaService.getFileUrl(post.author.avatar.id) : undefined
+    const authorAvatarUrl = post?.author?.avatar ? await this.mediaService.getAvatarUrl(post.author.avatar) : undefined
 
     return postToDto(post, commentDtos, mediaDtos, memberId, authorAvatarUrl, overrides)
   }

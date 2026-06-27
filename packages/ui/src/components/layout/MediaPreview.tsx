@@ -46,12 +46,46 @@ function MediaPreviewWrapper({ children, className, ...props }: React.HTMLAttrib
   )
 }
 
-export function ImagePreview({ src, ...props }: { src: string } & React.HTMLAttributes<HTMLDivElement>) {
+type ImageMedia = Pick<MediaSchema, 'url' | 'thumbnailUrl' | 'mediumUrl' | 'width' | 'height'>
+
+// Longest-edge constraints used by the API when generating the variants.
+const THUMBNAIL_MAX_EDGE = 400
+const MEDIUM_MAX_EDGE = 1280
+
+/**
+ * Builds a width-descriptor srcset from the available variants. Variant widths
+ * are derived from the stored original dimensions so the browser can pick the
+ * cheapest source that still covers the rendered size.
+ */
+function buildImageSrcSet(media: ImageMedia): string | undefined {
+  if (!media.width || !media.height) {
+    return undefined
+  }
+
+  const longestEdge = Math.max(media.width, media.height)
+  const variantWidth = (maxEdge: number) => Math.round(media.width! * Math.min(1, maxEdge / longestEdge))
+
+  const candidates = [
+    media.thumbnailUrl ? `${media.thumbnailUrl} ${variantWidth(THUMBNAIL_MAX_EDGE)}w` : null,
+    media.mediumUrl ? `${media.mediumUrl} ${variantWidth(MEDIUM_MAX_EDGE)}w` : null,
+    `${media.url} ${media.width}w`,
+  ].filter((candidate): candidate is string => candidate !== null)
+
+  return candidates.length > 1 ? candidates.join(', ') : undefined
+}
+
+export function ImagePreview({ media, ...props }: { media: ImageMedia } & React.HTMLAttributes<HTMLDivElement>) {
   return (
     <MediaPreviewWrapper {...props}>
       <img
-        src={src}
+        src={media.thumbnailUrl ?? media.mediumUrl ?? media.url}
+        srcSet={buildImageSrcSet(media)}
+        sizes="(max-width: 768px) 50vw, 320px"
         alt="Image"
+        loading="lazy"
+        decoding="async"
+        width={media.width ?? undefined}
+        height={media.height ?? undefined}
         className="max-w-80 max-h-100 w-full h-full object-contain"
       />
     </MediaPreviewWrapper>
@@ -378,7 +412,7 @@ export default function MediaPreview({ medias, size = 'default', className, ...p
               {remainingMediasCount}
             </button>
           )}
-          {media.type === 'image' && <ImagePreview src={media.url} onClick={() => handleMediaClick(media.id)} className={cn(size === 'small' && 'max-w-30 max-h-35')} />}
+          {media.type === 'image' && <ImagePreview media={media} onClick={() => handleMediaClick(media.id)} className={cn(size === 'small' && 'max-w-30 max-h-35')} />}
           {media.type === 'video' && <VideoPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} size={size} />}
           {media.type === 'audio' && <AudioPreview src={media.url} onClick={() => handleMediaClick(media.id)} activeControls={false} className={cn(size === 'small' && 'max-w-30 max-h-35')} />}
         </div>

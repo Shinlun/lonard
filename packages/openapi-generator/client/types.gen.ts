@@ -267,6 +267,10 @@ export type MediaSchema = {
    */
   type: "image" | "video" | "audio";
   url: string;
+  thumbnailUrl?: string;
+  mediumUrl?: string;
+  width?: number | null;
+  height?: number | null;
   uploadedBy: string | null;
   createdAt: string;
   updatedAt: string;
@@ -687,6 +691,10 @@ export type PostMediaSchema = {
   id: string;
   type: MediaTypeSchema;
   url: string;
+  thumbnailUrl?: string;
+  mediumUrl?: string;
+  width?: number | null;
+  height?: number | null;
 };
 
 /**

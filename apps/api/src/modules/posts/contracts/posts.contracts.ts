@@ -44,6 +44,10 @@ export const postMediaSchema = mediaSchema.pick({
   id: true,
   type: true,
   url: true,
+  thumbnailUrl: true,
+  mediumUrl: true,
+  width: true,
+  height: true,
 }).meta({
   title: 'PostMediaSchema',
   description: 'Schema for a post media',

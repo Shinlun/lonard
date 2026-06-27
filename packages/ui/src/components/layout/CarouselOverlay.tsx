@@ -90,7 +90,18 @@ export function CarouselOverlay({ medias, onClose, displayedMediaId, className, 
         )}
 
       <div className="flex-1 min-w-0 h-full flex items-center justify-center">
-        {selectedMedia.type === 'image' && <img src={selectedMedia.url} key={selectedMedia.id} className="max-w-full max-h-full object-contain" />}
+        {selectedMedia.type === 'image' && (
+          <img
+            src={selectedMedia.mediumUrl ?? selectedMedia.url}
+            srcSet={selectedMedia.mediumUrl ? `${selectedMedia.mediumUrl} 1280w, ${selectedMedia.url} ${selectedMedia.width ?? 3000}w` : undefined}
+            sizes="100vw"
+            key={selectedMedia.id}
+            decoding="async"
+            width={selectedMedia.width ?? undefined}
+            height={selectedMedia.height ?? undefined}
+            className="max-w-full max-h-full object-contain"
+          />
+        )}
         {selectedMedia.type === 'video' && <VideoPreview src={selectedMedia.url} key={selectedMedia.id} size="large" className="bg-transparent" isOverlay />}
         {selectedMedia.type === 'audio' && <AudioPreview src={selectedMedia.url} key={selectedMedia.id} className="border border-primary rounded-md" />}
       </div>
