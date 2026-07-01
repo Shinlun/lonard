@@ -29,7 +29,7 @@ interface MemberAboutProps {
 
 function InfoItem({ label, value, className }: { label: string, value: React.ReactNode, className?: string }) {
   return (
-    <div className={cn('grid grid-cols-2 gap-2 max-w-180 mb-2 last:mb-0', className)}>
+    <div className={cn('grid grid-cols-[1fr_2fr] md:grid-cols-2 gap-2 max-w-180 mb-2 last:mb-0', className)}>
       <span className="text-muted-foreground">
         {label}
         {' '}
@@ -129,7 +129,7 @@ function RelationsItem({
           {children}
         </div>
       )}
-      className="items-center max-w-none grid-cols-[min(calc(50%-0.25rem),22.25rem)_minmax(0,1fr)]"
+      className="items-center max-w-none grid-cols-[1fr_minmax(0,2fr)] md:grid-cols-[min(calc(50%-0.25rem),22.25rem)_minmax(0,1fr)]"
     />
   )
 }

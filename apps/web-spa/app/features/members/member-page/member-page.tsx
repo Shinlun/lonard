@@ -107,7 +107,7 @@ export default function MemberPage() {
                   </span>
                 )}
               </p>
-              <p className="text-md text-muted-foreground">
+              <p className="text-md text-muted-foreground text-center lg:text-left">
                 {member.nickname}
               </p>
             </div>

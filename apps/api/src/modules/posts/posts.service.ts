@@ -169,6 +169,9 @@ export class PostsService {
       limit: pagination.pageSize,
       offset: pagination.offset,
       populate: postPopulate,
+      orderBy: {
+        publishedAt: 'DESC',
+      },
     })
 
     return {
