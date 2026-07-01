@@ -75,6 +75,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
 
+        <script
+          async
+          src="https://umami.nomeli.fr/script.js"
+          data-website-id={`${import.meta.env.VITE_UMAMI_WEBSITE_ID}`}
+        >
+        </script>
+
         <Meta />
         <Links />
       </head>
