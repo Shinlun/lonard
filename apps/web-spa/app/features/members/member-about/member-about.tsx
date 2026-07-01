@@ -84,48 +84,52 @@ function RelationsItem({
       label={label}
       value={(
         <div className="flex gap-4">
-          {relations.map(relation => (
-            <div key={relation.id} className="relative">
-              <AvatarLink relation={relation.member} isPast={isPast} />
-              {onEdit && (
-                <Button
-                  variant="ghost"
-                  className={
-                    cn(
-                      'absolute -top-2 -left-2 w-6 h-6',
-                      'bg-background border border-muted-foreground rounded-full',
-                      'hover:bg-primary hover:text-primary-foreground',
-                    )
-                  }
-                  size="icon"
-                  onClick={() => onEdit(relation)}
-                >
-                  <Pencil className="!w-3 !h-3" />
-                </Button>
-              )}
-              {onDelete && (
-                <Button
-                  variant="ghost"
-                  className={
-                    cn(
-                      'absolute -top-2 -right-2 w-6 h-6',
-                      'bg-background border border-muted-foreground rounded-full',
-                      // 'hover:text-destructive-foreground hover:border-destructive-foreground',
-                      'hover:bg-destructive-foreground',
-                    )
-                  }
-                  size="icon"
-                  onClick={() => onDelete(relation.id)}
-                >
-                  <X className="!w-3 !h-3" />
-                </Button>
-              )}
+          {relations.length > 0 && (
+            <div className="flex gap-4 overflow-x-auto p-2 -m-2">
+              {relations.map(relation => (
+                <div key={relation.id} className="relative">
+                  <AvatarLink relation={relation.member} isPast={isPast} />
+                  {onEdit && (
+                    <Button
+                      variant="ghost"
+                      className={
+                        cn(
+                          'absolute -top-2 -left-2 w-6 h-6',
+                          'bg-background border border-muted-foreground rounded-full',
+                          'hover:bg-primary hover:text-primary-foreground',
+                        )
+                      }
+                      size="icon"
+                      onClick={() => onEdit(relation)}
+                    >
+                      <Pencil className="!w-3 !h-3" />
+                    </Button>
+                  )}
+                  {onDelete && (
+                    <Button
+                      variant="ghost"
+                      className={
+                        cn(
+                          'absolute -top-2 -right-2 w-6 h-6',
+                          'bg-background border border-muted-foreground rounded-full',
+                          // 'hover:text-destructive-foreground hover:border-destructive-foreground',
+                          'hover:bg-destructive-foreground',
+                        )
+                      }
+                      size="icon"
+                      onClick={() => onDelete(relation.id)}
+                    >
+                      <X className="!w-3 !h-3" />
+                    </Button>
+                  )}
+                </div>
+              ))}
             </div>
-          ))}
+          )}
           {children}
         </div>
       )}
-      className="items-center"
+      className="items-center max-w-none grid-cols-[min(calc(50%-0.25rem),22.25rem)_minmax(0,1fr)]"
     />
   )
 }
