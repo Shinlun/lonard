@@ -77,7 +77,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         <script
           defer
-          src="https://umami.nomelie.fr/script.js"
+          src="https://umami.nomelie.fr/assets.js"
           data-website-id={`${import.meta.env.VITE_UMAMI_WEBSITE_ID}`}
         >
         </script>
