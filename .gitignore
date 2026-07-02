@@ -44,17 +44,17 @@ pnpm-debug.log*
 temp
 
 .react-router
-./temp
+/temp
 
-./packages/openapi-generator/client
+/packages/openapi-generator/client
 openapi-ts-error-*
 
 # MinIO data
 data/
 
 # Migration data
-./lonard-migrate.env
-./storage/*
-./thumbor-originals-backup.tar.gz
-./dump_09-06-2026.sql
-./lonard_local.dump
+/lonard-migrate.env
+/storage/
+/thumbor-originals-backup.tar.gz
+/dump_09-06-2026.sql
+/lonard_local.dump
