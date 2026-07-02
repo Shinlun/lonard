@@ -5,8 +5,6 @@ import * as Minio from 'minio'
 import { config } from 'src/config/env.config'
 import { StorageClient } from './storage-client.interface'
 
-const useSSL = config.env === 'production'
-
 // S3 presigned URLs cannot live longer than 7 days. We sign for the maximum and
 // reuse the same URL string across requests so the browser can cache the media.
 const PRESIGN_EXPIRY_SECONDS = 7 * 24 * 60 * 60
@@ -28,7 +26,7 @@ export class S3Service implements StorageClient, OnApplicationBootstrap {
     this.minioClient = new Minio.Client({
       endPoint: config.storage.endpoint,
       port: config.storage.port,
-      useSSL,
+      useSSL: config.storage.useSSL,
       accessKey: config.storage.accessKey,
       secretKey: config.storage.secretKey,
       region: config.storage.region,

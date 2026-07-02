@@ -54,6 +54,7 @@ export const configValidationSchema = z.object({
   STORAGE_BUCKET: z.string(),
   STORAGE_PORT: z.coerce.number().optional(),
   STORAGE_REGION: z.string().default('fr-par'),
+  STORAGE_USE_SSL: z.coerce.boolean().default(false),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
@@ -92,6 +93,7 @@ export const config = {
     bucket: configParsed.data.STORAGE_BUCKET,
     region: configParsed.data.STORAGE_REGION,
     port: configParsed.data.STORAGE_PORT,
+    useSSL: configParsed.data.STORAGE_USE_SSL,
   },
   email: {
     sendEmail: configParsed.data.SEND_EMAILS,
