@@ -7,8 +7,6 @@ import {
 } from '@lonestone/ui/components/primitives/dialog'
 import { useCallback, useMemo, useState } from 'react'
 
-import * as React from 'react'
-
 export function useEditorModal(): [
   JSX.Element | null,
   (title: string, showModal: (onClose: () => void) => JSX.Element) => void,
