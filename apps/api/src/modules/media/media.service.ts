@@ -1,6 +1,7 @@
 import { Buffer } from 'node:buffer'
 import { EntityManager } from '@mikro-orm/postgresql'
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common'
+import * as Sentry from '@sentry/node'
 import sharp from 'sharp'
 import { config } from 'src/config/env.config'
 import { Member } from '../members/members.entity'
@@ -119,6 +120,7 @@ export class MediaService {
     }
     catch (error) {
       this.logger.error(`Failed to upload file ${fileName} from ${fileUrl}`, error)
+      Sentry.captureException(error)
     }
   }
 
@@ -200,6 +202,7 @@ export class MediaService {
     }
     catch (error) {
       this.logger.error(`Failed to generate image variants for ${originalFileName}`, error)
+      Sentry.captureException(error)
       return { thumbnailFileName: null, mediumFileName: null, width: null, height: null }
     }
   }
@@ -223,7 +226,10 @@ export class MediaService {
 
     this.variantJobs.add(media.id)
     void this.backfillVariants(media.id, media.fileName, media.bucketName)
-      .catch(error => this.logger.error(`Failed to backfill variants for media ${media.id}`, error))
+      .catch((error) => {
+        this.logger.error(`Failed to backfill variants for media ${media.id}`, error)
+        Sentry.captureException(error)
+      })
       .finally(() => this.variantJobs.delete(media.id))
   }
 

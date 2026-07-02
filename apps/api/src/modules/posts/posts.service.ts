@@ -1,5 +1,6 @@
 import { EntityManager, FilterQuery, wrap } from '@mikro-orm/core'
 import { Injectable, Logger, NotFoundException } from '@nestjs/common'
+import * as Sentry from '@sentry/node'
 import { config } from '../../config/env.config'
 import { User } from '../auth/auth.entity'
 import { EmailService } from '../email/email.service'
@@ -280,6 +281,7 @@ export class PostsService {
           }
           catch (error) {
             this.logger.error(`Failed to delete media ${media.id} when deleting post ${post.id}`, error)
+            Sentry.captureException(error)
           }
         }
       }
@@ -469,6 +471,7 @@ export class PostsService {
     }
     catch (error) {
       this.logger.error(`Failed to send new-post emails for post ${post.id}`, error)
+      Sentry.captureException(error)
     }
   }
 }
