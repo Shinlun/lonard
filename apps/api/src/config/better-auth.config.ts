@@ -1,7 +1,7 @@
 import { betterAuth, BetterAuthOptions, MiddlewareInputContext, MiddlewareOptions, User } from 'better-auth'
 import { admin, customSession, openAPI } from 'better-auth/plugins'
 import { Pool } from 'pg'
-import { MemberDto } from 'src/modules/members/contracts/members.contract'
+import { MemberDto } from '../modules/members/contracts/members.contract'
 
 interface BetterAuthOptionsDynamic {
   secret: string

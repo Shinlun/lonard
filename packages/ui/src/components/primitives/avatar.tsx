@@ -21,7 +21,9 @@ function AvatarImage({ ref, className, ...props }: React.ComponentPropsWithoutRe
   return (
     <AvatarPrimitive.Image
       ref={ref}
-      className={cn('aspect-square h-full w-full', className)}
+      loading="lazy"
+      decoding="async"
+      className={cn('aspect-square h-full w-full object-cover', className)}
       {...props}
     />
   )

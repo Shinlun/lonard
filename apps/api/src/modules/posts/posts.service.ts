@@ -1,12 +1,12 @@
 import { EntityManager, FilterQuery, wrap } from '@mikro-orm/core'
 import { Injectable, Logger, NotFoundException } from '@nestjs/common'
+import * as Sentry from '@sentry/node'
 import { config } from '../../config/env.config'
 import { User } from '../auth/auth.entity'
 import { EmailService } from '../email/email.service'
 import { NewPostEmailOpts } from '../email/email.types'
 import { EventType } from '../events/events.entity'
 import { EventsService } from '../events/events.service'
-import { mediaToDto } from '../media/mappers/media.mapper'
 import { MediaService } from '../media/media.service'
 import { NotificationType } from '../notifications/notifications.entity'
 import { NotificationsService } from '../notifications/notifications.service'
@@ -170,6 +170,9 @@ export class PostsService {
       limit: pagination.pageSize,
       offset: pagination.offset,
       populate: postPopulate,
+      orderBy: {
+        publishedAt: 'DESC',
+      },
     })
 
     return {
@@ -278,6 +281,7 @@ export class PostsService {
           }
           catch (error) {
             this.logger.error(`Failed to delete media ${media.id} when deleting post ${post.id}`, error)
+            Sentry.captureException(error)
           }
         }
       }
@@ -374,19 +378,15 @@ export class PostsService {
       : await Promise.all(
           post.comments.getItems().map(async (comment) => {
             const authorAvatarUrl = comment?.author?.avatar
-              ? await this.mediaService.getFileUrl(comment.author.avatar.id)
+              ? await this.mediaService.getAvatarUrl(comment.author.avatar)
               : undefined
             return commentToDto(comment, authorAvatarUrl, memberId)
           }),
         )
 
-    const mediaDtos = []
-    for (const media of post.medias) {
-      const mediaUrl = await this.mediaService.getFileUrl(media.id)
-      mediaDtos.push(mediaToDto(media, mediaUrl))
-    }
+    const mediaDtos = await Promise.all(post.medias.getItems().map(media => this.mediaService.toDto(media)))
 
-    const authorAvatarUrl = post?.author?.avatar ? await this.mediaService.getFileUrl(post.author.avatar.id) : undefined
+    const authorAvatarUrl = post?.author?.avatar ? await this.mediaService.getAvatarUrl(post.author.avatar) : undefined
 
     return postToDto(post, commentDtos, mediaDtos, memberId, authorAvatarUrl, overrides)
   }
@@ -471,6 +471,7 @@ export class PostsService {
     }
     catch (error) {
       this.logger.error(`Failed to send new-post emails for post ${post.id}`, error)
+      Sentry.captureException(error)
     }
   }
 }

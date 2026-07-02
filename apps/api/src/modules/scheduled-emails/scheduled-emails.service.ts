@@ -2,6 +2,7 @@ import { CreateRequestContext, MikroORM } from '@mikro-orm/core'
 import { EntityManager, FilterQuery } from '@mikro-orm/postgresql'
 import { Injectable, Logger } from '@nestjs/common'
 import { Cron } from '@nestjs/schedule'
+import * as Sentry from '@sentry/node'
 import { addDays, endOfDay, format, startOfDay } from 'date-fns'
 import { I18nService } from 'nestjs-i18n'
 import { config } from '../../config/env.config'
@@ -32,9 +33,29 @@ export class ScheduledEmailsService {
     private readonly i18n: I18nService,
   ) {}
 
+  // Cron handlers run outside the HTTP request pipeline, so uncaught errors
+  // never reach the global exception filter. Report them to Sentry (tagged with
+  // the job name) so scheduled failures aren't silent.
+  private async runScheduled(name: string, task: () => Promise<void>): Promise<void> {
+    try {
+      await task()
+    }
+    catch (error) {
+      this.logger.error(`Scheduled task "${name}" failed`, error)
+      Sentry.withScope((scope) => {
+        scope.setTag('cron', name)
+        Sentry.captureException(error)
+      })
+    }
+  }
+
   @Cron(config.scheduledEmails.weeklyRecap.cron, { name: 'weeklyRecap' })
   @CreateRequestContext()
   async sendWeeklyRecap(): Promise<void> {
+    await this.runScheduled('weeklyRecap', () => this.dispatchWeeklyRecap())
+  }
+
+  private async dispatchWeeklyRecap(): Promise<void> {
     this.logger.log('Starting weekly recap dispatch')
 
     const now = new Date()
@@ -164,6 +185,10 @@ export class ScheduledEmailsService {
   @Cron(config.scheduledEmails.eventReminders.cron, { name: 'eventReminders' })
   @CreateRequestContext()
   async sendEventReminders(): Promise<void> {
+    await this.runScheduled('eventReminders', () => this.dispatchEventReminders())
+  }
+
+  private async dispatchEventReminders(): Promise<void> {
     this.logger.log('Starting event reminders dispatch')
 
     const tomorrow = addDays(new Date(), 1)

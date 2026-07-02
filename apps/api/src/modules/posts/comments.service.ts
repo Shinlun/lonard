@@ -58,7 +58,7 @@ export class CommentsService {
     const commentDtos = await Promise.all(
       comments.map(async (comment) => {
         const authorAvatarUrl = comment.author?.avatar
-          ? await this.mediaService.getFileUrl(comment.author.avatar.id)
+          ? await this.mediaService.getAvatarUrl(comment.author.avatar)
           : undefined
         return commentToDto(comment, authorAvatarUrl, memberId)
       }),
@@ -118,7 +118,7 @@ export class CommentsService {
     }
 
     const authorAvatarUrl = comment.author?.avatar
-      ? await this.mediaService.getFileUrl(comment.author.avatar.id)
+      ? await this.mediaService.getAvatarUrl(comment.author.avatar)
       : undefined
     return commentToDto(comment, authorAvatarUrl, memberId)
   }
@@ -140,7 +140,7 @@ export class CommentsService {
     }
 
     const authorAvatarUrl = comment.author?.avatar
-      ? await this.mediaService.getFileUrl(comment.author.avatar.id)
+      ? await this.mediaService.getAvatarUrl(comment.author.avatar)
       : undefined
     return commentToDto(comment, authorAvatarUrl, memberId)
   }

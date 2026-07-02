@@ -1,6 +1,7 @@
 import { MikroORM, RequestContext } from '@mikro-orm/core'
 import { forwardRef, Inject } from '@nestjs/common'
 import { OnGatewayConnection, OnGatewayDisconnect, WebSocketGateway } from '@nestjs/websockets'
+import * as Sentry from '@sentry/node'
 import { fromNodeHeaders } from 'better-auth/node'
 import { Socket } from 'socket.io'
 import { config } from '../../config/env.config'
@@ -111,7 +112,10 @@ export class NotificationsWebsocket implements OnGatewayConnection, OnGatewayDis
         })
         return session?.user?.member?.id
       }
-      catch {
+      catch (error) {
+        // Distinguish a genuine auth/DB failure from a legitimately absent
+        // session: the latter simply returns undefined without reporting.
+        Sentry.captureException(error)
         return undefined
       }
     })

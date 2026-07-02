@@ -26,6 +26,18 @@ export class Media {
   @Property()
   fileName!: string
 
+  @Property({ nullable: true })
+  thumbnailFileName: string | null = null
+
+  @Property({ nullable: true })
+  mediumFileName: string | null = null
+
+  @Property({ nullable: true })
+  width: number | null = null
+
+  @Property({ nullable: true })
+  height: number | null = null
+
   @Property()
   createdAt!: Date
 
