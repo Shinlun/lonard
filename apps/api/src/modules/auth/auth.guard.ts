@@ -1,7 +1,8 @@
 import type { CanActivate, ExecutionContext } from '@nestjs/common'
 import { EntityManager } from '@mikro-orm/postgresql'
-import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { HttpException, Injectable, UnauthorizedException } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
+import * as Sentry from '@sentry/node'
 import { fromNodeHeaders } from 'better-auth/node'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { AuthService } from 'src/modules/auth/auth.service'
@@ -158,7 +159,13 @@ export class AuthGuard implements CanActivate {
       return true
     }
     catch (error) {
-      console.error(error)
+      // Intentional auth rejections (thrown above) are expected; anything else
+      // is a real failure (DB down, better-auth bug, ...) that would otherwise
+      // be masked as a generic 401, so report it before flattening.
+      if (!(error instanceof HttpException)) {
+        console.error(error)
+        Sentry.captureException(error)
+      }
       throw new UnauthorizedException()
     }
   }
