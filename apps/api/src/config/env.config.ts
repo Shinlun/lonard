@@ -33,7 +33,7 @@ export const configValidationSchema = z.object({
   CLIENTS_WEB_APP_URL: z.string(),
 
   // Email - Mailjet
-  SEND_EMAILS: z.coerce.boolean().default(false),
+  SEND_EMAILS: z.enum(['true', 'false']).default('false').transform(val => val === 'true'),
   MAILJET_API_KEY: z.string(),
   MAILJET_SECRET_KEY: z.string(),
   FROM_EMAIL: z.string(),
@@ -54,7 +54,8 @@ export const configValidationSchema = z.object({
   STORAGE_BUCKET: z.string(),
   STORAGE_PORT: z.coerce.number().optional(),
   STORAGE_REGION: z.string().default('fr-par'),
-  STORAGE_USE_SSL: z.coerce.boolean().default(false),
+  // STORAGE_USE_SSL: z.coerce.boolean().default(false),
+  STORAGE_USE_SSL: z.enum(['true', 'false']).default('false').transform(val => val === 'true'),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
