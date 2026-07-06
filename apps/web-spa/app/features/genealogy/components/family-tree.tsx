@@ -25,8 +25,8 @@ export default function FamilyTree({ nodes, rootId, width, height, renderNode }:
   const halfWidth = width / 2
   const halfHeight = height / 2
 
-  const divorcedConnectorKeys = useMemo(
-    () => getDivorcedConnectorKeys(nodes, data.nodes),
+  const { skipKeys, dashedSegments } = useMemo(
+    () => getDivorcedConnectors(nodes, data.nodes),
     [nodes, data.nodes],
   )
 
@@ -38,13 +38,26 @@ export default function FamilyTree({ nodes, rootId, width, height, renderNode }:
         height: data.canvas.height * halfHeight,
       }}
     >
-      {data.connectors.map((connector, idx) => (
+      {data.connectors.map((connector, idx) =>
+        skipKeys.has(toConnectorKey(connector))
+          ? null
+          : (
+              <ConnectorLine
+                key={idx}
+                connector={connector}
+                width={halfWidth}
+                height={halfHeight}
+                dashed={false}
+              />
+            ),
+      )}
+      {dashedSegments.map(segment => (
         <ConnectorLine
-          key={idx}
-          connector={connector}
+          key={`divorced-${toConnectorKey(segment)}`}
+          connector={segment}
           width={halfWidth}
           height={halfHeight}
-          dashed={divorcedConnectorKeys.has(toConnectorKey(connector))}
+          dashed
         />
       ))}
       {data.nodes.map(renderNode)}
@@ -82,9 +95,60 @@ function toConnectorKey([x1, y1, x2, y2]: Connector): string {
   return `${x1},${y1},${x2},${y2}`
 }
 
-function getDivorcedConnectorKeys(nodes: readonly Node[], extNodes: readonly ExtNode[]): Set<string> {
+/**
+ * Replicates `relatives-tree`'s `getSpouse`: the primary partner is the first
+ * `married` spouse, otherwise the spouse with the most children. Used to figure
+ * out how a divorced couple is laid out (see `getDivorcedConnectorKeys`).
+ */
+function getPrimaryPartnerId(node: Node, childCountById: Map<string, number>): string | undefined {
+  const married = node.spouses.find(spouse => (spouse.type as string) === 'married')
+  if (married) {
+    return married.id
+  }
+  if (node.spouses.length > 0) {
+    return [...node.spouses].sort((a, b) => (childCountById.get(b.id) ?? 0) - (childCountById.get(a.id) ?? 0))[0].id
+  }
+
+  return undefined
+}
+
+function addHorizontalKey(keys: Set<string>, xa: number, xb: number, y: number): void {
+  if (xa === xb) {
+    return
+  }
+  keys.add(`${Math.min(xa, xb)},${y},${Math.max(xa, xb)},${y}`)
+}
+
+interface DivorcedConnectors {
+  /** Keys of the connectors `relatives-tree` drew for divorced links, to skip. */
+  skipKeys: Set<string>
+  /** Our own dashed links, drawn strictly between the two partners' centers. */
+  dashedSegments: Connector[]
+}
+
+/**
+ * Determines the divorced-couple links.
+ *
+ * `relatives-tree` draws a divorced link either center-to-center (standalone
+ * couple) or from the side node's center to the LEFT EDGE of the anchor's couple
+ * unit (when the anchor also has a current/married spouse and the pair is nested).
+ * The latter overlaps the anchor's solid married connector, so instead of
+ * restyling the library connector we skip it entirely (`skipKeys` covers both
+ * shapes) and draw our own dashed line strictly between the two partners' centers.
+ */
+function getDivorcedConnectors(nodes: readonly Node[], extNodes: readonly ExtNode[]): DivorcedConnectors {
   const extNodeById = new Map(extNodes.map(node => [node.id, node]))
-  const keys = new Set<string>()
+  const nodeById = new Map(nodes.map(node => [node.id, node]))
+  const childCountById = new Map(nodes.map(node => [node.id, node.children.length]))
+  const skipKeys = new Set<string>()
+  const segmentByKey = new Map<string, Connector>()
+
+  const unitLeftEdge = (node: ExtNode): number => {
+    const source = nodeById.get(node.id)
+    const primaryId = source ? getPrimaryPartnerId(source, childCountById) : undefined
+    const primary = primaryId ? extNodeById.get(primaryId) : undefined
+    return primary ? Math.min(node.left, primary.left) : node.left
+  }
 
   for (const node of nodes) {
     for (const spouse of node.spouses) {
@@ -99,13 +163,19 @@ function getDivorcedConnectorKeys(nodes: readonly Node[], extNodes: readonly Ext
         continue
       }
 
-      const x1 = Math.min(current.left, partner.left) + HALF_SIZE
-      const x2 = Math.max(current.left, partner.left) + HALF_SIZE
       const y = current.top + HALF_SIZE
+      const centerA = current.left + HALF_SIZE
+      const centerB = partner.left + HALF_SIZE
 
-      keys.add(`${x1},${y},${x2},${y}`)
+      addHorizontalKey(skipKeys, centerA, centerB, y)
+      addHorizontalKey(skipKeys, centerB, unitLeftEdge(current) + HALF_SIZE, y)
+      addHorizontalKey(skipKeys, centerA, unitLeftEdge(partner) + HALF_SIZE, y)
+
+      const x1 = Math.min(centerA, centerB)
+      const x2 = Math.max(centerA, centerB)
+      segmentByKey.set(`${x1},${y},${x2},${y}`, [x1, y, x2, y])
     }
   }
 
-  return keys
+  return { skipKeys, dashedSegments: [...segmentByKey.values()] }
 }

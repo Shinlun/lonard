@@ -109,7 +109,7 @@ export default function UpcomingEvents({ className, ...props }: UpcomingEventsPr
           : (
               <Tabs
                 defaultValue="birthdays"
-                className="w-full self-start h-[390px] flex flex-col"
+                className="w-full self-start max-h-[390px] lg:h-[390px] flex flex-col"
               >
                 <TabsList className="w-full rounded-none flex justify-start items-center bg-transparent ml-0.5">
                   <TabsTrigger value="birthdays" className="gap-2">
