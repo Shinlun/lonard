@@ -300,7 +300,7 @@ export class ScheduledEmailsService {
     if (!description) {
       return
     }
-    // Strip mention markdown like `[@Anna](/members/<uuid>)` to plain `@Anna`
+    // Strip mention markdown like `[@Jane](/members/<uuid>)` to plain `@Jane`
     // before truncating so the visible character count matches the email output.
     const stripped = description.replace(/\[(@[^\]]+)\]\([^)]*\)/g, '$1')
     const flat = stripped.replace(/\s+/g, ' ').trim()

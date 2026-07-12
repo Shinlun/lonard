@@ -13,6 +13,7 @@ build
 .turbo
 .cache
 tsconfig.tsbuildinfo
+.pnpm-store
 
 # Environment variables
 .env

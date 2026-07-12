@@ -6,200 +6,201 @@ import { Relation, RelationType } from 'src/modules/relations/relations.entity'
 import { Account, Role, User } from '../modules/auth/auth.entity'
 
 /**
- * InitialSeeder creates a single admin user
+ * InitialFamilySeeder creates a generic sample family tree spanning four
+ * generations, plus a single admin user attached to one of the members.
  */
 export class InitialFamilySeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {
     // Create members
-    const Nana = new Member()
-    Nana.firstName = 'Margaret'
-    Nana.lastName = 'Doe'
-    Nana.birthName = 'Anderson'
-    Nana.nickname = 'Nana'
-    Nana.birthDate = new Date('1925-01-15')
-    Nana.deathDate = new Date('2015-06-20')
-    Nana.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Nana)
+    const greatGrandmother = new Member()
+    greatGrandmother.firstName = 'Margaret'
+    greatGrandmother.lastName = 'Doe'
+    greatGrandmother.birthName = 'Anderson'
+    greatGrandmother.nickname = 'Nana'
+    greatGrandmother.birthDate = new Date('1925-01-15')
+    greatGrandmother.deathDate = new Date('2015-06-20')
+    greatGrandmother.gender = MemberGender.FEMALE
+    await em.persistAndFlush(greatGrandmother)
 
-    const Papa = new Member()
-    Papa.firstName = 'George'
-    Papa.lastName = 'Doe'
-    Papa.nickname = 'Papa'
-    Papa.birthDate = new Date('1920-03-10')
-    Papa.deathDate = new Date('1998-11-05')
-    Papa.gender = MemberGender.MALE
-    await em.persistAndFlush(Papa)
+    const greatGrandfather = new Member()
+    greatGrandfather.firstName = 'George'
+    greatGrandfather.lastName = 'Doe'
+    greatGrandfather.nickname = 'Papa'
+    greatGrandfather.birthDate = new Date('1920-03-10')
+    greatGrandfather.deathDate = new Date('1998-11-05')
+    greatGrandfather.gender = MemberGender.MALE
+    await em.persistAndFlush(greatGrandfather)
 
-    const Richard = new Member()
-    Richard.firstName = 'Richard'
-    Richard.lastName = 'Doe'
-    Richard.nickname = 'Rick'
-    Richard.birthDate = new Date('1950-05-01')
-    Richard.gender = MemberGender.MALE
-    await em.persistAndFlush(Richard)
+    const grandfather = new Member()
+    grandfather.firstName = 'Richard'
+    grandfather.lastName = 'Doe'
+    grandfather.nickname = 'Rick'
+    grandfather.birthDate = new Date('1950-05-01')
+    grandfather.gender = MemberGender.MALE
+    await em.persistAndFlush(grandfather)
 
-    const Barbara = new Member()
-    Barbara.firstName = 'Barbara'
-    Barbara.lastName = 'Doe'
-    Barbara.birthName = 'Clark'
-    Barbara.nickname = 'Barb'
-    Barbara.birthDate = new Date('1952-08-12')
-    Barbara.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Barbara)
+    const grandmother = new Member()
+    grandmother.firstName = 'Barbara'
+    grandmother.lastName = 'Doe'
+    grandmother.birthName = 'Clark'
+    grandmother.nickname = 'Barb'
+    grandmother.birthDate = new Date('1952-08-12')
+    grandmother.gender = MemberGender.FEMALE
+    await em.persistAndFlush(grandmother)
 
-    const Emily = new Member()
-    Emily.firstName = 'Emily'
-    Emily.lastName = 'Miller'
-    Emily.birthName = 'Doe'
-    Emily.birthDate = new Date('1980-02-20')
-    Emily.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Emily)
+    const aunt = new Member()
+    aunt.firstName = 'Emily'
+    aunt.lastName = 'Miller'
+    aunt.birthName = 'Doe'
+    aunt.birthDate = new Date('1980-02-20')
+    aunt.gender = MemberGender.FEMALE
+    await em.persistAndFlush(aunt)
 
-    const Laura = new Member()
-    Laura.firstName = 'Laura'
-    Laura.lastName = 'Wilson'
-    Laura.birthName = 'Doe'
-    Laura.birthDate = new Date('1983-07-08')
-    Laura.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Laura)
+    const secondAunt = new Member()
+    secondAunt.firstName = 'Laura'
+    secondAunt.lastName = 'Wilson'
+    secondAunt.birthName = 'Doe'
+    secondAunt.birthDate = new Date('1983-07-08')
+    secondAunt.gender = MemberGender.FEMALE
+    await em.persistAndFlush(secondAunt)
 
-    const James = new Member()
-    James.firstName = 'James'
-    James.lastName = 'Doe'
-    James.birthDate = new Date('1985-10-01')
-    James.gender = MemberGender.MALE
-    await em.persistAndFlush(James)
+    const father = new Member()
+    father.firstName = 'James'
+    father.lastName = 'Doe'
+    father.birthDate = new Date('1985-10-01')
+    father.gender = MemberGender.MALE
+    await em.persistAndFlush(father)
 
-    const Sophie = new Member()
-    Sophie.firstName = 'Sophie'
-    Sophie.lastName = 'Doe'
-    Sophie.nickname = 'Soph'
-    Sophie.birthDate = new Date('1988-04-22')
-    Sophie.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Sophie)
+    const thirdAunt = new Member()
+    thirdAunt.firstName = 'Sophie'
+    thirdAunt.lastName = 'Doe'
+    thirdAunt.nickname = 'Soph'
+    thirdAunt.birthDate = new Date('1988-04-22')
+    thirdAunt.gender = MemberGender.FEMALE
+    await em.persistAndFlush(thirdAunt)
 
-    const Michael = new Member()
-    Michael.firstName = 'Michael'
-    Michael.lastName = 'Miller'
-    Michael.birthDate = new Date('1978-09-15')
-    Michael.gender = MemberGender.MALE
-    await em.persistAndFlush(Michael)
+    const uncle = new Member()
+    uncle.firstName = 'Michael'
+    uncle.lastName = 'Miller'
+    uncle.birthDate = new Date('1978-09-15')
+    uncle.gender = MemberGender.MALE
+    await em.persistAndFlush(uncle)
 
-    const David = new Member()
-    David.firstName = 'David'
-    David.lastName = 'Wilson'
-    David.birthDate = new Date('1982-06-30')
-    David.deathDate = new Date('2022-05-26')
-    David.gender = MemberGender.MALE
-    await em.persistAndFlush(David)
+    const secondUncle = new Member()
+    secondUncle.firstName = 'David'
+    secondUncle.lastName = 'Wilson'
+    secondUncle.birthDate = new Date('1982-06-30')
+    secondUncle.deathDate = new Date('2022-05-26')
+    secondUncle.gender = MemberGender.MALE
+    await em.persistAndFlush(secondUncle)
 
-    const Anna = new Member()
-    Anna.firstName = 'Anna'
-    Anna.lastName = 'Doe'
-    Anna.birthName = 'Taylor'
-    Anna.birthDate = new Date('1987-12-11')
-    Anna.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Anna)
+    const mother = new Member()
+    mother.firstName = 'Anna'
+    mother.lastName = 'Doe'
+    mother.birthName = 'Taylor'
+    mother.birthDate = new Date('1987-12-11')
+    mother.gender = MemberGender.FEMALE
+    await em.persistAndFlush(mother)
 
-    const Chloe = new Member()
-    Chloe.firstName = 'Chloe'
-    Chloe.lastName = 'Miller'
-    Chloe.birthDate = new Date('2010-03-14')
-    Chloe.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Chloe)
+    const firstCousin = new Member()
+    firstCousin.firstName = 'Chloe'
+    firstCousin.lastName = 'Miller'
+    firstCousin.birthDate = new Date('2010-03-14')
+    firstCousin.gender = MemberGender.FEMALE
+    await em.persistAndFlush(firstCousin)
 
-    const Lucas = new Member()
-    Lucas.firstName = 'Lucas'
-    Lucas.lastName = 'Miller'
-    Lucas.birthDate = new Date('2012-05-06')
-    Lucas.gender = MemberGender.MALE
-    await em.persistAndFlush(Lucas)
+    const secondCousin = new Member()
+    secondCousin.firstName = 'Lucas'
+    secondCousin.lastName = 'Miller'
+    secondCousin.birthDate = new Date('2012-05-06')
+    secondCousin.gender = MemberGender.MALE
+    await em.persistAndFlush(secondCousin)
 
-    const Zoe = new Member()
-    Zoe.firstName = 'Zoe'
-    Zoe.lastName = 'Miller'
-    Zoe.birthDate = new Date('2015-11-27')
-    Zoe.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Zoe)
+    const thirdCousin = new Member()
+    thirdCousin.firstName = 'Zoe'
+    thirdCousin.lastName = 'Miller'
+    thirdCousin.birthDate = new Date('2015-11-27')
+    thirdCousin.gender = MemberGender.FEMALE
+    await em.persistAndFlush(thirdCousin)
 
-    const Ella = new Member()
-    Ella.firstName = 'Ella'
-    Ella.lastName = 'Wilson'
-    Ella.birthDate = new Date('2014-03-22')
-    Ella.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Ella)
+    const fourthCousin = new Member()
+    fourthCousin.firstName = 'Ella'
+    fourthCousin.lastName = 'Wilson'
+    fourthCousin.birthDate = new Date('2014-03-22')
+    fourthCousin.gender = MemberGender.FEMALE
+    await em.persistAndFlush(fourthCousin)
 
-    const Grace = new Member()
-    Grace.firstName = 'Grace'
-    Grace.lastName = 'Wilson'
-    Grace.birthDate = new Date('2018-07-21')
-    Grace.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Grace)
+    const fifthCousin = new Member()
+    fifthCousin.firstName = 'Grace'
+    fifthCousin.lastName = 'Wilson'
+    fifthCousin.birthDate = new Date('2018-07-21')
+    fifthCousin.gender = MemberGender.FEMALE
+    await em.persistAndFlush(fifthCousin)
 
-    const Lily = new Member()
-    Lily.firstName = 'Lily'
-    Lily.lastName = 'Doe'
-    Lily.birthDate = new Date('2019-04-15')
-    Lily.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Lily)
+    const firstChild = new Member()
+    firstChild.firstName = 'Lily'
+    firstChild.lastName = 'Doe'
+    firstChild.birthDate = new Date('2019-04-15')
+    firstChild.gender = MemberGender.FEMALE
+    await em.persistAndFlush(firstChild)
 
-    const Ava = new Member()
-    Ava.firstName = 'Ava'
-    Ava.lastName = 'Doe'
-    Ava.birthDate = new Date('2021-08-06')
-    Ava.gender = MemberGender.FEMALE
-    await em.persistAndFlush(Ava)
+    const secondChild = new Member()
+    secondChild.firstName = 'Ava'
+    secondChild.lastName = 'Doe'
+    secondChild.birthDate = new Date('2021-08-06')
+    secondChild.gender = MemberGender.FEMALE
+    await em.persistAndFlush(secondChild)
 
     // Create relations
 
     // Spouses
-    const mprel = new Relation()
-    mprel.type = RelationType.SPOUSE
-    mprel.member1 = Nana
-    mprel.member2 = Papa
-    await em.persistAndFlush(mprel)
+    const greatGrandparentsRel = new Relation()
+    greatGrandparentsRel.type = RelationType.SPOUSE
+    greatGrandparentsRel.member1 = greatGrandmother
+    greatGrandparentsRel.member2 = greatGrandfather
+    await em.persistAndFlush(greatGrandparentsRel)
 
-    const pgrel = new Relation()
-    pgrel.type = RelationType.SPOUSE
-    pgrel.member1 = Barbara
-    pgrel.member2 = Richard
-    await em.persistAndFlush(pgrel)
+    const grandparentsRel = new Relation()
+    grandparentsRel.type = RelationType.SPOUSE
+    grandparentsRel.member1 = grandmother
+    grandparentsRel.member2 = grandfather
+    await em.persistAndFlush(grandparentsRel)
 
-    const nlrel = new Relation()
-    nlrel.type = RelationType.SPOUSE
-    nlrel.member1 = Emily
-    nlrel.member2 = Michael
-    await em.persistAndFlush(nlrel)
+    const auntUncleRel = new Relation()
+    auntUncleRel.type = RelationType.SPOUSE
+    auntUncleRel.member1 = aunt
+    auntUncleRel.member2 = uncle
+    await em.persistAndFlush(auntUncleRel)
 
-    const bsrel = new Relation()
-    bsrel.type = RelationType.SPOUSE
-    bsrel.member1 = Laura
-    bsrel.member2 = David
-    await em.persistAndFlush(bsrel)
+    const secondAuntUncleRel = new Relation()
+    secondAuntUncleRel.type = RelationType.SPOUSE
+    secondAuntUncleRel.member1 = secondAunt
+    secondAuntUncleRel.member2 = secondUncle
+    await em.persistAndFlush(secondAuntUncleRel)
 
-    const brrel = new Relation()
-    brrel.type = RelationType.SPOUSE
-    brrel.member1 = Anna
-    brrel.member2 = James
-    await em.persistAndFlush(brrel)
+    const parentsRel = new Relation()
+    parentsRel.type = RelationType.SPOUSE
+    parentsRel.member1 = mother
+    parentsRel.member2 = father
+    await em.persistAndFlush(parentsRel)
 
     // Parents
-    await this.generateParentsRelations(em, Richard, [Nana, Papa])
+    await this.generateParentsRelations(em, grandfather, [greatGrandmother, greatGrandfather])
 
-    await this.generateParentsRelations(em, Emily, [Barbara, Richard])
-    await this.generateParentsRelations(em, Laura, [Barbara, Richard])
-    await this.generateParentsRelations(em, James, [Barbara, Richard])
-    await this.generateParentsRelations(em, Sophie, [Barbara, Richard])
+    await this.generateParentsRelations(em, aunt, [grandmother, grandfather])
+    await this.generateParentsRelations(em, secondAunt, [grandmother, grandfather])
+    await this.generateParentsRelations(em, father, [grandmother, grandfather])
+    await this.generateParentsRelations(em, thirdAunt, [grandmother, grandfather])
 
-    await this.generateParentsRelations(em, Chloe, [Emily, Michael])
-    await this.generateParentsRelations(em, Lucas, [Emily, Michael])
-    await this.generateParentsRelations(em, Zoe, [Emily, Michael])
+    await this.generateParentsRelations(em, firstCousin, [aunt, uncle])
+    await this.generateParentsRelations(em, secondCousin, [aunt, uncle])
+    await this.generateParentsRelations(em, thirdCousin, [aunt, uncle])
 
-    await this.generateParentsRelations(em, Ella, [Laura, David])
-    await this.generateParentsRelations(em, Grace, [Laura, David])
+    await this.generateParentsRelations(em, fourthCousin, [secondAunt, secondUncle])
+    await this.generateParentsRelations(em, fifthCousin, [secondAunt, secondUncle])
 
-    await this.generateParentsRelations(em, Lily, [Anna, James])
-    await this.generateParentsRelations(em, Ava, [Anna, James])
+    await this.generateParentsRelations(em, firstChild, [mother, father])
+    await this.generateParentsRelations(em, secondChild, [mother, father])
 
     // Create user
     const user = new User()
@@ -210,7 +211,7 @@ export class InitialFamilySeeder extends Seeder {
     user.banReason = null
     user.banExpires = null
     user.emailVerified = true
-    user.member = James
+    user.member = father
     await em.persistAndFlush(user)
 
     // Create account with password
