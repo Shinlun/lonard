@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Karl Koch",
+    "email": "admin@demo.lonard.fr",
+    "role": "admin",
+    "memberId": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d"
+  },
+  {
+    "name": "Raquel Koelpin",
+    "email": "demo4@demo.lonard.fr",
+    "role": "user",
+    "memberId": "c72a6938-0347-4281-bfb8-9275087c959c"
+  },
+  {
+    "name": "Ian Trantow",
+    "email": "demo1@demo.lonard.fr",
+    "role": "user",
+    "memberId": "0c5217fe-3884-4b10-935e-5037edd307cb"
+  },
+  {
+    "name": "Sabrina Conn",
+    "email": "demo5@demo.lonard.fr",
+    "role": "user",
+    "memberId": "2b784de3-3d4a-4a5f-bba9-68bad22c3ff8"
+  },
+  {
+    "name": "Randall Jerde",
+    "email": "demo3@demo.lonard.fr",
+    "role": "user",
+    "memberId": "26e950f3-ce7e-4c95-9924-5dcd04cddc83"
+  },
+  {
+    "name": "Alicia Goyette",
+    "email": "demo2@demo.lonard.fr",
+    "role": "user",
+    "memberId": "f7416a05-0207-439b-b17a-d899c5f3ce5a"
+  }
+]

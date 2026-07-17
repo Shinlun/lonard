@@ -1,0 +1,310 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { EntityManager } from '@mikro-orm/core'
+import { Seeder } from '@mikro-orm/seeder'
+import { hashPassword } from 'better-auth/crypto'
+import { Account, Role, User } from '../modules/auth/auth.entity'
+import { Event, EventType } from '../modules/events/events.entity'
+import { Media, MediaType } from '../modules/media/media.entity'
+import { Member, MemberGender } from '../modules/members/members.entity'
+import { Comment } from '../modules/posts/entities/comments.entity'
+import { Post } from '../modules/posts/entities/posts.entity'
+import { Reaction, ReactionType } from '../modules/reactions/entities/reactions.entity'
+import { Relation, RelationType } from '../modules/relations/relations.entity'
+import {
+  CommentFixture,
+  DemoUserFixture,
+  EventFixture,
+  EventGuestFixture,
+  MediaFixture,
+  MemberFixture,
+  PostFixture,
+  PostMediaFixture,
+  ReactionFixture,
+  RelationFixture,
+} from './demo-fixtures'
+
+const FIXTURES_DIR = join(__dirname, 'demo-data')
+
+function loadFixture<T>(fileName: string): T[] {
+  return JSON.parse(readFileSync(join(FIXTURES_DIR, fileName), 'utf8')) as T[]
+}
+
+function toDate(value: string | null): Date | null {
+  return value ? new Date(value) : null
+}
+
+/**
+ * Restores the frozen demo dataset from the committed JSON fixtures under
+ * `demo-data/`. Entities are inserted with their original IDs so all foreign
+ * keys stay consistent, and media rows reference objects already present in the
+ * demo bucket (no re-upload). Auth accounts are recreated with a shared password
+ * so the demo stays loginable. Intended to run against an empty schema (the
+ * restore endpoint truncates first).
+ */
+export class DemoSeeder extends Seeder {
+  async run(em: EntityManager): Promise<void> {
+    const sharedPassword = process.env.DEMO_SHARED_PASSWORD || 'Password123!'
+    const hashedPassword = await hashPassword(sharedPassword)
+
+    const memberFixtures = loadFixture<MemberFixture>('members.json')
+    const mediaFixtures = loadFixture<MediaFixture>('media.json')
+    const relationFixtures = loadFixture<RelationFixture>('relations.json')
+    const postFixtures = loadFixture<PostFixture>('posts.json')
+    const postMediaFixtures = loadFixture<PostMediaFixture>('post-medias.json')
+    const commentFixtures = loadFixture<CommentFixture>('comments.json')
+    const reactionFixtures = loadFixture<ReactionFixture>('reactions.json')
+    const eventFixtures = loadFixture<EventFixture>('events.json')
+    const guestFixtures = loadFixture<EventGuestFixture>('event-guests.json')
+    const userFixtures = loadFixture<DemoUserFixture>('demo-users.json')
+
+    // --- Auth users first (members reference an admin as createdBy) ---
+    const usersByEmail = new Map<string, User>()
+    let adminUser: User | null = null
+    for (const fixture of userFixtures) {
+      const user = em.create(User, {
+        name: fixture.name,
+        email: fixture.email.toLowerCase(),
+        emailVerified: true,
+        passwordModified: true,
+        banned: false,
+        banReason: null,
+        banExpires: null,
+        role: fixture.role === 'admin' ? Role.ADMIN : Role.USER,
+        uiPreferences: { theme: 'dark', language: 'fr', primaryColor: 'emerald' },
+        emailPreferences: { newContent: true, eventsReminders: true, recaps: true },
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
+      em.create(Account, {
+        user,
+        providerId: 'credential',
+        accountId: crypto.randomUUID(),
+        password: hashedPassword,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
+      usersByEmail.set(fixture.email.toLowerCase(), user)
+      if (!adminUser && user.role === Role.ADMIN) {
+        adminUser = user
+      }
+    }
+    // Ensure there is always an admin to own members and log in with.
+    if (!adminUser) {
+      adminUser = em.create(User, {
+        name: 'Demo Admin',
+        email: 'admin@demo.lonard.fr',
+        emailVerified: true,
+        passwordModified: true,
+        banned: false,
+        banReason: null,
+        banExpires: null,
+        role: Role.ADMIN,
+        uiPreferences: { theme: 'dark', language: 'fr', primaryColor: 'emerald' },
+        emailPreferences: { newContent: true, eventsReminders: true, recaps: true },
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
+      em.create(Account, {
+        user: adminUser,
+        providerId: 'credential',
+        accountId: crypto.randomUUID(),
+        password: hashedPassword,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      })
+    }
+    await em.flush()
+
+    // --- Members (createdBy = admin) ---
+    const memberMap = new Map<string, Member>()
+    for (const fixture of memberFixtures) {
+      const member = em.create(Member, {
+        id: fixture.id,
+        firstName: fixture.firstName,
+        lastName: fixture.lastName,
+        birthName: fixture.birthName,
+        nickname: fixture.nickname,
+        birthDate: toDate(fixture.birthDate),
+        deathDate: toDate(fixture.deathDate),
+        gender: fixture.gender as MemberGender,
+        email: fixture.email,
+        address: fixture.address,
+        city: fixture.city,
+        zip: fixture.zip,
+        country: fixture.country,
+        phoneNumber: fixture.phoneNumber,
+        createdBy: adminUser,
+        createdAt: new Date(fixture.createdAt),
+        updatedAt: new Date(fixture.updatedAt),
+      })
+      memberMap.set(fixture.id, member)
+    }
+    await em.flush()
+
+    // --- Media (uploadedBy) then link member avatars ---
+    const mediaMap = new Map<string, Media>()
+    for (const fixture of mediaFixtures) {
+      const media = em.create(Media, {
+        id: fixture.id,
+        type: fixture.type as MediaType,
+        bucketName: fixture.bucketName,
+        fileName: fixture.fileName,
+        thumbnailFileName: fixture.thumbnailFileName,
+        mediumFileName: fixture.mediumFileName,
+        width: fixture.width,
+        height: fixture.height,
+        uploadedBy: fixture.uploadedById ? memberMap.get(fixture.uploadedById) ?? null : null,
+        createdAt: new Date(fixture.createdAt),
+        updatedAt: new Date(fixture.updatedAt),
+      })
+      mediaMap.set(fixture.id, media)
+    }
+    for (const fixture of memberFixtures) {
+      if (fixture.avatarMediaId) {
+        const member = memberMap.get(fixture.id)
+        const media = mediaMap.get(fixture.avatarMediaId)
+        if (member && media) {
+          member.avatar = media
+        }
+      }
+    }
+    await em.flush()
+
+    // --- Relations ---
+    const relationMap = new Map<string, Relation>()
+    for (const fixture of relationFixtures) {
+      const member1 = memberMap.get(fixture.member1Id)
+      const member2 = memberMap.get(fixture.member2Id)
+      if (!member1 || !member2) {
+        continue
+      }
+      const relation = em.create(Relation, {
+        id: fixture.id,
+        type: fixture.type as RelationType,
+        member1,
+        member2,
+        startedAt: toDate(fixture.startedAt),
+        endedAt: toDate(fixture.endedAt),
+        createdAt: new Date(fixture.createdAt),
+        updatedAt: new Date(fixture.updatedAt),
+      })
+      relationMap.set(fixture.id, relation)
+    }
+    await em.flush()
+
+    // --- Posts ---
+    const postMap = new Map<string, Post>()
+    for (const fixture of postFixtures) {
+      const post = em.create(Post, {
+        id: fixture.id,
+        title: fixture.title,
+        content: fixture.content,
+        publishedAt: toDate(fixture.publishedAt),
+        author: fixture.authorId ? memberMap.get(fixture.authorId) ?? null : null,
+        createdAt: new Date(fixture.createdAt),
+        updatedAt: toDate(fixture.updatedAt),
+      })
+      postMap.set(fixture.id, post)
+    }
+    await em.flush()
+
+    // --- Post medias (join) ---
+    for (const fixture of postMediaFixtures) {
+      const post = postMap.get(fixture.postId)
+      const media = mediaMap.get(fixture.mediaId)
+      if (post && media) {
+        post.medias.add(media)
+      }
+    }
+    await em.flush()
+
+    // --- Comments ---
+    const commentMap = new Map<string, Comment>()
+    for (const fixture of commentFixtures) {
+      const post = postMap.get(fixture.postId)
+      if (!post) {
+        continue
+      }
+      const comment = em.create(Comment, {
+        id: fixture.id,
+        content: fixture.content,
+        post,
+        author: fixture.authorId ? memberMap.get(fixture.authorId) ?? null : null,
+        createdAt: new Date(fixture.createdAt),
+        updatedAt: toDate(fixture.updatedAt),
+      })
+      commentMap.set(fixture.id, comment)
+    }
+    await em.flush()
+
+    // --- Reactions ---
+    for (const fixture of reactionFixtures) {
+      const member = memberMap.get(fixture.memberId)
+      const post = fixture.postId ? postMap.get(fixture.postId) ?? null : null
+      const comment = fixture.commentId ? commentMap.get(fixture.commentId) ?? null : null
+      if (!member || (!post && !comment)) {
+        continue
+      }
+      em.create(Reaction, {
+        id: fixture.id,
+        type: fixture.type as ReactionType,
+        member,
+        post,
+        comment,
+        createdAt: new Date(fixture.createdAt),
+        updatedAt: toDate(fixture.updatedAt),
+      })
+    }
+    await em.flush()
+
+    // --- Events + guests ---
+    const guestsByEvent = new Map<string, string[]>()
+    for (const link of guestFixtures) {
+      const list = guestsByEvent.get(link.eventId) ?? []
+      list.push(link.memberId)
+      guestsByEvent.set(link.eventId, list)
+    }
+    for (const fixture of eventFixtures) {
+      const createdBy = memberMap.get(fixture.createdById)
+      if (!createdBy) {
+        continue
+      }
+      const event = em.create(Event, {
+        id: fixture.id,
+        title: fixture.title,
+        description: fixture.description,
+        startDate: new Date(fixture.startDate),
+        endDate: new Date(fixture.endDate),
+        allDay: fixture.allDay,
+        type: fixture.type as EventType,
+        recurrence: fixture.recurrence as Event['recurrence'],
+        public: fixture.public,
+        createdBy,
+        relation: fixture.relationId ? relationMap.get(fixture.relationId) ?? null : null,
+        post: fixture.postId ? postMap.get(fixture.postId) ?? null : null,
+        createdAt: new Date(fixture.createdAt),
+      })
+      for (const memberId of guestsByEvent.get(fixture.id) ?? []) {
+        const guest = memberMap.get(memberId)
+        if (guest) {
+          event.guests.add(guest)
+        }
+      }
+    }
+    await em.flush()
+
+    // --- Link demo login accounts to their members ---
+    for (const fixture of userFixtures) {
+      if (!fixture.memberId) {
+        continue
+      }
+      const user = usersByEmail.get(fixture.email.toLowerCase())
+      const member = memberMap.get(fixture.memberId)
+      if (user && member) {
+        user.member = member
+      }
+    }
+    await em.flush()
+  }
+}

@@ -11,7 +11,8 @@
     "email-placeholder": "votre@email.com",
     "password": "Mot de passe",
     "forgot-password": "Mot de passe oublié ?",
-    "sign-in": "Se connecter"
+    "sign-in": "Se connecter",
+    "demo-login-message": "Ceci est un environnement de demo. Utilisez les identifiants fournis ci-dessus pour vous connecter."
   },
   "auth-forgot-password-page": {
     "title": "Mot de passe oublié",
@@ -303,6 +304,16 @@
         "amber": "Ambre",
         "rose": "Rose"
       }
+    },
+    "restore-demo": {
+      "title": "Démo",
+      "section-description": "Réinitialise l'environnement de démo à ses données d'origine. Cela affecte tout le monde.",
+      "button": "Restaurer les données de démo",
+      "description": "Cela effacera toutes les données actuelles et restaurera la démo à son état d'origine. Vous serez déconnecté. Continuer ?",
+      "cancel": "Annuler",
+      "confirm": "Restaurer la démo",
+      "success": "Démo restaurée. Veuillez vous reconnecter.",
+      "error": "Échec de la restauration de la démo : {{error}}"
     }
   },
   "upcoming-events": {

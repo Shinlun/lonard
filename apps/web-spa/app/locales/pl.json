@@ -11,7 +11,8 @@
     "email-placeholder": "twoj@email.com",
     "password": "Hasło",
     "forgot-password": "Zapomniałeś hasła?",
-    "sign-in": "Zaloguj się"
+    "sign-in": "Zaloguj się",
+    "demo-login-message": "To jest środowisko demo. Użyj danych logowania dostarczonych powyżej."
   },
   "auth-forgot-password-page": {
     "title": "Zapomniane Hasło",
@@ -303,6 +304,16 @@
         "amber": "Bursztynowy",
         "rose": "Różowy"
       }
+    },
+    "restore-demo": {
+      "title": "Demo",
+      "section-description": "Przywróć środowisko demonstracyjne do oryginalnych danych. Dotyczy wszystkich.",
+      "button": "Przywróć dane demo",
+      "description": "Spowoduje to usunięcie wszystkich bieżących danych i przywrócenie dema do stanu pierwotnego. Zostaniesz wylogowany. Kontynuować?",
+      "cancel": "Anuluj",
+      "confirm": "Przywróć demo",
+      "success": "Demo przywrócone. Zaloguj się ponownie.",
+      "error": "Nie udało się przywrócić dema: {{error}}"
     }
   },
   "upcoming-events": {

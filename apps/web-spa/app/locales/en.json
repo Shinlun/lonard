@@ -11,7 +11,8 @@
     "email-placeholder": "your@email.com",
     "password": "Password",
     "forgot-password": "Forgot password?",
-    "sign-in": "Sign in"
+    "sign-in": "Sign in",
+    "demo-login-message": "This is a demo environment. Use the credentials provided above to login."
   },
   "auth-forgot-password-page": {
     "title": "Forgot Password",
@@ -303,6 +304,16 @@
         "amber": "Amber",
         "rose": "Rose"
       }
+    },
+    "restore-demo": {
+      "title": "Demo",
+      "section-description": "Reset the demo environment back to its original sample data. This affects everyone.",
+      "button": "Restore demo data",
+      "description": "This will erase all current data and restore the demo to its original sample data. You will be signed out. Continue?",
+      "cancel": "Cancel",
+      "confirm": "Restore demo",
+      "success": "Demo restored. Please sign in again.",
+      "error": "Failed to restore demo: {{error}}"
     }
   },
   "upcoming-events": {

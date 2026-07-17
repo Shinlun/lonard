@@ -1,0 +1,227 @@
+[
+  {
+    "id": "2b7027cc-fa36-4531-9322-7db9f42bdc79",
+    "type": "like",
+    "postId": "66582ac1-f586-4068-a74c-e169c0d1e37a",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-05-08T14:41:38.687Z",
+    "updatedAt": "2026-05-08T14:41:38.687Z"
+  },
+  {
+    "id": "b2027563-4a75-4b78-9203-7bc33d67aea2",
+    "type": "smile",
+    "postId": null,
+    "commentId": "6d7f237f-279d-433f-8d28-cc5fc9b74a50",
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-05-14T18:51:19.811Z",
+    "updatedAt": "2026-05-14T18:51:19.811Z"
+  },
+  {
+    "id": "c8de6a37-5eb1-4c11-9aa3-3a8e5ce7ebaa",
+    "type": "love",
+    "postId": "66582ac1-f586-4068-a74c-e169c0d1e37a",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-01-02T22:01:28.507Z",
+    "updatedAt": "2026-01-02T22:01:28.507Z"
+  },
+  {
+    "id": "56a77758-5b0f-4a9f-ad95-528f89d4211c",
+    "type": "love",
+    "postId": "88f29774-53c3-468d-b1ed-24df5c9669bf",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-01-02T22:01:43.622Z",
+    "updatedAt": "2026-01-02T22:01:43.622Z"
+  },
+  {
+    "id": "75d513cc-6961-409c-bb85-aa2a42325e68",
+    "type": "smile",
+    "postId": "563be959-fa0c-466f-ac57-0e1d9ffdcccf",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-01-03T00:58:41.736Z",
+    "updatedAt": "2026-01-03T00:58:41.736Z"
+  },
+  {
+    "id": "29eeab2c-7f3e-42fd-988c-ffdd4be98d38",
+    "type": "like",
+    "postId": "7e66c6f9-f96c-4bbf-8650-05948cd68879",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-01-17T14:16:28.756Z",
+    "updatedAt": "2026-01-17T14:16:28.756Z"
+  },
+  {
+    "id": "38b8ce40-5bd1-43a0-9e3a-64b7bf0b11b6",
+    "type": "smile",
+    "postId": "eae784da-b19d-4e5d-a3b1-8535e8fe65e7",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-02-13T14:50:52.057Z",
+    "updatedAt": "2026-02-13T14:50:52.057Z"
+  },
+  {
+    "id": "153e8fa0-a49e-4d7f-828d-08c8ed02d08c",
+    "type": "love",
+    "postId": "563be959-fa0c-466f-ac57-0e1d9ffdcccf",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-03-05T14:43:30.157Z",
+    "updatedAt": "2026-03-05T14:43:30.157Z"
+  },
+  {
+    "id": "dfb301fc-39ce-46cc-91ac-9cb7c9dfc868",
+    "type": "like",
+    "postId": "eae784da-b19d-4e5d-a3b1-8535e8fe65e7",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-03-06T23:35:52.460Z",
+    "updatedAt": "2026-03-06T23:35:52.460Z"
+  },
+  {
+    "id": "ab1ed997-93d1-44c0-b68d-b9afd2378377",
+    "type": "like",
+    "postId": null,
+    "commentId": "2391d1a8-1af0-4c6e-9818-8e691be1a531",
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-03-06T23:43:44.584Z",
+    "updatedAt": "2026-03-06T23:43:44.584Z"
+  },
+  {
+    "id": "b78834ff-76ab-4efa-8504-2883627608a9",
+    "type": "like",
+    "postId": "eae784da-b19d-4e5d-a3b1-8535e8fe65e7",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-03-07T00:04:50.072Z",
+    "updatedAt": "2026-03-07T00:04:50.072Z"
+  },
+  {
+    "id": "5ca00266-80a4-4019-9b43-76c68a27c82d",
+    "type": "like",
+    "postId": "7e66c6f9-f96c-4bbf-8650-05948cd68879",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-03-07T09:53:24.038Z",
+    "updatedAt": "2026-03-07T09:53:24.038Z"
+  },
+  {
+    "id": "5c0515c1-35fc-4478-b222-82def2ff4ceb",
+    "type": "smile",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-04-05T21:05:29.681Z",
+    "updatedAt": "2026-04-05T21:05:29.681Z"
+  },
+  {
+    "id": "f7dc9128-fa2b-4f28-9248-0baf12266bd4",
+    "type": "love",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-04-05T21:05:30.112Z",
+    "updatedAt": "2026-04-05T21:05:30.112Z"
+  },
+  {
+    "id": "93a8700c-9a6c-4456-98f0-04663d68f389",
+    "type": "like",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-04-05T21:05:30.462Z",
+    "updatedAt": "2026-04-05T21:05:30.462Z"
+  },
+  {
+    "id": "bd52d3af-1056-44ff-af70-405bb900f1f9",
+    "type": "like",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T07:44:28.435Z",
+    "updatedAt": "2026-05-07T07:44:28.435Z"
+  },
+  {
+    "id": "78fd0ebd-4d3d-4d92-8a9c-88697882f1ee",
+    "type": "love",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T07:48:27.445Z",
+    "updatedAt": "2026-05-07T07:48:27.445Z"
+  },
+  {
+    "id": "e5410cc8-df98-49a0-9764-9388a5868ce2",
+    "type": "smile",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T07:48:28.184Z",
+    "updatedAt": "2026-05-07T07:48:28.184Z"
+  },
+  {
+    "id": "ef446c47-a83c-4421-88c2-f4acc409a71a",
+    "type": "frown",
+    "postId": "be45178a-602f-4d92-bb87-f68478821de4",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T07:48:28.702Z",
+    "updatedAt": "2026-05-07T07:48:28.702Z"
+  },
+  {
+    "id": "9632f92f-f1e9-4274-ba0e-a40eb5636dc7",
+    "type": "love",
+    "postId": "eae784da-b19d-4e5d-a3b1-8535e8fe65e7",
+    "commentId": null,
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T08:10:48.003Z",
+    "updatedAt": "2026-05-07T08:10:48.003Z"
+  },
+  {
+    "id": "9037ecc7-cf69-4a65-83ae-45b1f0c0a8ea",
+    "type": "like",
+    "postId": null,
+    "commentId": "bb2929e3-960b-4664-b1c7-4c9d163edad8",
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T08:16:39.749Z",
+    "updatedAt": "2026-05-07T08:16:39.749Z"
+  },
+  {
+    "id": "2530a3a3-bb50-4300-890c-6c5965b3ec9a",
+    "type": "love",
+    "postId": null,
+    "commentId": "bb2929e3-960b-4664-b1c7-4c9d163edad8",
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T08:17:49.129Z",
+    "updatedAt": "2026-05-07T08:17:49.129Z"
+  },
+  {
+    "id": "1a02e103-ba83-43fb-bf53-1b28a323ca9f",
+    "type": "smile",
+    "postId": null,
+    "commentId": "bb2929e3-960b-4664-b1c7-4c9d163edad8",
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T08:17:49.602Z",
+    "updatedAt": "2026-05-07T08:17:49.602Z"
+  },
+  {
+    "id": "84ebea1c-5e1b-4a6a-9ab6-5e1908b65d41",
+    "type": "frown",
+    "postId": null,
+    "commentId": "bb2929e3-960b-4664-b1c7-4c9d163edad8",
+    "memberId": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "createdAt": "2026-05-07T08:18:21.474Z",
+    "updatedAt": "2026-05-07T08:18:21.474Z"
+  },
+  {
+    "id": "bea43258-d1b2-4e61-b133-fe03631342e4",
+    "type": "love",
+    "postId": "eae784da-b19d-4e5d-a3b1-8535e8fe65e7",
+    "commentId": null,
+    "memberId": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "createdAt": "2026-05-08T14:05:53.882Z",
+    "updatedAt": "2026-05-08T14:05:53.882Z"
+  }
+]

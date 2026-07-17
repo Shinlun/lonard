@@ -1,0 +1,2992 @@
+[
+  {
+    "id": "45cc5b1e-0979-46ff-997e-e718db00e9e1",
+    "type": "spouse",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.592Z",
+    "updatedAt": "2025-09-08T23:29:55.592Z"
+  },
+  {
+    "id": "18a9ad13-3912-47f2-b4c0-4faa34931008",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "6299c2db-093e-4746-aebc-7bfb4bb19c3a",
+    "type": "spouse",
+    "member1Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "member2Id": "f51fbe3b-eb5e-4b05-8ef3-28b960e46a54",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.600Z",
+    "updatedAt": "2025-09-08T23:29:55.600Z"
+  },
+  {
+    "id": "d15a7054-e5dd-424f-9a1c-3bda26e330e8",
+    "type": "spouse",
+    "member1Id": "affb0627-86fd-4bae-b2e7-ede7fca6b460",
+    "member2Id": "70da7c50-3fa6-4c96-a64f-4307a0aaab93",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.603Z",
+    "updatedAt": "2025-09-08T23:29:55.603Z"
+  },
+  {
+    "id": "63f7a69b-93bf-4dca-a4e0-8e45c3d2ca92",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "b2c68b3a-544c-4f9c-89b0-22c9247b2fe5",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.612Z",
+    "updatedAt": "2025-09-08T23:29:55.612Z"
+  },
+  {
+    "id": "6fbb134b-29c6-4125-a52a-876c12ded337",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.615Z",
+    "updatedAt": "2025-09-08T23:29:55.615Z"
+  },
+  {
+    "id": "798f5fff-6f1e-4449-a7f5-1e46e3d84f3b",
+    "type": "parent",
+    "member1Id": "d24f48b4-0a38-4066-b709-47690cce9477",
+    "member2Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.617Z",
+    "updatedAt": "2025-09-08T23:29:55.617Z"
+  },
+  {
+    "id": "ce898cdb-bbf5-48de-82dc-b14a068cb44d",
+    "type": "parent",
+    "member1Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "member2Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.620Z",
+    "updatedAt": "2025-09-08T23:29:55.620Z"
+  },
+  {
+    "id": "7e213ec9-e431-4ff4-bb75-e38d0fff446a",
+    "type": "parent",
+    "member1Id": "d24f48b4-0a38-4066-b709-47690cce9477",
+    "member2Id": "affb0627-86fd-4bae-b2e7-ede7fca6b460",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.623Z",
+    "updatedAt": "2025-09-08T23:29:55.623Z"
+  },
+  {
+    "id": "177b6d34-e78a-46be-913f-a0a788783f7d",
+    "type": "parent",
+    "member1Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "member2Id": "affb0627-86fd-4bae-b2e7-ede7fca6b460",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.626Z",
+    "updatedAt": "2025-09-08T23:29:55.626Z"
+  },
+  {
+    "id": "f9f308a0-4489-4ad8-84fb-738ebf874dc0",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "e5519711-aead-4f28-a171-7e17c7fc01b8",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "ffc6f0f7-d9b7-4580-b556-ae9e1cb7c024",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "c6d35d40-caa2-4b1e-8676-4d8267a6756d",
+    "type": "parent",
+    "member1Id": "f51fbe3b-eb5e-4b05-8ef3-28b960e46a54",
+    "member2Id": "88d43cc4-f2b8-403c-b9fd-db98f2b121c3",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "3d4bf10f-6ba2-4702-9dbf-a91a88467631",
+    "type": "parent",
+    "member1Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "member2Id": "f7416a05-0207-439b-b17a-d899c5f3ce5a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.644Z",
+    "updatedAt": "2025-09-08T23:29:55.644Z"
+  },
+  {
+    "id": "dd0f2dbf-f765-4c70-a110-c9177aaa961e",
+    "type": "parent",
+    "member1Id": "f51fbe3b-eb5e-4b05-8ef3-28b960e46a54",
+    "member2Id": "f7416a05-0207-439b-b17a-d899c5f3ce5a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.646Z",
+    "updatedAt": "2025-09-08T23:29:55.646Z"
+  },
+  {
+    "id": "7cc8bb7f-8306-4811-ada3-5ddf5be81ad7",
+    "type": "parent",
+    "member1Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "member2Id": "308b68bc-bf38-4c66-90dc-a64b167a1807",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.650Z",
+    "updatedAt": "2025-09-08T23:29:55.650Z"
+  },
+  {
+    "id": "a019ff0f-2b09-4ca5-8dbe-8bb13f9466c4",
+    "type": "parent",
+    "member1Id": "f51fbe3b-eb5e-4b05-8ef3-28b960e46a54",
+    "member2Id": "308b68bc-bf38-4c66-90dc-a64b167a1807",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.654Z",
+    "updatedAt": "2025-09-08T23:29:55.654Z"
+  },
+  {
+    "id": "b398947a-f8fd-467f-ab1b-4b6b529819c5",
+    "type": "parent",
+    "member1Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "member2Id": "8e795636-f911-4817-b7f6-7b2e4e4b7804",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.658Z",
+    "updatedAt": "2025-09-08T23:29:55.658Z"
+  },
+  {
+    "id": "4e5f996a-bc1d-4a63-a5a6-29276bb0ece8",
+    "type": "parent",
+    "member1Id": "f51fbe3b-eb5e-4b05-8ef3-28b960e46a54",
+    "member2Id": "8e795636-f911-4817-b7f6-7b2e4e4b7804",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.662Z",
+    "updatedAt": "2025-09-08T23:29:55.662Z"
+  },
+  {
+    "id": "20448878-d984-47b5-9a57-b2a23bc9f144",
+    "type": "parent",
+    "member1Id": "affb0627-86fd-4bae-b2e7-ede7fca6b460",
+    "member2Id": "8b682942-16c2-4c36-88cf-1c1d41bd0bd5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.664Z",
+    "updatedAt": "2025-09-08T23:29:55.664Z"
+  },
+  {
+    "id": "42ac0ba1-526c-4dde-a42c-a8aee34aa146",
+    "type": "parent",
+    "member1Id": "70da7c50-3fa6-4c96-a64f-4307a0aaab93",
+    "member2Id": "8b682942-16c2-4c36-88cf-1c1d41bd0bd5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.667Z",
+    "updatedAt": "2025-09-08T23:29:55.667Z"
+  },
+  {
+    "id": "c577b609-5d60-44fe-b40c-d14c9e797374",
+    "type": "parent",
+    "member1Id": "affb0627-86fd-4bae-b2e7-ede7fca6b460",
+    "member2Id": "d57cb5ef-ee5c-47a2-8842-6a8cbcfc2566",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.671Z",
+    "updatedAt": "2025-09-08T23:29:55.671Z"
+  },
+  {
+    "id": "067feca5-17f8-4352-a30a-f9de9b975861",
+    "type": "parent",
+    "member1Id": "70da7c50-3fa6-4c96-a64f-4307a0aaab93",
+    "member2Id": "d57cb5ef-ee5c-47a2-8842-6a8cbcfc2566",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.677Z",
+    "updatedAt": "2025-09-08T23:29:55.677Z"
+  },
+  {
+    "id": "0bfdd795-2361-4856-b7de-d405569d0433",
+    "type": "parent",
+    "member1Id": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "member2Id": "db927d22-49c6-4952-940e-b70ea357cb4f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.681Z",
+    "updatedAt": "2025-09-08T23:29:55.681Z"
+  },
+  {
+    "id": "47acc522-490a-4d0f-be85-ebce0c638a71",
+    "type": "parent",
+    "member1Id": "ae21d26b-da17-4b63-b8a6-cfdd1f582087",
+    "member2Id": "88d43cc4-f2b8-403c-b9fd-db98f2b121c3",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "77fda3ca-5b75-47cc-9c03-16f89243d182",
+    "type": "parent",
+    "member1Id": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "member2Id": "16b47ee3-d0be-4b67-af06-fe5d81d4f3ed",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-08T23:29:55.689Z",
+    "updatedAt": "2025-09-08T23:29:55.689Z"
+  },
+  {
+    "id": "c7b7621a-aa69-4774-9927-4782745997d5",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "3e9deb8e-c553-4c00-8a74-bec28091e260",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "0d145ebe-76a6-4511-bd6a-489ec8c5e9d2",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "3e9deb8e-c553-4c00-8a74-bec28091e260",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "0967c29f-c1a4-46f1-8052-e82922da2dff",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "68977366-7fca-4cf5-b237-7c4f2cee1f11",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "a618f230-9764-4268-bf79-9f453a343d1b",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "cdfab01c-770b-4a77-bdc6-4255ffb7ed6e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "d604c698-8f2a-4ff3-a6c3-b9732c4ba87e",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "cdfab01c-770b-4a77-bdc6-4255ffb7ed6e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "0d711b23-33f1-4657-aad8-7b734573af56",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "6ad8a67f-ced7-4f04-936c-8a90103602ed",
+    "type": "spouse",
+    "member1Id": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "member2Id": "3b4e2c83-f89b-4246-b12e-c5acfecb1b37",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-20T21:33:04.328Z",
+    "updatedAt": "2025-09-20T21:33:04.328Z"
+  },
+  {
+    "id": "232f3695-af24-4285-9796-9b7fec48ad12",
+    "type": "parent",
+    "member1Id": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "member2Id": "db927d22-49c6-4952-940e-b70ea357cb4f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-20T21:33:22.080Z",
+    "updatedAt": "2025-09-20T21:33:22.080Z"
+  },
+  {
+    "id": "cd9830c6-331c-4ad9-a1fa-d206afddab14",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "2bd90c09-c373-48bf-afab-e2e033f09318",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "d06ab1d0-71fe-472c-bf1b-ed0aca3ca3af",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "c6307566-de6e-4d2e-98b8-a37d3664703a",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "d06ab1d0-71fe-472c-bf1b-ed0aca3ca3af",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "8fd16830-73b9-448c-86e3-bd0b68e46c38",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "da8e97ac-8514-40f6-ae91-baf421efb899",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "024f4286-f380-402e-a1f8-ecc5ad17cf21",
+    "type": "parent",
+    "member1Id": "d24f48b4-0a38-4066-b709-47690cce9477",
+    "member2Id": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-20T21:37:39.335Z",
+    "updatedAt": "2025-09-20T21:37:39.335Z"
+  },
+  {
+    "id": "612890b0-80a3-4960-a943-bfe7404228cb",
+    "type": "parent",
+    "member1Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "member2Id": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-20T21:37:43.268Z",
+    "updatedAt": "2025-09-20T21:37:43.268Z"
+  },
+  {
+    "id": "3b059783-d0b6-45d1-97bb-248598058368",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "da8e97ac-8514-40f6-ae91-baf421efb899",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "d05d2956-b950-409c-9e1c-8ae042a5dc5e",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "f10634f8-b842-47ae-b8b2-40584c6ad8b1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "2bd1abc5-63ad-42c5-b71d-610c38d02b34",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "f10634f8-b842-47ae-b8b2-40584c6ad8b1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "0c1695df-863f-47ed-9c78-f5bcde4c11f9",
+    "type": "parent",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "104bac5a-6b5a-4f87-8e95-9705cf78931c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "22e89d45-2fc2-472f-97f9-a5302cc3226d",
+    "type": "parent",
+    "member1Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "member2Id": "a535ff32-97c8-4b8e-81d4-4fa222319c27",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-23T21:32:01.183Z",
+    "updatedAt": "2025-09-23T21:32:01.183Z"
+  },
+  {
+    "id": "102c16b1-4a1e-4d8e-a750-7f6a912bf92c",
+    "type": "parent",
+    "member1Id": "d24f48b4-0a38-4066-b709-47690cce9477",
+    "member2Id": "a535ff32-97c8-4b8e-81d4-4fa222319c27",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-23T21:32:06.697Z",
+    "updatedAt": "2025-09-23T21:32:06.697Z"
+  },
+  {
+    "id": "1f931705-72d9-4dd9-b43d-e925bc4d37a7",
+    "type": "parent",
+    "member1Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "member2Id": "104bac5a-6b5a-4f87-8e95-9705cf78931c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "c3f29060-4ecd-485a-83da-4d6f64d52116",
+    "type": "parent",
+    "member1Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "member2Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "1402db20-d3de-42ba-bd57-c0a10f679294",
+    "type": "parent",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "0398ba27-3a9d-4ad0-a9ff-10ea7460529b",
+    "type": "parent",
+    "member1Id": "032a9e93-833d-408f-9fa7-15d777f06dee",
+    "member2Id": "16b47ee3-d0be-4b67-af06-fe5d81d4f3ed",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2025-09-24T21:12:30.467Z",
+    "updatedAt": "2025-09-24T21:12:30.467Z"
+  },
+  {
+    "id": "b182c43c-abcb-497c-949b-567dc1dcadea",
+    "type": "parent",
+    "member1Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "member2Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.752Z",
+    "updatedAt": "2026-06-10T14:51:50.752Z"
+  },
+  {
+    "id": "038d2d42-f6b5-469e-bf9c-f3689e1fd775",
+    "type": "parent",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "ad039ed1-f964-4661-9413-b6b343e78fb2",
+    "type": "parent",
+    "member1Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "member2Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "1ffc3967-4bd4-48e4-997f-de0d41cd7198",
+    "type": "parent",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "de323ea7-fd96-48f6-9a9a-ebb8acea796b",
+    "type": "parent",
+    "member1Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "member2Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "66ef1d3f-1a32-453a-936d-398a0a2c39fd",
+    "type": "parent",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "d1691229-5f48-4920-a869-9149183c028c",
+    "type": "parent",
+    "member1Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "member2Id": "c72a6938-0347-4281-bfb8-9275087c959c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "416fa7d8-d737-4e6a-8eb2-d1026af2c181",
+    "type": "parent",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "c72a6938-0347-4281-bfb8-9275087c959c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "de01d26c-5cf9-4d67-90a3-af51cd4df93f",
+    "type": "parent",
+    "member1Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "member2Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "3846243c-6173-43d2-a235-d6a220c3ed71",
+    "type": "parent",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "6a6f37c6-4ffc-4d06-91a4-b9ee4cc573ea",
+    "type": "parent",
+    "member1Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "member2Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "6a635290-8b20-4a85-a7fe-b8253d32e84d",
+    "type": "parent",
+    "member1Id": "9822bd47-7e02-4184-af9a-67db70deec2f",
+    "member2Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a3b93351-ecc0-4405-9ce9-c14fdf7b584f",
+    "type": "parent",
+    "member1Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "member2Id": "21625665-47e1-43ba-9b2a-8a3174f1e601",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "61829b6c-a324-4a74-9975-5a9fdb3dd259",
+    "type": "parent",
+    "member1Id": "9822bd47-7e02-4184-af9a-67db70deec2f",
+    "member2Id": "21625665-47e1-43ba-9b2a-8a3174f1e601",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "d205a11e-3a6c-4649-8303-62777002779e",
+    "type": "parent",
+    "member1Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "member2Id": "6f99cfd5-0ab9-487e-9f97-dba2a6dd6b50",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "172fc01a-0fd3-4122-bb1a-023c54ba472b",
+    "type": "spouse",
+    "member1Id": "d24f48b4-0a38-4066-b709-47690cce9477",
+    "member2Id": "78c15c1e-5955-4652-9fe4-a6e564fa0c00",
+    "startedAt": "1982-10-15T23:00:00.000Z",
+    "endedAt": null,
+    "createdAt": "2026-06-05T12:02:21.680Z",
+    "updatedAt": "2026-06-05T13:23:25.597Z"
+  },
+  {
+    "id": "c1315b44-b670-4c07-9632-2abc56e70ace",
+    "type": "parent",
+    "member1Id": "9822bd47-7e02-4184-af9a-67db70deec2f",
+    "member2Id": "6f99cfd5-0ab9-487e-9f97-dba2a6dd6b50",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a97c05ed-e7eb-40ef-8b5f-0cf37f9c239f",
+    "type": "parent",
+    "member1Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "member2Id": "908f44b5-8d96-4777-9a65-999b668a0574",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "9edf06f4-6adc-4510-8152-68ebe8fb62d5",
+    "type": "parent",
+    "member1Id": "9822bd47-7e02-4184-af9a-67db70deec2f",
+    "member2Id": "908f44b5-8d96-4777-9a65-999b668a0574",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a84d98c7-8625-4fb0-9142-c76e081da32c",
+    "type": "spouse",
+    "member1Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "member2Id": "848a8147-7b43-4e38-b080-7f47aeff7fcf",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "81dc3c67-d1ad-4adb-98d2-b7860cd61b15",
+    "type": "parent",
+    "member1Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "member2Id": "255b31cb-5249-4e54-a777-f7e9d7ac2bdd",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "64996d13-fd76-4abc-b5e1-3239c359d9d2",
+    "type": "parent",
+    "member1Id": "848a8147-7b43-4e38-b080-7f47aeff7fcf",
+    "member2Id": "255b31cb-5249-4e54-a777-f7e9d7ac2bdd",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "2994a0b2-95bf-4fe4-9045-40b9b0cf20fc",
+    "type": "parent",
+    "member1Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "member2Id": "e6741108-baa0-42ef-8f14-6b2e00b2ad98",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "5e4236a3-5b1a-48b2-b79c-2594c9b40559",
+    "type": "parent",
+    "member1Id": "848a8147-7b43-4e38-b080-7f47aeff7fcf",
+    "member2Id": "e6741108-baa0-42ef-8f14-6b2e00b2ad98",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "6783f39e-2df4-40f9-93cd-c00dcf6a53b5",
+    "type": "parent",
+    "member1Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "member2Id": "7195c7b6-4831-4308-94bd-2ade98e271f6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "d625567d-9b61-4819-9906-9f8be330d527",
+    "type": "parent",
+    "member1Id": "90b7a03e-8dd7-4538-919a-88f5faa257ca",
+    "member2Id": "7195c7b6-4831-4308-94bd-2ade98e271f6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "ab3bbbf1-2a10-4055-b642-dfceb3f4b833",
+    "type": "parent",
+    "member1Id": "90b7a03e-8dd7-4538-919a-88f5faa257ca",
+    "member2Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "be434e63-812e-45ed-b0c2-8a7980726453",
+    "type": "parent",
+    "member1Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "member2Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "9d44286f-d923-41eb-874e-b8444bfac29e",
+    "type": "parent",
+    "member1Id": "90b7a03e-8dd7-4538-919a-88f5faa257ca",
+    "member2Id": "7b6fc736-be2f-4037-85c4-314c94210fc1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "70d6e0cc-c060-4590-9a7d-65899e1b05f0",
+    "type": "parent",
+    "member1Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "member2Id": "7b6fc736-be2f-4037-85c4-314c94210fc1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "5eaaebe2-4c42-4e53-b6e7-19406e11b7cf",
+    "type": "parent",
+    "member1Id": "90b7a03e-8dd7-4538-919a-88f5faa257ca",
+    "member2Id": "f769220b-eb1c-4bd8-b2d1-c66c17446624",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "cebcab19-06a0-4c46-a227-118d974226cc",
+    "type": "parent",
+    "member1Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "member2Id": "f769220b-eb1c-4bd8-b2d1-c66c17446624",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "312c183b-76a7-4309-a9db-d1b04524703c",
+    "type": "parent",
+    "member1Id": "47854734-8b96-4760-b8b8-24b9763096e0",
+    "member2Id": "50aff188-beb7-42e1-95e2-f1a8e26e0dcd",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "4bc9237e-d396-4526-b1b6-fc4abfd1160c",
+    "type": "parent",
+    "member1Id": "e2f6ecc2-c5de-4721-aa0d-35b8a4385fe2",
+    "member2Id": "50aff188-beb7-42e1-95e2-f1a8e26e0dcd",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a701ea2c-3823-4eae-8c00-23f5b6d5ce74",
+    "type": "parent",
+    "member1Id": "47854734-8b96-4760-b8b8-24b9763096e0",
+    "member2Id": "fc048bc0-014d-4730-ac85-225e28ddd1da",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "45a83745-b2c2-41e2-8a82-288f1bff9f41",
+    "type": "parent",
+    "member1Id": "e2f6ecc2-c5de-4721-aa0d-35b8a4385fe2",
+    "member2Id": "fc048bc0-014d-4730-ac85-225e28ddd1da",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "f9f56043-5c65-4663-a7ad-f3e2bc816578",
+    "type": "spouse",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "e5e4baf1-b377-4224-a403-09d3ec838f42",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "986a5b91-66bf-46f2-87a1-10f924864b41",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "b5efd0e4-96de-4bf8-965a-36fe138247e4",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "9064ad2c-b5fe-4ff4-a6fb-88157eb52b23",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "b5efd0e4-96de-4bf8-965a-36fe138247e4",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "012dc9c0-0097-4a00-b50d-0b7967717131",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "b9328e62-edb5-44e2-8010-16b492f7895e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "79dfc93e-daef-4c51-8440-ccbca0ffac24",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "b9328e62-edb5-44e2-8010-16b492f7895e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "dd5958e8-b5a0-4d54-9aef-073ac366870f",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "5208229f-d7a4-40ad-b01c-8e672f11517b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "de07a7fb-b25e-4313-ab9b-a1203bd74b6c",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "5208229f-d7a4-40ad-b01c-8e672f11517b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "d596c636-276a-46d0-be25-e0c70272a41e",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "197d8c70-0e7e-41fb-8ff3-9569d93a2e1c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "14648b99-6d3b-4030-9ac9-149758180ab1",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "197d8c70-0e7e-41fb-8ff3-9569d93a2e1c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "732ec8cd-5086-4459-bbc9-ce780fccf903",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "61b223d2-e4a0-4aa3-a41d-7a3470e94bf7",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "bcb77542-608d-4900-b6f2-e3b10e7d0193",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "61b223d2-e4a0-4aa3-a41d-7a3470e94bf7",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "774dcf72-0fe4-468a-ab47-e92ce35bdeb3",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "faaab126-a101-440a-9a74-ffa646480caf",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "89ffd232-74e5-4f68-99f2-8442a048fb86",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "faaab126-a101-440a-9a74-ffa646480caf",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "068ef311-4bc9-4862-8187-de1bceaa5183",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "1bb39d4b-bbe3-49a0-841b-ac2436e12b74",
+    "type": "partner",
+    "member1Id": "255b31cb-5249-4e54-a777-f7e9d7ac2bdd",
+    "member2Id": "10f3e5b0-9a69-43e4-9393-164adddccb16",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "46c561fe-7fad-431b-be17-b74dc424f1ee",
+    "type": "parent",
+    "member1Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "member2Id": "38fb849d-1c4c-4e8c-b96d-7ddd1bb4a546",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "89189978-1c60-4ce6-bdad-f9c6e29fc04f",
+    "type": "parent",
+    "member1Id": "848a8147-7b43-4e38-b080-7f47aeff7fcf",
+    "member2Id": "38fb849d-1c4c-4e8c-b96d-7ddd1bb4a546",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "76a1b3a0-ec68-4e42-80b1-ea79100865bb",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "0e830ab8-5947-47de-9515-f9d77cc1e88f",
+    "type": "parent",
+    "member1Id": "6e6ccfd5-171a-4ffa-b39a-1ebacab66929",
+    "member2Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "efaff1a2-aaa4-423e-8eaa-e60f2ec4bcd0",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "0e271f33-e0a3-4a6a-965e-9804599de18c",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a7c759d6-efce-4e05-a068-303db81c98ef",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "4eff99e2-beab-4c1c-9d14-5dcdacbb276c",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "6fc55226-0269-47aa-98d9-d943a2b16a99",
+    "type": "spouse",
+    "member1Id": "aa9d703a-8c43-4408-b7c6-0e937ec6cd8d",
+    "member2Id": "1b78a9aa-6e64-4f20-9ca5-12006ed3aedc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a87177e6-04eb-4660-ac83-493f24935a6a",
+    "type": "spouse",
+    "member1Id": "90b7a03e-8dd7-4538-919a-88f5faa257ca",
+    "member2Id": "b63991d9-b4e3-49d7-8fc1-91df830db770",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "b7a878d7-3999-4c73-901d-58ef46d4867e",
+    "type": "parent",
+    "member1Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "member2Id": "7782d6d1-30a9-4bcc-92fc-5dafd95eaa35",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "3147e467-1abb-4929-b490-78b9aa858ccc",
+    "type": "parent",
+    "member1Id": "2b9a7b9d-ce23-4277-9ae2-0cb4496314f6",
+    "member2Id": "7782d6d1-30a9-4bcc-92fc-5dafd95eaa35",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "e29cfdb5-6f4d-44e5-a5d7-64b20a62ffdf",
+    "type": "parent",
+    "member1Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "member2Id": "c4a0eba0-1529-49cb-9c48-ad7de6fa9acc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a8a86f68-e32b-4170-b37c-44cd4094391d",
+    "type": "parent",
+    "member1Id": "2b9a7b9d-ce23-4277-9ae2-0cb4496314f6",
+    "member2Id": "c4a0eba0-1529-49cb-9c48-ad7de6fa9acc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "1b466ca3-b163-4b0d-8677-4f3b9fc86490",
+    "type": "parent",
+    "member1Id": "2b9a7b9d-ce23-4277-9ae2-0cb4496314f6",
+    "member2Id": "742bdd17-659d-45b3-a688-075d82e5cb1e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "07222e2b-69df-4c67-bd84-255aa2e791b9",
+    "type": "parent",
+    "member1Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "member2Id": "742bdd17-659d-45b3-a688-075d82e5cb1e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "5a785776-c0bc-42af-9af3-830234c013e9",
+    "type": "parent",
+    "member1Id": "2b9a7b9d-ce23-4277-9ae2-0cb4496314f6",
+    "member2Id": "6edb5638-6dad-4636-9b47-5424acd53c07",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "ea1bbd0c-e72c-43d2-8f56-12b3ab5e7603",
+    "type": "parent",
+    "member1Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "member2Id": "6edb5638-6dad-4636-9b47-5424acd53c07",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "c7baf150-0dc3-4333-bf41-ed9b69061846",
+    "type": "parent",
+    "member1Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "member2Id": "f7438785-e7e8-4a62-a9b3-3b53854f84db",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "ada742c2-79a0-4aef-aeee-631c418163cc",
+    "type": "parent",
+    "member1Id": "88788e39-9bce-49c5-879d-615bbbd37d3e",
+    "member2Id": "f7438785-e7e8-4a62-a9b3-3b53854f84db",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "7d687584-03c9-4fab-8285-cf816e045730",
+    "type": "parent",
+    "member1Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "member2Id": "8ccbb0eb-6591-43ba-95d3-f0f794706ddd",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "fe1372f0-9bf9-4911-972d-1ac4347fb6eb",
+    "type": "parent",
+    "member1Id": "88788e39-9bce-49c5-879d-615bbbd37d3e",
+    "member2Id": "8ccbb0eb-6591-43ba-95d3-f0f794706ddd",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "5ab4e1a0-f4e2-413c-8703-98e3686a990a",
+    "type": "parent",
+    "member1Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "member2Id": "2c4d2c59-a403-4870-abe7-abd24cc2edca",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "56b8bf6f-66ec-4a12-b034-8b9a13c20401",
+    "type": "parent",
+    "member1Id": "88788e39-9bce-49c5-879d-615bbbd37d3e",
+    "member2Id": "2c4d2c59-a403-4870-abe7-abd24cc2edca",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "65d47723-b62f-435d-8bb5-c1da93888cf2",
+    "type": "parent",
+    "member1Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "member2Id": "3529b7de-794b-482f-8c48-450d259810df",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "9249c0f7-894f-4cfc-a894-b34d00706da4",
+    "type": "parent",
+    "member1Id": "88788e39-9bce-49c5-879d-615bbbd37d3e",
+    "member2Id": "3529b7de-794b-482f-8c48-450d259810df",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "75b25c26-c915-4c7d-8a5a-7db6a6fae2f7",
+    "type": "parent",
+    "member1Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "member2Id": "bf03b36b-4c39-4545-ab66-0071b0f8039a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "03b5a601-1bcf-473b-b04f-2273a05fb925",
+    "type": "parent",
+    "member1Id": "da5d5bb4-60c0-4fc4-9e3d-80387a9c4863",
+    "member2Id": "bf03b36b-4c39-4545-ab66-0071b0f8039a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "e2ccb226-82e7-4ae7-a4df-7cb141b1522b",
+    "type": "parent",
+    "member1Id": "da5d5bb4-60c0-4fc4-9e3d-80387a9c4863",
+    "member2Id": "5c2219aa-4df0-460a-8ebd-92f234701832",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "f9c18916-bcdc-4282-960a-bd7cf50cb150",
+    "type": "parent",
+    "member1Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "member2Id": "5c2219aa-4df0-460a-8ebd-92f234701832",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "83c5dc26-ea14-4f1c-bc1b-c58e459f6dbd",
+    "type": "parent",
+    "member1Id": "da5d5bb4-60c0-4fc4-9e3d-80387a9c4863",
+    "member2Id": "b94b70cd-9e98-4d5c-a95a-a823e54201a4",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "033870f8-5e56-4f33-884f-9e2927328080",
+    "type": "parent",
+    "member1Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "member2Id": "b94b70cd-9e98-4d5c-a95a-a823e54201a4",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "ff05889a-ba20-405a-8a74-e2c74605f3aa",
+    "type": "parent",
+    "member1Id": "da5d5bb4-60c0-4fc4-9e3d-80387a9c4863",
+    "member2Id": "957aaa74-ba5b-434b-8b45-443f80b4d374",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "37f80cd7-71ce-41a1-a5b6-6bf7294fef0d",
+    "type": "parent",
+    "member1Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "member2Id": "957aaa74-ba5b-434b-8b45-443f80b4d374",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "34eb0b63-5cf8-4b49-a1b8-bc74e788f606",
+    "type": "parent",
+    "member1Id": "da5d5bb4-60c0-4fc4-9e3d-80387a9c4863",
+    "member2Id": "a6c77fe8-f134-4ace-b046-59024200415b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "cc840842-a1ed-4d45-b422-38327fe33b60",
+    "type": "parent",
+    "member1Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "member2Id": "a6c77fe8-f134-4ace-b046-59024200415b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "5e427af9-72ec-4c13-86cb-fe4db732dce6",
+    "type": "spouse",
+    "member1Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "member2Id": "98cad549-59a9-42e1-90a4-29a45439ebea",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "0c53bc4d-81c2-4124-913b-ef7f1d2931e9",
+    "type": "parent",
+    "member1Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "member2Id": "b4a906e3-622f-4785-9ffd-1fb6ad551b70",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "a89add78-12d5-43e9-b9cf-49163b6c134b",
+    "type": "parent",
+    "member1Id": "98cad549-59a9-42e1-90a4-29a45439ebea",
+    "member2Id": "b4a906e3-622f-4785-9ffd-1fb6ad551b70",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "b07f4575-07b4-4a54-877a-f9c590c07bbc",
+    "type": "parent",
+    "member1Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "member2Id": "a2adac82-6b9c-4fb0-b53c-421bf13ffa00",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "8125cf2b-a6fe-4989-8845-0275526f22a2",
+    "type": "parent",
+    "member1Id": "98cad549-59a9-42e1-90a4-29a45439ebea",
+    "member2Id": "a2adac82-6b9c-4fb0-b53c-421bf13ffa00",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "cd3deb2f-d213-48c8-9ae3-709de62bcf68",
+    "type": "parent",
+    "member1Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "member2Id": "7ecf4d02-4f42-400e-a47c-8e1356b2adfb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "2e60ca61-80b6-4bcf-8683-545ef0037989",
+    "type": "parent",
+    "member1Id": "98cad549-59a9-42e1-90a4-29a45439ebea",
+    "member2Id": "7ecf4d02-4f42-400e-a47c-8e1356b2adfb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "b4393815-b5fa-4395-98d8-114d72fe93be",
+    "type": "parent",
+    "member1Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "member2Id": "24cc2d96-f39c-457f-ae7f-a311b77b56a7",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.753Z",
+    "updatedAt": "2026-06-10T14:51:50.753Z"
+  },
+  {
+    "id": "d05d9d35-dee4-4d1c-8611-836ef6468490",
+    "type": "parent",
+    "member1Id": "98cad549-59a9-42e1-90a4-29a45439ebea",
+    "member2Id": "24cc2d96-f39c-457f-ae7f-a311b77b56a7",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "a82b3072-beaa-495f-b8b1-6a248e40b713",
+    "type": "spouse",
+    "member1Id": "c72a6938-0347-4281-bfb8-9275087c959c",
+    "member2Id": "5a9c0d98-be3d-4a1e-b799-0c379f7be92a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "9e6f23d5-c551-4323-8be4-99e4ccc47ad7",
+    "type": "spouse",
+    "member1Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "member2Id": "a0e04135-7f08-44cb-80fd-ffa449ff0034",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "ca3f894d-fb0a-407d-be1e-7f3c160a92f6",
+    "type": "parent",
+    "member1Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "member2Id": "236771de-3b98-481e-8750-f5689892e163",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "187d81e4-83ec-4f16-ba5b-326618e14f83",
+    "type": "parent",
+    "member1Id": "a0e04135-7f08-44cb-80fd-ffa449ff0034",
+    "member2Id": "236771de-3b98-481e-8750-f5689892e163",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "9352734a-8cd7-441a-959e-ba7cb4e9068a",
+    "type": "parent",
+    "member1Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "member2Id": "9da2e136-638e-40ea-a6b0-84a943edce2a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "35597179-7483-4d90-8e27-a6a381d78503",
+    "type": "parent",
+    "member1Id": "a0e04135-7f08-44cb-80fd-ffa449ff0034",
+    "member2Id": "9da2e136-638e-40ea-a6b0-84a943edce2a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "b5384f07-8c58-4ee2-a643-b617591cb053",
+    "type": "spouse",
+    "member1Id": "da5d5bb4-60c0-4fc4-9e3d-80387a9c4863",
+    "member2Id": "ba2bdbf3-179a-4254-a751-44e82b794a95",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "8672e713-0569-4eb6-bb2a-1bdbde4f7f4c",
+    "type": "spouse",
+    "member1Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "member2Id": "88788e39-9bce-49c5-879d-615bbbd37d3e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "50aea7f1-2955-4444-be68-08350c6d9918",
+    "type": "spouse",
+    "member1Id": "358602d9-b531-4a06-8007-1212f232315b",
+    "member2Id": "2b9a7b9d-ce23-4277-9ae2-0cb4496314f6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "518c7b20-b192-4dfb-864f-ce6db858f742",
+    "type": "partner",
+    "member1Id": "924c2cb4-e466-4fed-95c0-8353f7c44732",
+    "member2Id": "7195c7b6-4831-4308-94bd-2ade98e271f6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "259c684d-7171-4568-a2d6-74b8870fab2e",
+    "type": "spouse",
+    "member1Id": "7b6fc736-be2f-4037-85c4-314c94210fc1",
+    "member2Id": "cf585509-5182-429d-8ea5-458845aefdf1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "f9385b47-803d-4ddb-983a-138419b57f47",
+    "type": "spouse",
+    "member1Id": "f769220b-eb1c-4bd8-b2d1-c66c17446624",
+    "member2Id": "9a2134b7-66f8-4789-9b60-a70ea7491b3b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "fff7b59f-0158-40ba-9263-f0f49a48f3af",
+    "type": "parent",
+    "member1Id": "f769220b-eb1c-4bd8-b2d1-c66c17446624",
+    "member2Id": "c1aa9c8b-9bc1-4689-ace6-f98219cfe696",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "4147e145-90c5-4b39-9b0e-b19bc95663f3",
+    "type": "parent",
+    "member1Id": "9a2134b7-66f8-4789-9b60-a70ea7491b3b",
+    "member2Id": "c1aa9c8b-9bc1-4689-ace6-f98219cfe696",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "1bd63579-ed92-46ab-9c3f-7304494e40b6",
+    "type": "parent",
+    "member1Id": "f769220b-eb1c-4bd8-b2d1-c66c17446624",
+    "member2Id": "597e3673-83c8-4479-8cab-f4f6c390a256",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "99caa5a3-887d-4d47-8fdb-8a2385bd5069",
+    "type": "parent",
+    "member1Id": "9a2134b7-66f8-4789-9b60-a70ea7491b3b",
+    "member2Id": "597e3673-83c8-4479-8cab-f4f6c390a256",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "9870a423-7a00-47b9-a387-dd4032754764",
+    "type": "parent",
+    "member1Id": "7195c7b6-4831-4308-94bd-2ade98e271f6",
+    "member2Id": "d0ba6bd3-8e80-4860-b06e-eacd341f719c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "ec5f0f68-3236-4102-9c83-d25e48f2d2ff",
+    "type": "parent",
+    "member1Id": "924c2cb4-e466-4fed-95c0-8353f7c44732",
+    "member2Id": "d0ba6bd3-8e80-4860-b06e-eacd341f719c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "70f4dd0d-604c-4fd5-800b-141059007c00",
+    "type": "parent",
+    "member1Id": "7195c7b6-4831-4308-94bd-2ade98e271f6",
+    "member2Id": "ccb181ad-29ae-4452-b2e5-e948a378943d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "99d70a5a-c382-4235-be75-d786c060699c",
+    "type": "parent",
+    "member1Id": "924c2cb4-e466-4fed-95c0-8353f7c44732",
+    "member2Id": "ccb181ad-29ae-4452-b2e5-e948a378943d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "ec605105-538d-41a7-a4c4-2d528db237d3",
+    "type": "parent",
+    "member1Id": "8daba2ef-ae77-46d6-96ad-77c38c61d856",
+    "member2Id": "995ad762-6bcd-4835-9abe-0f00b0143086",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "137cae9e-5171-424a-9cbd-cf83a978967b",
+    "type": "parent",
+    "member1Id": "8daba2ef-ae77-46d6-96ad-77c38c61d856",
+    "member2Id": "3aede405-ba6a-4655-8392-ed60b6f3aa7e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "32e3359a-696f-4b29-840b-1f52057256db",
+    "type": "parent",
+    "member1Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "member2Id": "881ca176-11f5-4850-bd35-b681411e10de",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "4b4b2324-9c9c-4ad6-9ca2-2d5971b9f7fb",
+    "type": "parent",
+    "member1Id": "8daba2ef-ae77-46d6-96ad-77c38c61d856",
+    "member2Id": "881ca176-11f5-4850-bd35-b681411e10de",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "c6cc0e90-83cd-4fca-9c3b-9ad8fb82e6bd",
+    "type": "parent",
+    "member1Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "member2Id": "ec1a79ab-887b-414e-9504-0ed5266fc9ae",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "e06e591b-794b-4b24-aa76-0bf5aaf3e257",
+    "type": "parent",
+    "member1Id": "8daba2ef-ae77-46d6-96ad-77c38c61d856",
+    "member2Id": "ec1a79ab-887b-414e-9504-0ed5266fc9ae",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "c19f747f-a1c2-44c7-bc72-e620ff4fe976",
+    "type": "parent",
+    "member1Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "member2Id": "3aede405-ba6a-4655-8392-ed60b6f3aa7e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "86383c3c-b698-4b8a-b208-e06b3d94e49e",
+    "type": "parent",
+    "member1Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "member2Id": "995ad762-6bcd-4835-9abe-0f00b0143086",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "eab97a75-5a54-48d0-a26e-1da56cb684b1",
+    "type": "spouse",
+    "member1Id": "5c13f115-66f1-4f3a-8c95-196dbaf758e6",
+    "member2Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "8c669f71-e7d0-46d4-9070-6aab9b4cfbda",
+    "type": "parent",
+    "member1Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "member2Id": "0fa353a7-5f9f-4841-8676-bd87bde1a4e6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "ab77751e-74fc-4ac6-8774-2ea7052549b9",
+    "type": "parent",
+    "member1Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "member2Id": "1cb14026-4f2d-4bb3-bab0-d578cb7b5cb1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "13bfa1c1-31eb-46b2-bcea-167e6a6ba17d",
+    "type": "parent",
+    "member1Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "member2Id": "74ad8e3e-71c4-4f46-b8f4-8e5e0b212be6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "3a75c20a-52f3-492b-b753-3d8f397075b1",
+    "type": "parent",
+    "member1Id": "5c13f115-66f1-4f3a-8c95-196dbaf758e6",
+    "member2Id": "74ad8e3e-71c4-4f46-b8f4-8e5e0b212be6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "2f8fa12e-0aad-467d-81fe-ebf0852ed05d",
+    "type": "parent",
+    "member1Id": "5c13f115-66f1-4f3a-8c95-196dbaf758e6",
+    "member2Id": "0fa353a7-5f9f-4841-8676-bd87bde1a4e6",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "84955528-2a45-4910-97e4-bcbed174c0ef",
+    "type": "parent",
+    "member1Id": "5c13f115-66f1-4f3a-8c95-196dbaf758e6",
+    "member2Id": "1cb14026-4f2d-4bb3-bab0-d578cb7b5cb1",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "9365c1f6-e435-4c2f-9802-94195f8c351d",
+    "type": "parent",
+    "member1Id": "5208229f-d7a4-40ad-b01c-8e672f11517b",
+    "member2Id": "20e0b9ff-53d6-4234-b8d4-42ac18788d52",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "6f0a9426-af65-4d1f-b773-a72563c71da4",
+    "type": "parent",
+    "member1Id": "fa44eaf1-73f6-4060-9f56-6d8f39834875",
+    "member2Id": "20e0b9ff-53d6-4234-b8d4-42ac18788d52",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "1e9d9c3f-1514-4167-b08c-e373cd691d5e",
+    "type": "parent",
+    "member1Id": "5208229f-d7a4-40ad-b01c-8e672f11517b",
+    "member2Id": "10be5418-a415-43e8-bc77-d70a414e2f3f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "e64f5a24-291f-4fa9-b605-5da293da5043",
+    "type": "parent",
+    "member1Id": "fa44eaf1-73f6-4060-9f56-6d8f39834875",
+    "member2Id": "10be5418-a415-43e8-bc77-d70a414e2f3f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "6d954a8e-031c-44b7-a12e-e47611bce519",
+    "type": "parent",
+    "member1Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "member2Id": "70d6750b-3aba-431f-a798-f3c0c621eeb5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "142453db-9839-4f6f-aaf8-39e9724ecc1a",
+    "type": "parent",
+    "member1Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "member2Id": "945d2236-a6b3-4f85-983d-3f299208e711",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "89dd3d56-424f-425e-aab4-b9a33fc8c06d",
+    "type": "parent",
+    "member1Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "member2Id": "64d3d841-3e23-43ac-8248-2cc6a268553f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "98ab4c58-5ce3-4efb-8cdb-1b24c3a7c7ed",
+    "type": "spouse",
+    "member1Id": "197d8c70-0e7e-41fb-8ff3-9569d93a2e1c",
+    "member2Id": "a5a9f87e-22bf-4cab-b7fb-0ced8ca47dc2",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "ed5d1ec3-5beb-45b7-a711-ef07c0900b0f",
+    "type": "parent",
+    "member1Id": "197d8c70-0e7e-41fb-8ff3-9569d93a2e1c",
+    "member2Id": "ea781a18-4caa-4a1b-ab43-e7adba6d22e0",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "508e201e-5a36-4eb5-bcd7-426e1a5f2cf6",
+    "type": "parent",
+    "member1Id": "197d8c70-0e7e-41fb-8ff3-9569d93a2e1c",
+    "member2Id": "4a5aa4eb-fa92-4b34-883b-2ddcc0c52b54",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "68719ff3-f4c7-4f7c-bdd2-9c4330fa84d6",
+    "type": "parent",
+    "member1Id": "84d3674b-828a-4cff-b1e9-9615c53c23a9",
+    "member2Id": "70d6750b-3aba-431f-a798-f3c0c621eeb5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "86d566c7-39cf-4efc-862d-4e9b332eb2f0",
+    "type": "parent",
+    "member1Id": "84d3674b-828a-4cff-b1e9-9615c53c23a9",
+    "member2Id": "64d3d841-3e23-43ac-8248-2cc6a268553f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "a2343abc-f8c6-44f1-a791-dae1f74761cf",
+    "type": "parent",
+    "member1Id": "84d3674b-828a-4cff-b1e9-9615c53c23a9",
+    "member2Id": "945d2236-a6b3-4f85-983d-3f299208e711",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "4c0717f7-ab87-4666-a1e9-cf51f3a057e9",
+    "type": "parent",
+    "member1Id": "a5a9f87e-22bf-4cab-b7fb-0ced8ca47dc2",
+    "member2Id": "ea781a18-4caa-4a1b-ab43-e7adba6d22e0",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "757c9833-59e8-4b6a-8260-cc6e80e60d50",
+    "type": "parent",
+    "member1Id": "a5a9f87e-22bf-4cab-b7fb-0ced8ca47dc2",
+    "member2Id": "4a5aa4eb-fa92-4b34-883b-2ddcc0c52b54",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "288d4d00-951d-4878-b462-522768c79efb",
+    "type": "parent",
+    "member1Id": "3e9deb8e-c553-4c00-8a74-bec28091e260",
+    "member2Id": "e03b18a7-03dd-42ed-80cf-a91d140d804a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "269e63db-09e2-4ee6-bfd3-3499fc8d0ece",
+    "type": "parent",
+    "member1Id": "502727a3-19ae-4ba4-99b3-4dc3ffdf1e2a",
+    "member2Id": "e03b18a7-03dd-42ed-80cf-a91d140d804a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "6a3f3aba-4e63-4059-8f44-652e71d0b468",
+    "type": "parent",
+    "member1Id": "908f44b5-8d96-4777-9a65-999b668a0574",
+    "member2Id": "d5fb6e15-9679-41c4-9d04-01a1a940c206",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "3c82fd6e-d8a3-4c0e-a628-ac0ca3c19669",
+    "type": "parent",
+    "member1Id": "91d2b473-ce51-422d-9bca-c29626b3e73a",
+    "member2Id": "d5fb6e15-9679-41c4-9d04-01a1a940c206",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "74794afe-61f6-4b0b-9fb8-ca72a7b8bd4c",
+    "type": "parent",
+    "member1Id": "21625665-47e1-43ba-9b2a-8a3174f1e601",
+    "member2Id": "528945fb-82ac-4497-984c-a322efdb6be9",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "22c92f76-0143-4a17-a069-3de26c75207a",
+    "type": "parent",
+    "member1Id": "159d5717-d602-4eb2-9683-6942baf60201",
+    "member2Id": "303e3fbd-6cb2-4ce4-b6bc-cf1c01f8e919",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "d8d3ceee-dc28-4f41-8e56-132c61beb678",
+    "type": "parent",
+    "member1Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "member2Id": "303e3fbd-6cb2-4ce4-b6bc-cf1c01f8e919",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "c9c7d3c8-c462-41db-9b7f-008a83d93a3a",
+    "type": "parent",
+    "member1Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "member2Id": "2b784de3-3d4a-4a5f-bba9-68bad22c3ff8",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "a0db182d-e0af-4498-be5f-edd40b5015a2",
+    "type": "parent",
+    "member1Id": "159d5717-d602-4eb2-9683-6942baf60201",
+    "member2Id": "2b784de3-3d4a-4a5f-bba9-68bad22c3ff8",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "e29feb8f-55e4-4d7c-a839-02d5c9089935",
+    "type": "parent",
+    "member1Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "member2Id": "07f52a3c-a2d8-4b40-bdb0-47b231bdae72",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "9ebf03c0-7c59-46ad-b4d6-55ecb151b79f",
+    "type": "parent",
+    "member1Id": "159d5717-d602-4eb2-9683-6942baf60201",
+    "member2Id": "07f52a3c-a2d8-4b40-bdb0-47b231bdae72",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "d0051d35-8ee9-4d79-8854-9ff39b202483",
+    "type": "parent",
+    "member1Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "member2Id": "81e3ea20-6f19-4da5-945f-e76f9a61eab8",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "e6752716-90c6-4cb9-8983-8402add1341a",
+    "type": "parent",
+    "member1Id": "159d5717-d602-4eb2-9683-6942baf60201",
+    "member2Id": "81e3ea20-6f19-4da5-945f-e76f9a61eab8",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "95750a43-37a1-427b-9902-26ea70c13e89",
+    "type": "partner",
+    "member1Id": "b7e8584a-e757-40c4-a535-442428d3cba1",
+    "member2Id": "159d5717-d602-4eb2-9683-6942baf60201",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "f702360b-9b1d-4b43-82cb-1d35542b28f7",
+    "type": "spouse",
+    "member1Id": "21625665-47e1-43ba-9b2a-8a3174f1e601",
+    "member2Id": "775dab38-9dfb-4737-844b-92bf8482e8f9",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "fed981eb-a901-42d9-b1c0-b7aea8753952",
+    "type": "partner",
+    "member1Id": "908f44b5-8d96-4777-9a65-999b668a0574",
+    "member2Id": "91d2b473-ce51-422d-9bca-c29626b3e73a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "57552b7d-4517-4355-a05b-88b27e983fe8",
+    "type": "spouse",
+    "member1Id": "6f99cfd5-0ab9-487e-9f97-dba2a6dd6b50",
+    "member2Id": "2e78765c-bf73-4bca-ab17-1e74aaff9824",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "3864a414-0337-4def-ac70-f168cb2ca035",
+    "type": "parent",
+    "member1Id": "6f99cfd5-0ab9-487e-9f97-dba2a6dd6b50",
+    "member2Id": "2949756e-e5c5-482a-ba45-837b72fd8212",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "8b3d628b-8ad9-4964-8ae8-14f0312ccd9c",
+    "type": "parent",
+    "member1Id": "2e78765c-bf73-4bca-ab17-1e74aaff9824",
+    "member2Id": "2949756e-e5c5-482a-ba45-837b72fd8212",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "507a4ab3-c054-44ff-922b-f451ba691969",
+    "type": "parent",
+    "member1Id": "21625665-47e1-43ba-9b2a-8a3174f1e601",
+    "member2Id": "0c5217fe-3884-4b10-935e-5037edd307cb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "a123ddc1-0ec0-4303-99fe-d2704276e69f",
+    "type": "parent",
+    "member1Id": "775dab38-9dfb-4737-844b-92bf8482e8f9",
+    "member2Id": "0c5217fe-3884-4b10-935e-5037edd307cb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "feae165e-e672-4aee-8d22-3f314464b595",
+    "type": "parent",
+    "member1Id": "775dab38-9dfb-4737-844b-92bf8482e8f9",
+    "member2Id": "528945fb-82ac-4497-984c-a322efdb6be9",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "27c4fed8-39df-48af-8b84-72f2a07a9ffe",
+    "type": "partner",
+    "member1Id": "8daba2ef-ae77-46d6-96ad-77c38c61d856",
+    "member2Id": "8307aa12-0270-40d4-8e24-0fb05e58dcbe",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "5200b78d-c48a-47d1-9b89-c64faab07829",
+    "type": "parent",
+    "member1Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "member2Id": "679a9903-6890-4326-8c3f-6deb57d3d4fb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "4d43e994-b9cb-4600-b053-6d44a0b1899c",
+    "type": "parent",
+    "member1Id": "a0e04135-7f08-44cb-80fd-ffa449ff0034",
+    "member2Id": "679a9903-6890-4326-8c3f-6deb57d3d4fb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "cc978282-69c8-4524-91d9-bd2b5ed4489f",
+    "type": "parent",
+    "member1Id": "7b338592-81e5-43c0-916a-41c881d467a3",
+    "member2Id": "3233986c-bb54-4550-9cd7-612c66fc81dc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "573a0b53-5c66-4611-8d22-89ad272190a2",
+    "type": "spouse",
+    "member1Id": "d06ab1d0-71fe-472c-bf1b-ed0aca3ca3af",
+    "member2Id": "b5eb9595-1c60-44e8-a29a-adf5eafb39df",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "b020fae3-c949-4f3f-949f-dae766b9bd51",
+    "type": "spouse",
+    "member1Id": "3e9deb8e-c553-4c00-8a74-bec28091e260",
+    "member2Id": "502727a3-19ae-4ba4-99b3-4dc3ffdf1e2a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "cfc1482f-3a2d-45ef-a3c7-783bae3af377",
+    "type": "spouse",
+    "member1Id": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
+    "member2Id": "87256260-c2a1-438e-88db-f3f2ac347242",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.754Z",
+    "updatedAt": "2026-06-10T14:51:50.754Z"
+  },
+  {
+    "id": "78badd0f-1ab3-40d9-85a6-0de42179b5fd",
+    "type": "parent",
+    "member1Id": "88788e39-9bce-49c5-879d-615bbbd37d3e",
+    "member2Id": "3233986c-bb54-4550-9cd7-612c66fc81dc",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "6226cac4-dcdb-45ea-b598-9321f73b54c3",
+    "type": "parent",
+    "member1Id": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
+    "member2Id": "a193d19d-2df2-48f3-8ec9-fb90cc63cb93",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "588ecff4-389b-4634-8fea-37c2e34d46e5",
+    "type": "parent",
+    "member1Id": "87256260-c2a1-438e-88db-f3f2ac347242",
+    "member2Id": "a193d19d-2df2-48f3-8ec9-fb90cc63cb93",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "19200be3-9e97-4407-b64f-bb08b6e1ba64",
+    "type": "parent",
+    "member1Id": "2e78765c-bf73-4bca-ab17-1e74aaff9824",
+    "member2Id": "25fb1a9e-2ad1-4eab-9f43-a06ec4481dd9",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "53164b43-c561-4eb6-9f21-f5fd42e71c2f",
+    "type": "parent",
+    "member1Id": "6f99cfd5-0ab9-487e-9f97-dba2a6dd6b50",
+    "member2Id": "25fb1a9e-2ad1-4eab-9f43-a06ec4481dd9",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "ac43f144-a381-42e6-a755-147d4f08062e",
+    "type": "spouse",
+    "member1Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "member2Id": "308ea669-e703-4a5f-a116-97225afd2315",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "3152f147-714a-482c-a714-65bfcae5adeb",
+    "type": "parent",
+    "member1Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "member2Id": "bfba4038-3e49-483f-88b8-fffd2d6031f0",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "16c6f528-bcfb-4e84-a82d-d4df942fbda7",
+    "type": "parent",
+    "member1Id": "308ea669-e703-4a5f-a116-97225afd2315",
+    "member2Id": "bfba4038-3e49-483f-88b8-fffd2d6031f0",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "65b7e1f5-740f-4f5f-9ea8-5a53a86b93f1",
+    "type": "parent",
+    "member1Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "member2Id": "6d3b9b05-e255-40f2-9c20-7e4deb268f08",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "507c8a22-d329-4e00-a59b-cade54a2ac14",
+    "type": "parent",
+    "member1Id": "308ea669-e703-4a5f-a116-97225afd2315",
+    "member2Id": "6d3b9b05-e255-40f2-9c20-7e4deb268f08",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "83e14d8e-45de-4a18-9ba4-a6a78c463079",
+    "type": "parent",
+    "member1Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "member2Id": "afb9b266-84c1-43d9-ac70-e0596181a1f2",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "b3b8ca9b-b162-4104-abb3-bad9085a5e88",
+    "type": "parent",
+    "member1Id": "308ea669-e703-4a5f-a116-97225afd2315",
+    "member2Id": "afb9b266-84c1-43d9-ac70-e0596181a1f2",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "a3057870-3646-4d33-a49a-e5d00010a231",
+    "type": "parent",
+    "member1Id": "308ea669-e703-4a5f-a116-97225afd2315",
+    "member2Id": "28dafc98-f7e5-468b-903b-8b855cf95491",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "d352bf9b-c103-49fa-9f03-6dbee7313a9e",
+    "type": "parent",
+    "member1Id": "d11c999b-9d4b-492f-9b0e-5d1896cdd489",
+    "member2Id": "28dafc98-f7e5-468b-903b-8b855cf95491",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "57b8fa41-22c0-4ada-91e1-4dab03bde66d",
+    "type": "parent",
+    "member1Id": "10543289-b436-492f-874e-4686cbb97ef7",
+    "member2Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "d9e9473d-0453-4fa6-93fc-9dc0617a7a98",
+    "type": "parent",
+    "member1Id": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
+    "member2Id": "4849011a-950c-40da-9ec2-8fb473d5e001",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "019c9d5f-96fc-4c38-8b29-ed3f46a6d41f",
+    "type": "parent",
+    "member1Id": "87256260-c2a1-438e-88db-f3f2ac347242",
+    "member2Id": "4849011a-950c-40da-9ec2-8fb473d5e001",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "44df5b91-8978-4c6c-ba95-6acb682ca533",
+    "type": "parent",
+    "member1Id": "a3d7143d-0071-4dc8-8c62-ba347648d992",
+    "member2Id": "ae7fdc01-c57a-4061-b6d8-fb290d5d182e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "3ef694c2-d584-47d4-926a-cea83dee34d8",
+    "type": "parent",
+    "member1Id": "e6741108-baa0-42ef-8f14-6b2e00b2ad98",
+    "member2Id": "ae7fdc01-c57a-4061-b6d8-fb290d5d182e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "e882bc55-5e34-45a0-a0c4-463195cff843",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "0cd389e6-c0ef-4b5e-92b0-c444668c8a7b",
+    "type": "spouse",
+    "member1Id": "9822bd47-7e02-4184-af9a-67db70deec2f",
+    "member2Id": "6561afd8-7f80-4c38-8366-0db49312f79c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "446203a8-8a58-4101-828e-ed358d76dbe9",
+    "type": "parent",
+    "member1Id": "7195c7b6-4831-4308-94bd-2ade98e271f6",
+    "member2Id": "105d0b10-831d-41ba-8cdb-a35501a2c7c5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "7fe93f16-a037-4018-a70e-aad3934becce",
+    "type": "parent",
+    "member1Id": "924c2cb4-e466-4fed-95c0-8353f7c44732",
+    "member2Id": "105d0b10-831d-41ba-8cdb-a35501a2c7c5",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "b888e2e3-18b1-4cb5-92a0-0f7e1f8a76cf",
+    "type": "partner",
+    "member1Id": "5208229f-d7a4-40ad-b01c-8e672f11517b",
+    "member2Id": "551237f0-d589-49ed-82e9-e355c726126d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "d72a025e-e1ca-4ad3-9e9c-283bcf1795e5",
+    "type": "parent",
+    "member1Id": "5208229f-d7a4-40ad-b01c-8e672f11517b",
+    "member2Id": "01e3c83e-06bd-47cb-9d65-b555b944a90e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "024c9153-8993-4dc6-9c5a-145515dfc589",
+    "type": "parent",
+    "member1Id": "551237f0-d589-49ed-82e9-e355c726126d",
+    "member2Id": "01e3c83e-06bd-47cb-9d65-b555b944a90e",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "53e5a790-afc4-44f5-8008-ea27a971e453",
+    "type": "spouse",
+    "member1Id": "e6741108-baa0-42ef-8f14-6b2e00b2ad98",
+    "member2Id": "a3d7143d-0071-4dc8-8c62-ba347648d992",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "e14e3b38-4379-4b25-8805-8e3a0ab036f0",
+    "type": "parent",
+    "member1Id": "d06ab1d0-71fe-472c-bf1b-ed0aca3ca3af",
+    "member2Id": "26e950f3-ce7e-4c95-9924-5dcd04cddc83",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "71392d67-9617-4347-a222-61a49e32fd8f",
+    "type": "parent",
+    "member1Id": "b5eb9595-1c60-44e8-a29a-adf5eafb39df",
+    "member2Id": "26e950f3-ce7e-4c95-9924-5dcd04cddc83",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "3e531ec2-0550-4854-8bb8-db1f17ec0500",
+    "type": "parent",
+    "member1Id": "26f77100-73a8-4f5e-a4a3-e7deaac3589b",
+    "member2Id": "cd273813-dbe3-48de-b902-e5e35d8c489b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "d32a1c34-bbec-42af-946c-f391f6925519",
+    "type": "parent",
+    "member1Id": "98cad549-59a9-42e1-90a4-29a45439ebea",
+    "member2Id": "cd273813-dbe3-48de-b902-e5e35d8c489b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "20b53c98-d017-4c40-870d-a3c09065b71c",
+    "type": "parent",
+    "member1Id": "f769220b-eb1c-4bd8-b2d1-c66c17446624",
+    "member2Id": "f43d2da9-5f94-4747-9f65-bef241a24d0c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "981964f6-b1fd-48f5-82f1-67bc1cb18217",
+    "type": "parent",
+    "member1Id": "9a2134b7-66f8-4789-9b60-a70ea7491b3b",
+    "member2Id": "f43d2da9-5f94-4747-9f65-bef241a24d0c",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "fcfe4405-c73d-45c6-a62e-7ad47b409fce",
+    "type": "parent",
+    "member1Id": "908f44b5-8d96-4777-9a65-999b668a0574",
+    "member2Id": "c2dcc687-e99b-47c9-9b5a-d9b7b93d5bcb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "25fd85fe-3ca9-4f4a-aaab-8035053c572c",
+    "type": "parent",
+    "member1Id": "91d2b473-ce51-422d-9bca-c29626b3e73a",
+    "member2Id": "c2dcc687-e99b-47c9-9b5a-d9b7b93d5bcb",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "08d440ab-3d7b-49ab-9d45-b642b360da75",
+    "type": "parent",
+    "member1Id": "5c13f115-66f1-4f3a-8c95-196dbaf758e6",
+    "member2Id": "2cd29035-d9ba-4ece-92b5-055d1c01c2db",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "51196bf5-e08f-44c3-92ae-e5c0c5d57502",
+    "type": "parent",
+    "member1Id": "cf77bd41-1cd4-4e30-aa34-7a569e967c3d",
+    "member2Id": "2cd29035-d9ba-4ece-92b5-055d1c01c2db",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "8a543e49-bff6-4e89-ac6e-72d97b4f9114",
+    "type": "parent",
+    "member1Id": "b5eb9595-1c60-44e8-a29a-adf5eafb39df",
+    "member2Id": "a458f46a-3727-4f30-a58f-afd9df6ba1ff",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "978a30b0-4329-4f06-aa83-ce5e207cbedf",
+    "type": "parent",
+    "member1Id": "d06ab1d0-71fe-472c-bf1b-ed0aca3ca3af",
+    "member2Id": "a458f46a-3727-4f30-a58f-afd9df6ba1ff",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "a154e14c-cb5f-490b-9244-be90c9afb0cf",
+    "type": "parent",
+    "member1Id": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
+    "member2Id": "d0fa3f22-8c57-4c5c-9dde-3bd32a445597",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "b0824b06-c3df-4a0e-ba97-18d9d6b5d5df",
+    "type": "parent",
+    "member1Id": "6ad3236d-6479-44da-91c0-03593bcd0054",
+    "member2Id": "91f3cbc3-88c8-4415-8d91-dfd13ecfca71",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "e2a599df-acb9-4082-8811-94dd4c45f3a7",
+    "type": "parent",
+    "member1Id": "a0e04135-7f08-44cb-80fd-ffa449ff0034",
+    "member2Id": "91f3cbc3-88c8-4415-8d91-dfd13ecfca71",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "ee496ba3-7c6e-4a1c-aa9d-ca72915dc67c",
+    "type": "parent",
+    "member1Id": "87256260-c2a1-438e-88db-f3f2ac347242",
+    "member2Id": "d0fa3f22-8c57-4c5c-9dde-3bd32a445597",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "c6858401-418d-4be3-b807-603c26dfcffc",
+    "type": "partner",
+    "member1Id": "cdfab01c-770b-4a77-bdc6-4255ffb7ed6e",
+    "member2Id": "51b02f7c-3682-4381-8370-eec5c03e5448",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "2226791c-0f47-43a3-a2b9-d1818c97d72b",
+    "type": "parent",
+    "member1Id": "cdfab01c-770b-4a77-bdc6-4255ffb7ed6e",
+    "member2Id": "7bd2f1c6-18ef-4da5-b3ba-a0856d05cd04",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "6f2fd8eb-4b9a-45e2-a0dd-d4dd2a6819a7",
+    "type": "parent",
+    "member1Id": "51b02f7c-3682-4381-8370-eec5c03e5448",
+    "member2Id": "7bd2f1c6-18ef-4da5-b3ba-a0856d05cd04",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "6f202e2b-1ac5-4f61-a60f-ca1adac61025",
+    "type": "parent",
+    "member1Id": "e6741108-baa0-42ef-8f14-6b2e00b2ad98",
+    "member2Id": "b6a61d56-da2d-4ecb-a8af-04d90df86592",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "67db4ba5-4147-452e-8ce4-ddab0586fdfe",
+    "type": "parent",
+    "member1Id": "a3d7143d-0071-4dc8-8c62-ba347648d992",
+    "member2Id": "b6a61d56-da2d-4ecb-a8af-04d90df86592",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "e2e706b2-0010-4b6e-8bbd-abaa51460383",
+    "type": "parent",
+    "member1Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "member2Id": "8d169feb-9cfa-429c-924f-7ae8c99d721f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "c293c542-4f73-43fc-83d9-b7fc10a16b19",
+    "type": "partner",
+    "member1Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "member2Id": "0bd3112d-5e0c-40fb-9d74-597d587e4f64",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "e9fa843c-bc6a-459f-a0fe-15e981ede0ee",
+    "type": "parent",
+    "member1Id": "0bd3112d-5e0c-40fb-9d74-597d587e4f64",
+    "member2Id": "8d169feb-9cfa-429c-924f-7ae8c99d721f",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "b2bb1ffa-d838-447c-8f4c-5a69b78d7d68",
+    "type": "parent",
+    "member1Id": "3e9deb8e-c553-4c00-8a74-bec28091e260",
+    "member2Id": "dc002b49-a062-4f1e-b374-e6fe04f61e96",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "0296c6da-f07c-4e96-bc86-be8090dd514c",
+    "type": "parent",
+    "member1Id": "502727a3-19ae-4ba4-99b3-4dc3ffdf1e2a",
+    "member2Id": "dc002b49-a062-4f1e-b374-e6fe04f61e96",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "e5b7662e-8255-4f06-a7bf-10af49e41452",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "4d84f5fd-0bb3-4429-a788-66c2a2c58800",
+    "type": "parent",
+    "member1Id": "e2f6ecc2-c5de-4721-aa0d-35b8a4385fe2",
+    "member2Id": "27ef6def-8f96-4358-bb1f-d9aba8168b28",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "9f6e0cc3-227d-42d6-87ee-7836b45dacb7",
+    "type": "parent",
+    "member1Id": "47854734-8b96-4760-b8b8-24b9763096e0",
+    "member2Id": "27ef6def-8f96-4358-bb1f-d9aba8168b28",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "b80f1ca6-3797-4630-b5fb-461c5a7aa29f",
+    "type": "parent",
+    "member1Id": "b5eb9595-1c60-44e8-a29a-adf5eafb39df",
+    "member2Id": "0ca682e0-a3a1-48bd-a088-68f5da02b38b",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "39b5ea72-a122-4ded-a021-ff05e39a4037",
+    "type": "parent",
+    "member1Id": "1dc25442-a093-4355-94f1-ddf4b4f95f19",
+    "member2Id": "c250c0d4-9ff3-4cfd-bda7-37670ffed669",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "5136f07e-8168-4644-af3f-be11bc6ffe9f",
+    "type": "parent",
+    "member1Id": "848a8147-7b43-4e38-b080-7f47aeff7fcf",
+    "member2Id": "c250c0d4-9ff3-4cfd-bda7-37670ffed669",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "c28d0612-46a5-4fab-bfd8-00a9d0dd087c",
+    "type": "partner",
+    "member1Id": "50aff188-beb7-42e1-95e2-f1a8e26e0dcd",
+    "member2Id": "aace48ad-9d2f-49de-bc4d-55bd541cf2de",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "18abad9c-64ac-4684-88ec-7c513dd532af",
+    "type": "parent",
+    "member1Id": "a3d7143d-0071-4dc8-8c62-ba347648d992",
+    "member2Id": "bc486f69-2385-4afe-b859-170caa623619",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "c985b0f1-1f12-4562-8bdb-118013c32072",
+    "type": "parent",
+    "member1Id": "e6741108-baa0-42ef-8f14-6b2e00b2ad98",
+    "member2Id": "bc486f69-2385-4afe-b859-170caa623619",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "1237c7d4-de29-4c42-a079-0a54dfc2dab8",
+    "type": "parent",
+    "member1Id": "3ad5b75d-f970-400f-a654-8e7ccd1340d8",
+    "member2Id": "e2f6ecc2-c5de-4721-aa0d-35b8a4385fe2",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "c43aee40-6ff2-4325-8719-a9f94472bdad",
+    "type": "parent",
+    "member1Id": "96a7bdaa-c157-4164-bff1-50e938dc9031",
+    "member2Id": "e2f6ecc2-c5de-4721-aa0d-35b8a4385fe2",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "84c43f23-9f99-4f92-8fe2-887bb9a33d3f",
+    "type": "parent",
+    "member1Id": "c72a6938-0347-4281-bfb8-9275087c959c",
+    "member2Id": "2fb7cb12-e340-4a38-a19d-94633b4dced0",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "66eb9fd5-2611-4eb9-aaaf-7862c058b8cf",
+    "type": "parent",
+    "member1Id": "5a9c0d98-be3d-4a1e-b799-0c379f7be92a",
+    "member2Id": "2fb7cb12-e340-4a38-a19d-94633b4dced0",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T14:51:50.755Z",
+    "updatedAt": "2026-06-10T14:51:50.755Z"
+  },
+  {
+    "id": "b8baf086-b44f-48c8-80c9-e7c5e12a465f",
+    "type": "parent",
+    "member1Id": "d06ab1d0-71fe-472c-bf1b-ed0aca3ca3af",
+    "member2Id": "ae72d335-7f74-41ee-b356-09f80965ca4a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T15:34:19.703Z",
+    "updatedAt": "2026-06-10T15:34:19.703Z"
+  },
+  {
+    "id": "f53dc7b8-0a03-4348-91de-bbf9675eb195",
+    "type": "parent",
+    "member1Id": "b5eb9595-1c60-44e8-a29a-adf5eafb39df",
+    "member2Id": "ae72d335-7f74-41ee-b356-09f80965ca4a",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-10T15:34:19.703Z",
+    "updatedAt": "2026-06-10T15:34:19.703Z"
+  },
+  {
+    "id": "b3e7d33b-85e6-4dc5-9d6d-9c876bcd9f42",
+    "type": "spouse",
+    "member1Id": "10660df1-91fe-4ce2-b9b5-c675249bcdd5",
+    "member2Id": "84d3674b-828a-4cff-b1e9-9615c53c23a9",
+    "startedAt": "2010-05-31T22:00:00.000Z",
+    "endedAt": "2015-05-31T22:00:00.000Z",
+    "createdAt": "2026-06-22T08:32:51.672Z",
+    "updatedAt": "2026-06-22T08:32:51.672Z"
+  },
+  {
+    "id": "2ce4b110-c831-4820-93d5-dc22e0f97cec",
+    "type": "spouse",
+    "member1Id": "5636085a-30df-4be0-8726-eeee601371b2",
+    "member2Id": "4ae816fb-9b6a-49e3-8ea4-359728677d2d",
+    "startedAt": null,
+    "endedAt": null,
+    "createdAt": "2026-06-27T14:47:27.006Z",
+    "updatedAt": "2026-06-27T14:47:27.006Z"
+  }
+]

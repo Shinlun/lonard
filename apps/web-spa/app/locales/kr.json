@@ -11,7 +11,8 @@
     "email-placeholder": "your@email.com",
     "password": "비밀번호",
     "forgot-password": "비밀번호를 잊으셨나요?",
-    "sign-in": "로그인"
+    "sign-in": "로그인",
+    "demo-login-message": "이것은 데모 환경입니다. 제공된 자격 증명을 사용하여 로그인하세요."
   },
   "auth-forgot-password-page": {
     "title": "비밀번호 찾기",
@@ -303,6 +304,16 @@
         "amber": "호박색",
         "rose": "장미"
       }
+    },
+    "restore-demo": {
+      "title": "데모",
+      "section-description": "데모 환경을 원래 샘플 데이터로 초기화합니다. 모든 사용자에게 영향을 줍니다.",
+      "button": "데모 데이터 복원",
+      "description": "현재 모든 데이터를 삭제하고 데모를 원래 상태로 복원합니다. 로그아웃됩니다. 계속하시겠습니까?",
+      "cancel": "취소",
+      "confirm": "데모 복원",
+      "success": "데모가 복원되었습니다. 다시 로그인하세요.",
+      "error": "데모 복원 실패: {{error}}"
     }
   },
   "upcoming-events": {

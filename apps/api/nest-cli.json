@@ -11,6 +11,11 @@
         "include": "i18n/**/*.json",
         "outDir": "dist/src",
         "watchAssets": true
+      },
+      {
+        "include": "seeders/demo-data/**/*.json",
+        "outDir": "dist/src",
+        "watchAssets": true
       }
     ]
   }

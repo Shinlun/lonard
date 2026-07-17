@@ -1,18 +1,23 @@
 import type { EmailPreferencesSchema } from '@lonestone/openapi-generator'
 import type { AuthChangePasswordFormData } from '../auth/forms/auth-change-password-form'
 import type { PrimaryColor } from '@/lib/primary-colors'
+import { Button } from '@lonestone/ui/components/primitives/button'
 import { Label } from '@lonestone/ui/components/primitives/label'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
-import { KeyRound, Mail, Palette, Settings } from '@lonestone/ui/icons'
+import { KeyRound, Mail, OctagonAlert, Palette, RotateCcw, Settings } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import useIsAdmin from '@/hooks/useIsAdmin'
 import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH, PRIMARY_COLORS } from '@/lib/primary-colors'
 import { useChangePassword, useUpdateEmailPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { AuthChangePasswordForm } from '../auth/forms/auth-change-password-form'
+import RestoreDemoForm from './forms/restore-demo-form'
+
+const IS_DEMO = import.meta.env.VITE_DEMO === 'true'
 
 const DEFAULT_EMAIL_PREFERENCES: EmailPreferencesSchema = {
   newContent: true,
@@ -37,6 +42,9 @@ export default function SettingsPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'settings-page' })
 
   const { data: sessionData, refetch: refetchSession } = authClient.useSession()
+
+  const isAdmin = useIsAdmin()
+  const [displayRestoreDemoForm, setDisplayRestoreDemoForm] = useState(false)
 
   const user = sessionData?.user
   const emailPreferences: EmailPreferencesSchema = user?.emailPreferences ?? DEFAULT_EMAIL_PREFERENCES
@@ -185,6 +193,27 @@ export default function SettingsPage() {
           })}
         </div>
       </div>
+
+      {IS_DEMO && isAdmin && (
+        <div className="flex flex-col gap-2 text-destructive">
+          <h2 className="text-lg flex items-center gap-2">
+            <OctagonAlert className="w-4 h-4" />
+            {t('restore-demo.title')}
+          </h2>
+          <Separator className="mb-4" />
+          <p className="text-sm text-muted-foreground mb-2">
+            {t('restore-demo.section-description')}
+          </p>
+          <Button variant="destructive" className="w-fit" onClick={() => setDisplayRestoreDemoForm(true)}>
+            <RotateCcw className="w-4 h-4" />
+            {t('restore-demo.button')}
+          </Button>
+        </div>
+      )}
+
+      {displayRestoreDemoForm && (
+        <RestoreDemoForm open={displayRestoreDemoForm} onOpenChange={setDisplayRestoreDemoForm} />
+      )}
     </div>
   )
 }

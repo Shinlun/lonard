@@ -41,7 +41,7 @@ pnpm install
 | `DATABASE_NAME` | Database name | Yes | - |
 | `API_PORT` | Port on which the API listens | Yes | - |
 | `BETTER_AUTH_SECRET` | Secret key for JWTs | Yes | - |
-| `NODE_ENV` | Environment (development, production) | No | `development` |
+| `NODE_ENV` | Environment (`development`, `test`, `develop`, `demo`, `production`). `demo` unlocks the demo restore endpoint. | No | `development` |
 | `TRUSTED_ORIGINS` | List of trusted origins. ⚠️ If you change the port of your frontends, you need to update this variable. | Yes | - |
 
 See [`apps/api/.env.example`](/apps/api/.env.example) for reference.
@@ -119,6 +119,32 @@ pnpm db:migrate:up
 
 # Rollback last migration
 pnpm db:migrate:down
+```
+
+## Demo environment
+
+The demo environment (`NODE_ENV=demo`) hosts an anonymized, shareable copy of the app. Its data is frozen as committed JSON fixtures under [`src/seeders/demo-data/`](src/seeders/demo-data/) and can be restored on demand by an admin via `POST /api/admin/demo/restore` (surfaced as a "Restore demo" button in the SPA settings, only when `VITE_DEMO=true`). The endpoint truncates every table and reseeds from the fixtures; object storage (media files) is left untouched, so the reseeded rows keep pointing at the existing bucket objects.
+
+`DEMO_SHARED_PASSWORD` (optional, defaults to `Password123!`) sets the password given to every reseeded login account.
+
+### Safety: restore can only run against a marked demo database
+
+Restore is protected by **two independent guards**, both of which must pass:
+
+1. `NODE_ENV=demo` (cheap check, but spoofable by misconfiguration).
+2. The connected database must physically contain a sentinel row in the unmanaged `demo_environment_marker` table.
+
+The marker is placed deliberately (see below), so a production database has no such row and can **never** be wiped by this endpoint — even if `NODE_ENV=demo` were set by mistake. Because the marker lives in an unmanaged table (not a MikroORM entity), `clearDatabase()` leaves it intact, so it survives every restore.
+
+Stamp the demo database once, directly against the demo Postgres (a fresh/recreated demo DB must be re-stamped before restore works again):
+
+```sql
+CREATE TABLE IF NOT EXISTS demo_environment_marker (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  marked_at timestamptz NOT NULL DEFAULT now(),
+  note text
+);
+INSERT INTO demo_environment_marker (note) VALUES ('demo environment');
 ```
 
 ## Building with Docker

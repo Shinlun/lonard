@@ -70,6 +70,7 @@ In a SPA, environment variables must be defined at build time as they are integr
 | Variable | Description | Required | Default |
 |----------|-------------|----------|---------|
 | `VITE_API_URL` | Backend API URL | Yes | - |
+| `VITE_DEMO` | Set to `true` on the demo deployment to surface the admin-only "Restore demo" action in Settings (the API must also run with `NODE_ENV=demo`). | No | - |
 
 > **Note**: All environment variables used in the application must start with `VITE_` to be accessible in the client code.
 

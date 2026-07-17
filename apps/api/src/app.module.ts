@@ -10,6 +10,7 @@ import { AppController } from './app.controller'
 import { AuthGuard } from './modules/auth/auth.guard'
 import { AuthModule } from './modules/auth/auth.module'
 import { DbModule } from './modules/db/db.module'
+import { DemoModule } from './modules/demo/demo.module'
 import { EmailModule } from './modules/email/email.module'
 import { EventsModule } from './modules/events/events.module'
 import { MediaModule } from './modules/media/media.module'
@@ -122,6 +123,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     EventsModule,
     NotificationsModule,
     ScheduledEmailsModule,
+    DemoModule,
   ],
   controllers: [AppController],
   providers: [

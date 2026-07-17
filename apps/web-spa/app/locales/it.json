@@ -11,7 +11,8 @@
     "email-placeholder": "tua@email.com",
     "password": "Password",
     "forgot-password": "Password dimenticata?",
-    "sign-in": "Accedi"
+    "sign-in": "Accedi",
+    "demo-login-message": "Questo è un ambiente di demo. Utilizza le credenziali fornite per accedere."
   },
   "auth-forgot-password-page": {
     "title": "Password Dimenticata",
@@ -303,6 +304,16 @@
         "amber": "Ambra",
         "rose": "Rosa"
       }
+    },
+    "restore-demo": {
+      "title": "Demo",
+      "section-description": "Ripristina l'ambiente demo ai dati originali. Riguarda tutti.",
+      "button": "Ripristina i dati demo",
+      "description": "Questo cancellerà tutti i dati attuali e ripristinerà la demo allo stato originale. Verrai disconnesso. Continuare?",
+      "cancel": "Annulla",
+      "confirm": "Ripristina demo",
+      "success": "Demo ripristinata. Accedi di nuovo.",
+      "error": "Ripristino della demo non riuscito: {{error}}"
     }
   },
   "upcoming-events": {
