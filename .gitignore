@@ -62,3 +62,4 @@ data/
 /thumbor-originals-backup.tar.gz
 /dump_09-06-2026.sql
 /lonard_local.dump
+/lonard-replicate.sh
