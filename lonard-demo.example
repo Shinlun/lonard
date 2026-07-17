@@ -1,0 +1,27 @@
+# Demo playground target environment.
+#
+# Copy this file to `lonard-demo.env` (gitignored) and fill in the real
+# credentials of the SEPARATE demo environment. The generator reads the source
+# data from your local DB (apps/api/.env) and writes the anonymized clone here.
+#
+# Run with: pnpm --filter @lonestone/api demo:generate
+
+# Remote demo Postgres (must NOT be your local DB)
+DEMO_PG_HOST=
+DEMO_PG_PORT=
+DEMO_PG_USER=
+DEMO_PG_PASSWORD=
+DEMO_PG_DB=
+
+# Remote demo storage (S3-compatible, e.g. rustfs). Full URL incl. scheme.
+DEMO_S3_ENDPOINT=
+DEMO_S3_ACCESS_KEY=
+DEMO_S3_SECRET_KEY=
+DEMO_S3_BUCKET=
+
+# Shared password for all generated demo login accounts.
+DEMO_SHARED_PASSWORD=Password123!
+
+# When true (default), the target schema is dropped and recreated (clean slate).
+# Set to false to keep existing data and only create missing tables.
+DEMO_WIPE=true

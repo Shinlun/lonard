@@ -20,6 +20,7 @@
     "import:legacy": "ts-node src/scripts/import-legacy.ts",
     "backfill:birthdays": "ts-node src/scripts/backfill-birthday-events.ts",
     "backfill:media-variants": "ts-node src/scripts/backfill-media-variants.ts",
+    "demo:generate": "ts-node src/scripts/generate-demo.ts",
     "test": "NODE_ENV=test jest --passWithNoTests",
     "test:watch": "NODE_ENV=test jest --watch",
     "typecheck": "tsc --noEmit"

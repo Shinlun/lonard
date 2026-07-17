@@ -55,6 +55,7 @@ data/
 
 # Migration data
 /lonard-migrate.env
+/lonard-demo.env
 /.migrate-tmp/
 /dump.pgcustom
 /s3-tmp/
