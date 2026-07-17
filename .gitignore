@@ -56,6 +56,8 @@ data/
 # Migration data
 /lonard-migrate.env
 /.migrate-tmp/
+/dump.pgcustom
+/s3-tmp/
 /storage/
 /thumbor-originals-backup.tar.gz
 /dump_09-06-2026.sql

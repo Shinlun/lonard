@@ -13,7 +13,7 @@ else {
 
 export const configValidationSchema = z.object({
   // Environment
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  NODE_ENV: z.enum(['development', 'test', 'develop', 'demo', 'production']).default('development'),
 
   // API
   API_PORT: z.coerce.number(),
