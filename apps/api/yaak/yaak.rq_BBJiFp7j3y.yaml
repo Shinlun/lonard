@@ -10,8 +10,8 @@ authenticationType: null
 body:
   text: |-
     {
-      "firstName": "Anna",
-      "lastName": "Taylor Doe",
+      "firstName": "Jane",
+      "lastName": "Doe",
       "authUser": {
         "email": "jane.doe@example.com",
         "username": "janedoe",
