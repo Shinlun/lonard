@@ -46,7 +46,76 @@ jobs:
       - name: 🔎 Typecheck
         run: pnpm typecheck
 
+      - name: 🔗 Check the OpenAPI client is up to date
+        run: |
+          pnpm generate
+          git add packages/openapi-generator/client
+          git diff --cached --exit-code --stat packages/openapi-generator/client || {
+            echo "::error::The OpenAPI client is outdated. Run 'pnpm generate' and commit the result."
+            exit 1
+          }
+
       - name: 🧪 Test
         run: pnpm test
         env:
           NODE_ENV: test
+
+  migrations:
+    name: 🗃️ Migrations
+    runs-on: ubuntu-latest
+    # The test environment reads apps/api/.env.example: keep these values in sync
+    env:
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: lonestone_test
+        ports:
+          - 5111:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Setup Node.js and pnpm
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          node-version: 22.14.0
+          pnpm-version: 10.5.0
+
+      - name: 📁 Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+      - name: 📦 Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: 📚 Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: ⬆️ Apply all migrations
+        run: pnpm --filter=api db:migrate:up
+
+      - name: ↩️ Revert and reapply the last migration
+        run: |
+          # The initial migration has no down(): only test rollbacks once there is another one
+          if [ "$(ls apps/api/src/modules/db/migrations/Migration*.ts | wc -l)" -gt 1 ]; then
+            pnpm --filter=api db:migrate:down
+            pnpm --filter=api db:migrate:up
+          fi
+
+      - name: 🔎 Check that entities, migrations and snapshot match
+        run: pnpm --filter=api db:migrate:check
