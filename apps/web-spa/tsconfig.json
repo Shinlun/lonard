@@ -1,10 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
     "baseUrl": ".",
     "rootDir": "../..",
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "rootDirs": [".", "./.react-router/types"],
     "paths": {
       "src/*": ["../api/src/*"],
