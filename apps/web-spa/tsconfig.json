@@ -2,9 +2,12 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "baseUrl": ".",
-    "rootDir": ".",
+    "rootDir": "../..",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "rootDirs": [".", "./.react-router/types"],
     "paths": {
+      "src/*": ["../api/src/*"],
       "@/*": ["./app/*"]
     },
     "types": ["vite/client"],

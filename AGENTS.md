@@ -44,7 +44,7 @@ Key points:
 | OpenAPI client | `pnpm generate` |
 | Local DB reset + seed | `pnpm --filter=api db:fresh:seed` |
 
-Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm test`. CI runs lint, build, typecheck and test.
+Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm test`. CI runs lint, typecheck and test.
 
 ## Git and pull requests
 
@@ -53,3 +53,5 @@ Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`...).
 - The PR description says why, what, and how it was tested, and contains `Closes #<n>`.
 - Do not commit `.env` files or secrets. Only `.env.example` files are tracked.
+
+CI (`.github/workflows/ci.yml`, on PRs and pushes to `develop`/`main`) runs `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`. `apps/web-spa` imports a type from `apps/api/src`, so its tsconfig carries the API decorator options and a `src/*` path alias: keep them.
