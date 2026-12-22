@@ -41,6 +41,8 @@ export function createMikroOrmOptions(options?: CreateMikroOrmOptions) {
     migrations: {
       path: './dist/modules/db/migrations',
       pathTs: './src/modules/db/migrations',
+      // Fixed name: the default depends on the database name, which varies per environment
+      snapshotName: '.snapshot-lonard-db-dev',
       allOrNothing: true,
       disableForeignKeys: false,
     },
