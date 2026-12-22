@@ -57,6 +57,10 @@ import type {
   NotificationsControllerArchiveNotificationsResponses,
   UsersControllerGetUiPreferencesData,
   UsersControllerGetUiPreferencesResponses,
+  UsersControllerCompleteTourData,
+  UsersControllerCompleteTourResponses,
+  UsersControllerResetToursData,
+  UsersControllerResetToursResponses,
   UsersControllerBanData,
   UsersControllerBanResponses,
   UsersControllerUnbanData,
@@ -488,6 +492,34 @@ export const usersControllerGetUiPreferences = <
     ThrowOnError
   >({
     url: "/api/users/me/ui-preferences",
+    ...options,
+  });
+};
+
+export const usersControllerCompleteTour = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<UsersControllerCompleteTourData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    UsersControllerCompleteTourResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/me/tours/{tourId}/complete",
+    ...options,
+  });
+};
+
+export const usersControllerResetTours = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersControllerResetToursData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).delete<
+    UsersControllerResetToursResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/me/tours",
     ...options,
   });
 };
