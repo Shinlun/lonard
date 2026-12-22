@@ -120,6 +120,16 @@
           "default": "'{\"newContent\":true,\"eventsReminders\":true,\"recaps\":true}'",
           "mappedType": "json"
         },
+        "completed_tours": {
+          "name": "completed_tours",
+          "type": "jsonb",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "default": "'{}'",
+          "mappedType": "json"
+        },
         "createdAt": {
           "name": "createdAt",
           "type": "timestamptz",

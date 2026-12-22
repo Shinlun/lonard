@@ -1,6 +1,6 @@
 import { Migration } from '@mikro-orm/migrations'
 
-export class Migration20261222160000 extends Migration {
+export class Migration20261222164122 extends Migration {
   override async up(): Promise<void> {
     this.addSql(`alter table "auth_user" add column "completed_tours" jsonb not null default '{}';`)
   }

@@ -1096,6 +1096,12 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
+ * CompletedToursSchema
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zCompletedToursSchema = z.record(z.string(), z.string());
+
+/**
  * MembersStatsSchema
  * Schema for members stats
  */
@@ -1154,6 +1160,7 @@ export const zAuthUserSchema = z.object({
     eventsReminders: z.boolean(),
     recaps: z.boolean(),
   }),
+  completedTours: z.record(z.string(), z.string()),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -1398,6 +1405,19 @@ export const zPaginationQuerySchema = z.object({
  * Schema for sorting items
  */
 export const zSortingQueryStringSchema = z.string();
+
+/**
+ * TourIdSchema
+ * Identifier of a guided tour
+ */
+export const zTourIdSchema = z.enum([
+  "home",
+  "timeline",
+  "calendar",
+  "members",
+  "genealogy",
+  "profile",
+]);
 
 /**
  * FilterQueryStringSchema
@@ -2129,6 +2149,37 @@ export const zUsersControllerGetUiPreferencesData = z.object({
  * Schema for a member's ui preferences
  */
 export const zUsersControllerGetUiPreferencesResponse = zUiPreferencesSchema;
+
+export const zUsersControllerCompleteTourData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    tourId: z.enum([
+      "home",
+      "timeline",
+      "calendar",
+      "members",
+      "genealogy",
+      "profile",
+    ]),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zUsersControllerCompleteTourResponse = zCompletedToursSchema;
+
+export const zUsersControllerResetToursData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zUsersControllerResetToursResponse = zCompletedToursSchema;
 
 export const zUsersControllerBanData = z.object({
   body: z.object({

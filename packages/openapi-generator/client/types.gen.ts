@@ -773,6 +773,14 @@ export type UiPreferencesSchema = {
 };
 
 /**
+ * CompletedToursSchema
+ * Completed guided tours (tour ID -> completion date)
+ */
+export type CompletedToursSchema = {
+  [key: string]: string;
+};
+
+/**
  * MembersStatsSchema
  * Schema for members stats
  */
@@ -892,6 +900,13 @@ export type AuthUserSchema = {
     newContent: boolean;
     eventsReminders: boolean;
     recaps: boolean;
+  };
+  /**
+   * CompletedToursSchema
+   * Completed guided tours (tour ID -> completion date)
+   */
+  completedTours: {
+    [key: string]: string;
   };
   createdAt: string;
   updatedAt: string;
@@ -1033,6 +1048,25 @@ export type PaginationQuerySchema = {
  * Schema for sorting items
  */
 export type SortingQueryStringSchema = string;
+
+/**
+ * TourIdSchema
+ * Identifier of a guided tour
+ */
+export const TourIdSchema = {
+  HOME: "home",
+  TIMELINE: "timeline",
+  CALENDAR: "calendar",
+  MEMBERS: "members",
+  GENEALOGY: "genealogy",
+  PROFILE: "profile",
+} as const;
+
+/**
+ * TourIdSchema
+ * Identifier of a guided tour
+ */
+export type TourIdSchema = (typeof TourIdSchema)[keyof typeof TourIdSchema];
 
 /**
  * FilterQueryStringSchema
@@ -1805,6 +1839,52 @@ export type UsersControllerGetUiPreferencesResponses = {
 
 export type UsersControllerGetUiPreferencesResponse =
   UsersControllerGetUiPreferencesResponses[keyof UsersControllerGetUiPreferencesResponses];
+
+export type UsersControllerCompleteTourData = {
+  body?: never;
+  path: {
+    /**
+     * TourIdSchema
+     * Identifier of a guided tour
+     */
+    tourId:
+      | "home"
+      | "timeline"
+      | "calendar"
+      | "members"
+      | "genealogy"
+      | "profile";
+  };
+  query?: never;
+  url: "/api/users/me/tours/{tourId}/complete";
+};
+
+export type UsersControllerCompleteTourResponses = {
+  /**
+   * Completed guided tours (tour ID -> completion date)
+   */
+  200: CompletedToursSchema;
+};
+
+export type UsersControllerCompleteTourResponse =
+  UsersControllerCompleteTourResponses[keyof UsersControllerCompleteTourResponses];
+
+export type UsersControllerResetToursData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/users/me/tours";
+};
+
+export type UsersControllerResetToursResponses = {
+  /**
+   * Completed guided tours (tour ID -> completion date)
+   */
+  200: CompletedToursSchema;
+};
+
+export type UsersControllerResetToursResponse =
+  UsersControllerResetToursResponses[keyof UsersControllerResetToursResponses];
 
 export type UsersControllerBanData = {
   /**
