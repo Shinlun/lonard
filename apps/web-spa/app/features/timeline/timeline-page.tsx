@@ -6,6 +6,8 @@ import { ChartGantt, Clapperboard, Image, Loader2, Music, PencilLine, Plus, Sear
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
+import { useTour } from '@/features/onboarding/hooks/use-tour'
+import { TOUR_STEPS } from '@/features/onboarding/utils/tours'
 import useDebounce from '@/hooks/useDebounce'
 import { useScrollBottomObserver } from '@/hooks/useScrollBottomObserver'
 import { useSearchPosts } from '@/queries/posts'
@@ -93,6 +95,8 @@ export default function TimelinePage() {
     navigate(`/posts/${post.id}`)
   }
 
+  useTour('timeline', TOUR_STEPS.timeline, { isReady: !isLoadingPosts })
+
   const bottomRef = useRef<HTMLDivElement>(null)
 
   const isAtBottom = useScrollBottomObserver(bottomRef)
@@ -111,7 +115,7 @@ export default function TimelinePage() {
       </h2>
 
       <div className="flex flex-col xl:pl-44 max-w-336 mx-auto gap-4">
-        <Button variant="ghost" className="h-10 flex-1 bg-muted-foreground/10" onClick={() => setDisplayPostForm(true)}>
+        <Button data-tour="timeline-publish" variant="ghost" className="h-10 flex-1 bg-muted-foreground/10" onClick={() => setDisplayPostForm(true)}>
           <Plus />
           <Trans
             i18nKey="timeline-page.publish-event"
@@ -124,14 +128,15 @@ export default function TimelinePage() {
           />
         </Button>
 
-        <ButtonInput
-          buttonIcon={Search}
-          handleButtonClick={handleSearch}
-          value={searchValue}
-          onChange={e => setSearchValue(e.target.value)}
-          className="max-w-164 min-w-80 flex-1"
-          placeholder={t('search-placeholder')}
-        />
+        <div data-tour="timeline-search" className="max-w-164 min-w-80 flex-1">
+          <ButtonInput
+            buttonIcon={Search}
+            handleButtonClick={handleSearch}
+            value={searchValue}
+            onChange={e => setSearchValue(e.target.value)}
+            placeholder={t('search-placeholder')}
+          />
+        </div>
       </div>
 
       <div className="flex flex-col gap-8 max-w-336 m-auto relative">

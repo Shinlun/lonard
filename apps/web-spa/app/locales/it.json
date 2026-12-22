@@ -34,13 +34,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "Ops!",
-      "error": "Errore",
-      "404": "404"
+      "error": "Errore"
     },
     "details": {
-      "default": "Si è verificato un errore imprevisto.",
-      "404": "Questa pagina non esiste."
+      "404": "Questa pagina non esiste.",
+      "default": "Si è verificato un errore imprevisto."
     },
     "back-to-home": "Torna alla casa"
   },
@@ -303,6 +303,12 @@
         "amber": "Ambra",
         "rose": "Rosa"
       }
+    },
+    "replay-tours": {
+      "title": "Tour guidati",
+      "description": "Rivedi i tour guidati dell’applicazione.",
+      "button": "Rivedi i tour",
+      "error": "Impossibile riavviare i tour"
     }
   },
   "upcoming-events": {
@@ -569,5 +575,107 @@
     "new-reaction-post_some": "<count>{{count}}</count> persone hanno reagito alla tua pubblicazione",
     "new-reaction-comment_one": "<author>{{author}}</author> ha reagito al tuo commento <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> persone hanno reagito al tuo commento"
+  },
+  "onboarding": {
+    "progress": "{{current}} di {{total}}",
+    "next": "Avanti",
+    "previous": "Indietro",
+    "done": "Fine",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "Benvenuto nello spazio privato della tua famiglia",
+          "description": "Un breve giro per orientarti. Puoi chiuderlo in qualsiasi momento."
+        },
+        "timeline": {
+          "title": "Bacheca",
+          "description": "Leggi e condividi le novità della famiglia."
+        },
+        "calendar": {
+          "title": "Calendario",
+          "description": "Trova eventi e compleanni."
+        },
+        "members": {
+          "title": "Membri",
+          "description": "Sfoglia i profili dei familiari."
+        },
+        "genealogy": {
+          "title": "Genealogia",
+          "description": "Esplora l’albero genealogico."
+        },
+        "menu": {
+          "title": "Menu",
+          "description": "Apri il menu per raggiungere la bacheca, il calendario, i membri e la genealogia."
+        },
+        "notifications": {
+          "title": "Notifiche",
+          "description": "Scopri le novità."
+        },
+        "user-menu": {
+          "title": "Il tuo account",
+          "description": "Completa il profilo, cambia la password e regola le impostazioni."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "Pubblica",
+          "description": "Condividi notizie, foto, video o musica con la famiglia."
+        },
+        "search": {
+          "title": "Cerca",
+          "description": "Cerca un post dal suo contenuto."
+        }
+      }
+    },
+    "calendar": {
+      "steps": {
+        "calendar": {
+          "title": "Il calendario",
+          "description": "Cambia vista, filtra per tipo di evento e aggiungi un evento."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "Cerca",
+          "description": "Trova un familiare per nome."
+        },
+        "create": {
+          "title": "Aggiungi un membro",
+          "description": "Crea il profilo di un parente."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "Membro di partenza",
+          "description": "Scegli la persona da cui parte l’albero."
+        },
+        "tree": {
+          "title": "L’albero genealogico",
+          "description": "Ingrandisci e trascina per spostarti nell’albero."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "La tua foto",
+          "description": "Cambia la tua foto del profilo."
+        },
+        "infos": {
+          "title": "Le tue informazioni",
+          "description": "Modifica le informazioni personali e di contatto."
+        },
+        "family": {
+          "title": "Legami familiari",
+          "description": "Aggiungi genitori, partner e figli."
+        }
+      }
+    }
   }
 }

@@ -63,7 +63,7 @@ export default function GenealogyTree() {
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
-      <div className="mx-auto w-80 lg:w-164">
+      <div data-tour="genealogy-root" className="mx-auto w-80 lg:w-164">
         <label className="mb-2 block text-sm text-muted-foreground">
           {t('root-member-label')}
         </label>
@@ -92,7 +92,7 @@ export default function GenealogyTree() {
       )}
 
       {rootMemberId && nodes.length > 0 && (
-        <div className="min-h-0 flex-1">
+        <div data-tour="genealogy-tree" className="min-h-0 flex-1">
           <TransformWrapper
             key={rootMemberId}
             initialScale={1}
