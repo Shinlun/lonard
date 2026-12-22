@@ -11,6 +11,7 @@
     "db:migrate:create": "npx mikro-orm migration:create",
     "db:migrate:up": "npx mikro-orm migration:up",
     "db:migrate:down": "npx mikro-orm migration:down",
+    "db:migrate:check": "npx mikro-orm migration:check",
     "db:migrate:fresh": "npx mikro-orm migration:fresh",
     "db:migrate:seed": "npx mikro-orm migration:fresh --seed",
     "db:fresh": "npx mikro-orm schema:fresh --run",
@@ -20,6 +21,7 @@
     "import:legacy": "ts-node src/scripts/import-legacy.ts",
     "backfill:birthdays": "ts-node src/scripts/backfill-birthday-events.ts",
     "backfill:media-variants": "ts-node src/scripts/backfill-media-variants.ts",
+    "openapi:export": "NODE_ENV=test ts-node src/scripts/export-openapi.ts",
     "test": "NODE_ENV=test jest --passWithNoTests",
     "test:watch": "NODE_ENV=test jest --watch",
     "typecheck": "tsc --noEmit"

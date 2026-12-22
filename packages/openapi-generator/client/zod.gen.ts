@@ -443,10 +443,14 @@ export const zMediaSchema = z.object({
   id: z.string(),
   type: z.enum(["image", "video", "audio"]),
   url: z.string(),
-  thumbnailUrl: z.string().optional(),
-  mediumUrl: z.string().optional(),
-  width: z.union([z.number().int(), z.null()]).optional(),
-  height: z.union([z.number().int(), z.null()]).optional(),
+  thumbnailUrl: z.optional(z.string()),
+  mediumUrl: z.optional(z.string()),
+  width: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
+  height: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
   uploadedBy: z.union([
     z
       .uuid()
@@ -908,6 +912,20 @@ export const zPostSchema = z.object({
       id: z.string(),
       type: z.enum(["image", "video", "audio"]),
       url: z.string(),
+      thumbnailUrl: z.optional(z.string()),
+      mediumUrl: z.optional(z.string()),
+      width: z.optional(
+        z.union([
+          z.int().gte(-9007199254740991).lte(9007199254740991),
+          z.null(),
+        ]),
+      ),
+      height: z.optional(
+        z.union([
+          z.int().gte(-9007199254740991).lte(9007199254740991),
+          z.null(),
+        ]),
+      ),
     }),
   ),
   stats: z.object({
@@ -1005,10 +1023,14 @@ export const zPostMediaSchema = z.object({
   id: z.string(),
   type: zMediaTypeSchema,
   url: z.string(),
-  thumbnailUrl: z.string().optional(),
-  mediumUrl: z.string().optional(),
-  width: z.union([z.number().int(), z.null()]).optional(),
-  height: z.union([z.number().int(), z.null()]).optional(),
+  thumbnailUrl: z.optional(z.string()),
+  mediumUrl: z.optional(z.string()),
+  width: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
+  height: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
 });
 
 /**
@@ -1568,6 +1590,12 @@ export const zReactionNotificationSchema = z.object({
 });
 
 export const zAppControllerGetHelloData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAppControllerGetErrorData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.optional(z.never()),

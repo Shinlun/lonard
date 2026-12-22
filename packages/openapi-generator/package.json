@@ -4,8 +4,8 @@
   "private": true,
   "main": "./index.ts",
   "scripts": {
-    "dev": "dotenvx run -- wait-on ${API_URL}/docs-json && pnpm generate --watch",
-    "generate": "dotenvx run -- openapi-ts -f ./openapi-ts.config.ts"
+    "dev": "dotenvx run -- wait-on ${API_URL}/docs-json && dotenvx run -- openapi-ts -f ./openapi-ts.config.ts --watch",
+    "generate": "pnpm --filter=@lonestone/api openapi:export ../../packages/openapi-generator/openapi.json && openapi-ts -f ./openapi-ts.config.ts"
   },
   "devDependencies": {
     "@dotenvx/dotenvx": "^1.49.0",
