@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { authClient } from '@/lib/auth-client'
 import { useGetUiPreferences } from '@/queries/users'
 import { useCompleteTour } from '../utils/onboarding-queries'
-import 'driver.js/dist/driver.css'
-import '../utils/tour-theme.css'
+import { onTourPopoverRender, TOUR_POPOVER_CLASS } from '../utils/tour-popover'
 
 // Only one tour runs at a time.
 let activeDriver: Driver | null = null
@@ -74,7 +73,8 @@ export function useTour(tourId: TourId, steps: TourStepDefinition[], options: { 
         showProgress: true,
         allowClose: true,
         allowKeyboardControl: true,
-        popoverClass: 'lonard-tour',
+        popoverClass: TOUR_POPOVER_CLASS,
+        onPopoverRender: onTourPopoverRender,
         progressText: tRef.current('progress', { current: '{{current}}', total: '{{total}}' }),
         nextBtnText: tRef.current('next'),
         prevBtnText: tRef.current('previous'),
