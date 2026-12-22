@@ -108,6 +108,10 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
           type: 'string',
           input: false,
         },
+        completedTours: {
+          type: 'string',
+          input: false,
+        },
       },
     },
     session: {
@@ -131,6 +135,7 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
             ...user,
             uiPreferences: fullUser?.uiPreferences,
             emailPreferences: fullUser?.emailPreferences,
+            completedTours: fullUser?.completedTours,
             passwordModified: fullUser?.passwordModified ?? false,
             member,
           },
