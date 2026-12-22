@@ -7,6 +7,8 @@ import { Plus, Search, Users } from '@lonestone/ui/icons'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router'
+import { useTour } from '@/features/onboarding/hooks/use-tour'
+import { TOUR_STEPS } from '@/features/onboarding/utils/tours'
 import useDebounce from '@/hooks/useDebounce'
 import { useSearchMembers } from '@/queries/members'
 import MemberCreateForm from './forms/member-create-form'
@@ -74,6 +76,8 @@ export default function MembersPage() {
     setSearchParams(newParams)
   }, [searchParams, setSearchParams])
 
+  useTour('members', TOUR_STEPS.members, { isReady: !isLoadingMembers })
+
   const handleCreateMember = (member: MemberSchema) => {
     navigate(`/members/${member.id}`)
   }
@@ -87,16 +91,17 @@ export default function MembersPage() {
 
       <div className="flex flex-col gap-4 justify-center w-fit m-auto">
         <div className="w-80 lg:w-164 xl:w-248 2xl:w-336 flex flex-col lg:flex-row gap-4 justify-between">
-          <ButtonInput
-            buttonIcon={Search}
-            handleButtonClick={handleSearch}
-            value={searchValue}
-            onChange={e => setSearchValue(e.target.value)}
-            className="max-w-164 min-w-80 flex-1"
-            placeholder={t('search-placeholder')}
-          />
+          <div data-tour="members-search" className="max-w-164 min-w-80 flex-1">
+            <ButtonInput
+              buttonIcon={Search}
+              handleButtonClick={handleSearch}
+              value={searchValue}
+              onChange={e => setSearchValue(e.target.value)}
+              placeholder={t('search-placeholder')}
+            />
+          </div>
 
-          <Button variant="outline" onClick={() => setDisplayCreateMemberForm(true)}>
+          <Button data-tour="members-create" variant="outline" onClick={() => setDisplayCreateMemberForm(true)}>
             <Plus />
             {t('create-member')}
           </Button>

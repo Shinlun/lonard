@@ -1,18 +1,21 @@
 import type { EmailPreferencesSchema } from '@lonestone/openapi-generator'
 import type { AuthChangePasswordFormData } from '../auth/forms/auth-change-password-form'
 import type { PrimaryColor } from '@/lib/primary-colors'
+import { Button } from '@lonestone/ui/components/primitives/button'
 import { Label } from '@lonestone/ui/components/primitives/label'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
-import { KeyRound, Mail, Palette, Settings } from '@lonestone/ui/icons'
+import { KeyRound, Mail, Palette, Settings, Waypoints } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH, PRIMARY_COLORS } from '@/lib/primary-colors'
 import { useChangePassword, useUpdateEmailPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { AuthChangePasswordForm } from '../auth/forms/auth-change-password-form'
+import { useResetTours } from '../onboarding/utils/onboarding-queries'
 
 const DEFAULT_EMAIL_PREFERENCES: EmailPreferencesSchema = {
   newContent: true,
@@ -102,6 +105,18 @@ export default function SettingsPage() {
     })
   }
 
+  const navigate = useNavigate()
+  const { mutate: resetTours, isPending: isResettingTours } = useResetTours()
+
+  const handleReplayTours = () => {
+    resetTours(undefined, {
+      onSuccess: () => navigate('/'),
+      onError: () => {
+        toast.error(t('replay-tours.error'))
+      },
+    })
+  }
+
   return (
     <div className="flex flex-col gap-12">
       <h2 className="flex items-center gap-2 text-xl font-bold">
@@ -185,6 +200,20 @@ export default function SettingsPage() {
           })}
         </div>
       </div>
+      <div className="flex flex-col gap-2 text-foreground">
+        <h2 className="text-lg flex items-center gap-2">
+          <Waypoints className="w-4 h-4" />
+          {t('replay-tours.title')}
+        </h2>
+        <Separator className="mb-4" />
+        <p className="text-sm text-muted-foreground mb-2">
+          {t('replay-tours.description')}
+        </p>
+        <Button type="button" variant="outline" className="w-fit" disabled={isResettingTours} onClick={handleReplayTours}>
+          {t('replay-tours.button')}
+        </Button>
+      </div>
+
     </div>
   )
 }

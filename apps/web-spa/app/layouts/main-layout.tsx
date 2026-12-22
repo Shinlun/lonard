@@ -117,6 +117,7 @@ export default function MainLayout() {
               onClick={() => setIsMobileMenuOpen(prev => !prev)}
               aria-label={t('open-menu')}
               aria-expanded={isMobileMenuOpen}
+              data-tour="menu-button"
             >
               <MenuIcon className="h-5 w-5" />
             </Button>
@@ -130,7 +131,7 @@ export default function MainLayout() {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="relative">
+            <div className="relative" data-tour="notifications">
               {(notifications || []).length > 0
                 && (
                   <div className="absolute -top-0.5 right-0 w-5 h-5 bg-primary rounded-full grid place-items-center overflow-hidden border-2 border-background">
@@ -186,6 +187,7 @@ export default function MainLayout() {
                   variant="ghost"
                   size="icon"
                   className="hover:bg-transparent focus-visible:border-0 focus-visible:ring-0 rounded-full"
+                  data-tour="user-menu"
                 >
                   <Avatar className="h-8 w-8">
                     <AvatarImage src={user?.member?.avatar} />
@@ -310,19 +312,19 @@ export default function MainLayout() {
             <House className="w-4 h-4" />
             <span>{t('menu.home')}</span>
           </MenuLink>
-          <MenuLink to="/posts">
+          <MenuLink to="/posts" data-tour="menu-timeline">
             <ChartGantt className="w-4 h-4" />
             <span>{t('menu.timeline')}</span>
           </MenuLink>
-          <MenuLink to="/calendar">
+          <MenuLink to="/calendar" data-tour="menu-calendar">
             <Calendar className="w-4 h-4" />
             <span>{t('menu.calendar')}</span>
           </MenuLink>
-          <MenuLink to="/members">
+          <MenuLink to="/members" data-tour="menu-members">
             <Users className="w-4 h-4" />
             <span>{t('menu.members')}</span>
           </MenuLink>
-          <MenuLink to="/genealogy">
+          <MenuLink to="/genealogy" data-tour="menu-genealogy">
             <Network className="w-4 h-4" />
             <span>{t('menu.genealogy')}</span>
           </MenuLink>

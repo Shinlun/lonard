@@ -34,13 +34,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "Ups!",
-      "error": "Błąd",
-      "404": "404"
+      "error": "Błąd"
     },
     "details": {
-      "default": "Wystąpił nieoczekiwany błąd.",
-      "404": "Ta strona nie istnieje."
+      "404": "Ta strona nie istnieje.",
+      "default": "Wystąpił nieoczekiwany błąd."
     },
     "back-to-home": "Powrót do strony głównej"
   },
@@ -303,6 +303,12 @@
         "amber": "Bursztynowy",
         "rose": "Różowy"
       }
+    },
+    "replay-tours": {
+      "title": "Przewodniki",
+      "description": "Odtwórz ponownie przewodniki po aplikacji.",
+      "button": "Odtwórz przewodniki",
+      "error": "Nie udało się uruchomić przewodników"
     }
   },
   "upcoming-events": {
@@ -569,5 +575,107 @@
     "new-reaction-post_some": "<count>{{count}}</count> osób reagowało na twój post",
     "new-reaction-comment_one": "<author>{{author}}</author> reagował na twój komentarz <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> osób reagowało na twój komentarz"
+  },
+  "onboarding": {
+    "progress": "{{current}} z {{total}}",
+    "next": "Dalej",
+    "previous": "Wstecz",
+    "done": "Zakończ",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "Witaj w prywatnej przestrzeni Twojej rodziny",
+          "description": "Krótki przewodnik po aplikacji. Możesz go zamknąć w dowolnej chwili."
+        },
+        "timeline": {
+          "title": "Oś czasu",
+          "description": "Czytaj i udostępniaj rodzinne nowości."
+        },
+        "calendar": {
+          "title": "Kalendarz",
+          "description": "Znajdź wydarzenia i urodziny."
+        },
+        "members": {
+          "title": "Członkowie",
+          "description": "Przeglądaj profile członków rodziny."
+        },
+        "genealogy": {
+          "title": "Genealogia",
+          "description": "Poznaj drzewo genealogiczne."
+        },
+        "menu": {
+          "title": "Menu",
+          "description": "Otwórz menu, aby przejść do osi czasu, kalendarza, członków i genealogii."
+        },
+        "notifications": {
+          "title": "Powiadomienia",
+          "description": "Zobacz, co nowego."
+        },
+        "user-menu": {
+          "title": "Twoje konto",
+          "description": "Uzupełnij profil, zmień hasło i dostosuj ustawienia."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "Opublikuj",
+          "description": "Dziel się nowościami, zdjęciami, filmami i muzyką z rodziną."
+        },
+        "search": {
+          "title": "Szukaj",
+          "description": "Znajdź wpis po jego treści."
+        }
+      }
+    },
+    "calendar": {
+      "steps": {
+        "calendar": {
+          "title": "Kalendarz",
+          "description": "Zmień widok, filtruj według typu wydarzenia i dodaj wydarzenie."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "Szukaj",
+          "description": "Znajdź członka rodziny po nazwisku."
+        },
+        "create": {
+          "title": "Dodaj członka",
+          "description": "Utwórz profil krewnego."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "Osoba początkowa",
+          "description": "Wybierz osobę, od której zaczyna się drzewo."
+        },
+        "tree": {
+          "title": "Drzewo genealogiczne",
+          "description": "Powiększaj i przeciągaj, aby poruszać się po drzewie."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "Twoje zdjęcie",
+          "description": "Zmień swoje zdjęcie profilowe."
+        },
+        "infos": {
+          "title": "Twoje dane",
+          "description": "Edytuj swoje dane osobowe i kontaktowe."
+        },
+        "family": {
+          "title": "Więzi rodzinne",
+          "description": "Dodaj rodziców, partnerów i dzieci."
+        }
+      }
+    }
   }
 }
