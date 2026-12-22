@@ -627,6 +627,10 @@ export type PostSchema = {
      */
     type: "image" | "video" | "audio";
     url: string;
+    thumbnailUrl?: string;
+    mediumUrl?: string;
+    width?: number | null;
+    height?: number | null;
   }>;
   /**
    * PostStatsSchema
@@ -1167,6 +1171,17 @@ export type AppControllerGetHelloData = {
 
 export type AppControllerGetHelloResponses = {
   200: unknown;
+};
+
+export type AppControllerGetErrorData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/error";
+};
+
+export type AppControllerGetErrorErrors = {
+  500: unknown;
 };
 
 export type MembersControllerGetStatsData = {

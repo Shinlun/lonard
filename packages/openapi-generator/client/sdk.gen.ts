@@ -9,6 +9,8 @@ import {
 import type {
   AppControllerGetHelloData,
   AppControllerGetHelloResponses,
+  AppControllerGetErrorData,
+  AppControllerGetErrorErrors,
   MembersControllerGetStatsData,
   MembersControllerGetStatsResponses,
   MembersControllerGetUsersData,
@@ -120,6 +122,19 @@ export const appControllerGetHello = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: "/api",
+    ...options,
+  });
+};
+
+export const appControllerGetError = <ThrowOnError extends boolean = false>(
+  options?: Options<AppControllerGetErrorData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    unknown,
+    AppControllerGetErrorErrors,
+    ThrowOnError
+  >({
+    url: "/api/error",
     ...options,
   });
 };
