@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch'
 import MemberAutocomplete from '@/features/members/components/member-autocomplete'
+import { useTour } from '@/features/onboarding/hooks/use-tour'
+import { TOUR_STEPS } from '@/features/onboarding/utils/tours'
 import { authClient } from '@/lib/auth-client'
 import { useGetGenealogyTree } from '@/queries/members'
 import { mapGenealogyTreeToNodes } from '../utils/genealogy-mappers'
@@ -31,6 +33,9 @@ export default function GenealogyTree() {
   const selectedRootMemberId = useMemo(() => searchParams.get('rootId') ?? undefined, [searchParams])
   const rootMemberId = selectedRootMemberId ?? currentMemberId
   const { data: genealogyTree, isLoading } = useGetGenealogyTree(rootMemberId)
+
+  // isLoading (not isFetching) so a refetch does not restart the tour.
+  useTour('genealogy', TOUR_STEPS.genealogy, { isReady: !isLoading })
 
   const memberById = useMemo(() => {
     return genealogyTree?.reduce((acc, item) => {
