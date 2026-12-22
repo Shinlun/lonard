@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Guidance for AI coding agents working on **Lonard**, a private, invite-only family social network (news feed, calendar, genealogy, members directory). Read [README.md](./README.md) first for setup and the full command list.
+
+## Stack
+
+pnpm monorepo (Node `22.14.0`, pnpm `10.5.0`).
+
+- `apps/api`: NestJS, MikroORM (PostgreSQL), Zod via `@lonestone/nzoth`, Better Auth, Sharp, Nodemailer/Mailjet.
+- `apps/web-spa`: React 19, Vite, React Router v7, Tailwind, TanStack Query, i18next.
+- `packages/ui`: shared shadcn/Radix + Tailwind components.
+- `packages/openapi-generator`: generated types, schemas and SDK used by the front. Never edit generated code by hand.
+- `packages/schematics`: code generators for the API.
+
+API modules live in `apps/api/src/modules/*`, front features in `apps/web-spa/app/features/*`.
+
+## Rules to read before coding
+
+The rules live in one place each. Read the ones that fit your task and follow them:
+
+- API work (`apps/api`): [docs/api-guidelines.md](./docs/api-guidelines.md)
+- Front work (`apps/web-spa`, `packages/ui`): [docs/front-guidelines.md](./docs/front-guidelines.md)
+- Cursor rules in `.cursor/rules/` hold the same conventions (naming, module creation steps). Do not duplicate them elsewhere.
+
+Key points:
+
+- Use `pnpm` only. Use Node 22.14.0 (`fnm use` or `nvm use`).
+- Naming: kebab-case for directories and component files, PascalCase for types/classes, camelCase for variables/functions, `handle*` for event handlers, `use*` for hooks, booleans prefixed with a verb (`isLoading`).
+- API: a new module is created with `pnpm schematics:module <name>`, then entity, contract (Zod), service, controller, module. Validate with Zod contracts and use `TypedRoute`, `TypedBody`, `TypedParam` from `@lonestone/nzoth/server`.
+- After changing an API contract or controller, run `pnpm generate` (the API must be reachable, see `packages/openapi-generator/.env`) so the front stays typed.
+- Database: schema changes need a MikroORM migration (`pnpm --filter=api db:migrate:create`). `db:fresh*` is for local databases only.
+
+## Commands (from the repo root)
+
+| Task | Command |
+| --- | --- |
+| Install | `pnpm install` |
+| Infrastructure (Postgres, MinIO) | `pnpm docker:up` / `pnpm docker:down` |
+| Dev (API + web) | `pnpm dev` |
+| Lint / fix | `pnpm lint` / `pnpm lint:fix` |
+| Typecheck | `pnpm typecheck` |
+| Build | `pnpm build` |
+| Tests | `pnpm test` (API Jest tests) |
+| OpenAPI client | `pnpm generate` |
+| Local DB reset + seed | `pnpm --filter=api db:fresh:seed` |
+
+Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm test`. CI runs lint, build, typecheck and test.
+
+## Git and pull requests
+
+- The integration branch is **`develop`**. Branch from `origin/develop` and open PRs against `develop`. `main` is for releases: never push to it.
+- Branch name: `<type>/<issue-number>-<slug>` (for example `feat/12-event-reminders`).
+- Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`...).
+- The PR description says why, what, and how it was tested, and contains `Closes #<n>`.
+- Do not commit `.env` files or secrets. Only `.env.example` files are tracked.
