@@ -34,13 +34,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "앗!",
-      "error": "오류",
-      "404": "404"
+      "error": "오류"
     },
     "details": {
-      "default": "예상치 못한 오류가 발생했습니다.",
-      "404": "이 페이지는 존재하지 않습니다."
+      "404": "이 페이지는 존재하지 않습니다.",
+      "default": "예상치 못한 오류가 발생했습니다."
     },
     "back-to-home": "홈으로 돌아가기"
   },
@@ -303,6 +303,12 @@
         "amber": "호박색",
         "rose": "장미"
       }
+    },
+    "replay-tours": {
+      "title": "가이드 투어",
+      "description": "앱의 가이드 투어를 다시 보세요.",
+      "button": "투어 다시 보기",
+      "error": "투어를 다시 시작할 수 없습니다"
     }
   },
   "upcoming-events": {
@@ -569,5 +575,99 @@
     "new-reaction-post_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다",
     "new-reaction-comment_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다"
+  },
+  "onboarding": {
+    "progress": "{{current}} / {{total}}",
+    "next": "다음",
+    "previous": "이전",
+    "done": "완료",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "새로운 Lonard에 오신 것을 환영합니다",
+          "description": "간단히 둘러보세요. 언제든지 닫을 수 있습니다."
+        },
+        "timeline": {
+          "title": "타임라인",
+          "description": "가족 소식을 읽고 공유하세요."
+        },
+        "calendar": {
+          "title": "캘린더",
+          "description": "행사와 생일을 확인하세요."
+        },
+        "members": {
+          "title": "구성원",
+          "description": "가족 프로필을 둘러보세요."
+        },
+        "genealogy": {
+          "title": "족보",
+          "description": "가계도를 살펴보세요."
+        },
+        "menu": {
+          "title": "메뉴",
+          "description": "메뉴를 열어 타임라인, 캘린더, 구성원, 족보로 이동하세요."
+        },
+        "notifications": {
+          "title": "알림",
+          "description": "누군가 회원님을 언급하거나 게시물에 반응하면 알림을 받으세요."
+        },
+        "user-menu": {
+          "title": "내 계정",
+          "description": "프로필을 완성하고, 비밀번호를 바꾸고, 설정을 조정하세요."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "게시",
+          "description": "소식, 사진, 영상, 음악을 가족과 공유하세요."
+        },
+        "search": {
+          "title": "검색",
+          "description": "내용으로 게시물을 찾아보세요."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "검색",
+          "description": "이름으로 가족 구성원을 찾으세요."
+        },
+        "create": {
+          "title": "구성원 추가",
+          "description": "친척의 프로필을 만드세요."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "기준 구성원",
+          "description": "가계도의 시작이 될 사람을 선택하세요."
+        },
+        "tree": {
+          "title": "가계도",
+          "description": "확대하고 끌어서 가계도를 이동하세요."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "내 사진",
+          "description": "프로필 사진을 바꾸세요."
+        },
+        "infos": {
+          "title": "내 정보",
+          "description": "개인 정보와 연락처를 수정하세요."
+        },
+        "family": {
+          "title": "가족 관계",
+          "description": "부모, 배우자, 자녀를 추가하세요."
+        }
+      }
+    }
   }
 }

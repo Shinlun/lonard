@@ -34,13 +34,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "Oops!",
-      "error": "Erreur",
-      "404": "404"
+      "error": "Erreur"
     },
     "details": {
-      "default": "Une erreur est survenue.",
-      "404": "Cette page n'existe pas."
+      "404": "Cette page n'existe pas.",
+      "default": "Une erreur est survenue."
     },
     "back-to-home": "Retour à l'accueil"
   },
@@ -303,6 +303,12 @@
         "amber": "Ambre",
         "rose": "Rose"
       }
+    },
+    "replay-tours": {
+      "title": "Visites guidées",
+      "description": "Rejouez les visites guidées de l’application.",
+      "button": "Rejouer les visites",
+      "error": "Impossible de relancer les visites"
     }
   },
   "upcoming-events": {
@@ -569,5 +575,99 @@
     "new-reaction-post_some": "<count>{{count}}</count> personnes ont réagi à votre publication",
     "new-reaction-comment_one": "<author>{{author}}</author> a réagi à votre commentaire <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> personnes ont réagi à votre commentaire"
+  },
+  "onboarding": {
+    "progress": "{{current}} sur {{total}}",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "done": "Terminer",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "Bienvenue sur le nouveau Lonard",
+          "description": "Un petit tour pour vous guider. Vous pouvez le fermer à tout moment."
+        },
+        "timeline": {
+          "title": "Fil d’actualité",
+          "description": "Lisez et partagez les nouvelles de la famille."
+        },
+        "calendar": {
+          "title": "Calendrier",
+          "description": "Retrouvez les événements et les anniversaires."
+        },
+        "members": {
+          "title": "Membres",
+          "description": "Parcourez les profils de la famille."
+        },
+        "genealogy": {
+          "title": "Généalogie",
+          "description": "Explorez l’arbre généalogique."
+        },
+        "menu": {
+          "title": "Menu",
+          "description": "Ouvrez le menu pour accéder au fil d’actualité, au calendrier, aux membres et à la généalogie."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Soyez prévenu·e lorsque quelqu’un vous mentionne ou interagit avec vos publications."
+        },
+        "user-menu": {
+          "title": "Votre compte",
+          "description": "Complétez votre profil, changez votre mot de passe et ajustez vos paramètres."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "Publier",
+          "description": "Partagez des nouvelles, photos, vidéos ou musiques avec votre famille."
+        },
+        "search": {
+          "title": "Recherche",
+          "description": "Cherchez une publication par son contenu."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "Recherche",
+          "description": "Retrouvez un membre de la famille par son nom."
+        },
+        "create": {
+          "title": "Ajouter un membre",
+          "description": "Créez le profil d’un proche."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "Membre racine",
+          "description": "Choisissez la personne d’où part l’arbre."
+        },
+        "tree": {
+          "title": "L’arbre généalogique",
+          "description": "Zoomez et déplacez-vous dans l’arbre."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "Votre photo",
+          "description": "Changez votre photo de profil."
+        },
+        "infos": {
+          "title": "Vos informations",
+          "description": "Modifiez vos informations personnelles et de contact."
+        },
+        "family": {
+          "title": "Liens familiaux",
+          "description": "Ajoutez vos parents, partenaires et enfants."
+        }
+      }
+    }
   }
 }

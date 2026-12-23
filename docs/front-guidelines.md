@@ -65,3 +65,9 @@ export function fetchOrganizationQueryOptions(options: { pageSize: number, page:
 ```
 - Use react-hook-form for form handling.
 - Use zod for form validation.
+
+## Guided tours
+
+- Tours use driver.js through `useTour(tourId, steps)` (`app/features/onboarding`). Step definitions live in `utils/tours.ts`, texts under `onboarding.<tourId>.steps.<key>` in the 5 locale files.
+- Target elements with `data-tour="<name>"` (never a CSS class or a third-party internal element: wrap it). Steps whose target is missing are skipped.
+- A new tour needs its ID in the API `tourIdSchema` (no migration), then `pnpm generate`.

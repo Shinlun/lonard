@@ -47,7 +47,6 @@ temp
 .react-router
 /temp
 
-/packages/openapi-generator/client
 openapi-ts-error-*
 
 # MinIO data
@@ -55,6 +54,7 @@ data/
 
 # Migration data
 /lonard-migrate.env
+/lonard-demo.env
 /.migrate-tmp/
 /dump.pgcustom
 /s3-tmp/
@@ -63,3 +63,6 @@ data/
 /dump_09-06-2026.sql
 /lonard_local.dump
 /lonard-replicate.sh
+
+# Exported OpenAPI document (input of `pnpm generate`)
+packages/openapi-generator/openapi.json

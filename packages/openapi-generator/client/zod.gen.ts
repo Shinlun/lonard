@@ -443,10 +443,14 @@ export const zMediaSchema = z.object({
   id: z.string(),
   type: z.enum(["image", "video", "audio"]),
   url: z.string(),
-  thumbnailUrl: z.string().optional(),
-  mediumUrl: z.string().optional(),
-  width: z.union([z.number().int(), z.null()]).optional(),
-  height: z.union([z.number().int(), z.null()]).optional(),
+  thumbnailUrl: z.optional(z.string()),
+  mediumUrl: z.optional(z.string()),
+  width: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
+  height: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
   uploadedBy: z.union([
     z
       .uuid()
@@ -908,6 +912,20 @@ export const zPostSchema = z.object({
       id: z.string(),
       type: z.enum(["image", "video", "audio"]),
       url: z.string(),
+      thumbnailUrl: z.optional(z.string()),
+      mediumUrl: z.optional(z.string()),
+      width: z.optional(
+        z.union([
+          z.int().gte(-9007199254740991).lte(9007199254740991),
+          z.null(),
+        ]),
+      ),
+      height: z.optional(
+        z.union([
+          z.int().gte(-9007199254740991).lte(9007199254740991),
+          z.null(),
+        ]),
+      ),
     }),
   ),
   stats: z.object({
@@ -1005,10 +1023,14 @@ export const zPostMediaSchema = z.object({
   id: z.string(),
   type: zMediaTypeSchema,
   url: z.string(),
-  thumbnailUrl: z.string().optional(),
-  mediumUrl: z.string().optional(),
-  width: z.union([z.number().int(), z.null()]).optional(),
-  height: z.union([z.number().int(), z.null()]).optional(),
+  thumbnailUrl: z.optional(z.string()),
+  mediumUrl: z.optional(z.string()),
+  width: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
+  height: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
 });
 
 /**
@@ -1074,6 +1096,12 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
+ * CompletedToursSchema
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zCompletedToursSchema = z.record(z.string(), z.string());
+
+/**
  * MembersStatsSchema
  * Schema for members stats
  */
@@ -1132,6 +1160,7 @@ export const zAuthUserSchema = z.object({
     eventsReminders: z.boolean(),
     recaps: z.boolean(),
   }),
+  completedTours: z.record(z.string(), z.string()),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -1378,6 +1407,18 @@ export const zPaginationQuerySchema = z.object({
 export const zSortingQueryStringSchema = z.string();
 
 /**
+ * TourIdSchema
+ * Identifier of a guided tour
+ */
+export const zTourIdSchema = z.enum([
+  "home",
+  "timeline",
+  "members",
+  "genealogy",
+  "profile",
+]);
+
+/**
  * FilterQueryStringSchema
  * Filtering query string, in the format of "property:rule[:value];property:rule[:value];..."
  * <br> Available rules: eq, neq, gt, gte, lt, lte, like, nlike, in, nin, isnull, isnotnull
@@ -1568,6 +1609,12 @@ export const zReactionNotificationSchema = z.object({
 });
 
 export const zAppControllerGetHelloData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAppControllerGetErrorData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.optional(z.never()),
@@ -2101,6 +2148,30 @@ export const zUsersControllerGetUiPreferencesData = z.object({
  * Schema for a member's ui preferences
  */
 export const zUsersControllerGetUiPreferencesResponse = zUiPreferencesSchema;
+
+export const zUsersControllerCompleteTourData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    tourId: z.enum(["home", "timeline", "members", "genealogy", "profile"]),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zUsersControllerCompleteTourResponse = zCompletedToursSchema;
+
+export const zUsersControllerResetToursData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zUsersControllerResetToursResponse = zCompletedToursSchema;
 
 export const zUsersControllerBanData = z.object({
   body: z.object({

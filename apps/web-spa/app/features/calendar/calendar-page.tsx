@@ -19,7 +19,9 @@ export default function CalendarPage() {
         {t('title')}
       </h2>
 
-      <Calendar />
+      <div className="h-full">
+        <Calendar />
+      </div>
     </div>
   )
 }

@@ -3,11 +3,12 @@ import { Link, useMatch } from 'react-router'
 
 interface MenuLinkProps extends React.ComponentProps<typeof Link> {}
 
-export function MenuLink({ to, children, className }: MenuLinkProps) {
+export function MenuLink({ to, children, className, ...props }: MenuLinkProps) {
   const isActive = useMatch(to as string)
 
   return (
     <Link
+      {...props}
       to={to}
       className={
         cn(

@@ -34,13 +34,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "Oops!",
-      "error": "Error",
-      "404": "404"
+      "error": "Error"
     },
     "details": {
-      "default": "An unexpected error occurred.",
-      "404": "This page does not exist."
+      "404": "This page does not exist.",
+      "default": "An unexpected error occurred."
     },
     "back-to-home": "Back to home"
   },
@@ -303,6 +303,12 @@
         "amber": "Amber",
         "rose": "Rose"
       }
+    },
+    "replay-tours": {
+      "title": "Guided tours",
+      "description": "Replay the guided tours of the app.",
+      "button": "Replay the tours",
+      "error": "Could not restart the tours"
     }
   },
   "upcoming-events": {
@@ -569,5 +575,99 @@
     "new-reaction-post_some": "<count>{{count}}</count> people reacted to your post",
     "new-reaction-comment_one": "<author>{{author}}</author> reacted to your comment <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> people reacted to your comment"
+  },
+  "onboarding": {
+    "progress": "{{current}} of {{total}}",
+    "next": "Next",
+    "previous": "Back",
+    "done": "Done",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "Welcome to the new Lonard",
+          "description": "A quick tour to show you around. You can close it at any time."
+        },
+        "timeline": {
+          "title": "Timeline",
+          "description": "Read and share family news."
+        },
+        "calendar": {
+          "title": "Calendar",
+          "description": "Find events and birthdays."
+        },
+        "members": {
+          "title": "Members",
+          "description": "Browse family profiles."
+        },
+        "genealogy": {
+          "title": "Genealogy",
+          "description": "Explore the family tree."
+        },
+        "menu": {
+          "title": "Menu",
+          "description": "Open the menu to reach the timeline, the calendar, the members and the genealogy."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Get notified when someone mentions you or interacts with your posts."
+        },
+        "user-menu": {
+          "title": "Your account",
+          "description": "Complete your profile, change your password and adjust your settings."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "Publish",
+          "description": "Share news, photos, videos or music with your family."
+        },
+        "search": {
+          "title": "Search",
+          "description": "Look for a post by its content."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "Search",
+          "description": "Find a family member by name."
+        },
+        "create": {
+          "title": "Add a member",
+          "description": "Create the profile of a relative."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "Root member",
+          "description": "Choose the person the tree starts from."
+        },
+        "tree": {
+          "title": "The family tree",
+          "description": "Zoom and drag to move around the tree."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "Your photo",
+          "description": "Change your profile photo."
+        },
+        "infos": {
+          "title": "Your information",
+          "description": "Edit your personal and contact information."
+        },
+        "family": {
+          "title": "Family relations",
+          "description": "Add your parents, partners and children."
+        }
+      }
+    }
   }
 }

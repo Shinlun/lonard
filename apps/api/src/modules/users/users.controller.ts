@@ -4,7 +4,7 @@ import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Admin, CurrentUser } from '../auth/auth.decorator'
 import { UiPreferences } from '../auth/auth.entity'
-import { BanAuthUserDto, banAuthUserSchema, uiPreferencesSchema, UpdateUserEmailPreferencesDto, updateUserEmailPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
+import { BanAuthUserDto, banAuthUserSchema, completedToursSchema, TourId, tourIdSchema, uiPreferencesSchema, UpdateUserEmailPreferencesDto, updateUserEmailPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
 import { UsersService } from './users.service'
 
 @Controller('users')
@@ -18,6 +18,19 @@ export class UsersController {
     }
 
     return session.user.uiPreferences
+  }
+
+  @TypedRoute.Post('me/tours/:tourId/complete', completedToursSchema)
+  completeTour(
+    @Session() session: LoggedInBetterAuthSession,
+    @TypedParam('tourId', tourIdSchema) tourId: TourId,
+  ) {
+    return this.usersService.completeTour(session.user.id, tourId)
+  }
+
+  @TypedRoute.Delete('me/tours', completedToursSchema)
+  resetTours(@Session() session: LoggedInBetterAuthSession) {
+    return this.usersService.resetTours(session.user.id)
   }
 
   @TypedRoute.Post(':id/ban')
