@@ -1,4 +1,4 @@
-export type TourId = 'home' | 'timeline' | 'calendar' | 'members' | 'genealogy' | 'profile'
+export type TourId = 'home' | 'timeline' | 'members' | 'genealogy' | 'profile'
 
 export interface TourStepDefinition {
   /** CSS selector of the highlighted element. No selector means a centered popover. */
@@ -34,9 +34,6 @@ export const TOUR_STEPS: Record<Exclude<TourId, 'home'>, TourStepDefinition[]> =
   timeline: [
     { key: 'publish', target: tourTarget('timeline-publish') },
     { key: 'search', target: tourTarget('timeline-search') },
-  ],
-  calendar: [
-    { key: 'calendar', target: tourTarget('calendar') },
   ],
   members: [
     { key: 'search', target: tourTarget('members-search') },

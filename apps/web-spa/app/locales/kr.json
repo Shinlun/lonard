@@ -584,7 +584,7 @@
     "home": {
       "steps": {
         "welcome": {
-          "title": "가족만의 비공개 공간에 오신 것을 환영합니다",
+          "title": "새로운 Lonard에 오신 것을 환영합니다",
           "description": "간단히 둘러보세요. 언제든지 닫을 수 있습니다."
         },
         "timeline": {
@@ -609,7 +609,7 @@
         },
         "notifications": {
           "title": "알림",
-          "description": "새로운 소식을 확인하세요."
+          "description": "누군가 회원님을 언급하거나 게시물에 반응하면 알림을 받으세요."
         },
         "user-menu": {
           "title": "내 계정",
@@ -626,14 +626,6 @@
         "search": {
           "title": "검색",
           "description": "내용으로 게시물을 찾아보세요."
-        }
-      }
-    },
-    "calendar": {
-      "steps": {
-        "calendar": {
-          "title": "캘린더",
-          "description": "보기 방식을 바꾸고, 행사 유형별로 필터링하고, 행사를 추가하세요."
         }
       }
     },

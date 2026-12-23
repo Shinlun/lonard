@@ -584,7 +584,7 @@
     "home": {
       "steps": {
         "welcome": {
-          "title": "Witaj w prywatnej przestrzeni Twojej rodziny",
+          "title": "Witaj w nowym Lonardzie",
           "description": "Krótki przewodnik po aplikacji. Możesz go zamknąć w dowolnej chwili."
         },
         "timeline": {
@@ -609,7 +609,7 @@
         },
         "notifications": {
           "title": "Powiadomienia",
-          "description": "Zobacz, co nowego."
+          "description": "Otrzymuj powiadomienia, gdy ktoś Cię wspomni lub zareaguje na Twoje posty."
         },
         "user-menu": {
           "title": "Twoje konto",
@@ -626,14 +626,6 @@
         "search": {
           "title": "Szukaj",
           "description": "Znajdź wpis po jego treści."
-        }
-      }
-    },
-    "calendar": {
-      "steps": {
-        "calendar": {
-          "title": "Kalendarz",
-          "description": "Zmień widok, filtruj według typu wydarzenia i dodaj wydarzenie."
         }
       }
     },

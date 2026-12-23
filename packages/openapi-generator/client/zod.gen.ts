@@ -1413,7 +1413,6 @@ export const zSortingQueryStringSchema = z.string();
 export const zTourIdSchema = z.enum([
   "home",
   "timeline",
-  "calendar",
   "members",
   "genealogy",
   "profile",
@@ -2153,14 +2152,7 @@ export const zUsersControllerGetUiPreferencesResponse = zUiPreferencesSchema;
 export const zUsersControllerCompleteTourData = z.object({
   body: z.optional(z.never()),
   path: z.object({
-    tourId: z.enum([
-      "home",
-      "timeline",
-      "calendar",
-      "members",
-      "genealogy",
-      "profile",
-    ]),
+    tourId: z.enum(["home", "timeline", "members", "genealogy", "profile"]),
   }),
   query: z.optional(z.never()),
 });
