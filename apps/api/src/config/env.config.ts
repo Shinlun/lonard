@@ -56,6 +56,14 @@ export const configValidationSchema = z.object({
   STORAGE_REGION: z.string().default('fr-par'),
   // STORAGE_USE_SSL: z.coerce.boolean().default(false),
   STORAGE_USE_SSL: z.enum(['true', 'false']).default('false').transform(val => val === 'true'),
+
+  // Assistant (Claude)
+  ASSISTANT_ENABLED: z.enum(['true', 'false']).default('false').transform(val => val === 'true'),
+  // Empty means no key: the assistant is disabled
+  ANTHROPIC_API_KEY: z.string().optional().transform(val => val || undefined),
+  ASSISTANT_MONTHLY_BUDGET_USD: z.coerce.number().min(0).default(100),
+  ASSISTANT_USER_MONTHLY_BUDGET_USD: z.coerce.number().min(0).default(20),
+  ASSISTANT_BUDGET_RESET_DAY: z.coerce.number().int().min(1).max(31).default(1),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
@@ -111,6 +119,14 @@ export const config = {
     webApp: {
       url: configParsed.data.CLIENTS_WEB_APP_URL,
     },
+  },
+  assistant: {
+    enabled: configParsed.data.ASSISTANT_ENABLED,
+    // Read only through getAssistantApiKey() (modules/assistant/assistant-api-key.ts)
+    anthropicApiKey: configParsed.data.ANTHROPIC_API_KEY,
+    monthlyBudgetUsd: configParsed.data.ASSISTANT_MONTHLY_BUDGET_USD,
+    userMonthlyBudgetUsd: configParsed.data.ASSISTANT_USER_MONTHLY_BUDGET_USD,
+    budgetResetDay: configParsed.data.ASSISTANT_BUDGET_RESET_DAY,
   },
   scheduledEmails: {
     weeklyRecap: {

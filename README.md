@@ -35,6 +35,7 @@ Everything is invite-only and access-controlled: there is no public feed, no adv
   - [🔄 Continuous Integration (CI)](#-continuous-integration-ci)
   - [📚 Documentation](#-documentation)
   - [🚀 Deployment](#-deployment)
+  - [🤖 Assistant (Claude)](#-assistant-claude)
 
 ## 🛠️ Tech Stack
 
@@ -308,3 +309,23 @@ Lonard is designed to be self-hosted. The main options are:
 - Use Docker Compose for a simple single-host setup (extend the provided `docker-compose.yml` with the app services).
 
 Whichever you choose, you will need a managed or self-hosted PostgreSQL database and an S3-compatible object store for media. Refer to the [API README](apps/api/README.md) and [Web SPA README](apps/web-spa/README.md) for image build and configuration details.
+
+## 🤖 Assistant (Claude)
+
+The API has an optional assistant that answers questions about Lonard data with Claude (Anthropic). It is off by default.
+
+**Privacy:** when the assistant is enabled, the messages users write and the Lonard data the assistant reads to answer them (members, events...) are sent to Anthropic.
+
+Configure it in `apps/api/.env` (see `apps/api/.env.example`):
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `ASSISTANT_ENABLED` | `false` | Turns the assistant on |
+| `ANTHROPIC_API_KEY` | none | Key from the Claude Console. Without it, the assistant is disabled |
+| `ASSISTANT_MONTHLY_BUDGET_USD` | `100` | Budget per period for all accounts together |
+| `ASSISTANT_USER_MONTHLY_BUDGET_USD` | `20` | Budget per period for each account |
+| `ASSISTANT_BUDGET_RESET_DAY` | `1` | Day of the month a period starts (the last day in shorter months) |
+
+- Create the key in a Claude Console workspace of its own, with a spend limit as a safety net.
+- Consumption is counted per database. If several environments share the same credits, split the budget between them.
+- With `NODE_ENV=demo`, Claude is never called.

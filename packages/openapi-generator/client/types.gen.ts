@@ -256,6 +256,16 @@ export type RemoveReactionSchema = {
 };
 
 /**
+ * AssistantStatusSchema
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
+ */
+export type AssistantStatusSchema = {
+  status: "available" | "limit_reached" | "demo" | "disabled";
+  usagePercent: number;
+  resetAt: string;
+};
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -2296,6 +2306,23 @@ export type ReactionsControllerCreateResponses = {
 
 export type ReactionsControllerCreateResponse =
   ReactionsControllerCreateResponses[keyof ReactionsControllerCreateResponses];
+
+export type AssistantControllerGetStatusData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/assistant/status";
+};
+
+export type AssistantControllerGetStatusResponses = {
+  /**
+   * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
+   */
+  200: AssistantStatusSchema;
+};
+
+export type AssistantControllerGetStatusResponse =
+  AssistantControllerGetStatusResponses[keyof AssistantControllerGetStatusResponses];
 
 export type ClientOptions = {
   baseUrl: string;

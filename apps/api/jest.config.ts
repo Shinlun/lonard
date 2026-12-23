@@ -32,7 +32,8 @@ const configE2E: Config = {
 
 const configUnit: Config = {
   ...commonConfig,
-  testRegex: ['^.+\\.service\\.spec\\.ts$', '^.+\\.processor\\.spec\\.ts$'],
+  // Every spec except controller specs, which run in the e2e project
+  testRegex: '^(?!.*\\.controller\\.spec\\.ts$).+\\.spec\\.ts$',
   setupFilesAfterEnv: [
     '<rootDir>/test/test.setup.ts',
   ],
