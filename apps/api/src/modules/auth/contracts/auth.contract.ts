@@ -19,7 +19,7 @@ export const emailPreferencesSchema = z.object({
   description: 'Schema for a user\'s email preferences',
 })
 
-export const tourIdSchema = z.enum(['home', 'timeline', 'calendar', 'members', 'genealogy', 'profile']).meta({
+export const tourIdSchema = z.enum(['home', 'timeline', 'members', 'genealogy', 'profile']).meta({
   title: 'TourIdSchema',
   description: 'Identifier of a guided tour',
 })

@@ -584,7 +584,7 @@
     "home": {
       "steps": {
         "welcome": {
-          "title": "Welcome to your family’s private space",
+          "title": "Welcome to the new Lonard",
           "description": "A quick tour to show you around. You can close it at any time."
         },
         "timeline": {
@@ -609,7 +609,7 @@
         },
         "notifications": {
           "title": "Notifications",
-          "description": "See what’s new."
+          "description": "Get notified when someone mentions you or interacts with your posts."
         },
         "user-menu": {
           "title": "Your account",
@@ -626,14 +626,6 @@
         "search": {
           "title": "Search",
           "description": "Look for a post by its content."
-        }
-      }
-    },
-    "calendar": {
-      "steps": {
-        "calendar": {
-          "title": "The calendar",
-          "description": "Change the view, filter by event type and add an event."
         }
       }
     },

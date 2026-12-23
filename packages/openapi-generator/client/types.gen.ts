@@ -1056,7 +1056,6 @@ export type SortingQueryStringSchema = string;
 export const TourIdSchema = {
   HOME: "home",
   TIMELINE: "timeline",
-  CALENDAR: "calendar",
   MEMBERS: "members",
   GENEALOGY: "genealogy",
   PROFILE: "profile",
@@ -1847,13 +1846,7 @@ export type UsersControllerCompleteTourData = {
      * TourIdSchema
      * Identifier of a guided tour
      */
-    tourId:
-      | "home"
-      | "timeline"
-      | "calendar"
-      | "members"
-      | "genealogy"
-      | "profile";
+    tourId: "home" | "timeline" | "members" | "genealogy" | "profile";
   };
   query?: never;
   url: "/api/users/me/tours/{tourId}/complete";
