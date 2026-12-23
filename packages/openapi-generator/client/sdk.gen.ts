@@ -99,6 +99,10 @@ import type {
   ReactionsControllerCreateResponses,
   AssistantControllerGetStatusData,
   AssistantControllerGetStatusResponses,
+  AssistantControllerDeleteConversationData,
+  AssistantControllerDeleteConversationResponses,
+  AssistantControllerGetConversationData,
+  AssistantControllerGetConversationResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -817,6 +821,36 @@ export const assistantControllerGetStatus = <
     ThrowOnError
   >({
     url: "/api/assistant/status",
+    ...options,
+  });
+};
+
+export const assistantControllerDeleteConversation = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerDeleteConversationData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).delete<
+    AssistantControllerDeleteConversationResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/conversation",
+    ...options,
+  });
+};
+
+export const assistantControllerGetConversation = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerGetConversationData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    AssistantControllerGetConversationResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/conversation",
     ...options,
   });
 };

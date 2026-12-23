@@ -1,5 +1,6 @@
 import z from 'zod'
 import { AssistantStatus } from '../assistant-budget'
+import { AssistantMessageRole } from '../assistant-conversation.entity'
 
 export const assistantStatusSchema = z.object({
   status: z.enum(AssistantStatus),
@@ -11,3 +12,17 @@ export const assistantStatusSchema = z.object({
 })
 
 export type AssistantStatusDto = z.infer<typeof assistantStatusSchema>
+
+export const assistantConversationSchema = z.object({
+  messages: z.array(z.object({
+    id: z.uuid(),
+    role: z.enum(AssistantMessageRole),
+    text: z.string(),
+    createdAt: z.coerce.date(),
+  })),
+}).meta({
+  title: 'AssistantConversationSchema',
+  description: 'The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.',
+})
+
+export type AssistantConversationDto = z.infer<typeof assistantConversationSchema>
