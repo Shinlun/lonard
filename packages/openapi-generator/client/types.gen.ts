@@ -266,6 +266,19 @@ export type AssistantStatusSchema = {
 };
 
 /**
+ * AssistantConversationSchema
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+ */
+export type AssistantConversationSchema = {
+  messages: Array<{
+    id: string;
+    role: "user" | "assistant";
+    text: string;
+    createdAt: string;
+  }>;
+};
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -2323,6 +2336,37 @@ export type AssistantControllerGetStatusResponses = {
 
 export type AssistantControllerGetStatusResponse =
   AssistantControllerGetStatusResponses[keyof AssistantControllerGetStatusResponses];
+
+export type AssistantControllerDeleteConversationData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/assistant/conversation";
+};
+
+export type AssistantControllerDeleteConversationResponses = {
+  204: void;
+};
+
+export type AssistantControllerDeleteConversationResponse =
+  AssistantControllerDeleteConversationResponses[keyof AssistantControllerDeleteConversationResponses];
+
+export type AssistantControllerGetConversationData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/assistant/conversation";
+};
+
+export type AssistantControllerGetConversationResponses = {
+  /**
+   * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+   */
+  200: AssistantConversationSchema;
+};
+
+export type AssistantControllerGetConversationResponse =
+  AssistantControllerGetConversationResponses[keyof AssistantControllerGetConversationResponses];
 
 export type ClientOptions = {
   baseUrl: string;

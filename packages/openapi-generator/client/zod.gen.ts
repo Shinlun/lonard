@@ -446,6 +446,25 @@ export const zAssistantStatusSchema = z.object({
 });
 
 /**
+ * AssistantConversationSchema
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+ */
+export const zAssistantConversationSchema = z.object({
+  messages: z.array(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      role: z.enum(["user", "assistant"]),
+      text: z.string(),
+      createdAt: z.string(),
+    }),
+  ),
+});
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -2544,3 +2563,23 @@ export const zAssistantControllerGetStatusData = z.object({
  * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
  */
 export const zAssistantControllerGetStatusResponse = zAssistantStatusSchema;
+
+export const zAssistantControllerDeleteConversationData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAssistantControllerDeleteConversationResponse = z.void();
+
+export const zAssistantControllerGetConversationData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+ */
+export const zAssistantControllerGetConversationResponse =
+  zAssistantConversationSchema;
