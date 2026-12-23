@@ -18,6 +18,11 @@ export interface AuthenticatedRequest extends Request {
   session: LoggedInBetterAuthSession
 }
 
+/** A member is managed by its own user or, as long as it has no account, by the user who created it. */
+function isMemberManager(member: Member, userId: string): boolean {
+  return member.authUser ? member.authUser.id === userId : member.createdBy?.id === userId
+}
+
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
@@ -72,7 +77,7 @@ export class AuthGuard implements CanActivate {
           throw new UnauthorizedException()
       }
 
-      // Current user is admin or created an accountless target member
+      // Current user is the target member, or created it and it has no account
       const isManager = this.reflector.get<{ source: ManagerSource, key: string }>('MANAGER', context.getHandler())
 
       if (isManager) {
@@ -81,15 +86,12 @@ export class AuthGuard implements CanActivate {
 
         const keys = Array.isArray(isManager.key) ? isManager.key : [isManager.key]
         const targetMembersIds = keys.map(key => request[isManager.source][key])
-        const targetMembers = await this.em.find(Member, { id: { $in: targetMembersIds } })
+        const targetMembers = await this.em.find(Member, { id: { $in: targetMembersIds } }, { populate: ['authUser'] })
 
         if (!targetMembers || !targetMembers.length)
           throw new UnauthorizedException()
 
-        const isMe = targetMembers.some(member => member.authUser?.id === session.user.id)
-        const isCreatedBy = targetMembers.some(member => member.createdBy?.id === session.user.id)
-
-        if (!isMe && !isCreatedBy)
+        if (!targetMembers.some(member => isMemberManager(member, session.user.id)))
           throw new UnauthorizedException()
       }
 
@@ -101,19 +103,16 @@ export class AuthGuard implements CanActivate {
           throw new UnauthorizedException()
 
         const targetRelationId = request[isRelationManager.source][isRelationManager.key]
-        const targetRelation = await this.em.findOne(Relation, { id: targetRelationId }, { populate: ['member1', 'member2'] })
+        const targetRelation = await this.em.findOne(Relation, { id: targetRelationId }, { populate: ['member1.authUser', 'member2.authUser'] })
 
         if (!targetRelation)
           throw new UnauthorizedException()
 
-        const isInRelation = [targetRelation.member1.authUser?.id, targetRelation.member2.authUser?.id].includes(session.user.id)
-        const isManagerOfRelationMember = [targetRelation.member1.createdBy?.id, targetRelation.member2.createdBy?.id].includes(session.user.id)
-
-        if (!isInRelation && !isManagerOfRelationMember)
+        if (![targetRelation.member1, targetRelation.member2].some(member => isMemberManager(member, session.user.id)))
           throw new UnauthorizedException()
       }
 
-      // Current user is author of post / comment / reaction
+      // Current user is author of post / comment / reaction / event
       const isAuthor = this.reflector.get<{ source: AuthorSource, target: AuthorTarget, key: string }>('AUTHOR', context.getHandler())
 
       if (isAuthor) {
@@ -121,36 +120,28 @@ export class AuthGuard implements CanActivate {
           throw new UnauthorizedException()
 
         const targetId = request[isAuthor.source][isAuthor.key]
-        const targetEntity = isAuthor.target
-        let target: Post | Comment | Reaction | Event | null = null
+        let author: Member | null | undefined
 
-        switch (targetEntity) {
+        switch (isAuthor.target) {
           case 'post':
-            target = await this.em.findOne(Post, { id: targetId }, { populate: ['author'] })
+            author = (await this.em.findOne(Post, { id: targetId }, { populate: ['author'] }))?.author
             break
           case 'comment':
-            target = await this.em.findOne(Comment, { id: targetId }, { populate: ['author'] })
+            author = (await this.em.findOne(Comment, { id: targetId }, { populate: ['author'] }))?.author
             break
           case 'reaction':
-            target = await this.em.findOne(Reaction, { id: targetId }, { populate: ['member'] })
+            author = (await this.em.findOne(Reaction, { id: targetId }, { populate: ['member'] }))?.member
             break
           case 'event':
-            target = await this.em.findOne(Event, { id: targetId }, { populate: ['createdBy'] })
+            author = (await this.em.findOne(Event, { id: targetId }, { populate: ['createdBy'] }))?.createdBy
             break
           default:
             throw new UnauthorizedException()
         }
 
-        if (!target)
+        // An unknown target or a deleted author must not match a user without a member
+        if (!author || author.id !== session.user.member?.id)
           throw new UnauthorizedException()
-
-        if (
-          (target instanceof Post && target.author?.id !== session.user.member?.id)
-          || (target instanceof Comment && target.author?.id !== session.user.member?.id)
-          || (target instanceof Reaction && target.member?.id !== session.user.member?.id)
-        ) {
-          throw new UnauthorizedException()
-        }
       }
 
       if (!session)
