@@ -44,6 +44,8 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
     trustedOrigins: options.trustedOrigins,
     emailAndPassword: {
       enabled: true,
+      // Invite-only: accounts are created from a member, never by the public endpoint
+      disableSignUp: true,
       requireEmailVerification: true,
       autoSignIn: false,
       sendResetPassword: async (data, request) => {
