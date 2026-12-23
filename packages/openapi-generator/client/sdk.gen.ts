@@ -97,6 +97,8 @@ import type {
   ReactionsControllerRemoveResponses,
   ReactionsControllerCreateData,
   ReactionsControllerCreateResponses,
+  AssistantControllerGetStatusData,
+  AssistantControllerGetStatusResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -801,5 +803,20 @@ export const reactionsControllerCreate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const assistantControllerGetStatus = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerGetStatusData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    AssistantControllerGetStatusResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/status",
+    ...options,
   });
 };

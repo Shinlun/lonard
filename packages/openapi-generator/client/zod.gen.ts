@@ -436,6 +436,16 @@ export const zRemoveReactionSchema = z.object({
 });
 
 /**
+ * AssistantStatusSchema
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
+ */
+export const zAssistantStatusSchema = z.object({
+  status: z.enum(["available", "limit_reached", "demo", "disabled"]),
+  usagePercent: z.int().gte(0).lte(100),
+  resetAt: z.string(),
+});
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -2523,3 +2533,14 @@ export const zReactionsControllerCreateData = z.object({
  * Schema for a reaction
  */
 export const zReactionsControllerCreateResponse = zReactionSchema;
+
+export const zAssistantControllerGetStatusData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
+ */
+export const zAssistantControllerGetStatusResponse = zAssistantStatusSchema;

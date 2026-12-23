@@ -240,3 +240,4 @@ export class UserController {
 - Write integration tests for controllers
 - Use Jest for testing
 - Mock external dependencies
+- Jest runs `*.controller.spec.ts` with the e2e setup (see `src/test/test-access.utils.ts` for access tests) and every other `*.spec.ts` as a unit test

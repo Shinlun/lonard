@@ -7,6 +7,7 @@ import { ScheduleModule } from '@nestjs/schedule'
 import { I18nModule } from 'nestjs-i18n'
 import { LoggerModule } from 'nestjs-pino'
 import { AppController } from './app.controller'
+import { AssistantModule } from './modules/assistant/assistant.module'
 import { AuthGuard } from './modules/auth/auth.guard'
 import { AuthModule } from './modules/auth/auth.module'
 import { DbModule } from './modules/db/db.module'
@@ -122,6 +123,7 @@ interface ExpressResponse extends ServerResponse<IncomingMessage> {
     EventsModule,
     NotificationsModule,
     ScheduledEmailsModule,
+    AssistantModule,
   ],
   controllers: [AppController],
   providers: [
