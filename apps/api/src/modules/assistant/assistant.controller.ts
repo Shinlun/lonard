@@ -1,14 +1,16 @@
 import type { Request, Response } from 'express'
-import { TypedBody, TypedRoute } from '@lonestone/nzoth/server'
+import { TypedBody, TypedParam, TypedRoute } from '@lonestone/nzoth/server'
 import { Controller, HttpCode, HttpStatus, Post, Req, Res } from '@nestjs/common'
 import { ApiProduces, ApiResponse } from '@nestjs/swagger'
 import * as Sentry from '@sentry/node'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
+import { z } from 'zod'
 import { Session } from '../auth/auth.decorator'
-import { AssistantChatService } from './assistant-chat.service'
+import { AssistantActionService } from './assistant-action.service'
+import { AnswerOptions, AssistantChatService } from './assistant-chat.service'
 import { AssistantConversationService } from './assistant-conversation.service'
 import { AssistantService } from './assistant.service'
-import { AssistantConversationDto, assistantConversationSchema, AssistantErrorCode, AssistantStatusDto, assistantStatusSchema, AssistantStreamEvent, SendAssistantMessageDto, sendAssistantMessageSchema } from './contracts/assistant.contract'
+import { AssistantActionDto, assistantActionSchema, AssistantConversationDto, assistantConversationSchema, AssistantErrorCode, AssistantStatusDto, assistantStatusSchema, AssistantStreamEvent, SendAssistantMessageDto, sendAssistantMessageSchema } from './contracts/assistant.contract'
 
 /** Every route works on the session user only: no route takes an account or conversation id. */
 @Controller('assistant')
@@ -17,6 +19,7 @@ export class AssistantController {
     private readonly assistantService: AssistantService,
     private readonly conversationService: AssistantConversationService,
     private readonly chatService: AssistantChatService,
+    private readonly actionService: AssistantActionService,
   ) {}
 
   /** Status of the assistant for the session user. Never returns amounts or which limit is reached. */
@@ -52,39 +55,78 @@ export class AssistantController {
     @Req() request: Request,
     @Res() response: Response,
   ): Promise<void> {
-    const abort = new AbortController()
-    response.on('close', () => abort.abort())
-
-    const emit = (event: AssistantStreamEvent) => {
-      if (!response.writableEnded) {
-        response.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`)
-      }
-    }
-
-    try {
-      await this.chatService.answer({
-        userId: session.user.id,
-        text: body.text,
-        session: { cookie: request.headers.cookie },
-        onStart: () => {
-          response.status(HttpStatus.OK)
-          response.setHeader('Content-Type', 'text/event-stream; charset=utf-8')
-          response.setHeader('Cache-Control', 'no-cache, no-transform')
-          response.setHeader('X-Accel-Buffering', 'no')
-          response.flushHeaders()
-        },
-        emit,
-        signal: abort.signal,
-      })
-    }
-    catch (error) {
-      // Before the stream started, the error is an HTTP response handled by the exception filters
-      if (!response.headersSent) {
-        throw error
-      }
-      Sentry.captureException(error)
-      emit({ type: 'error', code: AssistantErrorCode.UNKNOWN })
-    }
-    response.end()
+    await streamAnswer(request, response, options => this.chatService.answer({ ...options, userId: session.user.id, text: body.text }))
   }
+
+  /**
+   * Confirms a pending action of the session user and runs it with this request's session, then
+   * streams server-sent events (AssistantStreamEventSchema): an `action` event with its final
+   * state, then the assistant's answer. Before the stream starts: 404 when the action is not the
+   * user's, 409 `ASSISTANT_ACTION_EXPIRED`, `ASSISTANT_ACTION_NOT_PENDING` or `ASSISTANT_BUSY`.
+   * Works even when a limit is reached: the result is then sent without a written answer.
+   */
+  @Post('actions/:id/confirm')
+  @ApiProduces('text/event-stream')
+  @ApiResponse({ status: 200, description: 'Server-sent events, each `data` is an AssistantStreamEventSchema', content: { 'text/event-stream': { schema: { type: 'string' } } } })
+  async confirmAction(
+    @Session() session: LoggedInBetterAuthSession,
+    @TypedParam('id', z.uuid()) id: string,
+    @Req() request: Request,
+    @Res() response: Response,
+  ): Promise<void> {
+    await streamAnswer(request, response, options => this.chatService.confirm({ ...options, userId: session.user.id, actionId: id }))
+  }
+
+  /** Cancels a pending action of the session user. 404 when it is not the user's, 409 when it is no longer pending. */
+  @TypedRoute.Post('actions/:id/cancel', assistantActionSchema)
+  @HttpCode(HttpStatus.OK)
+  async cancelAction(
+    @Session() session: LoggedInBetterAuthSession,
+    @TypedParam('id', z.uuid()) id: string,
+  ): Promise<AssistantActionDto> {
+    return this.actionService.cancel(session.user.id, id)
+  }
+}
+
+/**
+ * Runs an answer as server-sent events. Errors thrown before `onStart` are HTTP responses; after
+ * it, an `error` event. If the client disconnects, `signal` is aborted.
+ */
+async function streamAnswer(
+  request: Request,
+  response: Response,
+  run: (options: Pick<AnswerOptions, 'session' | 'onStart' | 'emit' | 'signal'>) => Promise<void>,
+): Promise<void> {
+  const abort = new AbortController()
+  response.on('close', () => abort.abort())
+
+  const emit = (event: AssistantStreamEvent) => {
+    if (!response.writableEnded) {
+      response.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`)
+    }
+  }
+
+  try {
+    await run({
+      session: { cookie: request.headers.cookie },
+      onStart: () => {
+        response.status(HttpStatus.OK)
+        response.setHeader('Content-Type', 'text/event-stream; charset=utf-8')
+        response.setHeader('Cache-Control', 'no-cache, no-transform')
+        response.setHeader('X-Accel-Buffering', 'no')
+        response.flushHeaders()
+      },
+      emit,
+      signal: abort.signal,
+    })
+  }
+  catch (error) {
+    // Before the stream started, the error is an HTTP response handled by the exception filters
+    if (!response.headersSent) {
+      throw error
+    }
+    Sentry.captureException(error)
+    emit({ type: 'error', code: AssistantErrorCode.UNKNOWN })
+  }
+  response.end()
 }

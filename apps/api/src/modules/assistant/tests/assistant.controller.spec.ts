@@ -1,8 +1,10 @@
-import { ConflictException, INestApplication } from '@nestjs/common'
+import { ConflictException, INestApplication, NotFoundException } from '@nestjs/common'
 import { createAccessTestApp, requestAs, TestSessionUser } from '../../../test/test-access.utils'
 import { Role } from '../../auth/auth.entity'
+import { AssistantActionStatus } from '../assistant-action.entity'
+import { AssistantActionService } from '../assistant-action.service'
 import { AssistantStatus } from '../assistant-budget'
-import { AnswerOptions, AssistantChatService } from '../assistant-chat.service'
+import { AnswerOptions, AssistantChatService, ConfirmOptions } from '../assistant-chat.service'
 import { AssistantConversationService } from '../assistant-conversation.service'
 import { AssistantController } from '../assistant.controller'
 import { AssistantService } from '../assistant.service'
@@ -25,6 +27,17 @@ describe('assistantController access', () => {
     deleteConversation: jest.fn().mockResolvedValue(undefined),
   }
 
+  const ACTION_ID = '00000000-0000-4000-8000-0000000000c1'
+  const actionDto = {
+    id: ACTION_ID,
+    type: 'rename_member',
+    status: AssistantActionStatus.CANCELLED,
+    reason: null,
+    card: { isDestructive: false, fields: [], alsoDeleted: [] },
+    steps: [],
+    expiresAt: new Date('2026-03-15T12:15:00Z'),
+    createdAt: new Date('2026-03-15T12:00:00Z'),
+  }
   const chatService = {
     answer: jest.fn(async ({ onStart, emit }: AnswerOptions) => {
       onStart()
@@ -32,6 +45,15 @@ describe('assistantController access', () => {
       emit({ type: 'text', text: '4 March.' })
       emit({ type: 'done' })
     }),
+    confirm: jest.fn(async ({ onStart, emit }: ConfirmOptions) => {
+      onStart()
+      emit({ type: 'action', action: { ...actionDto, status: AssistantActionStatus.DONE } })
+      emit({ type: 'done' })
+    }),
+  }
+
+  const actionService = {
+    cancel: jest.fn().mockResolvedValue(actionDto),
   }
 
   beforeAll(async () => {
@@ -41,6 +63,7 @@ describe('assistantController access', () => {
         { provide: AssistantService, useValue: assistantService },
         { provide: AssistantConversationService, useValue: conversationService },
         { provide: AssistantChatService, useValue: chatService },
+        { provide: AssistantActionService, useValue: actionService },
       ],
       users: [user, withoutMember, admin],
       em: {},
@@ -140,6 +163,51 @@ describe('assistantController access', () => {
       })
       const response = await requestAs(app, user, 'post', '/assistant/messages').send({ text: 'Hello' }).expect(200)
       expect(response.text).toBe('event: error\ndata: {"type":"error","code":"unknown"}\n\n')
+    })
+  })
+
+  describe('actions', () => {
+    it.each([['confirm'], ['cancel']])('refuses to %s without a session', async (verb) => {
+      await requestAs(app, null, 'post', `/assistant/actions/${ACTION_ID}/${verb}`).expect(401)
+      expect(chatService.confirm).not.toHaveBeenCalled()
+      expect(actionService.cancel).not.toHaveBeenCalled()
+    })
+
+    it.each([['confirm'], ['cancel']])('rejects an invalid id to %s', async (verb) => {
+      await requestAs(app, user, 'post', `/assistant/actions/not-an-id/${verb}`).expect(400)
+    })
+
+    it('confirms as the session user with the session cookie, and streams the result', async () => {
+      const response = await requestAs(app, user, 'post', `/assistant/actions/${ACTION_ID}/confirm?userId=${admin.id}`)
+        .set('cookie', 'better-auth.session_token=abc')
+        .send({ userId: admin.id })
+        .expect(200)
+        .expect('content-type', /text\/event-stream/)
+
+      expect(chatService.confirm).toHaveBeenCalledWith(expect.objectContaining({ userId: user.id, actionId: ACTION_ID, session: { cookie: 'better-auth.session_token=abc' } }))
+      expect(response.text).toMatch(/^event: action\ndata: \{"type":"action","action":\{"id":"[^"]+","type":"rename_member","status":"done"/)
+      expect(response.text).toMatch(/event: done\ndata: \{"type":"done"\}\n\n$/)
+    })
+
+    it.each([
+      [404, new NotFoundException('ASSISTANT_ACTION_NOT_FOUND')],
+      [409, new ConflictException('ASSISTANT_ACTION_EXPIRED')],
+      [409, new ConflictException('ASSISTANT_ACTION_NOT_PENDING')],
+    ])('answers %s before the stream when the action cannot be confirmed', async (status, error) => {
+      chatService.confirm.mockRejectedValueOnce(error)
+      const response = await requestAs(app, user, 'post', `/assistant/actions/${ACTION_ID}/confirm`).expect(status)
+      expect(response.body.message).toBe(error.message)
+    })
+
+    it('cancels as the session user', async () => {
+      const response = await requestAs(app, user, 'post', `/assistant/actions/${ACTION_ID}/cancel`).send({ userId: admin.id }).expect(200)
+      expect(actionService.cancel).toHaveBeenCalledWith(user.id, ACTION_ID)
+      expect(response.body).toEqual(expect.objectContaining({ id: ACTION_ID, status: 'cancelled' }))
+    })
+
+    it('answers 404 when cancelling the action of another user', async () => {
+      actionService.cancel.mockRejectedValueOnce(new NotFoundException('ASSISTANT_ACTION_NOT_FOUND'))
+      await requestAs(app, user, 'post', `/assistant/actions/${ACTION_ID}/cancel`).expect(404)
     })
   })
 })

@@ -287,6 +287,35 @@ export type AssistantConversationSchema = {
 };
 
 /**
+ * AssistantActionSchema
+ * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+ */
+export type AssistantActionSchema = {
+  id: string;
+  type: string;
+  status: "pending" | "running" | "done" | "cancelled" | "expired" | "failed";
+  reason:
+    | ("cancelled_by_user" | "replaced" | "data_changed" | "step_failed")
+    | null;
+  card: {
+    isDestructive: boolean;
+    fields: Array<{
+      name: string;
+      oldValue?: string | null;
+      newValue: string | null;
+    }>;
+    alsoDeleted: Array<string>;
+  };
+  steps: Array<{
+    name: string;
+    status: "done" | "failed" | "not_run";
+    error?: string;
+  }>;
+  expiresAt: string;
+  createdAt: string;
+};
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -1228,12 +1257,49 @@ export type ReactionNotificationSchema = {
 
 /**
  * AssistantStreamEventSchema
- * A server-sent event of the assistant answer stream: a text delta, the end of the answer, or an error that ends it.
+ * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), the end of the answer, or an error that ends it.
  */
 export type AssistantStreamEventSchema =
   | {
       type: "text";
       text: string;
+    }
+  | {
+      type: "action";
+      /**
+       * AssistantActionSchema
+       * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+       */
+      action: {
+        id: string;
+        type: string;
+        status:
+          | "pending"
+          | "running"
+          | "done"
+          | "cancelled"
+          | "expired"
+          | "failed";
+        reason:
+          | ("cancelled_by_user" | "replaced" | "data_changed" | "step_failed")
+          | null;
+        card: {
+          isDestructive: boolean;
+          fields: Array<{
+            name: string;
+            oldValue?: string | null;
+            newValue: string | null;
+          }>;
+          alsoDeleted: Array<string>;
+        };
+        steps: Array<{
+          name: string;
+          status: "done" | "failed" | "not_run";
+          error?: string;
+        }>;
+        expiresAt: string;
+        createdAt: string;
+      };
     }
   | {
       type: "done";
@@ -2422,6 +2488,44 @@ export type AssistantControllerSendMessageResponses = {
 
 export type AssistantControllerSendMessageResponse =
   AssistantControllerSendMessageResponses[keyof AssistantControllerSendMessageResponses];
+
+export type AssistantControllerConfirmActionData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/assistant/actions/{id}/confirm";
+};
+
+export type AssistantControllerConfirmActionResponses = {
+  /**
+   * Server-sent events, each `data` is an AssistantStreamEventSchema
+   */
+  200: string;
+};
+
+export type AssistantControllerConfirmActionResponse =
+  AssistantControllerConfirmActionResponses[keyof AssistantControllerConfirmActionResponses];
+
+export type AssistantControllerCancelActionData = {
+  body?: never;
+  path: {
+    id: string;
+  };
+  query?: never;
+  url: "/api/assistant/actions/{id}/cancel";
+};
+
+export type AssistantControllerCancelActionResponses = {
+  /**
+   * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+   */
+  200: AssistantActionSchema;
+};
+
+export type AssistantControllerCancelActionResponse =
+  AssistantControllerCancelActionResponses[keyof AssistantControllerCancelActionResponses];
 
 export type ClientOptions = {
   baseUrl: string;

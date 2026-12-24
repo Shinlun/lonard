@@ -108,15 +108,28 @@ export interface AssistantToolSession {
 /** Sends one GET request to the API. Replaced in tests. */
 export type ApiGet = (path: string, session: AssistantToolSession) => Promise<{ status: number, body: unknown }>
 
+export type ApiMethod = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
+
+/** Sends one request to the API, with a JSON body. Replaced in tests. */
+export type ApiRequest = (method: ApiMethod, path: string, session: AssistantToolSession, body?: unknown) => Promise<{ status: number, body: unknown }>
+
 /** Calls the API itself on the loopback interface, forwarding the session cookie. */
-export const loopbackApiGet: ApiGet = async (path, session) => {
+export const loopbackApiRequest: ApiRequest = async (method, path, session, body) => {
   const response = await fetch(`http://127.0.0.1:${config.apiPort}${API_PREFIX}${path}`, {
-    headers: { accept: 'application/json', ...(session.cookie ? { cookie: session.cookie } : {}) },
+    method,
+    headers: {
+      accept: 'application/json',
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...(session.cookie ? { cookie: session.cookie } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(15_000),
   })
-  const body = response.headers.get('content-type')?.includes('application/json') ? await response.json() : undefined
-  return { status: response.status, body }
+  const responseBody = response.headers.get('content-type')?.includes('application/json') ? await response.json() : undefined
+  return { status: response.status, body: responseBody }
 }
+
+export const loopbackApiGet: ApiGet = (path, session) => loopbackApiRequest('GET', path, session)
 
 const date = (value: Date | string | null | undefined) => value ? new Date(value).toISOString().slice(0, 10) : null
 function name(member: { firstName: string, lastName: string, nickname?: string | null }) {

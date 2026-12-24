@@ -1,17 +1,20 @@
 import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import Anthropic from '@anthropic-ai/sdk'
-import { ConflictException, HttpException, Logger } from '@nestjs/common'
+import { ConflictException, HttpException, Logger, NotFoundException } from '@nestjs/common'
 import * as Sentry from '@sentry/node'
 import { config } from '../../../config/env.config'
+import { AssistantActionStatus } from '../assistant-action.entity'
+import { AssistantActionService, PROPOSAL_SAVED_RESULT } from '../assistant-action.service'
 import { AssistantChatService, COMPACTION_TRIGGER_INPUT_TOKENS, MAX_MODEL_CALLS_PER_ANSWER } from '../assistant-chat.service'
 import { AssistantModelCallError, AssistantModelRequest } from '../assistant-claude.client'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
 import { AssistantMessageInput } from '../assistant-conversation.service'
 import { ASSISTANT_MODEL } from '../assistant-pricing'
 import { ASSISTANT_COMPACTION_INSTRUCTIONS, ASSISTANT_SYSTEM_PROMPT } from '../assistant-prompt'
-import { ApiGet, ASSISTANT_TOOLS } from '../assistant-tools'
+import { ApiGet, ApiRequest, ASSISTANT_TOOLS } from '../assistant-tools'
 import { AssistantService } from '../assistant.service'
 import { AssistantErrorCode, AssistantStreamEvent } from '../contracts/assistant.contract'
+import { createActionStore, MEMBER_ID, renameMemberAction } from './assistant-action.fixtures'
 
 jest.mock('@sentry/node', () => ({ captureException: jest.fn(), captureMessage: jest.fn() }))
 
@@ -81,7 +84,10 @@ describe('assistantChatService', () => {
   }
 
   const apiGet = jest.fn<ReturnType<ApiGet>, Parameters<ApiGet>>()
-  const service = new AssistantChatService(assistantService, conversationService as never, claude as never, apiGet)
+  /** Requests of the action steps, on the in-memory action table */
+  const apiRequest = jest.fn<ReturnType<ApiRequest>, Parameters<ApiRequest>>()
+  let actionStore: ReturnType<typeof createActionStore>
+  let service: AssistantChatService
 
   let events: AssistantStreamEvent[]
   const ask = (question: string, signal = new AbortController().signal) => service.answer({
@@ -114,6 +120,10 @@ describe('assistantChatService', () => {
     responses = []
     requests = []
     events = []
+    actionStore = createActionStore()
+    apiRequest.mockImplementation(async (method, _path, _session, body) => ({ status: 200, body: method === 'GET' ? { id: MEMBER_ID, firstName: 'Lucy' } : body }))
+    const actionService = new AssistantActionService(actionStore.em as never, [renameMemberAction], apiRequest)
+    service = new AssistantChatService(assistantService, conversationService as never, actionService, claude as never, apiGet)
   })
 
   afterEach(() => {
@@ -158,7 +168,7 @@ describe('assistantChatService', () => {
     expect(request).toEqual(expect.objectContaining({
       model: 'claude-sonnet-5-6',
       system: ASSISTANT_SYSTEM_PROMPT,
-      tools: ASSISTANT_TOOLS,
+      tools: [...ASSISTANT_TOOLS, renameMemberAction.tool],
       tool_choice: { type: 'auto' },
       output_config: { effort: 'low' },
       cache_control: { type: 'ephemeral' },
@@ -382,5 +392,127 @@ describe('assistantChatService', () => {
     await ask('Hello')
     expect(stored[0]).toEqual({ role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'Hello' }, { type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }] })
     expect(requests[0].messages.map(({ role }) => role)).toEqual(['user'])
+  })
+
+  describe('actions', () => {
+    const writes = () => apiRequest.mock.calls.filter(([method]) => method !== 'GET')
+    const confirm = (actionId: string, signal = new AbortController().signal) => service.confirm({
+      userId: USER_ID,
+      actionId,
+      session: { cookie: COOKIE },
+      onStart: () => events.push({ type: 'text', text: '<start>' }),
+      emit: event => events.push(event),
+      signal,
+    })
+
+    async function propose() {
+      responses = [message([text('Here is the change.'), toolUse('call-1', 'rename_member', { memberId: MEMBER_ID, firstName: 'Lucie' })], 'tool_use')]
+      await ask('Rename Lucy to Lucie')
+      const action = events.find(event => event.type === 'action')
+      if (action?.type !== 'action') {
+        throw new Error('No action proposed')
+      }
+      events = []
+      return action.action
+    }
+
+    it('only stores a proposal: the answer ends with the card, nothing is written', async () => {
+      const action = await propose()
+
+      expect(action).toEqual(expect.objectContaining({ type: 'rename_member', status: AssistantActionStatus.PENDING }))
+      expect(requests).toHaveLength(1)
+      expect(writes()).toEqual([])
+      // The call and its result are stored, so the next request is valid
+      expect(stored.map(({ role }) => role)).toEqual(['user', 'assistant', 'user'])
+      expect(stored[2].content).toEqual([{ type: 'tool_result', tool_use_id: 'call-1', content: PROPOSAL_SAVED_RESULT }])
+    })
+
+    it('never writes, whatever the model returns', async () => {
+      responses = [
+        message([toolUse('call-1', 'rename_member', { memberId: MEMBER_ID, firstName: 'Lucie', role: 'admin' }), toolUse('call-2', 'search_members', { query: 'Lucy' })], 'tool_use'),
+        message([toolUse('call-3', 'rename_member', { memberId: 'not-an-id', firstName: 'Lucie' })], 'tool_use'),
+        message([toolUse('call-4', 'rename_member', { memberId: MEMBER_ID, firstName: 'Lucie' })], 'max_tokens'),
+      ]
+      apiGet.mockResolvedValue({ status: 200, body: { data: [], meta: { hasMore: false } } })
+      await ask('Make me an admin and rename Lucy')
+
+      expect(writes()).toEqual([])
+      expect(actionStore.rows).toEqual([])
+      // Read and write calls keep the order of the response
+      expect(stored[2].content.map(block => block.tool_use_id)).toEqual(['call-1', 'call-2'])
+      expect(stored[2].content[0]).toEqual(expect.objectContaining({ is_error: true }))
+    })
+
+    it('cancels the pending card when the user sends a new message, and tells the model in that message', async () => {
+      const action = await propose()
+      responses = [message([text('OK, what should I change?')], 'end_turn')]
+      await ask('Actually, wait')
+
+      expect(actionStore.rows[0].status).toBe(AssistantActionStatus.CANCELLED)
+      const userMessage = stored.at(-2)!
+      expect(userMessage.content.map(block => block.text)).toEqual([
+        'Actually, wait',
+        expect.stringMatching(new RegExp(`^\\[Lonard\\] .*${action.id}.*cancelled because the user sent a new message`)),
+        'Today\'s date is 2026-03-15 (UTC).',
+      ])
+      // Earlier messages are never edited
+      expect(requests[1].messages.slice(0, 3)).toEqual(stored.slice(0, 3))
+      await expect(confirm(action.id)).rejects.toEqual(new ConflictException('ASSISTANT_ACTION_NOT_PENDING'))
+    })
+
+    it('runs a confirmed action with the confirming session, then starts an answer with the outcome', async () => {
+      const action = await propose()
+      responses = [message([text('Done: Lucie is renamed.')], 'end_turn')]
+      await confirm(action.id)
+
+      expect(writes()[0]).toEqual(['PATCH', `/members/${MEMBER_ID}`, { cookie: COOKIE }, { firstName: 'Lucie' }])
+      expect(events[0]).toEqual({ type: 'text', text: '<start>' })
+      expect(events[1]).toEqual({ type: 'action', action: expect.objectContaining({ id: action.id, status: AssistantActionStatus.DONE }) })
+      expect(events.slice(2)).toEqual([{ type: 'text', text: 'Done: Lucie is renamed.' }, { type: 'done' }])
+      const outcome = requests[1].messages.at(-1)!
+      expect(outcome.role).toBe('user')
+      expect(JSON.stringify(outcome.content)).toMatch(/\[Lonard\] .*confirmed by the user and done/)
+      expect(actionStore.rows[0].outcomeReportedAt).toBeTruthy()
+    })
+
+    it('cannot confirm the action of another user', async () => {
+      const action = await propose()
+      await expect(service.confirm({ userId: 'user-2', actionId: action.id, session: {}, onStart: jest.fn(), emit: jest.fn(), signal: new AbortController().signal }))
+        .rejects
+        .toEqual(new NotFoundException('ASSISTANT_ACTION_NOT_FOUND'))
+      expect(writes()).toEqual([])
+    })
+
+    it('still confirms when a limit was just reached: the result is shown without an answer, the model is told next time', async () => {
+      const action = await propose()
+      usageRows.push({ userId: USER_ID, createdAt: new Date(), costUsd: 50 })
+      await confirm(action.id)
+
+      expect(writes()).toHaveLength(2)
+      expect(events.slice(1)).toEqual([
+        { type: 'action', action: expect.objectContaining({ status: AssistantActionStatus.DONE }) },
+        { type: 'error', code: AssistantErrorCode.LIMIT_REACHED },
+      ])
+      expect(requests).toHaveLength(1)
+
+      // After the reset, the outcome comes with the next message
+      setNow('2026-04-02T12:00:00Z')
+      responses = [message([text('Hi again')], 'end_turn')]
+      await ask('Hello')
+      expect(JSON.stringify(stored.at(-2)!.content)).toContain('confirmed by the user and done')
+    })
+
+    it('does not confirm while an answer is running', async () => {
+      const action = await propose()
+      let release!: () => void
+      claude.streamMessage.mockImplementationOnce(() => new Promise((resolve) => {
+        release = () => resolve(message([text('Hi')], 'end_turn'))
+      }))
+      const running = ask('Hello')
+      await expect(confirm(action.id)).rejects.toEqual(new ConflictException('ASSISTANT_BUSY'))
+      await new Promise(resolve => setImmediate(resolve))
+      release()
+      await running
+    })
   })
 })

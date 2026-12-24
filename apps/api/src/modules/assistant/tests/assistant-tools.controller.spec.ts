@@ -6,7 +6,7 @@ import { createAccessTestApp, TestSessionUser } from '../../../test/test-access.
 import { Role } from '../../auth/auth.entity'
 import { EventsController } from '../../events/events.controller'
 import { EventsService } from '../../events/events.service'
-import { ApiGet, ASSISTANT_TOOLS, loopbackApiGet, runToolCalls } from '../assistant-tools'
+import { ApiGet, ASSISTANT_TOOLS, loopbackApiGet, loopbackApiRequest, runToolCalls } from '../assistant-tools'
 
 jest.mock('../../auth/auth.service', () => ({ AuthService: class {} }))
 jest.mock('better-auth/node', () => ({ fromNodeHeaders: (headers: Record<string, string>) => new Headers(headers) }))
@@ -161,6 +161,17 @@ describe('assistant tools', () => {
     expect(await loopbackApiGet('/events?date=2026-03-01', { cookie: 'better-auth.session_token=abc' })).toEqual({ status: 200, body: [] })
     expect(fetchMock).toHaveBeenCalledWith(`http://127.0.0.1:${config.apiPort}/api/events?date=2026-03-01`, expect.objectContaining({
       headers: { accept: 'application/json', cookie: 'better-auth.session_token=abc' },
+    }))
+    fetchMock.mockRestore()
+  })
+
+  it('sends write requests of confirmed actions with a JSON body and the session cookie', async () => {
+    const fetchMock = jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"id":"m1"}', { status: 201, headers: { 'content-type': 'application/json' } }))
+    expect(await loopbackApiRequest('PATCH', '/members/m1', { cookie: 'better-auth.session_token=abc' }, { firstName: 'Lucie' })).toEqual({ status: 201, body: { id: 'm1' } })
+    expect(fetchMock).toHaveBeenCalledWith(`http://127.0.0.1:${config.apiPort}/api/members/m1`, expect.objectContaining({
+      method: 'PATCH',
+      headers: { 'accept': 'application/json', 'content-type': 'application/json', 'cookie': 'better-auth.session_token=abc' },
+      body: '{"firstName":"Lucie"}',
     }))
     fetchMock.mockRestore()
   })
