@@ -1,7 +1,8 @@
-import type { BetaMessage, BetaMessageParam, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages'
+import type { BetaMessage, BetaMessageParam, BetaTool, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import Anthropic from '@anthropic-ai/sdk'
 import { ConflictException, ForbiddenException, HttpException, HttpStatus, Inject, Injectable, Logger, Optional } from '@nestjs/common'
 import * as Sentry from '@sentry/node'
+import { AssistantActionService, getOutcomeNote } from './assistant-action.service'
 import { AssistantStatus } from './assistant-budget'
 import { AssistantClaudeClient, AssistantModelCallError, AssistantModelRequest } from './assistant-claude.client'
 import { AssistantContentBlock, AssistantMessageRole } from './assistant-conversation.entity'
@@ -41,6 +42,10 @@ export interface AnswerOptions {
   signal: AbortSignal
 }
 
+export interface ConfirmOptions extends Omit<AnswerOptions, 'text'> {
+  actionId: string
+}
+
 /**
  * The Claude loop of `POST /assistant/messages`: a manual tool loop on the Messages API, one
  * running answer per account, at most 10 model calls per answer, both limits checked before
@@ -59,24 +64,65 @@ export class AssistantChatService {
   constructor(
     private readonly assistantService: AssistantService,
     private readonly conversationService: AssistantConversationService,
+    private readonly actionService: AssistantActionService,
     private readonly claude: AssistantClaudeClient,
     @Optional() @Inject(ASSISTANT_API_GET) private readonly apiGet: ApiGet = loopbackApiGet,
   ) {}
 
   async answer(options: AnswerOptions): Promise<void> {
-    const { userId } = options
-    // Taken before any await, so that two requests of one account cannot both pass
+    await this.withAccountLock(options.userId, () => this.runAnswer(options))
+  }
+
+  /**
+   * Confirms a pending action of the user (`POST /assistant/actions/:id/confirm`): runs it, sends
+   * its final state as an `action` event, then starts a new answer that gives the model the
+   * outcome. If a limit is reached, the result is still sent, without a written answer: the
+   * model is told with the next message.
+   */
+  async confirm(options: ConfirmOptions): Promise<void> {
+    await this.withAccountLock(options.userId, () => this.runConfirm(options))
+  }
+
+  /** One running answer per account. Taken before any await, so that two requests of one account cannot both pass. */
+  private async withAccountLock(userId: string, run: () => Promise<void>): Promise<void> {
     if (this.runningAnswers.has(userId)) {
       throw new ConflictException('ASSISTANT_BUSY')
     }
     this.runningAnswers.add(userId)
 
     try {
-      await this.runAnswer(options)
+      await run()
     }
     finally {
       this.runningAnswers.delete(userId)
     }
+  }
+
+  private async runConfirm({ userId, actionId, session, onStart, emit, signal }: ConfirmOptions): Promise<void> {
+    // Atomic: a double click or two tabs cannot run it twice
+    const claimed = await this.actionService.claim(userId, actionId)
+    onStart()
+    // Runs to the end even if the client disconnects: the user confirmed it
+    const action = await this.actionService.execute(claimed, session)
+    emit({ type: 'action', action })
+
+    const { status } = await this.assistantService.getStatus(userId)
+    if (status !== AssistantStatus.AVAILABLE || signal.aborted) {
+      // The outcome is added to the next message instead
+      if (!signal.aborted) {
+        emit(status === AssistantStatus.LIMIT_REACHED ? { type: 'error', code: AssistantErrorCode.LIMIT_REACHED } : { type: 'done' })
+      }
+      return
+    }
+
+    const history = await this.conversationService.getHistory(userId)
+    const now = new Date()
+    const turn: AssistantMessageInput[] = [
+      { role: AssistantMessageRole.USER, content: [{ type: 'text', text: getOutcomeNote(action) }, { type: 'text', text: getDateMessage(now) }] },
+    ]
+    await this.conversationService.appendMessages(userId, turn)
+    await this.actionService.markReported([action.id])
+    await this.runModelLoop(userId, [...history, ...turn], session, emit, signal)
   }
 
   private async runAnswer({ userId, text, session, onStart, emit, signal }: AnswerOptions): Promise<void> {
@@ -89,17 +135,25 @@ export class AssistantChatService {
       throw new ForbiddenException('ASSISTANT_UNAVAILABLE')
     }
 
+    // A new message cancels the pending card. The outcomes the model was not told yet (cancelled,
+    // expired, or confirmed without an answer) are added to this message, never to earlier ones.
+    const now = new Date()
+    const outcomes = await this.actionService.closePendingAndTakeOutcomes(userId, now)
     const history = await this.conversationService.getHistory(userId)
-    // Today's date is a second block of the user message, after the cached prefix. A stored user
+    // Today's date is the last block of the user message, after the cached prefix. A stored user
     // message stays valid even if no answer follows it (disconnect, error, limit): the API merges
     // it with the next user message.
-    const turn: AssistantMessageInput[] = [
-      { role: AssistantMessageRole.USER, content: [{ type: 'text', text }, { type: 'text', text: getDateMessage(new Date()) }] },
-    ]
+    const turn: AssistantMessageInput[] = [{
+      role: AssistantMessageRole.USER,
+      content: [{ type: 'text', text }, ...outcomes.notes.map(note => ({ type: 'text', text: note })), { type: 'text', text: getDateMessage(now) }],
+    }]
     await this.conversationService.appendMessages(userId, turn)
-    const messages = [...history, ...turn]
+    await this.actionService.markReported(outcomes.actionIds)
     onStart()
+    await this.runModelLoop(userId, [...history, ...turn], session, emit, signal)
+  }
 
+  private async runModelLoop(userId: string, messages: AssistantMessageInput[], session: AssistantToolSession, emit: AnswerOptions['emit'], signal: AbortSignal): Promise<void> {
     for (let call = 0; call < MAX_MODEL_CALLS_PER_ANSWER; call++) {
       if (signal.aborted) {
         return
@@ -111,7 +165,7 @@ export class AssistantChatService {
 
       let response: BetaMessage
       try {
-        response = await this.claude.streamMessage(buildRequest(messages), delta => emit({ type: 'text', text: delta }), signal)
+        response = await this.claude.streamMessage(buildRequest(messages, this.actionService.tools), delta => emit({ type: 'text', text: delta }), signal)
       }
       catch (error) {
         await this.recordPartialUsage(userId, error, signal)
@@ -137,9 +191,22 @@ export class AssistantChatService {
       }
 
       if (response.stop_reason === 'tool_use' && toolUses.length) {
-        const results = await runToolCalls(this.apiGet, toolUses, session)
+        // Write tools only store a proposal: no Lonard data is changed before the user confirms
+        const isActionTool = (toolUse: BetaToolUseBlock) => this.actionService.isActionTool(toolUse.name)
+        const [readResults, proposal] = await Promise.all([
+          runToolCalls(this.apiGet, toolUses.filter(toolUse => !isActionTool(toolUse)), session),
+          this.actionService.propose(userId, toolUses.filter(isActionTool), session),
+        ])
+        const resultsById = new Map([...readResults, ...proposal.results].map(result => [result.tool_use_id, result]))
+        const results = toolUses.map(({ id }) => resultsById.get(id))
         // The calls and their results are stored together, so that the history stays valid
-        await this.append(userId, messages, [assistantMessage, { role: AssistantMessageRole.USER, content: toStoredBlocks(results) }])
+        await this.append(userId, messages, [assistantMessage, { role: AssistantMessageRole.USER, content: toStoredBlocks(results as object[]) }])
+        if (proposal.action) {
+          // The answer ends with the card: no request stays open while the user decides
+          emit({ type: 'action', action: proposal.action })
+          emit({ type: 'done' })
+          return
+        }
         continue
       }
 
@@ -212,13 +279,13 @@ function toStoredBlocks(blocks: readonly object[]): AssistantContentBlock[] {
 }
 
 /** The request of each model call. Everything before `messages` is constant, for the prompt cache. */
-export function buildRequest(messages: AssistantMessageInput[]): AssistantModelRequest {
+export function buildRequest(messages: AssistantMessageInput[], actionTools: BetaTool[] = []): AssistantModelRequest {
   return {
     model: ASSISTANT_MODEL,
     max_tokens: MAX_OUTPUT_TOKENS,
     betas: BETAS,
     system: ASSISTANT_SYSTEM_PROMPT,
-    tools: ASSISTANT_TOOLS,
+    tools: [...ASSISTANT_TOOLS, ...actionTools],
     // Forcing a tool returns a 400 on this model: `auto`, with strict tools
     tool_choice: { type: 'auto' },
     // Thinking cannot be turned off on this model: effort is the control

@@ -105,6 +105,10 @@ import type {
   AssistantControllerGetConversationResponses,
   AssistantControllerSendMessageData,
   AssistantControllerSendMessageResponses,
+  AssistantControllerConfirmActionData,
+  AssistantControllerConfirmActionResponses,
+  AssistantControllerCancelActionData,
+  AssistantControllerCancelActionResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -873,5 +877,35 @@ export const assistantControllerSendMessage = <
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const assistantControllerConfirmAction = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerConfirmActionData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).sse.post<
+    AssistantControllerConfirmActionResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/actions/{id}/confirm",
+    ...options,
+  });
+};
+
+export const assistantControllerCancelAction = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerCancelActionData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    AssistantControllerCancelActionResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/actions/{id}/cancel",
+    ...options,
   });
 };

@@ -473,6 +473,51 @@ export const zAssistantConversationSchema = z.object({
 });
 
 /**
+ * AssistantActionSchema
+ * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+ */
+export const zAssistantActionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: z.string(),
+  status: z.enum([
+    "pending",
+    "running",
+    "done",
+    "cancelled",
+    "expired",
+    "failed",
+  ]),
+  reason: z.union([
+    z.enum(["cancelled_by_user", "replaced", "data_changed", "step_failed"]),
+    z.null(),
+  ]),
+  card: z.object({
+    isDestructive: z.boolean(),
+    fields: z.array(
+      z.object({
+        name: z.string(),
+        oldValue: z.optional(z.union([z.string(), z.null()])),
+        newValue: z.union([z.string(), z.null()]),
+      }),
+    ),
+    alsoDeleted: z.array(z.string()),
+  }),
+  steps: z.array(
+    z.object({
+      name: z.string(),
+      status: z.enum(["done", "failed", "not_run"]),
+      error: z.optional(z.string()),
+    }),
+  ),
+  expiresAt: z.string(),
+  createdAt: z.string(),
+});
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -1647,12 +1692,60 @@ export const zReactionNotificationSchema = z.object({
 
 /**
  * AssistantStreamEventSchema
- * A server-sent event of the assistant answer stream: a text delta, the end of the answer, or an error that ends it.
+ * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), the end of the answer, or an error that ends it.
  */
 export const zAssistantStreamEventSchema = z.union([
   z.object({
     type: z.literal("text"),
     text: z.string(),
+  }),
+  z.object({
+    type: z.literal("action"),
+    action: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      type: z.string(),
+      status: z.enum([
+        "pending",
+        "running",
+        "done",
+        "cancelled",
+        "expired",
+        "failed",
+      ]),
+      reason: z.union([
+        z.enum([
+          "cancelled_by_user",
+          "replaced",
+          "data_changed",
+          "step_failed",
+        ]),
+        z.null(),
+      ]),
+      card: z.object({
+        isDestructive: z.boolean(),
+        fields: z.array(
+          z.object({
+            name: z.string(),
+            oldValue: z.optional(z.union([z.string(), z.null()])),
+            newValue: z.union([z.string(), z.null()]),
+          }),
+        ),
+        alsoDeleted: z.array(z.string()),
+      }),
+      steps: z.array(
+        z.object({
+          name: z.string(),
+          status: z.enum(["done", "failed", "not_run"]),
+          error: z.optional(z.string()),
+        }),
+      ),
+      expiresAt: z.string(),
+      createdAt: z.string(),
+    }),
   }),
   z.object({
     type: z.literal("done"),
@@ -2630,3 +2723,37 @@ export const zAssistantControllerSendMessageData = z.object({
  * Server-sent events, each `data` is an AssistantStreamEventSchema
  */
 export const zAssistantControllerSendMessageResponse = z.string();
+
+export const zAssistantControllerConfirmActionData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Server-sent events, each `data` is an AssistantStreamEventSchema
+ */
+export const zAssistantControllerConfirmActionResponse = z.string();
+
+export const zAssistantControllerCancelActionData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+ */
+export const zAssistantControllerCancelActionResponse = zAssistantActionSchema;

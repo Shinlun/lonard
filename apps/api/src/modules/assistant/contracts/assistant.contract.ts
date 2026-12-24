@@ -1,4 +1,5 @@
 import z from 'zod'
+import { AssistantActionReason, AssistantActionStatus, AssistantActionStepStatus } from '../assistant-action.entity'
 import { AssistantStatus } from '../assistant-budget'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
 
@@ -56,17 +57,38 @@ export enum AssistantErrorCode {
   UNKNOWN = 'unknown',
 }
 
+export const assistantActionSchema = z.object({
+  id: z.uuid(),
+  type: z.string(),
+  status: z.enum(AssistantActionStatus),
+  reason: z.enum(AssistantActionReason).nullable(),
+  card: z.object({
+    isDestructive: z.boolean(),
+    fields: z.array(z.object({ name: z.string(), oldValue: z.string().nullable().optional(), newValue: z.string().nullable() })),
+    alsoDeleted: z.array(z.string()),
+  }),
+  steps: z.array(z.object({ name: z.string(), status: z.enum(AssistantActionStepStatus), error: z.string().optional() })),
+  expiresAt: z.coerce.date(),
+  createdAt: z.coerce.date(),
+}).meta({
+  title: 'AssistantActionSchema',
+  description: 'A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.',
+})
+
+export type AssistantActionDto = z.infer<typeof assistantActionSchema>
+
 /**
- * Events of `POST /assistant/messages`, sent as SSE `data:` lines (JSON), the SSE `event:` field
- * being the same `type`. Later issues can add event types (tool progress, confirmations).
+ * Events of `POST /assistant/messages` and `POST /assistant/actions/:id/confirm`, sent as SSE `data:` lines (JSON), the SSE `event:` field
+ * being the same `type`.
  */
 export const assistantStreamEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('text'), text: z.string() }),
+  z.object({ type: z.literal('action'), action: assistantActionSchema }),
   z.object({ type: z.literal('done') }),
   z.object({ type: z.literal('error'), code: z.enum(AssistantErrorCode) }),
 ]).meta({
   title: 'AssistantStreamEventSchema',
-  description: 'A server-sent event of the assistant answer stream: a text delta, the end of the answer, or an error that ends it.',
+  description: 'A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), the end of the answer, or an error that ends it.',
 })
 
 export type AssistantStreamEvent = z.infer<typeof assistantStreamEventSchema>

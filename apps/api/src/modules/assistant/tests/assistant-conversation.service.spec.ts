@@ -106,4 +106,12 @@ describe('toDisplayableMessages', () => {
       { id: 'm4', role: AssistantMessageRole.ASSISTANT, text: 'Bob was born on April 2.', createdAt },
     ])
   })
+
+  it('hides the notes Lonard adds for the model, and the messages made only of them', () => {
+    const messages = [
+      { id: 'm1', role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'Hello' }, { type: 'text', text: '[Lonard] The change you proposed was cancelled.' }, { type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }], createdAt },
+      { id: 'm2', role: AssistantMessageRole.USER, content: [{ type: 'text', text: '[Lonard] The change you proposed was done.' }, { type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }], createdAt },
+    ]
+    expect(toDisplayableMessages(messages)).toEqual([{ id: 'm1', role: AssistantMessageRole.USER, text: 'Hello', createdAt }])
+  })
 })

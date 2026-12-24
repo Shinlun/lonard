@@ -5,6 +5,7 @@ import { Cron, CronExpression } from '@nestjs/schedule'
 import * as Sentry from '@sentry/node'
 import { subDays } from 'date-fns'
 import { AssistantContentBlock, AssistantConversation, AssistantMessage, AssistantMessageRole } from './assistant-conversation.entity'
+import { ASSISTANT_NOTE_PREFIX } from './assistant-prompt'
 import { AssistantConversationDto } from './contracts/assistant.contract'
 
 /** A conversation is deleted this many days after its last message. */
@@ -99,13 +100,15 @@ export class AssistantConversationService {
 
 /**
  * Keeps the text blocks of each message and drops the messages left without text. A user
- * message shows only its first text block, what the user typed: the next one is today's date,
- * added for the model.
+ * message shows only its first text block, what the user typed: the next ones are added for the
+ * model (action outcomes, today's date). A user message sent by Lonard after a confirmation
+ * starts with such a note: it is not shown.
  */
 export function toDisplayableMessages(messages: Pick<AssistantMessage, 'id' | 'role' | 'content' | 'createdAt'>[]): AssistantConversationDto['messages'] {
   return messages.flatMap(({ id, role, content, createdAt }) => {
     const textBlocks = content.filter(block => block.type === 'text' && typeof block.text === 'string')
-    const text = (role === AssistantMessageRole.USER ? textBlocks.slice(0, 1) : textBlocks)
+    const isNote = role === AssistantMessageRole.USER && typeof textBlocks[0]?.text === 'string' && textBlocks[0].text.startsWith(ASSISTANT_NOTE_PREFIX)
+    const text = (role === AssistantMessageRole.USER ? textBlocks.slice(0, isNote ? 0 : 1) : textBlocks)
       .map(block => block.text as string)
       .join('')
       .trim()
