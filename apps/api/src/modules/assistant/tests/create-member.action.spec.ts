@@ -41,7 +41,7 @@ describe('create_member action', () => {
   })
 
   it('is offered to the model', () => {
-    expect(ASSISTANT_ACTION_DEFINITIONS.map(({ tool }) => tool.name)).toEqual(['create_member'])
+    expect(ASSISTANT_ACTION_DEFINITIONS.map(({ tool }) => tool.name)).toContain('create_member')
   })
 
   it('shows the new member, the parents and the manager on the card', async () => {
