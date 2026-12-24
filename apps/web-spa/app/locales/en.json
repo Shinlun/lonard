@@ -669,5 +669,48 @@
         }
       }
     }
+  },
+  "assistant": {
+    "open": "Ask Lonard",
+    "title": "Lonard",
+    "close": "Close the assistant",
+    "conversation": "Conversation with Lonard",
+    "new-conversation": "New conversation",
+    "new-conversation-confirm": {
+      "title": "Start a new conversation?",
+      "description": "The current conversation will be deleted permanently.",
+      "confirm": "Delete and start over",
+      "cancel": "Cancel"
+    },
+    "empty-title": "Ask a question about your family, its members or its events.",
+    "examples": {
+      "events": "What events are coming up?",
+      "birthdays": "Whose birthday is this month?",
+      "family": "Who are my cousins?"
+    },
+    "privacy-notice": "To answer, Lonard sends your messages and the information it looks up to Anthropic, which provides the AI. By default, Anthropic does not use them to train its models.",
+    "input-label": "Your message",
+    "input-placeholder": "Write your question…",
+    "send": "Send",
+    "retry": "Send again",
+    "searching": "Lonard is searching…",
+    "you": "You:",
+    "usage-label": "Assistant usage",
+    "usage": "{{percent}}% used",
+    "limit-reached": "The assistant is resting until {{date}}.",
+    "demo": "Not available in the demo.",
+    "conversation-error": "The conversation could not be loaded.",
+    "errors": {
+      "limit_reached": "The assistant's limit has been reached.",
+      "credits_exhausted": "The assistant is temporarily unavailable.",
+      "refusal": "Lonard could not answer this message.",
+      "too_long": "The answer or the conversation is too long. Try a shorter question or a new conversation.",
+      "tool_input_failed": "Lonard could not look up the information.",
+      "too_many_steps": "The search needed too many steps. Try a more specific question.",
+      "unknown": "Something went wrong.",
+      "busy": "An answer is already in progress.",
+      "unavailable": "The assistant is not available.",
+      "network": "The message could not be sent. Check your connection."
+    }
   }
 }

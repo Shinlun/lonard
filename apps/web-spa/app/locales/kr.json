@@ -669,5 +669,48 @@
         }
       }
     }
+  },
+  "assistant": {
+    "open": "Lonard에게 물어보세요",
+    "title": "Lonard",
+    "close": "어시스턴트 닫기",
+    "conversation": "Lonard와의 대화",
+    "new-conversation": "새 대화",
+    "new-conversation-confirm": {
+      "title": "새 대화를 시작할까요?",
+      "description": "현재 대화가 영구적으로 삭제됩니다.",
+      "confirm": "삭제하고 새로 시작",
+      "cancel": "취소"
+    },
+    "empty-title": "가족, 구성원 또는 일정에 대해 질문해 보세요.",
+    "examples": {
+      "events": "다가오는 일정은 무엇인가요?",
+      "birthdays": "이번 달에 생일인 사람은 누구인가요?",
+      "family": "내 사촌은 누구인가요?"
+    },
+    "privacy-notice": "답변을 위해 Lonard는 메시지와 조회한 정보를 AI를 제공하는 Anthropic에 보냅니다. 기본적으로 Anthropic은 이를 모델 학습에 사용하지 않습니다.",
+    "input-label": "메시지",
+    "input-placeholder": "질문을 입력하세요…",
+    "send": "보내기",
+    "retry": "다시 보내기",
+    "searching": "Lonard가 찾는 중…",
+    "you": "나:",
+    "usage-label": "어시스턴트 사용량",
+    "usage": "{{percent}}% 사용됨",
+    "limit-reached": "어시스턴트는 {{date}}까지 쉬고 있습니다.",
+    "demo": "데모에서는 사용할 수 없습니다.",
+    "conversation-error": "대화를 불러올 수 없습니다.",
+    "errors": {
+      "limit_reached": "어시스턴트 사용 한도에 도달했습니다.",
+      "credits_exhausted": "어시스턴트를 일시적으로 사용할 수 없습니다.",
+      "refusal": "Lonard가 이 메시지에 답할 수 없습니다.",
+      "too_long": "답변 또는 대화가 너무 깁니다. 더 짧은 질문이나 새 대화를 시도해 보세요.",
+      "tool_input_failed": "Lonard가 정보를 찾을 수 없습니다.",
+      "too_many_steps": "검색에 너무 많은 단계가 필요했습니다. 더 구체적인 질문을 해 보세요.",
+      "unknown": "오류가 발생했습니다.",
+      "busy": "이미 답변이 진행 중입니다.",
+      "unavailable": "어시스턴트를 사용할 수 없습니다.",
+      "network": "메시지를 보낼 수 없습니다. 연결을 확인하세요."
+    }
   }
 }

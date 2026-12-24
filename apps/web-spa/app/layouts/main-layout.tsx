@@ -33,6 +33,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
+import { AssistantLauncher } from '@/features/assistant/components/assistant-launcher'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH } from '@/lib/primary-colors'
@@ -330,7 +331,7 @@ export default function MainLayout() {
           </MenuLink>
         </Menu>
 
-        <div ref={mainContentRef} className="flex-1 p-4 overflow-y-auto">
+        <div ref={mainContentRef} className="flex-1 p-4 pb-20 overflow-y-auto">
           {sessionData?.user && sessionData.user.passwordModified === false && (
             <div className="mb-4 flex items-center justify-between gap-4 rounded-md border border-amber-300 bg-amber-100 px-4 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200">
               <div className="flex items-center gap-2">
@@ -345,7 +346,9 @@ export default function MainLayout() {
           <Outlet />
         </div>
       </main>
-      <Toaster richColors />
+      <AssistantLauncher isEnabled={Boolean(user)} />
+      {/* Above the assistant button */}
+      <Toaster richColors offset={{ bottom: 80 }} mobileOffset={{ bottom: 76 }} />
     </>
   )
 }

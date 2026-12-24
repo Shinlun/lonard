@@ -1,0 +1,233 @@
+import type { AssistantStatusSchema } from '@lonestone/openapi-generator'
+import type { AssistantChatError, PendingExchange } from '../hooks/use-assistant-chat'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@lonestone/ui/components/primitives/dialog'
+import { Textarea } from '@lonestone/ui/components/primitives/textarea'
+import { RotateCcw, SendHorizontal, SquarePen, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { formatDate } from '@/utils/date'
+import { useAssistantConversation, useDeleteAssistantConversation } from '../utils/assistant-queries'
+import { AssistantMessage } from './assistant-message'
+import { AssistantUsageGauge } from './assistant-usage-gauge'
+
+/** Same limit as ASSISTANT_MESSAGE_MAX_LENGTH in the API contract. */
+const MESSAGE_MAX_LENGTH = 4000
+const EXAMPLE_KEYS = ['events', 'birthdays', 'family'] as const
+
+interface AssistantPanelProps {
+  status: AssistantStatusSchema
+  chat: {
+    pending: PendingExchange | null
+    isStreaming: boolean
+    error: AssistantChatError | null
+    failedText: string | null
+    send: (text: string) => Promise<boolean>
+    reset: () => void
+  }
+  onClose: () => void
+}
+
+export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
+  const { t, i18n } = useTranslation('translation', { keyPrefix: 'assistant' })
+  const titleId = useId()
+  const inputId = useId()
+  const inputRef = useRef<HTMLTextAreaElement>(null)
+  const logRef = useRef<HTMLDivElement>(null)
+  const [draft, setDraft] = useState('')
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false)
+
+  const { data: messages = [], isPending: isConversationPending, isError: isConversationError } = useAssistantConversation(true)
+  const { mutate: deleteConversation, isPending: isDeleting } = useDeleteAssistantConversation()
+
+  const canSend = status.status === 'available'
+  const hasMessages = messages.length > 0 || chat.pending !== null
+
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    const log = logRef.current
+    if (log) {
+      log.scrollTop = log.scrollHeight
+    }
+  }, [messages, chat.pending?.answer, chat.pending?.question, chat.error])
+
+  const handleSend = (text: string) => {
+    if (!canSend || chat.isStreaming || !text.trim()) {
+      return
+    }
+    setDraft('')
+    chat.send(text).then((isSent) => {
+      // A failed message comes back to the input, so that it can be edited or sent again
+      if (!isSent) {
+        setDraft(current => current || text)
+      }
+    })
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault()
+      handleSend(draft)
+    }
+  }
+
+  const handlePanelKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape' && !isConfirmOpen) {
+      event.stopPropagation()
+      onClose()
+    }
+  }
+
+  const handleNewConversation = () => {
+    deleteConversation(undefined, {
+      onSuccess: () => {
+        chat.reset()
+        setDraft('')
+        setIsConfirmOpen(false)
+        inputRef.current?.focus()
+      },
+    })
+  }
+
+  return (
+    <section
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby={titleId}
+      onKeyDown={handlePanelKeyDown}
+      className="fixed inset-0 z-50 flex flex-col bg-background lg:inset-auto lg:top-[var(--header-height)] lg:right-0 lg:bottom-0 lg:w-[26rem] lg:border-l lg:shadow-xl"
+    >
+      <header className="flex items-center justify-between gap-2 border-b px-4 py-2">
+        <h2 id={titleId} className="font-semibold">
+          <span aria-hidden="true">✨ </span>
+          {t('title')}
+        </h2>
+        <div className="flex items-center gap-1">
+          {hasMessages && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsConfirmOpen(true)}
+              disabled={chat.isStreaming || isDeleting}
+            >
+              <SquarePen />
+              <span>{t('new-conversation')}</span>
+            </Button>
+          )}
+          <Button type="button" variant="ghost" size="icon" onClick={onClose} aria-label={t('close')}>
+            <X />
+          </Button>
+        </div>
+      </header>
+
+      <AssistantUsageGauge usagePercent={status.usagePercent} />
+
+      <div ref={logRef} className="flex-1 overflow-y-auto px-4 py-3">
+        {isConversationError && <p className="text-sm text-destructive-foreground">{t('conversation-error')}</p>}
+        {!isConversationPending && !hasMessages && !isConversationError && (
+          <div className="space-y-4">
+            <p className="text-sm font-medium">{t('empty-title')}</p>
+            {canSend && (
+              <ul className="flex flex-col gap-2">
+                {EXAMPLE_KEYS.map(key => (
+                  <li key={key}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-auto w-full justify-start whitespace-normal text-left"
+                      onClick={() => handleSend(t(`examples.${key}`))}
+                    >
+                      {t(`examples.${key}`)}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-xs text-muted-foreground">{t('privacy-notice')}</p>
+          </div>
+        )}
+        <ol role="log" aria-label={t('conversation')} aria-busy={chat.isStreaming} className="flex flex-col gap-3">
+          {messages.map(message => <AssistantMessage key={message.id} role={message.role} text={message.text} />)}
+          {chat.pending && (
+            <>
+              <AssistantMessage role="user" text={chat.pending.question} />
+              <AssistantMessage role="assistant" text={chat.pending.answer} isStreaming />
+            </>
+          )}
+        </ol>
+      </div>
+
+      <footer className="border-t px-4 py-3">
+        {chat.error && !chat.isStreaming && (
+          <div role="alert" className="mb-2 flex items-start justify-between gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
+            <span>{t(`errors.${chat.error}`)}</span>
+            {canSend && chat.failedText && (
+              <Button type="button" variant="outline" size="sm" onClick={() => handleSend(chat.failedText ?? '')}>
+                <RotateCcw />
+                <span>{t('retry')}</span>
+              </Button>
+            )}
+          </div>
+        )}
+        {status.status === 'demo' && <p className="text-sm text-muted-foreground">{t('demo')}</p>}
+        {status.status === 'limit_reached' && (
+          <p className="text-sm text-muted-foreground">{t('limit-reached', { date: formatDate(new Date(status.resetAt), i18n.language) })}</p>
+        )}
+        {canSend && (
+          <form
+            className="flex items-end gap-2"
+            onSubmit={(event) => {
+              event.preventDefault()
+              handleSend(draft)
+            }}
+          >
+            <label htmlFor={inputId} className="sr-only">{t('input-label')}</label>
+            <Textarea
+              id={inputId}
+              ref={inputRef}
+              value={draft}
+              onChange={event => setDraft(event.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={t('input-placeholder')}
+              maxLength={MESSAGE_MAX_LENGTH}
+              rows={1}
+              className="max-h-40 min-h-10 resize-none"
+            />
+            <Button type="submit" size="icon" disabled={chat.isStreaming || !draft.trim()} aria-label={t('send')}>
+              <SendHorizontal />
+            </Button>
+          </form>
+        )}
+      </footer>
+
+      <Dialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('new-conversation-confirm.title')}</DialogTitle>
+            <DialogDescription>{t('new-conversation-confirm.description')}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="outline">{t('new-conversation-confirm.cancel')}</Button>
+            </DialogClose>
+            <Button type="button" variant="destructive" onClick={handleNewConversation} disabled={isDeleting}>
+              {t('new-conversation-confirm.confirm')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </section>
+  )
+}
