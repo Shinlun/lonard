@@ -81,9 +81,3 @@ export function assertNoForbiddenFields(value: unknown, path: string[] = []): vo
     assertNoForbiddenFields(item, [...path, key])
   }
 }
-
-/**
- * The write actions offered to the model, in a fixed order (prompt cache). Empty until the
- * action types are added (members, relations, events).
- */
-export const ASSISTANT_ACTION_DEFINITIONS: AssistantActionDefinition[] = []

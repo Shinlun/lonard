@@ -3,6 +3,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { ConflictException, HttpException, Logger, NotFoundException } from '@nestjs/common'
 import * as Sentry from '@sentry/node'
 import { config } from '../../../config/env.config'
+import { createMemberAction } from '../actions/create-member.action'
 import { AssistantActionStatus } from '../assistant-action.entity'
 import { AssistantActionService, PROPOSAL_SAVED_RESULT } from '../assistant-action.service'
 import { AssistantChatService, COMPACTION_TRIGGER_INPUT_TOKENS, MAX_MODEL_CALLS_PER_ANSWER } from '../assistant-chat.service'
@@ -15,6 +16,7 @@ import { ApiGet, ApiRequest, ASSISTANT_TOOLS } from '../assistant-tools'
 import { AssistantService } from '../assistant.service'
 import { AssistantErrorCode, AssistantStreamEvent } from '../contracts/assistant.contract'
 import { createActionStore, MEMBER_ID, renameMemberAction } from './assistant-action.fixtures'
+import { BABY_ID, BERNARDO, createMemberInput, MARIA, mockFamilyApi } from './create-member.fixtures'
 
 jest.mock('@sentry/node', () => ({ captureException: jest.fn(), captureMessage: jest.fn() }))
 
@@ -513,6 +515,37 @@ describe('assistantChatService', () => {
       await new Promise(resolve => setImmediate(resolve))
       release()
       await running
+    })
+    it('creates a baby with both parents and transfers the management: "Maria and Bernardo just had a baby girl"', async () => {
+      const family = mockFamilyApi()
+      apiGet.mockImplementation((path, session) => family.request('GET', path, session))
+      service = new AssistantChatService(assistantService, conversationService as never, new AssistantActionService(actionStore.em as never, [createMemberAction], family.request), claude as never, apiGet)
+      const familyWrites = () => family.request.mock.calls.filter(([method]) => method !== 'GET').map(([method, path, , body]) => [method, path, body])
+
+      responses = [
+        message([toolUse('call-1', 'search_members', { query: 'Rossi' })], 'tool_use'),
+        message([text('Congratulations! What is her name, her birth date, and who manages her profile?')], 'end_turn'),
+        message([text('Here is her profile.'), toolUse('call-2', 'create_member', createMemberInput())], 'tool_use'),
+        message([text('Lucia is in Lonard, and Maria now manages her profile.')], 'end_turn'),
+      ]
+      await ask('Maria and Bernardo just had a baby girl')
+      await ask('Lucia Rossi, born yesterday. Maria will manage it.')
+      const proposed = events.find(event => event.type === 'action')
+      if (proposed?.type !== 'action') {
+        throw new Error('No action proposed')
+      }
+      expect(proposed.action.card.fields).toContainEqual({ name: 'parents', newValue: 'Maria Rossi, Bernardo Rossi' })
+      expect(familyWrites()).toEqual([])
+
+      events = []
+      await confirm(proposed.action.id)
+
+      expect(events[1]).toEqual({ type: 'action', action: expect.objectContaining({ status: AssistantActionStatus.DONE }) })
+      expect(familyWrites()).toEqual([
+        ['POST', '/members', expect.objectContaining({ relations: [{ type: 'parent', memberId: MARIA.id }, { type: 'parent', memberId: BERNARDO.id }] })],
+        ['PATCH', `/members/${BABY_ID}`, { createdBy: MARIA.authUser.id }],
+      ])
+      expect(family.request.mock.calls.every(([, , session]) => session.cookie === COOKIE)).toBe(true)
     })
   })
 })
