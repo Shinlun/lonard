@@ -3,7 +3,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { ConflictException, ForbiddenException, HttpException, HttpStatus, Inject, Injectable, Logger, Optional } from '@nestjs/common'
 import * as Sentry from '@sentry/node'
 import { AssistantStatus } from './assistant-budget'
-import { AssistantClaudeClient, AssistantModelRequest } from './assistant-claude.client'
+import { AssistantClaudeClient, AssistantModelCallError, AssistantModelRequest } from './assistant-claude.client'
 import { AssistantContentBlock, AssistantMessageRole } from './assistant-conversation.entity'
 import { AssistantConversationService, AssistantMessageInput } from './assistant-conversation.service'
 import { ASSISTANT_MODEL, MessageUsage } from './assistant-pricing'
@@ -90,9 +90,11 @@ export class AssistantChatService {
     }
 
     const history = await this.conversationService.getHistory(userId)
+    // Today's date is a second block of the user message, after the cached prefix. A stored user
+    // message stays valid even if no answer follows it (disconnect, error, limit): the API merges
+    // it with the next user message.
     const turn: AssistantMessageInput[] = [
-      { role: AssistantMessageRole.USER, content: [{ type: 'text', text }] },
-      { role: AssistantMessageRole.SYSTEM, content: [{ type: 'text', text: getDateMessage(new Date()) }] },
+      { role: AssistantMessageRole.USER, content: [{ type: 'text', text }, { type: 'text', text: getDateMessage(new Date()) }] },
     ]
     await this.conversationService.appendMessages(userId, turn)
     const messages = [...history, ...turn]
@@ -112,6 +114,7 @@ export class AssistantChatService {
         response = await this.claude.streamMessage(buildRequest(messages), delta => emit({ type: 'text', text: delta }), signal)
       }
       catch (error) {
+        await this.recordPartialUsage(userId, error, signal)
         if (!signal.aborted) {
           emit({ type: 'error', code: this.handleModelError(error) })
         }
@@ -158,8 +161,23 @@ export class AssistantChatService {
     messages.push(...nonEmpty)
   }
 
+  /**
+   * A call that failed or was cancelled mid-stream is still billed for what it used: its usage
+   * is recorded from the partial message, so that both limits count it.
+   */
+  private async recordPartialUsage(userId: string, error: unknown, signal: AbortSignal): Promise<void> {
+    const partial = error instanceof AssistantModelCallError ? error.partialMessage : undefined
+    if (partial) {
+      await this.assistantService.recordUsage(userId, partial.model, partial.usage as MessageUsage)
+    }
+    else if (signal.aborted) {
+      this.logger.warn('Assistant call cancelled before any usage was received: no usage recorded')
+    }
+  }
+
   /** Reports a failed model call without its content, and returns the code shown to the user. */
   private handleModelError(error: unknown): AssistantErrorCode {
+    error = error instanceof AssistantModelCallError ? error.cause : error
     if (error instanceof Anthropic.APIError) {
       const status = error.status ?? 'none'
       if (isCreditsExhausted(error)) {

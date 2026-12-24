@@ -97,14 +97,15 @@ export class AssistantConversationService {
   }
 }
 
-/** Keeps the text blocks of each message and drops the messages left without text. */
+/**
+ * Keeps the text blocks of each message and drops the messages left without text. A user
+ * message shows only its first text block, what the user typed: the next one is today's date,
+ * added for the model.
+ */
 export function toDisplayableMessages(messages: Pick<AssistantMessage, 'id' | 'role' | 'content' | 'createdAt'>[]): AssistantConversationDto['messages'] {
   return messages.flatMap(({ id, role, content, createdAt }) => {
-    if (role === AssistantMessageRole.SYSTEM) {
-      return []
-    }
-    const text = content
-      .filter(block => block.type === 'text' && typeof block.text === 'string')
+    const textBlocks = content.filter(block => block.type === 'text' && typeof block.text === 'string')
+    const text = (role === AssistantMessageRole.USER ? textBlocks.slice(0, 1) : textBlocks)
       .map(block => block.text as string)
       .join('')
       .trim()

@@ -16,7 +16,7 @@ export type AssistantStatusDto = z.infer<typeof assistantStatusSchema>
 export const assistantConversationSchema = z.object({
   messages: z.array(z.object({
     id: z.uuid(),
-    role: z.enum([AssistantMessageRole.USER, AssistantMessageRole.ASSISTANT]),
+    role: z.enum(AssistantMessageRole),
     text: z.string(),
     createdAt: z.coerce.date(),
   })),

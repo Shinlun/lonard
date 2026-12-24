@@ -1,10 +1,10 @@
 import type { BetaMessage } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import Anthropic from '@anthropic-ai/sdk'
-import { ConflictException, HttpException } from '@nestjs/common'
+import { ConflictException, HttpException, Logger } from '@nestjs/common'
 import * as Sentry from '@sentry/node'
 import { config } from '../../../config/env.config'
 import { AssistantChatService, COMPACTION_TRIGGER_INPUT_TOKENS, MAX_MODEL_CALLS_PER_ANSWER } from '../assistant-chat.service'
-import { AssistantModelRequest } from '../assistant-claude.client'
+import { AssistantModelCallError, AssistantModelRequest } from '../assistant-claude.client'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
 import { AssistantMessageInput } from '../assistant-conversation.service'
 import { ASSISTANT_MODEL } from '../assistant-pricing'
@@ -140,11 +140,11 @@ describe('assistantChatService', () => {
     expect(JSON.stringify(toolResults)).toContain('1980-03-04')
     expect(events).toEqual([{ type: 'text', text: '<start>' }, { type: 'text', text: 'Bob Martin was born on 4 March 1980.' }, { type: 'done' }])
 
-    // Append-only history: user message, date, the tool round, then the answer, blocks unchanged
-    expect(stored.map(({ role }) => role)).toEqual(['user', 'system', 'assistant', 'user', 'assistant'])
-    expect(stored[1].content[0].text).toBe('Today\'s date is 2026-03-15 (UTC).')
-    expect(stored[2].content[0]).toEqual({ type: 'thinking', thinking: '', signature: 'sig-1' })
-    expect(requests[1].messages.slice(0, 3)).toEqual(stored.slice(0, 3))
+    // Append-only history: user message with the date, the tool round, then the answer, blocks unchanged
+    expect(stored.map(({ role }) => role)).toEqual(['user', 'assistant', 'user', 'assistant'])
+    expect(stored[0].content[1].text).toBe('Today\'s date is 2026-03-15 (UTC).')
+    expect(stored[1].content[0]).toEqual({ type: 'thinking', thinking: '', signature: 'sig-1' })
+    expect(requests[1].messages.slice(0, 2)).toEqual(stored.slice(0, 2))
     // One usage row per model call
     expect(usageRows).toHaveLength(2)
     expect(usageRows[0]).toEqual(expect.objectContaining({ userId: USER_ID, model: ASSISTANT_MODEL, costUsd: 0.003 }))
@@ -229,7 +229,7 @@ describe('assistantChatService', () => {
       expect(claude.streamMessage).toHaveBeenCalledTimes(1)
       expect(events.at(-1)).toEqual({ type: 'error', code: AssistantErrorCode.LIMIT_REACHED })
       // The tool round is stored complete, so that the next message is valid
-      expect(stored.map(({ role }) => role)).toEqual(['user', 'system', 'assistant', 'user'])
+      expect(stored.map(({ role }) => role)).toEqual(['user', 'assistant', 'user'])
     })
 
     it.each([
@@ -301,7 +301,7 @@ describe('assistantChatService', () => {
   it('does not store an empty response', async () => {
     responses = [message([], 'refusal')]
     await ask('Hello')
-    expect(stored.map(({ role }) => role)).toEqual(['user', 'system'])
+    expect(stored.map(({ role }) => role)).toEqual(['user'])
   })
 
   it('shows the credits error and reports it to Sentry, without content', async () => {
@@ -322,24 +322,65 @@ describe('assistantChatService', () => {
     expect(reported.message).not.toContain('secret')
   })
 
-  it('stops quietly when the client disconnects', async () => {
-    const abort = new AbortController()
-    claude.streamMessage.mockImplementationOnce(async () => {
-      abort.abort()
-      throw new Anthropic.APIUserAbortError()
+  describe('client disconnect', () => {
+    it('stops quietly, and records no usage when none was received', async () => {
+      const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation()
+      const abort = new AbortController()
+      claude.streamMessage.mockImplementationOnce(async () => {
+        abort.abort()
+        throw new Anthropic.APIUserAbortError()
+      })
+
+      await ask('Hello', abort.signal)
+      expect(events).toEqual([{ type: 'text', text: '<start>' }])
+      expect(Sentry.captureException).not.toHaveBeenCalled()
+      expect(usageRows).toHaveLength(0)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('no usage recorded'))
     })
 
-    await ask('Hello', abort.signal)
-    expect(events).toEqual([{ type: 'text', text: '<start>' }])
-    expect(Sentry.captureException).not.toHaveBeenCalled()
+    it('still records the usage of a call cancelled after some streamed usage', async () => {
+      const abort = new AbortController()
+      claude.streamMessage.mockImplementationOnce(async () => {
+        abort.abort()
+        throw new AssistantModelCallError(new Anthropic.APIUserAbortError(), message([text('Bob was')], null, { input_tokens: 1000, output_tokens: 50 }))
+      })
+
+      await ask('Hello', abort.signal)
+      expect(usageRows).toEqual([expect.objectContaining({ userId: USER_ID, model: ASSISTANT_MODEL, costUsd: 0.0025 })])
+      expect(events).toEqual([{ type: 'text', text: '<start>' }])
+    })
+
+    it('keeps the next request valid after a turn left without an answer', async () => {
+      const abort = new AbortController()
+      claude.streamMessage.mockImplementationOnce(async () => {
+        abort.abort()
+        throw new Anthropic.APIUserAbortError()
+      })
+      jest.spyOn(Logger.prototype, 'warn').mockImplementation()
+      await ask('Hello', abort.signal)
+
+      responses = [message([text('Hi')], 'end_turn')]
+      await ask('Hello again')
+      // Only user and assistant messages: two user messages in a row are merged by the API
+      expect(requests[0].messages.map(({ role }) => role)).toEqual(['user', 'user'])
+      expect(events.at(-1)).toEqual({ type: 'done' })
+    })
   })
 
-  it('stores the user message as sent, with the date as a separate system message', async () => {
+  it('records the usage of a call that failed mid-stream, and reports the error', async () => {
+    const apiError = Anthropic.APIError.generate(500, { type: 'error', error: { type: 'api_error', message: 'Internal' } }, undefined, new Headers())
+    responses = [new AssistantModelCallError(apiError, message([], null))]
+
+    await ask('Hello')
+    expect(usageRows).toHaveLength(1)
+    expect(events.at(-1)).toEqual({ type: 'error', code: AssistantErrorCode.UNKNOWN })
+    expect((jest.mocked(Sentry.captureException).mock.calls[0][0] as Error).message).toContain('status 500, type api_error')
+  })
+
+  it('stores the user message as sent, with the date as a second text block', async () => {
     responses = [message([text('Hi')], 'end_turn')]
     await ask('Hello')
-    expect(stored.slice(0, 2)).toEqual([
-      { role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'Hello' }] },
-      { role: AssistantMessageRole.SYSTEM, content: [{ type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }] },
-    ])
+    expect(stored[0]).toEqual({ role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'Hello' }, { type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }] })
+    expect(requests[0].messages.map(({ role }) => role)).toEqual(['user'])
   })
 })
