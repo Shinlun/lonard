@@ -9,6 +9,7 @@ import { AssistantStatus } from './assistant-budget'
 import { AssistantClaudeClient, AssistantModelCallError, AssistantModelRequest } from './assistant-claude.client'
 import { AssistantContentBlock, AssistantMessageRole } from './assistant-conversation.entity'
 import { AssistantConversationService, AssistantMessageInput } from './assistant-conversation.service'
+import { NAVIGATE_TOOL, NAVIGATE_TOOL_NAME, resolveNavigation } from './assistant-navigation'
 import { ASSISTANT_MODEL, MessageUsage } from './assistant-pricing'
 import { ASSISTANT_COMPACTION_INSTRUCTIONS, ASSISTANT_SYSTEM_PROMPT, getDateMessage } from './assistant-prompt'
 import { ApiGet, ASSISTANT_TOOLS, AssistantToolSession, loopbackApiGet, runToolCalls } from './assistant-tools'
@@ -177,14 +178,22 @@ export class AssistantChatService {
       if (response.stop_reason === 'tool_use' && toolUses.length) {
         // Write tools only store a proposal: no Lonard data is changed before the user confirms
         const isActionTool = (toolUse: BetaToolUseBlock) => this.actionService.isActionTool(toolUse.name)
-        const [readResults, proposal] = await Promise.all([
-          runToolCalls(this.apiGet, toolUses.filter(toolUse => !isActionTool(toolUse)), session),
+        const isNavigateTool = (toolUse: BetaToolUseBlock) => toolUse.name === NAVIGATE_TOOL_NAME
+        const [readResults, proposal, navigations] = await Promise.all([
+          runToolCalls(this.apiGet, toolUses.filter(toolUse => !isActionTool(toolUse) && !isNavigateTool(toolUse)), session),
           this.actionService.propose(userId, toolUses.filter(isActionTool), session),
+          Promise.all(toolUses.filter(isNavigateTool).map(toolUse => resolveNavigation(this.apiGet, toolUse, session))),
         ])
-        const resultsById = new Map([...readResults, ...proposal.results].map(result => [result.tool_use_id, result]))
+        const resultsById = new Map([...readResults, ...proposal.results, ...navigations.map(({ result }) => result)].map(result => [result.tool_use_id, result]))
         const results = toolUses.map(({ id }) => resultsById.get(id))
         // The calls and their results are stored together, so that the history stays valid
         await this.append(userId, messages, [assistantMessage, { role: AssistantMessageRole.USER, content: toStoredBlocks(results as object[]) }])
+        // Only sent in the stream, never stored: reloading the conversation does not navigate again.
+        // One page at a time: the last valid destination wins.
+        const destination = navigations.findLast(navigation => navigation.destination)?.destination
+        if (destination && !signal.aborted) {
+          emit({ type: 'navigate', destination })
+        }
         if (proposal.action) {
           // The answer ends with the card: no request stays open while the user decides
           emit({ type: 'action', action: proposal.action })
@@ -282,7 +291,7 @@ export function buildRequest(messages: AssistantMessageInput[], actionTools: Bet
     max_tokens: MAX_OUTPUT_TOKENS,
     betas: BETAS,
     system: ASSISTANT_SYSTEM_PROMPT,
-    tools: [...ASSISTANT_TOOLS, ...actionTools],
+    tools: [...ASSISTANT_TOOLS, NAVIGATE_TOOL, ...actionTools],
     // Forcing a tool returns a 400 on this model: `auto`, with strict tools
     tool_choice: { type: 'auto' },
     // Thinking cannot be turned off on this model: effort is the control

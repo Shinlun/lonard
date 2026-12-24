@@ -64,6 +64,7 @@ export function fetchOrganizationQueryOptions(options: { pageSize: number, page:
   })
 ```
 - Use react-hook-form for form handling.
+- Each form calls `useUnsavedChanges(form.formState.isDirty)` (`app/hooks/use-unsaved-changes.ts`), so that the assistant asks before opening another page over unsaved changes.
 - Use zod for form validation.
 
 ## Guided tours

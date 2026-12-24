@@ -14,6 +14,7 @@ import { Loader2, Trash2, X } from '@lonestone/ui/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useDeleteEvent, useUpdateEvent } from '@/queries/events'
 import MemberAutocomplete from '../../members/components/member-autocomplete'
 import MemberMentionTextarea from '../../timeline/components/member-mention-textarea'
@@ -94,6 +95,7 @@ export default function EventUpdateForm({
   const initialCalendarEvent = useMemo(() => eventSchemaToCalendarEvent(event, calendars), [event, calendars])
   const defaultValues = useMemo(() => getDefaultEventFormValues(initialCalendarEvent), [initialCalendarEvent])
   const form = useForm<EventFormValues>({ defaultValues })
+  useUnsavedChanges(form.formState.isDirty)
   const [selectedGuests, setSelectedGuests] = useState<EventSchema['guests']>(event.guests)
 
   const {

@@ -1,4 +1,5 @@
 import type { AssistantActionSchema, AssistantStreamEventSchema } from '@lonestone/openapi-generator'
+import type { AssistantDestination } from '../utils/assistant-destination'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { refreshAssistantConversation, refreshAssistantStatus, refreshDataChangedByAction } from '../utils/assistant-queries'
 import { AssistantSendError, streamAssistantConfirmation, streamAssistantMessage } from '../utils/assistant-stream'
@@ -42,13 +43,20 @@ function toChatError(error: unknown): AssistantChatError {
 /**
  * The running answer: the question being answered (or the card being confirmed) and what was
  * received so far, until the stored conversation is refetched. On failure, `failedText` keeps
- * the message so that it can be sent again.
+ * the message so that it can be sent again. `onNavigate` is called for a page the assistant opens,
+ * only while the answer streams: the stored conversation has no navigation, so reloading it never
+ * navigates again.
  */
-export function useAssistantChat() {
+export function useAssistantChat({ onNavigate }: { onNavigate: (destination: AssistantDestination) => void }) {
   const [pending, setPending] = useState<PendingExchange | null>(null)
   const [error, setError] = useState<AssistantChatError | null>(null)
   const [failedText, setFailedText] = useState<string | null>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const onNavigateRef = useRef(onNavigate)
+
+  useEffect(() => {
+    onNavigateRef.current = onNavigate
+  })
 
   useEffect(() => () => abortRef.current?.abort(), [])
 
@@ -77,6 +85,9 @@ export function useAssistantChat() {
         else if (event.type === 'action') {
           hasConfirmedAction ||= event.action.id === exchange.confirmingActionId
           setPending(current => current && { ...current, action: event.action })
+        }
+        else if (event.type === 'navigate') {
+          onNavigateRef.current(event.destination)
         }
         else if (event.type === 'done') {
           isDone = true

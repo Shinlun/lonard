@@ -1301,7 +1301,7 @@ export type ReactionNotificationSchema = {
 
 /**
  * AssistantStreamEventSchema
- * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), the end of the answer, or an error that ends it.
+ * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), a page to open (only while the answer streams: never replayed), the end of the answer, or an error that ends it.
  */
 export type AssistantStreamEventSchema =
   | {
@@ -1348,6 +1348,25 @@ export type AssistantStreamEventSchema =
         expiresAt: string;
         createdAt: string;
       };
+    }
+  | {
+      type: "navigate";
+      /**
+       * AssistantDestinationSchema
+       * A page the assistant opens: a typed destination, never a URL. `genealogy` is centered on `memberId` when given.
+       */
+      destination:
+        | {
+            page: "home" | "timeline" | "calendar" | "members" | "settings";
+          }
+        | {
+            page: "member";
+            memberId: string;
+          }
+        | {
+            page: "genealogy";
+            memberId?: string;
+          };
     }
   | {
       type: "done";

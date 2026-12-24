@@ -13,6 +13,7 @@ import { Loader2, Mars, NonBinary, Venus, VenusAndMars } from '@lonestone/ui/ico
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useUpdateMember } from '@/queries/members'
 
 interface MemberGeneralInfosEditFormProps extends DialogProps {
@@ -34,6 +35,7 @@ export default function MemberGeneralInfosEditForm({ member, onOpenChange, ...pr
       deathDate: member.deathDate,
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const { mutate: updateMember, isPending, isSuccess, isError, error } = useUpdateMember(member.id)
 

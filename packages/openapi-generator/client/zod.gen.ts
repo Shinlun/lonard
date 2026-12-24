@@ -1778,7 +1778,7 @@ export const zReactionNotificationSchema = z.object({
 
 /**
  * AssistantStreamEventSchema
- * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), the end of the answer, or an error that ends it.
+ * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), a page to open (only while the answer streams: never replayed), the end of the answer, or an error that ends it.
  */
 export const zAssistantStreamEventSchema = z.union([
   z.object({
@@ -1842,6 +1842,32 @@ export const zAssistantStreamEventSchema = z.union([
       expiresAt: z.string(),
       createdAt: z.string(),
     }),
+  }),
+  z.object({
+    type: z.literal("navigate"),
+    destination: z.union([
+      z.object({
+        page: z.enum(["home", "timeline", "calendar", "members", "settings"]),
+      }),
+      z.object({
+        page: z.literal("member"),
+        memberId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+      z.object({
+        page: z.literal("genealogy"),
+        memberId: z.optional(
+          z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        ),
+      }),
+    ]),
   }),
   z.object({
     type: z.literal("done"),

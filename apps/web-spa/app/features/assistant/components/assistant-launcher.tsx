@@ -1,7 +1,21 @@
+import type { AssistantDestination } from '../utils/assistant-destination'
+import { Button } from '@lonestone/ui/components/primitives/button'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@lonestone/ui/components/primitives/dialog'
 import { cn } from '@lonestone/ui/lib/utils'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
+import { hasUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useAssistantChat } from '../hooks/use-assistant-chat'
+import { getDestinationPath } from '../utils/assistant-destination'
 import { useAssistantStatus } from '../utils/assistant-queries'
 import { AssistantPanel } from './assistant-panel'
 
@@ -9,12 +23,40 @@ import { AssistantPanel } from './assistant-panel'
  * The ✨ button and the chat panel. Mounted in the main layout, outside the `Outlet`, so that the
  * panel and a running answer survive navigation. Hidden during a guided tour (driver.js puts
  * `driver-active` on the body) and when the assistant is disabled.
+ *
+ * Pages the assistant opens: on mobile, where the panel covers the screen, it closes so that the
+ * page is visible; on desktop, it stays open. A page with unsaved changes is only left once the
+ * user agrees.
  */
 export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
   const { t } = useTranslation('translation', { keyPrefix: 'assistant' })
   const [isOpen, setIsOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const chat = useAssistantChat()
+  const navigate = useNavigate()
+  const [pendingPath, setPendingPath] = useState<string | null>(null)
+
+  const openPath = (path: string) => {
+    setPendingPath(null)
+    navigate(path)
+    // Same breakpoint as the panel (`lg`), below which it covers the page
+    if (!window.matchMedia('(min-width: 64rem)').matches) {
+      setIsOpen(false)
+    }
+  }
+
+  const handleNavigate = (destination: AssistantDestination) => {
+    const path = getDestinationPath(destination)
+    if (!path) {
+      return
+    }
+    if (hasUnsavedChanges()) {
+      setPendingPath(path)
+      return
+    }
+    openPath(path)
+  }
+
+  const chat = useAssistantChat({ onNavigate: handleNavigate })
   const { data: status } = useAssistantStatus(isEnabled)
 
   if (!status || status.status === 'disabled') {
@@ -56,6 +98,23 @@ export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
               </span>
             </button>
           )}
+
+      <Dialog open={pendingPath !== null} onOpenChange={isDialogOpen => !isDialogOpen && setPendingPath(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('leave-page.title')}</DialogTitle>
+            <DialogDescription>{t('leave-page.description')}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="outline">{t('leave-page.stay')}</Button>
+            </DialogClose>
+            <Button type="button" variant="destructive" onClick={() => pendingPath && openPath(pendingPath)}>
+              {t('leave-page.leave')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
