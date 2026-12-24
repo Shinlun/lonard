@@ -139,7 +139,7 @@ describe('assistant tools', () => {
     })
     const [result] = await runToolCalls(apiGet, [toolUse('get_member', { memberId: '00000000-0000-4000-8000-00000000000b' })], { cookie: 'session' })
     const member = JSON.parse(result.content as string)
-    expect(member).toEqual(expect.objectContaining({ name: 'Bob Martin (Bobby)', birthDate: '1980-03-04', parents: [{ id: '00000000-0000-4000-8000-00000000000a', name: 'Ann Martin' }] }))
+    expect(member).toEqual(expect.objectContaining({ name: 'Bob Martin (Bobby)', birthDate: '1980-03-04', hasAccount: true, parents: [{ id: '00000000-0000-4000-8000-00000000000a', name: 'Ann Martin', relationId: 'relation-2', startedAt: null, endedAt: null }] }))
     expect(member).not.toHaveProperty('authUser')
     expect(member).not.toHaveProperty('relations')
     expect(apiGet).toHaveBeenCalledWith('/members/00000000-0000-4000-8000-00000000000b', { cookie: 'session' })

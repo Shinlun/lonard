@@ -1,6 +1,6 @@
 import type { BetaTool, BetaToolResultBlockParam, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import type { EventDto, EventMemberDto } from '../events/contracts/events.contract'
-import type { GenealogyTreeDto, MemberDto, PaginatedMemberDto } from '../members/contracts/members.contract'
+import type { GenealogyTreeDto, MemberDto, MemberRelationDto, PaginatedMemberDto } from '../members/contracts/members.contract'
 import { z } from 'zod'
 import { config } from '../../config/env.config'
 import { API_PREFIX } from '../../openapi'
@@ -29,7 +29,7 @@ export const ASSISTANT_TOOLS: BetaTool[] = [
   },
   {
     name: 'get_member',
-    description: 'Gets the details of one member: names, birth and death dates, contact details, parents, spouse, partners, children and siblings.',
+    description: 'Gets the details of one member: names, birth and death dates, contact details, whether they have an account, parents, spouse, partners, children and siblings. Parents, spouse, partners and children come with the relationId of their link and its dates.',
     strict: true,
     input_schema: {
       type: 'object',
@@ -151,6 +151,11 @@ function toRelative(relation: { member: { id: string, firstName: string, lastNam
   return { id: relation.member.id, name: name(relation.member) }
 }
 
+/** A parent, child, spouse or partner, with the id of the relation (for the write tools) and its dates. */
+function toLinkedRelative(relation: MemberRelationDto) {
+  return { ...toRelative(relation), relationId: relation.id, startedAt: date(relation.startedAt), endedAt: date(relation.endedAt) }
+}
+
 function toMemberDetails(member: MemberDto) {
   return {
     ...toMemberSummary(member),
@@ -158,10 +163,12 @@ function toMemberDetails(member: MemberDto) {
     address: [member.address, member.zip, member.city, member.country].filter(Boolean).join(', ') || null,
     phoneNumber: member.phoneNumber ?? null,
     email: member.email || null,
-    parents: member.parents?.map(toRelative) ?? [],
-    spouse: member.spouse ? toRelative(member.spouse) : null,
-    partners: member.partners?.map(toRelative) ?? [],
-    children: member.children?.map(toRelative) ?? [],
+    hasAccount: !!member.authUser,
+    parents: member.parents?.map(toLinkedRelative) ?? [],
+    spouse: member.spouse ? toLinkedRelative(member.spouse) : null,
+    partners: member.partners?.map(toLinkedRelative) ?? [],
+    children: member.children?.map(toLinkedRelative) ?? [],
+    // Their relation is with a parent, not with the member
     siblings: member.siblings?.map(toRelative) ?? [],
   }
 }
