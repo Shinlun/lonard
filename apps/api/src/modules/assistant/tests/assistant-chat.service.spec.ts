@@ -4,8 +4,10 @@ import { ConflictException, HttpException, Logger, NotFoundException } from '@ne
 import * as Sentry from '@sentry/node'
 import { config } from '../../../config/env.config'
 import { createMemberAction } from '../actions/create-member.action'
+import { AssistantAccountLock } from '../assistant-account-lock'
 import { AssistantActionStatus } from '../assistant-action.entity'
 import { AssistantActionService, PROPOSAL_SAVED_RESULT } from '../assistant-action.service'
+import { AssistantCredential, AssistantKeySource, getAssistantApiKey } from '../assistant-api-key'
 import { AssistantChatService, COMPACTION_TRIGGER_INPUT_TOKENS, MAX_MODEL_CALLS_PER_ANSWER } from '../assistant-chat.service'
 import { AssistantModelCallError, AssistantModelRequest } from '../assistant-claude.client'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
@@ -39,7 +41,7 @@ function setNow(date: string) {
 
 describe('assistantChatService', () => {
   /** The usage table, summed by the real AssistantService. */
-  let usageRows: { userId: string, createdAt: Date, costUsd: number }[]
+  let usageRows: { userId: string, createdAt: Date, costUsd: number, keySource?: AssistantKeySource }[]
   const em = {
     create: (_entity: unknown, data: object) => data,
     persistAndFlush: async (row: (typeof usageRows)[number]) => {
@@ -47,17 +49,25 @@ describe('assistantChatService', () => {
     },
     createQueryBuilder: () => ({
       select: () => ({
-        where: (where: { createdAt: { $gte: Date, $lt: Date }, userId?: string }) => ({
+        where: (where: { createdAt: { $gte: Date, $lt: Date }, userId?: string, keySource: AssistantKeySource }) => ({
           execute: async () => ({
             total: usageRows
-              .filter(row => row.createdAt >= where.createdAt.$gte && row.createdAt < where.createdAt.$lt && (!where.userId || row.userId === where.userId))
+              .filter(row => row.createdAt >= where.createdAt.$gte && row.createdAt < where.createdAt.$lt && (!where.userId || row.userId === where.userId) && (row.keySource ?? AssistantKeySource.COMMON) === where.keySource)
               .reduce((sum, row) => sum + row.costUsd, 0),
           }),
         }),
       }),
     }),
   }
-  const assistantService = new AssistantService(em as never)
+  /** The personal key of each account; the others use the common key */
+  let personalKeys: Map<string, string>
+  const apiKeyService = {
+    getCredential: async (userId: string): Promise<AssistantCredential> => {
+      const apiKey = personalKeys.get(userId)
+      return apiKey ? { source: AssistantKeySource.PERSONAL, apiKey, lastFour: apiKey.slice(-4) } : { source: AssistantKeySource.COMMON, apiKey: getAssistantApiKey() }
+    },
+  }
+  const assistantService = new AssistantService(em as never, apiKeyService as never)
 
   let stored: AssistantMessageInput[]
   const conversationService = {
@@ -71,7 +81,7 @@ describe('assistantChatService', () => {
   /** Copies of the requests: the service keeps appending to its messages array. */
   let requests: AssistantModelRequest[]
   const claude = {
-    streamMessage: jest.fn(async (request: AssistantModelRequest, onText: (text: string) => void) => {
+    streamMessage: jest.fn(async (request: AssistantModelRequest, _apiKey: string | undefined, onText: (text: string) => void) => {
       requests.push(structuredClone(request))
       const response = responses.shift()
       if (!response) {
@@ -108,6 +118,7 @@ describe('assistantChatService', () => {
       monthlyBudgetUsd: 100,
       userMonthlyBudgetUsd: 20,
       budgetResetDay: 1,
+      keyEncryptionSecret: 'x'.repeat(32),
       ...assistant,
     })
     jest.replaceProperty(config, 'env', env)
@@ -118,6 +129,7 @@ describe('assistantChatService', () => {
     setNow('2026-03-15T12:00:00Z')
     mockConfig()
     usageRows = []
+    personalKeys = new Map()
     stored = []
     responses = []
     requests = []
@@ -125,7 +137,7 @@ describe('assistantChatService', () => {
     actionStore = createActionStore()
     apiRequest.mockImplementation(async (method, _path, _session, body) => ({ status: 200, body: method === 'GET' ? { id: MEMBER_ID, firstName: 'Lucy' } : body }))
     const actionService = new AssistantActionService(actionStore.em as never, [renameMemberAction], apiRequest)
-    service = new AssistantChatService(assistantService, conversationService as never, actionService, claude as never, apiGet)
+    service = new AssistantChatService(assistantService, conversationService as never, actionService, claude as never, new AssistantAccountLock(), apiGet)
   })
 
   afterEach(() => {
@@ -334,6 +346,70 @@ describe('assistantChatService', () => {
     expect(reported.message).not.toContain('secret')
   })
 
+  describe('with a personal key', () => {
+    const PERSONAL_KEY = 'sk-ant-api03-personal-key-wxyz'
+    beforeEach(() => {
+      personalKeys.set(USER_ID, PERSONAL_KEY)
+    })
+
+    it('answers right away when a limit was reached, with the account\'s key, and stores the usage apart', async () => {
+      mockConfig({ userMonthlyBudgetUsd: 0.005, monthlyBudgetUsd: 0.005 })
+      usageRows.push({ userId: USER_ID, createdAt: new Date('2026-03-10T00:00:00Z'), costUsd: 0.005 })
+      responses = [message([text('Hi')], 'end_turn')]
+
+      await ask('Hello')
+      expect(events.at(-1)).toEqual({ type: 'done' })
+      expect(claude.streamMessage.mock.calls[0][1]).toBe(PERSONAL_KEY)
+      expect(usageRows.at(-1)).toMatchObject({ userId: USER_ID, keySource: AssistantKeySource.PERSONAL })
+      // The common consumption is unchanged
+      expect((await assistantService.getBudgetUsage(USER_ID)).totalCostUsd).toBe(0.005)
+    })
+
+    it('works without a common key', async () => {
+      mockConfig({ anthropicApiKey: undefined })
+      responses = [message([text('Hi')], 'end_turn')]
+      await ask('Hello')
+      expect(events.at(-1)).toEqual({ type: 'done' })
+    })
+
+    it('uses the account\'s key for every call of the answer, never another account\'s', async () => {
+      personalKeys.set('bob', 'sk-ant-api03-bob-key-1234')
+      apiGet.mockResolvedValue({ status: 200, body: { data: [], meta: { offset: 0, pageSize: 10, itemCount: 0, hasMore: false } } })
+      responses = [message([toolUse('call-1', 'search_members', { query: 'Bob' })], 'tool_use'), message([text('No Bob.')], 'end_turn')]
+      await ask('Who is Bob?')
+
+      personalKeys.delete(USER_ID)
+      responses = [message([text('Hi')], 'end_turn')]
+      await ask('Hello')
+      expect(claude.streamMessage.mock.calls.map(([, apiKey]) => apiKey)).toEqual([PERSONAL_KEY, PERSONAL_KEY, 'test-key'])
+    })
+
+    it.each([
+      [401, 'authentication_error', 'invalid x-api-key', AssistantErrorCode.PERSONAL_KEY_REFUSED],
+      [403, 'permission_error', 'not allowed', AssistantErrorCode.PERSONAL_KEY_REFUSED],
+      [402, 'billing_error', 'Your credit balance is too low', AssistantErrorCode.PERSONAL_KEY_NO_CREDIT],
+      [400, 'invalid_request_error', 'Your credit balance is too low to access the API', AssistantErrorCode.PERSONAL_KEY_NO_CREDIT],
+    ])('ends with a dedicated error when Anthropic answers %i, without trying the common key', async (status, type, errorMessage, code) => {
+      jest.spyOn(Logger.prototype, 'warn').mockImplementation()
+      responses = [Anthropic.APIError.generate(status, { type: 'error', error: { type, message: errorMessage } }, undefined, new Headers())]
+
+      await ask('Hello')
+      expect(events.at(-1)).toEqual({ type: 'error', code })
+      expect(claude.streamMessage).toHaveBeenCalledTimes(1)
+      expect(claude.streamMessage.mock.calls[0][1]).toBe(PERSONAL_KEY)
+      // The account's key problem is not an incident of the common key
+      expect(Sentry.captureMessage).not.toHaveBeenCalled()
+      expect(Sentry.captureException).not.toHaveBeenCalled()
+    })
+
+    it('applies the limits again once the key is deleted', async () => {
+      mockConfig({ userMonthlyBudgetUsd: 0.005 })
+      usageRows.push({ userId: USER_ID, createdAt: new Date('2026-03-10T00:00:00Z'), costUsd: 0.005 })
+      personalKeys.delete(USER_ID)
+      await expect(ask('Hello')).rejects.toEqual(new HttpException('ASSISTANT_LIMIT_REACHED', 429))
+    })
+  })
+
   describe('client disconnect', () => {
     it('stops quietly, and records no usage when none was received', async () => {
       const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation()
@@ -519,7 +595,7 @@ describe('assistantChatService', () => {
     it('creates a baby with both parents and transfers the management: "Maria and Bernardo just had a baby girl"', async () => {
       const family = mockFamilyApi()
       apiGet.mockImplementation((path, session) => family.request('GET', path, session))
-      service = new AssistantChatService(assistantService, conversationService as never, new AssistantActionService(actionStore.em as never, [createMemberAction], family.request), claude as never, apiGet)
+      service = new AssistantChatService(assistantService, conversationService as never, new AssistantActionService(actionStore.em as never, [createMemberAction], family.request), claude as never, new AssistantAccountLock(), apiGet)
       const familyWrites = () => family.request.mock.calls.filter(([method]) => method !== 'GET').map(([method, path, , body]) => [method, path, body])
 
       responses = [

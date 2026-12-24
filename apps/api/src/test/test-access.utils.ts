@@ -47,7 +47,7 @@ export async function createAccessTestApp(options: {
   return app
 }
 
-export function requestAs(app: INestApplication, user: TestSessionUser | null, method: 'get' | 'post' | 'patch' | 'delete', url: string) {
+export function requestAs(app: INestApplication, user: TestSessionUser | null, method: 'get' | 'post' | 'put' | 'patch' | 'delete', url: string) {
   const request = supertest(app.getHttpServer())[method](url)
   return user ? request.set('x-test-user-id', user.id) : request
 }

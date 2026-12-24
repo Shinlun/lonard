@@ -325,7 +325,9 @@ Configure it in `apps/api/.env` (see `apps/api/.env.example`):
 | `ASSISTANT_MONTHLY_BUDGET_USD` | `100` | Budget per period for all accounts together |
 | `ASSISTANT_USER_MONTHLY_BUDGET_USD` | `20` | Budget per period for each account |
 | `ASSISTANT_BUDGET_RESET_DAY` | `1` | Day of the month a period starts (the last day in shorter months) |
+| `ASSISTANT_KEY_ENCRYPTION_SECRET` | none | At least 32 characters. Encrypts the personal Anthropic keys of the accounts. Without it, personal keys are unavailable |
 
 - Create the key in a Claude Console workspace of its own, with a spend limit as a safety net.
 - Consumption is counted per database. If several environments share the same credits, split the budget between them.
 - With `NODE_ENV=demo`, Claude is never called.
+- Each account can add its own Claude Console key (`sk-ant-api...`). With it, the account's and the common limits do not apply to that account and its usage is not counted in them. Changing `ASSISTANT_KEY_ENCRYPTION_SECRET` makes the stored keys unusable: those accounts use the common key until they add theirs again.

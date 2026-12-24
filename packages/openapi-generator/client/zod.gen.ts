@@ -3,6 +3,14 @@
 import { z } from "zod";
 
 /**
+ * SetAssistantApiKeySchema
+ * A personal Claude Console API key (`sk-ant-api...`). Subscription tokens (`sk-ant-oat...`) are refused.
+ */
+export const zSetAssistantApiKeySchema = z.object({
+  apiKey: z.string().min(1).max(500),
+});
+
+/**
  * SendAssistantMessageSchema
  * A message to the assistant. The answer is streamed as server-sent events (AssistantStreamEventSchema).
  */
@@ -445,12 +453,15 @@ export const zRemoveReactionSchema = z.object({
 
 /**
  * AssistantStatusSchema
- * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.
  */
 export const zAssistantStatusSchema = z.object({
   status: z.enum(["available", "limit_reached", "demo", "disabled"]),
   usagePercent: z.int().gte(0).lte(100),
   resetAt: z.string(),
+  keySource: z.enum(["personal", "common"]),
+  keyLastFour: z.union([z.string().length(4), z.null()]),
+  isPersonalKeyAvailable: z.boolean(),
 });
 
 /**
@@ -1840,6 +1851,8 @@ export const zAssistantStreamEventSchema = z.union([
     code: z.enum([
       "limit_reached",
       "credits_exhausted",
+      "personal_key_refused",
+      "personal_key_no_credit",
       "refusal",
       "too_long",
       "tool_input_failed",
@@ -2772,9 +2785,30 @@ export const zAssistantControllerGetStatusData = z.object({
 });
 
 /**
- * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100.
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.
  */
 export const zAssistantControllerGetStatusResponse = zAssistantStatusSchema;
+
+export const zAssistantControllerDeleteApiKeyData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAssistantControllerDeleteApiKeyResponse = z.void();
+
+export const zAssistantControllerSetApiKeyData = z.object({
+  body: z.object({
+    apiKey: z.string().min(1).max(500),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.
+ */
+export const zAssistantControllerSetApiKeyResponse = zAssistantStatusSchema;
 
 export const zAssistantControllerDeleteConversationData = z.object({
   body: z.optional(z.never()),

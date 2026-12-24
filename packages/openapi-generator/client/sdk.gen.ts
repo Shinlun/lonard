@@ -99,6 +99,10 @@ import type {
   ReactionsControllerCreateResponses,
   AssistantControllerGetStatusData,
   AssistantControllerGetStatusResponses,
+  AssistantControllerDeleteApiKeyData,
+  AssistantControllerDeleteApiKeyResponses,
+  AssistantControllerSetApiKeyData,
+  AssistantControllerSetApiKeyResponses,
   AssistantControllerDeleteConversationData,
   AssistantControllerDeleteConversationResponses,
   AssistantControllerGetConversationData,
@@ -828,6 +832,40 @@ export const assistantControllerGetStatus = <
   >({
     url: "/api/assistant/status",
     ...options,
+  });
+};
+
+export const assistantControllerDeleteApiKey = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerDeleteApiKeyData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).delete<
+    AssistantControllerDeleteApiKeyResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/api-key",
+    ...options,
+  });
+};
+
+export const assistantControllerSetApiKey = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerSetApiKeyData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).put<
+    AssistantControllerSetApiKeyResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/api-key",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };
 
