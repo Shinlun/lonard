@@ -309,6 +309,49 @@
       "description": "Rivedi i tour guidati dell’applicazione.",
       "button": "Rivedi i tour",
       "error": "Impossibile riavviare i tour"
+    },
+    "assistant": {
+      "title": "Assistente",
+      "description": "Per impostazione predefinita, Lonard usa la chiave comune della famiglia, con limiti di utilizzo. Puoi usare la tua chiave API Claude Console: i limiti non si applicano più a te.",
+      "billing": "L'utilizzo viene allora addebitato sul tuo account Anthropic. Lì puoi impostare un limite di spesa.",
+      "subscription-warning": "Un token di abbonamento Claude (Pro o Max, che inizia con sk-ant-oat) non funziona: crea una chiave API che inizia con sk-ant-api.",
+      "console-link": "Crea una chiave nella Claude Console",
+      "current-key": "Viene usata la tua chiave che termina con {{lastFour}}.",
+      "no-key": "Viene usata la chiave comune della famiglia.",
+      "add-label": "La tua chiave API",
+      "replace-label": "Nuova chiave API",
+      "add": "Aggiungi",
+      "replace": "Sostituisci",
+      "delete": "Elimina la mia chiave",
+      "added": "La tua chiave API è stata aggiunta.",
+      "replaced": "La tua chiave API è stata sostituita.",
+      "deleted": "La tua chiave API è stata eliminata.",
+      "confirm": {
+        "cancel": "Annulla",
+        "add": {
+          "title": "Usare questa chiave API?",
+          "description": "Lonard verifica la chiave con Anthropic. La conversazione attuale con l'assistente verrà eliminata e ne inizierà una nuova.",
+          "confirm": "Aggiungi la chiave"
+        },
+        "replace": {
+          "title": "Sostituire la tua chiave API?",
+          "description": "Lonard verifica la nuova chiave con Anthropic. La conversazione attuale con l'assistente verrà eliminata e ne inizierà una nuova.",
+          "confirm": "Sostituisci la chiave"
+        },
+        "delete": {
+          "title": "Eliminare la tua chiave API?",
+          "description": "Si applicheranno di nuovo la chiave comune della famiglia e i suoi limiti. La conversazione attuale con l'assistente verrà eliminata e ne inizierà una nuova.",
+          "confirm": "Elimina la chiave"
+        }
+      },
+      "errors": {
+        "ASSISTANT_API_KEY_INVALID_FORMAT": "Questa non è una chiave API Claude Console. Inizia con sk-ant-api.",
+        "ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN": "Questo è un token di abbonamento Claude, che qui non funziona. Crea una chiave API nella Claude Console.",
+        "ASSISTANT_API_KEY_INVALID": "Anthropic ha rifiutato questa chiave. Controlla che sia corretta e ancora attiva.",
+        "ASSISTANT_API_KEY_CHECK_FAILED": "Non è stato possibile verificare la chiave con Anthropic. Riprova più tardi.",
+        "ASSISTANT_BUSY": "Una risposta dell'assistente è in corso. Riprova quando è terminata.",
+        "UNKNOWN": "Qualcosa è andato storto. Riprova."
+      }
     }
   },
   "upcoming-events": {
@@ -712,7 +755,9 @@
       "unavailable": "L'assistente non è disponibile.",
       "network": "Impossibile inviare il messaggio. Controlla la connessione.",
       "action_expired": "Questa scheda è scaduta: nulla è stato modificato.",
-      "action_not_pending": "Questa scheda non può più essere confermata."
+      "action_not_pending": "Questa scheda non può più essere confermata.",
+      "personal_key_refused": "La tua chiave API è stata rifiutata da Anthropic. Controllala o sostituiscila nelle impostazioni.",
+      "personal_key_no_credit": "Il tuo account Anthropic non ha più credito. Aggiungi credito nella Claude Console o cambia chiave nelle impostazioni."
     },
     "action": {
       "types": {
@@ -782,6 +827,8 @@
       "description": "L’assistente vuole aprire un’altra pagina, ma questa contiene modifiche non salvate. Andranno perse se la lasci.",
       "stay": "Resta sulla pagina",
       "leave": "Lascia la pagina"
-    }
+    },
+    "personal-key": "La tua chiave API",
+    "open-settings": "Apri le impostazioni"
   }
 }

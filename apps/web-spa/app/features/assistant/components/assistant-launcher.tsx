@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from '@lonestone/ui/components/primitives/dialog'
 import { cn } from '@lonestone/ui/lib/utils'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { hasUnsavedChanges } from '@/hooks/use-unsaved-changes'
@@ -58,6 +58,15 @@ export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
 
   const chat = useAssistantChat({ onNavigate: handleNavigate })
   const { data: status } = useAssistantStatus(isEnabled)
+  const keyIdentity = status ? `${status.keySource}:${status.keyLastFour ?? ''}` : null
+  const { reset } = chat
+
+  // A key change (in Settings) starts a new conversation: the error of the old key goes with it
+  useEffect(() => {
+    if (keyIdentity !== null) {
+      reset()
+    }
+  }, [keyIdentity, reset])
 
   if (!status || status.status === 'disabled') {
     return null

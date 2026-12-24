@@ -1,11 +1,21 @@
+import { KeyRound } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { useTranslation } from 'react-i18next'
 
 /** The higher of the account's and the common consumption only: never amounts or which limit. */
 const HIGH_USAGE_PERCENT = 80
 
-export function AssistantUsageGauge({ usagePercent }: { usagePercent: number }) {
+/** With a personal key, the limits do not apply: no gauge, only which key answers. */
+export function AssistantUsageGauge({ usagePercent, hasPersonalKey }: { usagePercent: number, hasPersonalKey: boolean }) {
   const { t } = useTranslation('translation', { keyPrefix: 'assistant' })
+  if (hasPersonalKey) {
+    return (
+      <div className="flex items-center gap-1.5 px-4 py-1.5 text-xs text-muted-foreground">
+        <KeyRound className="size-3" aria-hidden="true" />
+        <span>{t('personal-key')}</span>
+      </div>
+    )
+  }
   const isHigh = usagePercent >= HIGH_USAGE_PERCENT
   const label = t('usage', { percent: usagePercent })
 

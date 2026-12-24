@@ -309,6 +309,49 @@
       "description": "Rejouez les visites guidées de l’application.",
       "button": "Rejouer les visites",
       "error": "Impossible de relancer les visites"
+    },
+    "assistant": {
+      "title": "Assistant",
+      "description": "Par défaut, Lonard utilise la clé commune de la famille, avec des limites d'usage. Vous pouvez utiliser votre propre clé API Claude Console : les limites ne s'appliquent plus à vous.",
+      "billing": "L'usage est alors facturé sur votre compte Anthropic. Vous pouvez y fixer une limite de dépense.",
+      "subscription-warning": "Un jeton d'abonnement Claude (Pro ou Max, commençant par sk-ant-oat) ne fonctionne pas : créez une clé API commençant par sk-ant-api.",
+      "console-link": "Créer une clé dans la Claude Console",
+      "current-key": "Votre clé se terminant par {{lastFour}} est utilisée.",
+      "no-key": "La clé commune de la famille est utilisée.",
+      "add-label": "Votre clé API",
+      "replace-label": "Nouvelle clé API",
+      "add": "Ajouter",
+      "replace": "Remplacer",
+      "delete": "Supprimer ma clé",
+      "added": "Votre clé API a été ajoutée.",
+      "replaced": "Votre clé API a été remplacée.",
+      "deleted": "Votre clé API a été supprimée.",
+      "confirm": {
+        "cancel": "Annuler",
+        "add": {
+          "title": "Utiliser cette clé API ?",
+          "description": "Lonard vérifie la clé auprès d'Anthropic. Votre conversation actuelle avec l'assistant sera supprimée et une nouvelle commencera.",
+          "confirm": "Ajouter la clé"
+        },
+        "replace": {
+          "title": "Remplacer votre clé API ?",
+          "description": "Lonard vérifie la nouvelle clé auprès d'Anthropic. Votre conversation actuelle avec l'assistant sera supprimée et une nouvelle commencera.",
+          "confirm": "Remplacer la clé"
+        },
+        "delete": {
+          "title": "Supprimer votre clé API ?",
+          "description": "La clé commune de la famille et ses limites s'appliqueront de nouveau. Votre conversation actuelle avec l'assistant sera supprimée et une nouvelle commencera.",
+          "confirm": "Supprimer la clé"
+        }
+      },
+      "errors": {
+        "ASSISTANT_API_KEY_INVALID_FORMAT": "Ce n'est pas une clé API Claude Console. Elle commence par sk-ant-api.",
+        "ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN": "C'est un jeton d'abonnement Claude, qui ne fonctionne pas ici. Créez une clé API dans la Claude Console.",
+        "ASSISTANT_API_KEY_INVALID": "Anthropic a refusé cette clé. Vérifiez qu'elle est correcte et toujours active.",
+        "ASSISTANT_API_KEY_CHECK_FAILED": "La clé n'a pas pu être vérifiée auprès d'Anthropic. Réessayez plus tard.",
+        "ASSISTANT_BUSY": "Une réponse de l'assistant est en cours. Réessayez une fois qu'elle est terminée.",
+        "UNKNOWN": "Une erreur est survenue. Réessayez."
+      }
     }
   },
   "upcoming-events": {
@@ -712,7 +755,9 @@
       "unavailable": "L'assistant n'est pas disponible.",
       "network": "Le message n'a pas pu être envoyé. Vérifiez votre connexion.",
       "action_expired": "Cette carte a expiré : rien n’a été modifié.",
-      "action_not_pending": "Cette carte ne peut plus être confirmée."
+      "action_not_pending": "Cette carte ne peut plus être confirmée.",
+      "personal_key_refused": "Votre clé API a été refusée par Anthropic. Vérifiez-la ou remplacez-la dans les paramètres.",
+      "personal_key_no_credit": "Votre compte Anthropic n'a plus de crédit. Ajoutez du crédit dans la Claude Console ou changez de clé dans les paramètres."
     },
     "action": {
       "types": {
@@ -782,6 +827,8 @@
       "description": "L’assistant veut ouvrir une autre page, mais celle-ci contient des modifications non enregistrées. Elles seront perdues si vous la quittez.",
       "stay": "Rester sur la page",
       "leave": "Quitter la page"
-    }
+    },
+    "personal-key": "Votre clé API",
+    "open-settings": "Ouvrir les paramètres"
   }
 }
