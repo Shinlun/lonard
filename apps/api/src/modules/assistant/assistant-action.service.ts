@@ -4,8 +4,8 @@ import { EntityManager } from '@mikro-orm/postgresql'
 import { ConflictException, Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common'
 import { addMinutes } from 'date-fns'
 import { ASSISTANT_ACTION_DEFINITIONS } from './assistant-action-definitions'
-import { AssistantAction, AssistantActionReason, AssistantActionStatus, AssistantActionStepResult, AssistantActionStepStatus } from './assistant-action.entity'
-import { assertNoForbiddenFields, AssistantActionDefinition, AssistantActionStepError, createActionApi } from './assistant-actions'
+import { AssistantAction, AssistantActionLink, AssistantActionReason, AssistantActionStatus, AssistantActionStepResult, AssistantActionStepStatus } from './assistant-action.entity'
+import { assertNoForbiddenFields, AssistantActionDefinition, AssistantActionStep, AssistantActionStepError, createActionApi } from './assistant-actions'
 import { AssistantConversation } from './assistant-conversation.entity'
 import { ASSISTANT_NOTE_PREFIX } from './assistant-prompt'
 import { ApiRequest, AssistantToolError, AssistantToolSession, loopbackApiRequest } from './assistant-tools'
@@ -220,8 +220,10 @@ export class AssistantActionService {
     const outputs: Record<string, unknown> = {}
     for (const [index, step] of definition.steps.entries()) {
       try {
-        outputs[step.name] = await step.run(payload, api, outputs)
-        steps.push({ name: step.name, status: AssistantActionStepStatus.DONE })
+        const output = await step.run(payload, api, outputs)
+        outputs[step.name] = output
+        const link = getStepLink(step, output)
+        steps.push({ name: step.name, status: AssistantActionStepStatus.DONE, ...(link ? { link } : {}) })
         await this.saveSteps(action, [...steps, ...notRun(stepNames.slice(index + 1))])
       }
       catch (error) {
@@ -257,6 +259,16 @@ export class AssistantActionService {
     const updatedAt = new Date()
     await this.em.nativeUpdate(AssistantAction, { id: action.id }, { status, reason, steps, updatedAt })
     return toActionDto({ ...action, status, reason, steps })
+  }
+}
+
+/** The link of a done step. A step whose output has no usable link stays done, without one. */
+function getStepLink(step: AssistantActionStep, output: unknown): AssistantActionLink | null {
+  try {
+    return step.link?.(output) ?? null
+  }
+  catch {
+    return null
   }
 }
 

@@ -275,7 +275,7 @@ export type AssistantStatusSchema = {
 
 /**
  * AssistantConversationSchema
- * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.
  */
 export type AssistantConversationSchema = {
   messages: Array<{
@@ -283,6 +283,35 @@ export type AssistantConversationSchema = {
     role: "user" | "assistant";
     text: string;
     createdAt: string;
+  }>;
+  actions: Array<{
+    id: string;
+    type: string;
+    status: "pending" | "running" | "done" | "cancelled" | "expired" | "failed";
+    reason:
+      | ("cancelled_by_user" | "replaced" | "data_changed" | "step_failed")
+      | null;
+    card: {
+      isDestructive: boolean;
+      fields: Array<{
+        name: string;
+        oldValue?: string | null;
+        newValue: string | null;
+      }>;
+      alsoDeleted: Array<string>;
+    };
+    steps: Array<{
+      name: string;
+      status: "done" | "failed" | "not_run";
+      error?: string;
+      link?: {
+        type: "member";
+        id: string;
+      };
+    }>;
+    expiresAt: string;
+    createdAt: string;
+    afterMessageId: string | null;
   }>;
 };
 
@@ -310,6 +339,10 @@ export type AssistantActionSchema = {
     name: string;
     status: "done" | "failed" | "not_run";
     error?: string;
+    link?: {
+      type: "member";
+      id: string;
+    };
   }>;
   expiresAt: string;
   createdAt: string;
@@ -1296,6 +1329,10 @@ export type AssistantStreamEventSchema =
           name: string;
           status: "done" | "failed" | "not_run";
           error?: string;
+          link?: {
+            type: "member";
+            id: string;
+          };
         }>;
         expiresAt: string;
         createdAt: string;
@@ -2458,7 +2495,7 @@ export type AssistantControllerGetConversationData = {
 
 export type AssistantControllerGetConversationResponses = {
   /**
-   * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+   * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.
    */
   200: AssistantConversationSchema;
 };

@@ -1,5 +1,5 @@
 import z from 'zod'
-import { AssistantActionReason, AssistantActionStatus, AssistantActionStepStatus } from '../assistant-action.entity'
+import { AssistantActionLinkType, AssistantActionReason, AssistantActionStatus, AssistantActionStepStatus } from '../assistant-action.entity'
 import { AssistantStatus } from '../assistant-budget'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
 
@@ -13,20 +13,6 @@ export const assistantStatusSchema = z.object({
 })
 
 export type AssistantStatusDto = z.infer<typeof assistantStatusSchema>
-
-export const assistantConversationSchema = z.object({
-  messages: z.array(z.object({
-    id: z.uuid(),
-    role: z.enum(AssistantMessageRole),
-    text: z.string(),
-    createdAt: z.coerce.date(),
-  })),
-}).meta({
-  title: 'AssistantConversationSchema',
-  description: 'The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.',
-})
-
-export type AssistantConversationDto = z.infer<typeof assistantConversationSchema>
 
 /** Longest message a user can send, in characters. */
 export const ASSISTANT_MESSAGE_MAX_LENGTH = 4000
@@ -67,7 +53,13 @@ export const assistantActionSchema = z.object({
     fields: z.array(z.object({ name: z.string(), oldValue: z.string().nullable().optional(), newValue: z.string().nullable() })),
     alsoDeleted: z.array(z.string()),
   }),
-  steps: z.array(z.object({ name: z.string(), status: z.enum(AssistantActionStepStatus), error: z.string().optional() })),
+  steps: z.array(z.object({
+    name: z.string(),
+    status: z.enum(AssistantActionStepStatus),
+    error: z.string().optional(),
+    /** What a done step created, for example the member to open */
+    link: z.object({ type: z.enum(AssistantActionLinkType), id: z.uuid() }).optional(),
+  })),
   expiresAt: z.coerce.date(),
   createdAt: z.coerce.date(),
 }).meta({
@@ -76,6 +68,23 @@ export const assistantActionSchema = z.object({
 })
 
 export type AssistantActionDto = z.infer<typeof assistantActionSchema>
+
+export const assistantConversationSchema = z.object({
+  messages: z.array(z.object({
+    id: z.uuid(),
+    role: z.enum(AssistantMessageRole),
+    text: z.string(),
+    createdAt: z.coerce.date(),
+  })),
+  actions: z.array(assistantActionSchema.extend({
+    afterMessageId: z.uuid().nullable(),
+  })),
+}).meta({
+  title: 'AssistantConversationSchema',
+  description: 'The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.',
+})
+
+export type AssistantConversationDto = z.infer<typeof assistantConversationSchema>
 
 /**
  * Events of `POST /assistant/messages` and `POST /assistant/actions/:id/confirm`, sent as SSE `data:` lines (JSON), the SSE `event:` field

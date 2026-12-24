@@ -1,4 +1,4 @@
-import { assistantControllerDeleteConversation, assistantControllerGetConversation, assistantControllerGetStatus } from '@lonestone/openapi-generator'
+import { assistantControllerCancelAction, assistantControllerDeleteConversation, assistantControllerGetConversation, assistantControllerGetStatus } from '@lonestone/openapi-generator'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { queryClient } from '@/lib/query-client'
 
@@ -27,7 +27,7 @@ export function useAssistantConversation(isEnabled: boolean) {
       if (error || !data) {
         throw error ?? new Error('ASSISTANT_CONVERSATION_FAILED')
       }
-      return data.messages
+      return data
     },
     enabled: isEnabled,
     staleTime: Number.POSITIVE_INFINITY,
@@ -43,7 +43,7 @@ export function useDeleteAssistantConversation() {
       }
     },
     onSuccess: () => {
-      queryClient.setQueryData(assistantConversationQueryKey, [])
+      queryClient.setQueryData(assistantConversationQueryKey, { messages: [], actions: [] })
     },
   })
 }
@@ -54,4 +54,25 @@ export function refreshAssistantStatus() {
 
 export function refreshAssistantConversation() {
   return queryClient.invalidateQueries({ queryKey: assistantConversationQueryKey })
+}
+
+/** The "Cancel" button of a card. Its final state comes back with the conversation, also when it was no longer pending. */
+export function useCancelAssistantAction() {
+  return useMutation({
+    mutationFn: async (actionId: string) => {
+      const { error } = await assistantControllerCancelAction({ path: { id: actionId } })
+      if (error) {
+        throw error
+      }
+    },
+    onSettled: () => refreshAssistantConversation(),
+  })
+}
+
+/** The data an action card can change: members (profiles, relations, genealogy) and events (birthdays). */
+export function refreshDataChangedByAction() {
+  return Promise.all([
+    queryClient.invalidateQueries({ queryKey: ['members'] }),
+    queryClient.invalidateQueries({ queryKey: ['events'] }),
+  ])
 }

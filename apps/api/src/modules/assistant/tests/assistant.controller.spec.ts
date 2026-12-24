@@ -23,7 +23,7 @@ describe('assistantController access', () => {
     getStatus: jest.fn().mockResolvedValue({ status: AssistantStatus.AVAILABLE, usagePercent: 42, resetAt: new Date('2026-04-01T00:00:00Z') }),
   }
   const conversationService = {
-    getDisplayableConversation: jest.fn().mockResolvedValue({ messages: [{ id: '00000000-0000-4000-8000-000000000001', role: 'assistant', text: 'Hello', createdAt: new Date('2026-03-15T12:00:00Z') }] }),
+    getDisplayableConversation: jest.fn().mockResolvedValue({ messages: [{ id: '00000000-0000-4000-8000-000000000001', role: 'assistant', text: 'Hello', createdAt: new Date('2026-03-15T12:00:00Z') }], actions: [] }),
     deleteConversation: jest.fn().mockResolvedValue(undefined),
   }
 

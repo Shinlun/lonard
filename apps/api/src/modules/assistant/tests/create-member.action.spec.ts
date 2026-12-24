@@ -62,6 +62,9 @@ describe('create_member action', () => {
     const result = await proposeAndConfirm(createMemberInput({ email: 'lucia@example.com', city: 'Lyon' }))
 
     expect(result.status).toBe(AssistantActionStatus.DONE)
+    // The card offers to open the created profile
+    expect(result.steps[0]).toEqual({ name: 'create_member', status: AssistantActionStepStatus.DONE, link: { type: 'member', id: BABY_ID } })
+    expect(result.steps.slice(1).every(step => !step.link)).toBe(true)
     expect(writes()).toEqual([
       // No createdBy: the API sets it to the user, who can then edit the profile
       ['POST', '/members', {

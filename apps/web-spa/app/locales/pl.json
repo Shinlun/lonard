@@ -710,7 +710,72 @@
       "unknown": "Wystąpił błąd.",
       "busy": "Odpowiedź jest już w toku.",
       "unavailable": "Asystent jest niedostępny.",
-      "network": "Nie udało się wysłać wiadomości. Sprawdź połączenie."
+      "network": "Nie udało się wysłać wiadomości. Sprawdź połączenie.",
+      "action_expired": "Ta karta wygasła: nic nie zostało zmienione.",
+      "action_not_pending": "Tej karty nie można już potwierdzić."
+    },
+    "action": {
+      "types": {
+        "create_member": "Utwórz profil",
+        "default": "Proponowana zmiana"
+      },
+      "fields": {
+        "firstName": "Imię",
+        "lastName": "Nazwisko",
+        "gender": "Płeć",
+        "birthDate": "Data urodzenia",
+        "parents": "Rodzice",
+        "birthName": "Nazwisko rodowe",
+        "nickname": "Pseudonim",
+        "email": "E-mail",
+        "phoneNumber": "Telefon",
+        "address": "Adres",
+        "zip": "Kod pocztowy",
+        "city": "Miasto",
+        "country": "Kraj",
+        "manager": "Zarządza"
+      },
+      "values": {
+        "manager-you": "Ty",
+        "empty": "—",
+        "gender": {
+          "male": "Mężczyzna",
+          "female": "Kobieta",
+          "other": "Inna",
+          "unknown": "Nieznana"
+        }
+      },
+      "old-value": "Przed:",
+      "new-value": "Po:",
+      "also-deleted": "Zostanie też usunięte:",
+      "status": {
+        "pending": "Czeka na Twoje potwierdzenie. Nic nie zostanie zmienione, dopóki nie klikniesz „Potwierdź”.",
+        "running": "W toku…",
+        "done": "Gotowe",
+        "cancelled": "Anulowano: nic nie zostało zmienione.",
+        "cancelled_replaced": "Anulowano przez Twoją nową wiadomość: nic nie zostało zmienione.",
+        "expired": "Wygasło: nic nie zostało zmienione.",
+        "failed": "Niepowodzenie: zobacz, co zostało zrobione, a co nie.",
+        "failed_data_changed": "Nie wykonano: dane zmieniły się od wyświetlenia tej karty. Nic nie zostało zmienione."
+      },
+      "expires-at": "Wygasa {{date}}",
+      "steps-label": "Kroki",
+      "steps": {
+        "create_member": "Utworzenie profilu",
+        "save_contact_details": "Zapisanie danych kontaktowych",
+        "transfer_management": "Przekazanie zarządzania"
+      },
+      "step-status": {
+        "done": "zrobione",
+        "failed": "niepowodzenie",
+        "not_run": "niewykonane"
+      },
+      "confirm": "Potwierdź",
+      "cancel": "Anuluj",
+      "cancel-error": "Nie udało się anulować karty.",
+      "links": {
+        "member": "Otwórz profil"
+      }
     }
   }
 }

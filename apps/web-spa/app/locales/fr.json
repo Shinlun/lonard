@@ -710,7 +710,72 @@
       "unknown": "Une erreur est survenue.",
       "busy": "Une réponse est déjà en cours.",
       "unavailable": "L'assistant n'est pas disponible.",
-      "network": "Le message n'a pas pu être envoyé. Vérifiez votre connexion."
+      "network": "Le message n'a pas pu être envoyé. Vérifiez votre connexion.",
+      "action_expired": "Cette carte a expiré : rien n’a été modifié.",
+      "action_not_pending": "Cette carte ne peut plus être confirmée."
+    },
+    "action": {
+      "types": {
+        "create_member": "Créer un profil",
+        "default": "Modification proposée"
+      },
+      "fields": {
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "gender": "Genre",
+        "birthDate": "Date de naissance",
+        "parents": "Parents",
+        "birthName": "Nom de naissance",
+        "nickname": "Surnom",
+        "email": "E-mail",
+        "phoneNumber": "Téléphone",
+        "address": "Adresse",
+        "zip": "Code postal",
+        "city": "Ville",
+        "country": "Pays",
+        "manager": "Géré par"
+      },
+      "values": {
+        "manager-you": "Vous",
+        "empty": "—",
+        "gender": {
+          "male": "Homme",
+          "female": "Femme",
+          "other": "Autre",
+          "unknown": "Inconnu"
+        }
+      },
+      "old-value": "Avant :",
+      "new-value": "Après :",
+      "also-deleted": "Également supprimé :",
+      "status": {
+        "pending": "En attente de votre confirmation. Rien n’est modifié avant que vous cliquiez sur « Confirmer ».",
+        "running": "En cours…",
+        "done": "Fait",
+        "cancelled": "Annulé : rien n’a été modifié.",
+        "cancelled_replaced": "Annulé par votre nouveau message : rien n’a été modifié.",
+        "expired": "Expiré : rien n’a été modifié.",
+        "failed": "Échec : voyez ce qui a été fait et ce qui ne l’a pas été.",
+        "failed_data_changed": "Non effectué : les données ont changé depuis l’affichage de cette carte. Rien n’a été modifié."
+      },
+      "expires-at": "Expire le {{date}}",
+      "steps-label": "Étapes",
+      "steps": {
+        "create_member": "Créer le profil",
+        "save_contact_details": "Enregistrer les coordonnées",
+        "transfer_management": "Transférer la gestion"
+      },
+      "step-status": {
+        "done": "fait",
+        "failed": "échec",
+        "not_run": "non fait"
+      },
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "cancel-error": "La carte n’a pas pu être annulée.",
+      "links": {
+        "member": "Ouvrir le profil"
+      }
     }
   }
 }

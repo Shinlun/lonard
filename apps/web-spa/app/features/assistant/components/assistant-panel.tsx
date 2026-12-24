@@ -1,4 +1,4 @@
-import type { AssistantStatusSchema } from '@lonestone/openapi-generator'
+import type { AssistantActionSchema, AssistantConversationSchema, AssistantStatusSchema } from '@lonestone/openapi-generator'
 import type { AssistantChatError, PendingExchange } from '../hooks/use-assistant-chat'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import {
@@ -12,16 +12,20 @@ import {
 } from '@lonestone/ui/components/primitives/dialog'
 import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { RotateCcw, SendHorizontal, SquarePen, X } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate } from '@/utils/date'
-import { useAssistantConversation, useDeleteAssistantConversation } from '../utils/assistant-queries'
+import { useAssistantConversation, useCancelAssistantAction, useDeleteAssistantConversation } from '../utils/assistant-queries'
+import { AssistantActionCard } from './assistant-action-card'
 import { AssistantMessage } from './assistant-message'
 import { AssistantUsageGauge } from './assistant-usage-gauge'
 
 /** Same limit as ASSISTANT_MESSAGE_MAX_LENGTH in the API contract. */
 const MESSAGE_MAX_LENGTH = 4000
 const EXAMPLE_KEYS = ['events', 'birthdays', 'family'] as const
+/** Same breakpoint as `lg:`: below it, the panel covers the page. */
+const SIDE_PANEL_MEDIA_QUERY = '(min-width: 64rem)'
+const NO_ACTIONS: AssistantConversationSchema['actions'] = []
 
 interface AssistantPanelProps {
   status: AssistantStatusSchema
@@ -31,6 +35,7 @@ interface AssistantPanelProps {
     error: AssistantChatError | null
     failedText: string | null
     send: (text: string) => Promise<boolean>
+    confirm: (actionId: string) => Promise<boolean>
     reset: () => void
   }
   onClose: () => void
@@ -45,11 +50,17 @@ export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
   const [draft, setDraft] = useState('')
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
 
-  const { data: messages = [], isPending: isConversationPending, isError: isConversationError } = useAssistantConversation(true)
+  const { data: conversation, isPending: isConversationPending, isError: isConversationError } = useAssistantConversation(true)
   const { mutate: deleteConversation, isPending: isDeleting } = useDeleteAssistantConversation()
+  const cancelAction = useCancelAssistantAction()
 
+  const messages = conversation?.messages ?? []
+  const actions = conversation?.actions ?? NO_ACTIONS
   const canSend = status.status === 'available'
-  const hasMessages = messages.length > 0 || chat.pending !== null
+  const hasMessages = messages.length > 0 || actions.length > 0 || chat.pending !== null
+  // The card received during the running answer replaces the stored one (its final state after a confirmation)
+  const streamedAction = chat.pending?.action ?? null
+  const isStreamedActionNew = streamedAction !== null && !actions.some(({ id }) => id === streamedAction.id)
 
   useEffect(() => {
     inputRef.current?.focus()
@@ -60,7 +71,7 @@ export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
     if (log) {
       log.scrollTop = log.scrollHeight
     }
-  }, [messages, chat.pending?.answer, chat.pending?.question, chat.error])
+  }, [conversation, chat.pending?.answer, chat.pending?.question, chat.pending?.action, chat.error])
 
   const handleSend = (text: string) => {
     if (!canSend || chat.isStreaming || !text.trim()) {
@@ -87,6 +98,35 @@ export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
       event.stopPropagation()
       onClose()
     }
+  }
+
+  const handleConfirm = (actionId: string) => {
+    if (!chat.isStreaming) {
+      chat.confirm(actionId)
+    }
+  }
+
+  const handleNavigate = () => {
+    if (!window.matchMedia(SIDE_PANEL_MEDIA_QUERY).matches) {
+      onClose()
+    }
+  }
+
+  const renderAction = (stored: AssistantActionSchema) => {
+    const action = streamedAction?.id === stored.id ? streamedAction : stored
+    const isCancelFailed = cancelAction.isError && cancelAction.variables === action.id
+    return (
+      <AssistantActionCard
+        key={action.id}
+        action={action}
+        isConfirming={chat.pending?.confirmingActionId === action.id && streamedAction?.id !== action.id}
+        isDisabled={chat.isStreaming || cancelAction.isPending}
+        errorMessage={isCancelFailed ? t('action.cancel-error') : null}
+        onConfirm={() => handleConfirm(action.id)}
+        onCancel={() => cancelAction.mutate(action.id)}
+        onNavigate={handleNavigate}
+      />
+    )
   }
 
   const handleNewConversation = () => {
@@ -159,11 +199,18 @@ export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
           </div>
         )}
         <ol role="log" aria-label={t('conversation')} aria-busy={chat.isStreaming} className="flex flex-col gap-3">
-          {messages.map(message => <AssistantMessage key={message.id} role={message.role} text={message.text} />)}
+          {actions.filter(({ afterMessageId }) => afterMessageId === null).map(renderAction)}
+          {messages.map(message => (
+            <Fragment key={message.id}>
+              <AssistantMessage role={message.role} text={message.text} />
+              {actions.filter(({ afterMessageId }) => afterMessageId === message.id).map(renderAction)}
+            </Fragment>
+          ))}
           {chat.pending && (
             <>
-              <AssistantMessage role="user" text={chat.pending.question} />
-              <AssistantMessage role="assistant" text={chat.pending.answer} isStreaming />
+              {chat.pending.question !== null && <AssistantMessage role="user" text={chat.pending.question} />}
+              {(chat.pending.answer || !isStreamedActionNew) && <AssistantMessage role="assistant" text={chat.pending.answer} isStreaming />}
+              {isStreamedActionNew && renderAction(streamedAction)}
             </>
           )}
         </ol>

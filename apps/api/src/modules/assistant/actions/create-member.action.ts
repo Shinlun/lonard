@@ -3,6 +3,7 @@ import type { AssistantActionApi } from '../assistant-actions'
 import { z } from 'zod'
 import { MemberGender } from '../../members/members.entity'
 import { RelationType } from '../../relations/relations.entity'
+import { AssistantActionLinkType } from '../assistant-action.entity'
 import { AssistantActionStepError, defineAssistantAction } from '../assistant-actions'
 import { AssistantToolError } from '../assistant-tools'
 
@@ -128,6 +129,7 @@ export const createMemberAction = defineAssistantAction<CreateMemberPayload>({
         ...(payload.nickname ? { nickname: payload.nickname } : {}),
         relations: payload.parentIds.map(memberId => ({ type: RelationType.PARENT, memberId })),
       }),
+      link: output => ({ type: AssistantActionLinkType.MEMBER, id: (output as MemberDto).id }),
     },
     {
       name: 'save_contact_details',
