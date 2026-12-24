@@ -3,6 +3,14 @@
 import { z } from "zod";
 
 /**
+ * SendAssistantMessageSchema
+ * A message to the assistant. The answer is streamed as server-sent events (AssistantStreamEventSchema).
+ */
+export const zSendAssistantMessageSchema = z.object({
+  text: z.string().min(1).max(4000),
+});
+
+/**
  * CreateEventSchema
  * Schema for creating an event
  */
@@ -1637,6 +1645,32 @@ export const zReactionNotificationSchema = z.object({
   }),
 });
 
+/**
+ * AssistantStreamEventSchema
+ * A server-sent event of the assistant answer stream: a text delta, the end of the answer, or an error that ends it.
+ */
+export const zAssistantStreamEventSchema = z.union([
+  z.object({
+    type: z.literal("text"),
+    text: z.string(),
+  }),
+  z.object({
+    type: z.literal("done"),
+  }),
+  z.object({
+    type: z.literal("error"),
+    code: z.enum([
+      "limit_reached",
+      "credits_exhausted",
+      "refusal",
+      "too_long",
+      "tool_input_failed",
+      "too_many_steps",
+      "unknown",
+    ]),
+  }),
+]);
+
 export const zAppControllerGetHelloData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
@@ -2583,3 +2617,16 @@ export const zAssistantControllerGetConversationData = z.object({
  */
 export const zAssistantControllerGetConversationResponse =
   zAssistantConversationSchema;
+
+export const zAssistantControllerSendMessageData = z.object({
+  body: z.object({
+    text: z.string().min(1).max(4000),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Server-sent events, each `data` is an AssistantStreamEventSchema
+ */
+export const zAssistantControllerSendMessageResponse = z.string();

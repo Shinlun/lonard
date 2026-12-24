@@ -1,7 +1,8 @@
-import { INestApplication } from '@nestjs/common'
+import { ConflictException, INestApplication } from '@nestjs/common'
 import { createAccessTestApp, requestAs, TestSessionUser } from '../../../test/test-access.utils'
 import { Role } from '../../auth/auth.entity'
 import { AssistantStatus } from '../assistant-budget'
+import { AnswerOptions, AssistantChatService } from '../assistant-chat.service'
 import { AssistantConversationService } from '../assistant-conversation.service'
 import { AssistantController } from '../assistant.controller'
 import { AssistantService } from '../assistant.service'
@@ -24,12 +25,22 @@ describe('assistantController access', () => {
     deleteConversation: jest.fn().mockResolvedValue(undefined),
   }
 
+  const chatService = {
+    answer: jest.fn(async ({ onStart, emit }: AnswerOptions) => {
+      onStart()
+      emit({ type: 'text', text: 'Bob was born on ' })
+      emit({ type: 'text', text: '4 March.' })
+      emit({ type: 'done' })
+    }),
+  }
+
   beforeAll(async () => {
     app = await createAccessTestApp({
       controller: AssistantController,
       providers: [
         { provide: AssistantService, useValue: assistantService },
         { provide: AssistantConversationService, useValue: conversationService },
+        { provide: AssistantChatService, useValue: chatService },
       ],
       users: [user, withoutMember, admin],
       em: {},
@@ -83,6 +94,52 @@ describe('assistantController access', () => {
       await requestAs(app, admin, 'delete', `/assistant/conversation/${user.id}`).expect(404)
       expect(conversationService.getDisplayableConversation.mock.calls).toEqual([[admin.id]])
       expect(conversationService.deleteConversation.mock.calls).toEqual([[admin.id]])
+    })
+  })
+
+  describe('messages', () => {
+    it('refuses a message without a session', async () => {
+      await requestAs(app, null, 'post', '/assistant/messages').send({ text: 'Hello' }).expect(401)
+      expect(chatService.answer).not.toHaveBeenCalled()
+    })
+
+    it('rejects an empty message', async () => {
+      await requestAs(app, user, 'post', '/assistant/messages').send({ text: '  ' }).expect(400)
+      expect(chatService.answer).not.toHaveBeenCalled()
+    })
+
+    it('streams the answer as server-sent events, for the session user and with the session cookie', async () => {
+      const response = await requestAs(app, user, 'post', '/assistant/messages?userId=admin-1')
+        .set('cookie', 'better-auth.session_token=abc')
+        .send({ text: 'When is Bob\'s birthday?', userId: admin.id })
+        .expect(200)
+        .expect('content-type', /text\/event-stream/)
+
+      expect(chatService.answer).toHaveBeenCalledWith(expect.objectContaining({
+        userId: user.id,
+        text: 'When is Bob\'s birthday?',
+        session: { cookie: 'better-auth.session_token=abc' },
+      }))
+      expect(response.text).toBe([
+        'event: text\ndata: {"type":"text","text":"Bob was born on "}\n\n',
+        'event: text\ndata: {"type":"text","text":"4 March."}\n\n',
+        'event: done\ndata: {"type":"done"}\n\n',
+      ].join(''))
+    })
+
+    it('answers with an HTTP error when the answer cannot start', async () => {
+      chatService.answer.mockRejectedValueOnce(new ConflictException('ASSISTANT_BUSY'))
+      const response = await requestAs(app, user, 'post', '/assistant/messages').send({ text: 'Hello' }).expect(409)
+      expect(response.body.message).toBe('ASSISTANT_BUSY')
+    })
+
+    it('ends the stream with an error event when the answer fails after it started', async () => {
+      chatService.answer.mockImplementationOnce(async ({ onStart }: AnswerOptions) => {
+        onStart()
+        throw new Error('database down')
+      })
+      const response = await requestAs(app, user, 'post', '/assistant/messages').send({ text: 'Hello' }).expect(200)
+      expect(response.text).toBe('event: error\ndata: {"type":"error","code":"unknown"}\n\n')
     })
   })
 })

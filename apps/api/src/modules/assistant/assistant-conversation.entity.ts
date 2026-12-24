@@ -10,6 +10,8 @@ export type AssistantContentBlock = { type: string } & Record<string, unknown>
 export enum AssistantMessageRole {
   USER = 'user',
   ASSISTANT = 'assistant',
+  /** Mid-conversation operator message (today's date): sent to the model, never displayed */
+  SYSTEM = 'system',
 }
 
 /**

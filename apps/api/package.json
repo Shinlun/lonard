@@ -27,6 +27,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@dotenvx/dotenvx": "^1.49.0",
     "@faker-js/faker": "^10.0.0",
     "@lonestone/nzoth": "^1.1.2",
