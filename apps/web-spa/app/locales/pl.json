@@ -309,6 +309,49 @@
       "description": "Odtwórz ponownie przewodniki po aplikacji.",
       "button": "Odtwórz przewodniki",
       "error": "Nie udało się uruchomić przewodników"
+    },
+    "assistant": {
+      "title": "Asystent",
+      "description": "Domyślnie Lonard używa wspólnego klucza rodziny, z limitami użycia. Możesz zamiast tego użyć własnego klucza API z Claude Console: limity przestaną Cię dotyczyć.",
+      "billing": "Użycie jest wtedy rozliczane na Twoim koncie Anthropic. Możesz tam ustawić limit wydatków.",
+      "subscription-warning": "Token subskrypcji Claude (Pro lub Max, zaczynający się od sk-ant-oat) nie działa: utwórz klucz API zaczynający się od sk-ant-api.",
+      "console-link": "Utwórz klucz w Claude Console",
+      "current-key": "Używany jest Twój klucz kończący się na {{lastFour}}.",
+      "no-key": "Używany jest wspólny klucz rodziny.",
+      "add-label": "Twój klucz API",
+      "replace-label": "Nowy klucz API",
+      "add": "Dodaj",
+      "replace": "Zastąp",
+      "delete": "Usuń mój klucz",
+      "added": "Twój klucz API został dodany.",
+      "replaced": "Twój klucz API został zastąpiony.",
+      "deleted": "Twój klucz API został usunięty.",
+      "confirm": {
+        "cancel": "Anuluj",
+        "add": {
+          "title": "Użyć tego klucza API?",
+          "description": "Lonard sprawdza klucz w Anthropic. Obecna rozmowa z asystentem zostanie usunięta i rozpocznie się nowa.",
+          "confirm": "Dodaj klucz"
+        },
+        "replace": {
+          "title": "Zastąpić Twój klucz API?",
+          "description": "Lonard sprawdza nowy klucz w Anthropic. Obecna rozmowa z asystentem zostanie usunięta i rozpocznie się nowa.",
+          "confirm": "Zastąp klucz"
+        },
+        "delete": {
+          "title": "Usunąć Twój klucz API?",
+          "description": "Ponownie będzie obowiązywać wspólny klucz rodziny i jego limity. Obecna rozmowa z asystentem zostanie usunięta i rozpocznie się nowa.",
+          "confirm": "Usuń klucz"
+        }
+      },
+      "errors": {
+        "ASSISTANT_API_KEY_INVALID_FORMAT": "To nie jest klucz API z Claude Console. Zaczyna się od sk-ant-api.",
+        "ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN": "To jest token subskrypcji Claude, który tutaj nie działa. Utwórz klucz API w Claude Console.",
+        "ASSISTANT_API_KEY_INVALID": "Anthropic odrzucił ten klucz. Sprawdź, czy jest poprawny i nadal aktywny.",
+        "ASSISTANT_API_KEY_CHECK_FAILED": "Nie udało się sprawdzić klucza w Anthropic. Spróbuj ponownie później.",
+        "ASSISTANT_BUSY": "Trwa odpowiedź asystenta. Spróbuj ponownie, gdy się zakończy.",
+        "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."
+      }
     }
   },
   "upcoming-events": {
@@ -712,7 +755,9 @@
       "unavailable": "Asystent jest niedostępny.",
       "network": "Nie udało się wysłać wiadomości. Sprawdź połączenie.",
       "action_expired": "Ta karta wygasła: nic nie zostało zmienione.",
-      "action_not_pending": "Tej karty nie można już potwierdzić."
+      "action_not_pending": "Tej karty nie można już potwierdzić.",
+      "personal_key_refused": "Twój klucz API został odrzucony przez Anthropic. Sprawdź go lub zastąp w ustawieniach.",
+      "personal_key_no_credit": "Na Twoim koncie Anthropic nie ma już środków. Doładuj je w Claude Console lub zmień klucz w ustawieniach."
     },
     "action": {
       "types": {
@@ -782,6 +827,8 @@
       "description": "Asystent chce otworzyć inną stronę, ale ta zawiera niezapisane zmiany. Zostaną utracone, jeśli ją opuścisz.",
       "stay": "Zostań na stronie",
       "leave": "Opuść stronę"
-    }
+    },
+    "personal-key": "Twój klucz API",
+    "open-settings": "Otwórz ustawienia"
   }
 }

@@ -14,6 +14,8 @@ import { Textarea } from '@lonestone/ui/components/primitives/textarea'
 import { RotateCcw, SendHorizontal, SquarePen, X } from 'lucide-react'
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { ASSISTANT_SETTINGS_ANCHOR } from '@/features/settings/components/assistant-api-key-section'
 import { formatDate } from '@/utils/date'
 import { useAssistantConversation, useCancelAssistantAction, useDeleteAssistantConversation } from '../utils/assistant-queries'
 import { AssistantActionCard } from './assistant-action-card'
@@ -26,6 +28,8 @@ const EXAMPLE_KEYS = ['events', 'birthdays', 'family'] as const
 /** Same breakpoint as `lg:`: below it, the panel covers the page. */
 const SIDE_PANEL_MEDIA_QUERY = '(min-width: 64rem)'
 const NO_ACTIONS: AssistantConversationSchema['actions'] = []
+/** Errors of the personal key, fixed in Settings */
+const PERSONAL_KEY_ERRORS = new Set<AssistantChatError>(['personal_key_refused', 'personal_key_no_credit'])
 
 interface AssistantPanelProps {
   status: AssistantStatusSchema
@@ -172,7 +176,7 @@ export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
         </div>
       </header>
 
-      <AssistantUsageGauge usagePercent={status.usagePercent} />
+      <AssistantUsageGauge usagePercent={status.usagePercent} hasPersonalKey={status.keySource === 'personal'} />
 
       <div ref={logRef} className="flex-1 overflow-y-auto px-4 py-3">
         {isConversationError && <p className="text-sm text-destructive-foreground">{t('conversation-error')}</p>}
@@ -219,7 +223,17 @@ export function AssistantPanel({ status, chat, onClose }: AssistantPanelProps) {
       <footer className="border-t px-4 py-3">
         {chat.error && !chat.isStreaming && (
           <div role="alert" className="mb-2 flex items-start justify-between gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
-            <span>{t(`errors.${chat.error}`)}</span>
+            <span>
+              {t(`errors.${chat.error}`)}
+              {PERSONAL_KEY_ERRORS.has(chat.error) && (
+                <>
+                  {' '}
+                  <Link to={`/settings#${ASSISTANT_SETTINGS_ANCHOR}`} onClick={handleNavigate} className="font-medium underline underline-offset-4">
+                    {t('open-settings')}
+                  </Link>
+                </>
+              )}
+            </span>
             {canSend && chat.failedText && (
               <Button type="button" variant="outline" size="sm" onClick={() => handleSend(chat.failedText ?? '')}>
                 <RotateCcw />
