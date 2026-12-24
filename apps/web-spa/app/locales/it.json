@@ -669,5 +669,48 @@
         }
       }
     }
+  },
+  "assistant": {
+    "open": "Chiedi a Lonard",
+    "title": "Lonard",
+    "close": "Chiudi l'assistente",
+    "conversation": "Conversazione con Lonard",
+    "new-conversation": "Nuova conversazione",
+    "new-conversation-confirm": {
+      "title": "Iniziare una nuova conversazione?",
+      "description": "La conversazione attuale verrà eliminata definitivamente.",
+      "confirm": "Elimina e ricomincia",
+      "cancel": "Annulla"
+    },
+    "empty-title": "Fai una domanda sulla tua famiglia, i suoi membri o i suoi eventi.",
+    "examples": {
+      "events": "Quali sono i prossimi eventi?",
+      "birthdays": "Chi compie gli anni questo mese?",
+      "family": "Chi sono i miei cugini?"
+    },
+    "privacy-notice": "Per rispondere, Lonard invia i tuoi messaggi e le informazioni che consulta ad Anthropic, che fornisce l'IA. Per impostazione predefinita, Anthropic non li usa per addestrare i suoi modelli.",
+    "input-label": "Il tuo messaggio",
+    "input-placeholder": "Scrivi la tua domanda…",
+    "send": "Invia",
+    "retry": "Invia di nuovo",
+    "searching": "Lonard sta cercando…",
+    "you": "Tu:",
+    "usage-label": "Consumo dell'assistente",
+    "usage": "{{percent}}% utilizzato",
+    "limit-reached": "L'assistente si riposa fino al {{date}}.",
+    "demo": "Non disponibile nella demo.",
+    "conversation-error": "Impossibile caricare la conversazione.",
+    "errors": {
+      "limit_reached": "Il limite dell'assistente è stato raggiunto.",
+      "credits_exhausted": "L'assistente è momentaneamente non disponibile.",
+      "refusal": "Lonard non ha potuto rispondere a questo messaggio.",
+      "too_long": "La risposta o la conversazione è troppo lunga. Prova una domanda più breve o una nuova conversazione.",
+      "tool_input_failed": "Lonard non ha potuto cercare l'informazione.",
+      "too_many_steps": "La ricerca ha richiesto troppi passaggi. Prova una domanda più precisa.",
+      "unknown": "Si è verificato un errore.",
+      "busy": "Una risposta è già in corso.",
+      "unavailable": "L'assistente non è disponibile.",
+      "network": "Impossibile inviare il messaggio. Controlla la connessione."
+    }
   }
 }

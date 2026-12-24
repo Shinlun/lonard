@@ -669,5 +669,48 @@
         }
       }
     }
+  },
+  "assistant": {
+    "open": "Zapytaj Lonarda",
+    "title": "Lonard",
+    "close": "Zamknij asystenta",
+    "conversation": "Rozmowa z Lonardem",
+    "new-conversation": "Nowa rozmowa",
+    "new-conversation-confirm": {
+      "title": "Rozpocząć nową rozmowę?",
+      "description": "Obecna rozmowa zostanie trwale usunięta.",
+      "confirm": "Usuń i zacznij od nowa",
+      "cancel": "Anuluj"
+    },
+    "empty-title": "Zadaj pytanie o swoją rodzinę, jej członków lub wydarzenia.",
+    "examples": {
+      "events": "Jakie wydarzenia są w najbliższym czasie?",
+      "birthdays": "Kto ma urodziny w tym miesiącu?",
+      "family": "Kim są moi kuzyni?"
+    },
+    "privacy-notice": "Aby odpowiedzieć, Lonard wysyła Twoje wiadomości i informacje, które sprawdza, do Anthropic, dostawcy AI. Domyślnie Anthropic nie używa ich do trenowania swoich modeli.",
+    "input-label": "Twoja wiadomość",
+    "input-placeholder": "Napisz swoje pytanie…",
+    "send": "Wyślij",
+    "retry": "Wyślij ponownie",
+    "searching": "Lonard szuka…",
+    "you": "Ty:",
+    "usage-label": "Zużycie asystenta",
+    "usage": "Wykorzystano {{percent}}%",
+    "limit-reached": "Asystent odpoczywa do {{date}}.",
+    "demo": "Niedostępne w wersji demo.",
+    "conversation-error": "Nie udało się wczytać rozmowy.",
+    "errors": {
+      "limit_reached": "Osiągnięto limit asystenta.",
+      "credits_exhausted": "Asystent jest chwilowo niedostępny.",
+      "refusal": "Lonard nie mógł odpowiedzieć na tę wiadomość.",
+      "too_long": "Odpowiedź lub rozmowa jest zbyt długa. Spróbuj krótszego pytania lub nowej rozmowy.",
+      "tool_input_failed": "Lonard nie mógł wyszukać informacji.",
+      "too_many_steps": "Wyszukiwanie wymagało zbyt wielu kroków. Spróbuj bardziej konkretnego pytania.",
+      "unknown": "Wystąpił błąd.",
+      "busy": "Odpowiedź jest już w toku.",
+      "unavailable": "Asystent jest niedostępny.",
+      "network": "Nie udało się wysłać wiadomości. Sprawdź połączenie."
+    }
   }
 }
