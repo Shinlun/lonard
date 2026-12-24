@@ -241,3 +241,10 @@ export class UserController {
 - Use Jest for testing
 - Mock external dependencies
 - Jest runs `*.controller.spec.ts` with the e2e setup (see `src/test/test-access.utils.ts` for access tests) and every other `*.spec.ts` as a unit test
+
+## Assistant (Claude)
+
+- Assistant tools read data through the API's own HTTP routes (`assistant-tools.ts`, loopback with the user's session cookie), never through the services: access rights live in `AuthGuard` and the controllers.
+- The Claude client is `AssistantClaudeClient`, the only place that calls the SDK; tests replace it, so CI never calls Claude.
+- History is append-only and sent back unchanged: never edit or delete stored messages, and keep the system prompt and tool list constant (prompt cache, thinking blocks bound to them). Per-turn data (today's date) goes in a stored `system` message.
+- One running answer per account is an in-memory lock in `AssistantChatService`: it assumes a single API process. Running several instances needs a database lock first.

@@ -103,6 +103,8 @@ import type {
   AssistantControllerDeleteConversationResponses,
   AssistantControllerGetConversationData,
   AssistantControllerGetConversationResponses,
+  AssistantControllerSendMessageData,
+  AssistantControllerSendMessageResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -852,5 +854,24 @@ export const assistantControllerGetConversation = <
   >({
     url: "/api/assistant/conversation",
     ...options,
+  });
+};
+
+export const assistantControllerSendMessage = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerSendMessageData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).sse.post<
+    AssistantControllerSendMessageResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/messages",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
   });
 };

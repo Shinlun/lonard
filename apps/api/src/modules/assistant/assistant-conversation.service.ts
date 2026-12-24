@@ -100,6 +100,9 @@ export class AssistantConversationService {
 /** Keeps the text blocks of each message and drops the messages left without text. */
 export function toDisplayableMessages(messages: Pick<AssistantMessage, 'id' | 'role' | 'content' | 'createdAt'>[]): AssistantConversationDto['messages'] {
   return messages.flatMap(({ id, role, content, createdAt }) => {
+    if (role === AssistantMessageRole.SYSTEM) {
+      return []
+    }
     const text = content
       .filter(block => block.type === 'text' && typeof block.text === 'string')
       .map(block => block.text as string)
