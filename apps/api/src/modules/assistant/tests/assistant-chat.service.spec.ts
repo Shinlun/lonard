@@ -10,6 +10,7 @@ import { AssistantChatService, COMPACTION_TRIGGER_INPUT_TOKENS, MAX_MODEL_CALLS_
 import { AssistantModelCallError, AssistantModelRequest } from '../assistant-claude.client'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
 import { AssistantMessageInput } from '../assistant-conversation.service'
+import { NAVIGATE_TOOL } from '../assistant-navigation'
 import { ASSISTANT_MODEL } from '../assistant-pricing'
 import { ASSISTANT_COMPACTION_INSTRUCTIONS, ASSISTANT_SYSTEM_PROMPT } from '../assistant-prompt'
 import { ApiGet, ApiRequest, ASSISTANT_TOOLS } from '../assistant-tools'
@@ -170,7 +171,7 @@ describe('assistantChatService', () => {
     expect(request).toEqual(expect.objectContaining({
       model: 'claude-sonnet-5-6',
       system: ASSISTANT_SYSTEM_PROMPT,
-      tools: [...ASSISTANT_TOOLS, renameMemberAction.tool],
+      tools: [...ASSISTANT_TOOLS, NAVIGATE_TOOL, renameMemberAction.tool],
       tool_choice: { type: 'auto' },
       output_config: { effort: 'low' },
       cache_control: { type: 'ephemeral' },
@@ -394,6 +395,45 @@ describe('assistantChatService', () => {
     await ask('Hello')
     expect(stored[0]).toEqual({ role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'Hello' }, { type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }] })
     expect(requests[0].messages.map(({ role }) => role)).toEqual(['user'])
+  })
+
+  describe('navigation', () => {
+    const johnny = { status: 200, body: { id: BOB_ID, firstName: 'Johnny', lastName: 'Lafrite' } }
+
+    it('opens a checked page during the answer, without storing the event', async () => {
+      apiGet.mockResolvedValueOnce(johnny)
+      responses = [
+        message([toolUse('call-1', 'navigate', { page: 'member', memberId: BOB_ID })], 'tool_use'),
+        message([text('Here is Johnny\'s profile.')], 'end_turn'),
+      ]
+      await ask('Show me Johnny\'s profile')
+
+      expect(apiGet).toHaveBeenCalledWith(`/members/${BOB_ID}`, { cookie: COOKIE })
+      expect(events).toEqual([
+        { type: 'text', text: '<start>' },
+        { type: 'navigate', destination: { page: 'member', memberId: BOB_ID } },
+        { type: 'text', text: 'Here is Johnny\'s profile.' },
+        { type: 'done' },
+      ])
+      // Only the tool round is stored: reloading the conversation cannot replay the navigation
+      expect(stored[2].content).toEqual([expect.objectContaining({ type: 'tool_result', tool_use_id: 'call-1', content: expect.stringContaining('Johnny Lafrite') })])
+      expect(JSON.stringify(stored)).not.toContain('"type":"navigate"')
+    })
+
+    it('does not navigate to an unknown member or an invalid destination, and lets the assistant explain', async () => {
+      apiGet.mockResolvedValueOnce({ status: 404, body: { message: 'Member not found' } })
+      responses = [
+        message([toolUse('call-1', 'navigate', { page: 'member', memberId: BOB_ID }), toolUse('call-2', 'navigate', { page: '/admin', memberId: null })], 'tool_use'),
+        message([text('I could not find this member.')], 'end_turn'),
+      ]
+      await ask('Show me Johnny\'s profile')
+
+      expect(events.some(event => event.type === 'navigate')).toBe(false)
+      expect(stored[2].content).toEqual([
+        expect.objectContaining({ tool_use_id: 'call-1', is_error: true }),
+        expect.objectContaining({ tool_use_id: 'call-2', is_error: true }),
+      ])
+    })
   })
 
   describe('actions', () => {

@@ -776,6 +776,12 @@
       "links": {
         "member": "Otwórz profil"
       }
+    },
+    "leave-page": {
+      "title": "Opuścić tę stronę?",
+      "description": "Asystent chce otworzyć inną stronę, ale ta zawiera niezapisane zmiany. Zostaną utracone, jeśli ją opuścisz.",
+      "stay": "Zostań na stronie",
+      "leave": "Opuść stronę"
     }
   }
 }

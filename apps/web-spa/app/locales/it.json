@@ -776,6 +776,12 @@
       "links": {
         "member": "Apri il profilo"
       }
+    },
+    "leave-page": {
+      "title": "Lasciare questa pagina?",
+      "description": "L’assistente vuole aprire un’altra pagina, ma questa contiene modifiche non salvate. Andranno perse se la lasci.",
+      "stay": "Resta sulla pagina",
+      "leave": "Lascia la pagina"
     }
   }
 }

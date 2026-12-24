@@ -776,6 +776,12 @@
       "links": {
         "member": "Open the profile"
       }
+    },
+    "leave-page": {
+      "title": "Leave this page?",
+      "description": "The assistant wants to open another page, but this one has unsaved changes. They will be lost if you leave.",
+      "stay": "Stay on this page",
+      "leave": "Leave the page"
     }
   }
 }

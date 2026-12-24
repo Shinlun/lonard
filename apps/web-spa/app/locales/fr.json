@@ -776,6 +776,12 @@
       "links": {
         "member": "Ouvrir le profil"
       }
+    },
+    "leave-page": {
+      "title": "Quitter cette page ?",
+      "description": "L’assistant veut ouvrir une autre page, mais celle-ci contient des modifications non enregistrées. Elles seront perdues si vous la quittez.",
+      "stay": "Rester sur la page",
+      "leave": "Quitter la page"
     }
   }
 }

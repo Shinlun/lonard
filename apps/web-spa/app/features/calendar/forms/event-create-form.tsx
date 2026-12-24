@@ -15,6 +15,7 @@ import { Loader2, X } from '@lonestone/ui/icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useCreateEvent } from '@/queries/events'
 import MemberAutocomplete from '../../members/components/member-autocomplete'
 import MemberMentionTextarea from '../../timeline/components/member-mention-textarea'
@@ -80,6 +81,7 @@ export default function EventCreateForm({ onOpenChange, initialEvent, onEventCre
 
   const defaultValues = useMemo(() => getDefaultEventFormValues(initialEvent), [initialEvent])
   const form = useForm<EventFormValues>({ defaultValues })
+  useUnsavedChanges(form.formState.isDirty)
 
   const initialGuests = useMemo(
     () => ((initialEvent as CalendarEvent & { guestMembers?: EventSchema['guests'] } | undefined)?.guestMembers) ?? [],

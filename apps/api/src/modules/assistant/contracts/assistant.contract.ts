@@ -86,6 +86,38 @@ export const assistantConversationSchema = z.object({
 
 export type AssistantConversationDto = z.infer<typeof assistantConversationSchema>
 
+/** Pages the assistant can open. The front maps each one to a route and ignores unknown ones. */
+export enum AssistantPage {
+  HOME = 'home',
+  TIMELINE = 'timeline',
+  CALENDAR = 'calendar',
+  MEMBERS = 'members',
+  MEMBER = 'member',
+  GENEALOGY = 'genealogy',
+  SETTINGS = 'settings',
+}
+
+const pagesWithoutMember = [AssistantPage.HOME, AssistantPage.TIMELINE, AssistantPage.CALENDAR, AssistantPage.MEMBERS, AssistantPage.SETTINGS] as const
+
+export const assistantDestinationSchema = z.discriminatedUnion('page', [
+  z.object({ page: z.enum(pagesWithoutMember) }),
+  z.object({ page: z.literal(AssistantPage.MEMBER), memberId: z.uuid() }),
+  z.object({ page: z.literal(AssistantPage.GENEALOGY), memberId: z.uuid().optional() }),
+]).meta({
+  title: 'AssistantDestinationSchema',
+  description: 'A page the assistant opens: a typed destination, never a URL. `genealogy` is centered on `memberId` when given.',
+})
+
+export type AssistantDestination = z.infer<typeof assistantDestinationSchema>
+
+/** Input of the `navigate` tool: strict tools send every property, `memberId` is null when unused. */
+export const assistantNavigationInputSchema = z.discriminatedUnion('page', [
+  z.strictObject({ page: z.enum(pagesWithoutMember), memberId: z.null().optional() }).transform(({ page }) => ({ page })),
+  z.strictObject({ page: z.literal(AssistantPage.MEMBER), memberId: z.uuid() }),
+  z.strictObject({ page: z.literal(AssistantPage.GENEALOGY), memberId: z.uuid().nullable().optional() })
+    .transform(({ page, memberId }) => (memberId ? { page, memberId } : { page })),
+]).pipe(assistantDestinationSchema)
+
 /**
  * Events of `POST /assistant/messages` and `POST /assistant/actions/:id/confirm`, sent as SSE `data:` lines (JSON), the SSE `event:` field
  * being the same `type`.
@@ -93,11 +125,12 @@ export type AssistantConversationDto = z.infer<typeof assistantConversationSchem
 export const assistantStreamEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('text'), text: z.string() }),
   z.object({ type: z.literal('action'), action: assistantActionSchema }),
+  z.object({ type: z.literal('navigate'), destination: assistantDestinationSchema }),
   z.object({ type: z.literal('done') }),
   z.object({ type: z.literal('error'), code: z.enum(AssistantErrorCode) }),
 ]).meta({
   title: 'AssistantStreamEventSchema',
-  description: 'A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), the end of the answer, or an error that ends it.',
+  description: 'A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), a page to open (only while the answer streams: never replayed), the end of the answer, or an error that ends it.',
 })
 
 export type AssistantStreamEvent = z.infer<typeof assistantStreamEventSchema>

@@ -14,6 +14,7 @@ import { CalendarPlus, Clapperboard, Image, Loader2, Music, Trash2, X } from '@l
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import useDebounce from '@/hooks/useDebounce'
 import { queryClient } from '@/lib/query-client'
 import { useUploadFiles } from '@/queries/media'
@@ -42,6 +43,7 @@ export default function PostCreateForm({ onOpenChange, onPostCreate, ...props }:
       mediaIds: [],
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const [addEvent, setAddEvent] = useState(false)
   const [eventStartDate, setEventStartDate] = useState<Date | undefined>(undefined)

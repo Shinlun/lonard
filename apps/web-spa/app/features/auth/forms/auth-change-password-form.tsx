@@ -13,6 +13,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 
 const baseChangePasswordSchema = z.object({
   currentPassword: z.string().min(1),
@@ -47,6 +48,7 @@ export const AuthChangePasswordForm: React.FC<AuthChangePasswordFormProps> = ({ 
       confirmPassword: '',
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   return (
     <Form {...form}>

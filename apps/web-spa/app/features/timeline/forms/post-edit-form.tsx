@@ -14,6 +14,7 @@ import { CalendarPlus, Clapperboard, Image, Loader2, Music, X } from '@lonestone
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Trans, useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import useDebounce from '@/hooks/useDebounce'
 import { useUploadFiles } from '@/queries/media'
 import { useSearchMembers } from '@/queries/members'
@@ -42,6 +43,7 @@ export default function PostEditForm({ postId, onOpenChange, onPostUpdate, ...pr
       mediaIds: [],
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const [addEvent, setAddEvent] = useState(false)
   const [eventStartDate, setEventStartDate] = useState<Date | undefined>(undefined)

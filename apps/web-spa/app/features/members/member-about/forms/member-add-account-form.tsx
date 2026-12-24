@@ -11,6 +11,7 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect, useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { authClient } from '@/lib/auth-client'
 import { useUpdateMember } from '@/queries/members'
 
@@ -44,6 +45,7 @@ export default function MemberAddAccountForm({ member, onOpenChange, ...props }:
       language: defaultLanguage,
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const { mutate: updateMember, isPending, isSuccess, isError, error } = useUpdateMember(member.id)
 
