@@ -7,10 +7,11 @@ import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Session } from '../auth/auth.decorator'
 import { AssistantActionService } from './assistant-action.service'
+import { AssistantApiKeyService } from './assistant-api-key.service'
 import { AnswerOptions, AssistantChatService } from './assistant-chat.service'
 import { AssistantConversationService } from './assistant-conversation.service'
 import { AssistantService } from './assistant.service'
-import { AssistantActionDto, assistantActionSchema, AssistantConversationDto, assistantConversationSchema, AssistantErrorCode, AssistantStatusDto, assistantStatusSchema, AssistantStreamEvent, SendAssistantMessageDto, sendAssistantMessageSchema } from './contracts/assistant.contract'
+import { AssistantActionDto, assistantActionSchema, AssistantConversationDto, assistantConversationSchema, AssistantErrorCode, AssistantStatusDto, assistantStatusSchema, AssistantStreamEvent, SendAssistantMessageDto, sendAssistantMessageSchema, SetAssistantApiKeyDto, setAssistantApiKeySchema } from './contracts/assistant.contract'
 
 /** Every route works on the session user only: no route takes an account or conversation id. */
 @Controller('assistant')
@@ -20,12 +21,40 @@ export class AssistantController {
     private readonly conversationService: AssistantConversationService,
     private readonly chatService: AssistantChatService,
     private readonly actionService: AssistantActionService,
+    private readonly apiKeyService: AssistantApiKeyService,
   ) {}
 
   /** Status of the assistant for the session user. Never returns amounts or which limit is reached. */
   @TypedRoute.Get('status', assistantStatusSchema)
   async getStatus(@Session() session: LoggedInBetterAuthSession): Promise<AssistantStatusDto> {
     return this.assistantService.getStatus(session.user.id)
+  }
+
+  /**
+   * Adds or replaces the session user's personal Claude Console key, checked with Anthropic, and
+   * returns the new status. The conversation is deleted. The key is never returned, only its last
+   * four characters in the status. 400 `ASSISTANT_API_KEY_INVALID_FORMAT`,
+   * `ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN` or `ASSISTANT_API_KEY_INVALID` (refused by Anthropic),
+   * 403 `ASSISTANT_UNAVAILABLE` or `ASSISTANT_PERSONAL_KEY_UNAVAILABLE` (no encryption secret),
+   * 409 `ASSISTANT_BUSY`, 502 `ASSISTANT_API_KEY_CHECK_FAILED` (Anthropic could not be reached).
+   */
+  @TypedRoute.Put('api-key', assistantStatusSchema)
+  async setApiKey(
+    @Session() session: LoggedInBetterAuthSession,
+    @TypedBody(setAssistantApiKeySchema) body: SetAssistantApiKeyDto,
+  ): Promise<AssistantStatusDto> {
+    await this.apiKeyService.setKey(session.user.id, body.apiKey)
+    return this.assistantService.getStatus(session.user.id)
+  }
+
+  /**
+   * Deletes the session user's personal key, and with it the conversation. The common key and the
+   * period's usage apply again. 409 `ASSISTANT_BUSY` while an answer is running.
+   */
+  @TypedRoute.Delete('api-key')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteApiKey(@Session() session: LoggedInBetterAuthSession): Promise<void> {
+    await this.apiKeyService.deleteKey(session.user.id)
   }
 
   /** The session user's conversation, displayable messages only. */

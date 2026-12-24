@@ -1,8 +1,10 @@
 import type { BetaMessage, BetaMessageParam, BetaTool, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import Anthropic from '@anthropic-ai/sdk'
-import { ConflictException, ForbiddenException, HttpException, HttpStatus, Inject, Injectable, Logger, Optional } from '@nestjs/common'
+import { ForbiddenException, HttpException, HttpStatus, Inject, Injectable, Logger, Optional } from '@nestjs/common'
 import * as Sentry from '@sentry/node'
+import { AssistantAccountLock } from './assistant-account-lock'
 import { AssistantActionService, getOutcomeNote } from './assistant-action.service'
+import { AssistantCredential, AssistantKeySource } from './assistant-api-key'
 import { AssistantStatus } from './assistant-budget'
 import { AssistantClaudeClient, AssistantModelCallError, AssistantModelRequest } from './assistant-claude.client'
 import { AssistantContentBlock, AssistantMessageRole } from './assistant-conversation.entity'
@@ -49,28 +51,25 @@ export interface ConfirmOptions extends Omit<AnswerOptions, 'text'> {
 /**
  * The Claude loop of `POST /assistant/messages`: a manual tool loop on the Messages API, one
  * running answer per account, at most 10 model calls per answer, both limits checked before
- * each call. Never logs the key or the content of the conversation.
+ * each call. The key (personal or common) is resolved once per answer and used for all its calls;
+ * a refused personal key ends the answer, the common key is never used instead. Never logs the
+ * key or the content of the conversation.
  */
 @Injectable()
 export class AssistantChatService {
   private readonly logger = new Logger(AssistantChatService.name)
-
-  /**
-   * Accounts with an answer running. In memory: this holds as long as the API runs as a single
-   * process. It also keeps `appendMessages` from running concurrently for one account.
-   */
-  private readonly runningAnswers = new Set<string>()
 
   constructor(
     private readonly assistantService: AssistantService,
     private readonly conversationService: AssistantConversationService,
     private readonly actionService: AssistantActionService,
     private readonly claude: AssistantClaudeClient,
+    private readonly lock: AssistantAccountLock,
     @Optional() @Inject(ASSISTANT_API_GET) private readonly apiGet: ApiGet = loopbackApiGet,
   ) {}
 
   async answer(options: AnswerOptions): Promise<void> {
-    await this.withAccountLock(options.userId, () => this.runAnswer(options))
+    await this.lock.run(options.userId, () => this.runAnswer(options))
   }
 
   /**
@@ -80,22 +79,7 @@ export class AssistantChatService {
    * model is told with the next message.
    */
   async confirm(options: ConfirmOptions): Promise<void> {
-    await this.withAccountLock(options.userId, () => this.runConfirm(options))
-  }
-
-  /** One running answer per account. Taken before any await, so that two requests of one account cannot both pass. */
-  private async withAccountLock(userId: string, run: () => Promise<void>): Promise<void> {
-    if (this.runningAnswers.has(userId)) {
-      throw new ConflictException('ASSISTANT_BUSY')
-    }
-    this.runningAnswers.add(userId)
-
-    try {
-      await run()
-    }
-    finally {
-      this.runningAnswers.delete(userId)
-    }
+    await this.lock.run(options.userId, () => this.runConfirm(options))
   }
 
   private async runConfirm({ userId, actionId, session, onStart, emit, signal }: ConfirmOptions): Promise<void> {
@@ -106,7 +90,7 @@ export class AssistantChatService {
     const action = await this.actionService.execute(claimed, session)
     emit({ type: 'action', action })
 
-    const { status } = await this.assistantService.getStatus(userId)
+    const { status, credential } = await this.assistantService.getAccess(userId)
     if (status !== AssistantStatus.AVAILABLE || signal.aborted) {
       // The outcome is added to the next message instead
       if (!signal.aborted) {
@@ -122,11 +106,11 @@ export class AssistantChatService {
     ]
     await this.conversationService.appendMessages(userId, turn)
     await this.actionService.markReported([action.id])
-    await this.runModelLoop(userId, [...history, ...turn], session, emit, signal)
+    await this.runModelLoop(userId, credential, [...history, ...turn], session, emit, signal)
   }
 
   private async runAnswer({ userId, text, session, onStart, emit, signal }: AnswerOptions): Promise<void> {
-    const { status } = await this.assistantService.getStatus(userId)
+    const { status, credential } = await this.assistantService.getAccess(userId)
     if (status === AssistantStatus.LIMIT_REACHED) {
       throw new HttpException('ASSISTANT_LIMIT_REACHED', HttpStatus.TOO_MANY_REQUESTS)
     }
@@ -150,32 +134,32 @@ export class AssistantChatService {
     await this.conversationService.appendMessages(userId, turn)
     await this.actionService.markReported(outcomes.actionIds)
     onStart()
-    await this.runModelLoop(userId, [...history, ...turn], session, emit, signal)
+    await this.runModelLoop(userId, credential, [...history, ...turn], session, emit, signal)
   }
 
-  private async runModelLoop(userId: string, messages: AssistantMessageInput[], session: AssistantToolSession, emit: AnswerOptions['emit'], signal: AbortSignal): Promise<void> {
+  private async runModelLoop(userId: string, credential: AssistantCredential, messages: AssistantMessageInput[], session: AssistantToolSession, emit: AnswerOptions['emit'], signal: AbortSignal): Promise<void> {
     for (let call = 0; call < MAX_MODEL_CALLS_PER_ANSWER; call++) {
       if (signal.aborted) {
         return
       }
-      if (!await this.assistantService.canCallModel(userId)) {
+      if (!await this.assistantService.canCallModel(userId, credential)) {
         emit({ type: 'error', code: AssistantErrorCode.LIMIT_REACHED })
         return
       }
 
       let response: BetaMessage
       try {
-        response = await this.claude.streamMessage(buildRequest(messages, this.actionService.tools), delta => emit({ type: 'text', text: delta }), signal)
+        response = await this.claude.streamMessage(buildRequest(messages, this.actionService.tools), credential.apiKey, delta => emit({ type: 'text', text: delta }), signal)
       }
       catch (error) {
-        await this.recordPartialUsage(userId, error, signal)
+        await this.recordPartialUsage(userId, credential.source, error, signal)
         if (!signal.aborted) {
-          emit({ type: 'error', code: this.handleModelError(error) })
+          emit({ type: 'error', code: this.handleModelError(error, credential.source) })
         }
         return
       }
 
-      await this.assistantService.recordUsage(userId, response.model, response.usage as MessageUsage)
+      await this.assistantService.recordUsage(userId, response.model, response.usage as MessageUsage, credential.source)
 
       const assistantMessage: AssistantMessageInput = { role: AssistantMessageRole.ASSISTANT, content: toStoredBlocks(response.content) }
       const toolUses = response.content.filter((block): block is BetaToolUseBlock => block.type === 'tool_use')
@@ -232,21 +216,34 @@ export class AssistantChatService {
    * A call that failed or was cancelled mid-stream is still billed for what it used: its usage
    * is recorded from the partial message, so that both limits count it.
    */
-  private async recordPartialUsage(userId: string, error: unknown, signal: AbortSignal): Promise<void> {
+  private async recordPartialUsage(userId: string, keySource: AssistantKeySource, error: unknown, signal: AbortSignal): Promise<void> {
     const partial = error instanceof AssistantModelCallError ? error.partialMessage : undefined
     if (partial) {
-      await this.assistantService.recordUsage(userId, partial.model, partial.usage as MessageUsage)
+      await this.assistantService.recordUsage(userId, partial.model, partial.usage as MessageUsage, keySource)
     }
     else if (signal.aborted) {
       this.logger.warn('Assistant call cancelled before any usage was received: no usage recorded')
     }
   }
 
-  /** Reports a failed model call without its content, and returns the code shown to the user. */
-  private handleModelError(error: unknown): AssistantErrorCode {
+  /**
+   * Reports a failed model call without its content, and returns the code shown to the user.
+   * A personal key that is refused or has no credit is the account's to fix: logged, not sent to Sentry.
+   */
+  private handleModelError(error: unknown, keySource: AssistantKeySource): AssistantErrorCode {
     error = error instanceof AssistantModelCallError ? error.cause : error
     if (error instanceof Anthropic.APIError) {
       const status = error.status ?? 'none'
+      if (keySource === AssistantKeySource.PERSONAL) {
+        if (isCreditsExhausted(error)) {
+          this.logger.warn(`Anthropic refused a call with a personal key: no credit (status ${status})`)
+          return AssistantErrorCode.PERSONAL_KEY_NO_CREDIT
+        }
+        if (error.status === 401 || error.status === 403) {
+          this.logger.warn(`Anthropic refused a personal key (status ${status})`)
+          return AssistantErrorCode.PERSONAL_KEY_REFUSED
+        }
+      }
       if (isCreditsExhausted(error)) {
         this.logger.error(`Anthropic refused a call: credits used up (status ${status})`)
         Sentry.captureMessage('Assistant: Anthropic API credits are used up', 'error')

@@ -89,6 +89,20 @@
           "primary": false,
           "nullable": false,
           "mappedType": "double"
+        },
+        "keySource": {
+          "name": "keySource",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "default": "'common'",
+          "enumItems": [
+            "personal",
+            "common"
+          ],
+          "mappedType": "enum"
         }
       },
       "name": "assistant_usage",
@@ -2274,6 +2288,99 @@
             "id"
           ],
           "referencedTableName": "public.assistant_conversation",
+          "deleteRule": "cascade",
+          "updateRule": "cascade"
+        }
+      },
+      "nativeEnums": {}
+    },
+    {
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "mappedType": "uuid"
+        },
+        "userId": {
+          "name": "userId",
+          "type": "uuid",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "mappedType": "uuid"
+        },
+        "encryptedKey": {
+          "name": "encryptedKey",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "mappedType": "text"
+        },
+        "lastFour": {
+          "name": "lastFour",
+          "type": "varchar(4)",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "length": 4,
+          "mappedType": "string"
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamptz",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "length": 6,
+          "mappedType": "datetime"
+        }
+      },
+      "name": "assistant_api_key",
+      "schema": "public",
+      "indexes": [
+        {
+          "columnNames": [
+            "userId"
+          ],
+          "composite": false,
+          "keyName": "assistant_api_key_userId_unique",
+          "constraint": true,
+          "primary": false,
+          "unique": true
+        },
+        {
+          "keyName": "assistant_api_key_pkey",
+          "columnNames": [
+            "id"
+          ],
+          "composite": false,
+          "constraint": true,
+          "primary": true,
+          "unique": true
+        }
+      ],
+      "checks": [],
+      "foreignKeys": {
+        "assistant_api_key_userId_foreign": {
+          "constraintName": "assistant_api_key_userId_foreign",
+          "columnNames": [
+            "userId"
+          ],
+          "localTableName": "public.assistant_api_key",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "referencedTableName": "public.auth_user",
           "deleteRule": "cascade",
           "updateRule": "cascade"
         }

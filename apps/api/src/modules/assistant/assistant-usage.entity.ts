@@ -1,4 +1,5 @@
-import { Entity, Index, PrimaryKey, Property } from '@mikro-orm/core'
+import { Entity, Enum, Index, PrimaryKey, Property } from '@mikro-orm/core'
+import { AssistantKeySource } from './assistant-api-key'
 
 /**
  * One row per Claude model call. `userId` is not a foreign key on purpose: the rows are kept
@@ -34,4 +35,8 @@ export class AssistantUsage {
 
   @Property({ fieldName: 'costUsd', type: 'double' })
   costUsd!: number
+
+  /** Only `common` rows count in the limits: a personal key is paid by its account */
+  @Enum({ items: () => AssistantKeySource, fieldName: 'keySource', default: AssistantKeySource.COMMON })
+  keySource: AssistantKeySource = AssistantKeySource.COMMON
 }

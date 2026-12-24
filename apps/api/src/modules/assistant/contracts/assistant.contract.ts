@@ -1,5 +1,6 @@
 import z from 'zod'
 import { AssistantActionLinkType, AssistantActionReason, AssistantActionStatus, AssistantActionStepStatus } from '../assistant-action.entity'
+import { AssistantKeySource } from '../assistant-api-key'
 import { AssistantStatus } from '../assistant-budget'
 import { AssistantMessageRole } from '../assistant-conversation.entity'
 
@@ -7,9 +8,14 @@ export const assistantStatusSchema = z.object({
   status: z.enum(AssistantStatus),
   usagePercent: z.number().int().min(0).max(100),
   resetAt: z.coerce.date(),
+  keySource: z.enum(AssistantKeySource),
+  /** Last four characters of the personal key, null with the common key. The key itself is never returned. */
+  keyLastFour: z.string().length(4).nullable(),
+  /** Whether the account can add a personal key (`PUT /assistant/api-key`) */
+  isPersonalKeyAvailable: z.boolean(),
 }).meta({
   title: 'AssistantStatusSchema',
-  description: 'Availability of the assistant for the current account. `usagePercent` is the higher of the account\'s and the common consumption, capped at 100.',
+  description: 'Availability of the assistant for the current account. `usagePercent` is the higher of the account\'s and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.',
 })
 
 export type AssistantStatusDto = z.infer<typeof assistantStatusSchema>
@@ -26,12 +32,26 @@ export const sendAssistantMessageSchema = z.object({
 
 export type SendAssistantMessageDto = z.infer<typeof sendAssistantMessageSchema>
 
+/** The format is checked by the service, not here: a validation error must never quote the key. */
+export const setAssistantApiKeySchema = z.object({
+  apiKey: z.string().trim().min(1).max(500),
+}).meta({
+  title: 'SetAssistantApiKeySchema',
+  description: 'A personal Claude Console API key (`sk-ant-api...`). Subscription tokens (`sk-ant-oat...`) are refused.',
+})
+
+export type SetAssistantApiKeyDto = z.infer<typeof setAssistantApiKeySchema>
+
 /** Why an answer stopped without completing. Later issues can add codes. */
 export enum AssistantErrorCode {
   /** The account's or the common limit was reached during the answer */
   LIMIT_REACHED = 'limit_reached',
   /** Anthropic refused the call: the API credits are used up */
   CREDITS_EXHAUSTED = 'credits_exhausted',
+  /** Anthropic refused the account's personal key (revoked or no longer allowed). The common key is not used instead. */
+  PERSONAL_KEY_REFUSED = 'personal_key_refused',
+  /** The account's personal key has no credit left. The common key is not used instead. */
+  PERSONAL_KEY_NO_CREDIT = 'personal_key_no_credit',
   /** The model declined to answer (`refusal`) */
   REFUSAL = 'refusal',
   /** The answer was too long (`max_tokens`) or the conversation too long for the model */

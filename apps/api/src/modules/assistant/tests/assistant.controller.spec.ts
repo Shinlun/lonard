@@ -1,8 +1,9 @@
-import { ConflictException, INestApplication, NotFoundException } from '@nestjs/common'
+import { BadRequestException, ConflictException, ForbiddenException, INestApplication, NotFoundException } from '@nestjs/common'
 import { createAccessTestApp, requestAs, TestSessionUser } from '../../../test/test-access.utils'
 import { Role } from '../../auth/auth.entity'
 import { AssistantActionStatus } from '../assistant-action.entity'
 import { AssistantActionService } from '../assistant-action.service'
+import { AssistantApiKeyService } from '../assistant-api-key.service'
 import { AssistantStatus } from '../assistant-budget'
 import { AnswerOptions, AssistantChatService, ConfirmOptions } from '../assistant-chat.service'
 import { AssistantConversationService } from '../assistant-conversation.service'
@@ -20,7 +21,7 @@ const admin: TestSessionUser = { id: 'admin-1', role: Role.ADMIN, member: { id: 
 describe('assistantController access', () => {
   let app: INestApplication
   const assistantService = {
-    getStatus: jest.fn().mockResolvedValue({ status: AssistantStatus.AVAILABLE, usagePercent: 42, resetAt: new Date('2026-04-01T00:00:00Z') }),
+    getStatus: jest.fn().mockResolvedValue({ status: AssistantStatus.AVAILABLE, usagePercent: 42, resetAt: new Date('2026-04-01T00:00:00Z'), keySource: 'common', keyLastFour: null, isPersonalKeyAvailable: true }),
   }
   const conversationService = {
     getDisplayableConversation: jest.fn().mockResolvedValue({ messages: [{ id: '00000000-0000-4000-8000-000000000001', role: 'assistant', text: 'Hello', createdAt: new Date('2026-03-15T12:00:00Z') }], actions: [] }),
@@ -56,6 +57,11 @@ describe('assistantController access', () => {
     cancel: jest.fn().mockResolvedValue(actionDto),
   }
 
+  const apiKeyService = {
+    setKey: jest.fn().mockResolvedValue(undefined),
+    deleteKey: jest.fn().mockResolvedValue(undefined),
+  }
+
   beforeAll(async () => {
     app = await createAccessTestApp({
       controller: AssistantController,
@@ -64,6 +70,7 @@ describe('assistantController access', () => {
         { provide: AssistantConversationService, useValue: conversationService },
         { provide: AssistantChatService, useValue: chatService },
         { provide: AssistantActionService, useValue: actionService },
+        { provide: AssistantApiKeyService, useValue: apiKeyService },
       ],
       users: [user, withoutMember, admin],
       em: {},
@@ -82,12 +89,60 @@ describe('assistantController access', () => {
   it.each([['a user', user], ['a user without a member', withoutMember]])('returns the status of the session user for %s, without amounts', async (_name, sessionUser) => {
     const response = await requestAs(app, sessionUser, 'get', '/assistant/status').expect(200)
     expect(assistantService.getStatus).toHaveBeenCalledWith(sessionUser.id)
-    expect(response.body).toEqual({ status: 'available', usagePercent: 42, resetAt: '2026-04-01T00:00:00.000Z' })
+    expect(response.body).toEqual({ status: 'available', usagePercent: 42, resetAt: '2026-04-01T00:00:00.000Z', keySource: 'common', keyLastFour: null, isPersonalKeyAvailable: true })
   })
 
   it('ignores a user id passed by the client', async () => {
     await requestAs(app, user, 'get', '/assistant/status?userId=user-without-member').expect(200)
     expect(assistantService.getStatus).toHaveBeenCalledWith(user.id)
+  })
+
+  describe('personal key', () => {
+    const KEY = 'sk-ant-api03-secret-value-1234'
+
+    it.each([['put'], ['delete']] as const)('refuses %s without a session', async (method) => {
+      await requestAs(app, null, method, '/assistant/api-key').send({ apiKey: KEY }).expect(401)
+      expect(apiKeyService.setKey).not.toHaveBeenCalled()
+      expect(apiKeyService.deleteKey).not.toHaveBeenCalled()
+    })
+
+    it.each([['a user', user], ['an admin', admin]])('sets the key of the session user only for %s, and returns the status without the key', async (_name, sessionUser) => {
+      assistantService.getStatus.mockResolvedValueOnce({ status: AssistantStatus.AVAILABLE, usagePercent: 0, resetAt: new Date('2026-04-01T00:00:00Z'), keySource: 'personal', keyLastFour: '1234', isPersonalKeyAvailable: true })
+      const response = await requestAs(app, sessionUser, 'put', `/assistant/api-key?userId=${withoutMember.id}`).send({ apiKey: KEY, userId: withoutMember.id }).expect(200)
+      expect(apiKeyService.setKey.mock.calls).toEqual([[sessionUser.id, KEY]])
+      expect(response.body).toMatchObject({ keySource: 'personal', keyLastFour: '1234' })
+      expect(JSON.stringify(response.body)).not.toContain('secret-value')
+    })
+
+    it('never returns the key: there is no route to read it, admins included', async () => {
+      await requestAs(app, admin, 'get', '/assistant/api-key').expect(404)
+      await requestAs(app, admin, 'get', `/assistant/api-key/${user.id}`).expect(404)
+    })
+
+    it('does not quote the key in validation errors', async () => {
+      const tooLong = `sk-ant-api03-${'secret'.repeat(100)}`
+      const response = await requestAs(app, user, 'put', '/assistant/api-key').send({ apiKey: tooLong }).expect(400)
+      expect(JSON.stringify(response.body)).not.toContain('secret')
+      await requestAs(app, user, 'put', '/assistant/api-key').send({ apiKey: 42 }).expect(400)
+      expect(apiKeyService.setKey).not.toHaveBeenCalled()
+    })
+
+    it.each([
+      [new BadRequestException('ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN'), 400],
+      [new BadRequestException('ASSISTANT_API_KEY_INVALID'), 400],
+      [new ForbiddenException('ASSISTANT_PERSONAL_KEY_UNAVAILABLE'), 403],
+      [new ConflictException('ASSISTANT_BUSY'), 409],
+    ])('answers %s with its code', async (error, status) => {
+      apiKeyService.setKey.mockRejectedValueOnce(error)
+      const response = await requestAs(app, user, 'put', '/assistant/api-key').send({ apiKey: KEY }).expect(status)
+      expect(response.body.message).toBe(error.message)
+      expect(JSON.stringify(response.body)).not.toContain('secret-value')
+    })
+
+    it.each([['a user', user], ['an admin', admin]])('deletes the key of the session user only for %s', async (_name, sessionUser) => {
+      await requestAs(app, sessionUser, 'delete', `/assistant/api-key?userId=${withoutMember.id}`).expect(204)
+      expect(apiKeyService.deleteKey.mock.calls).toEqual([[sessionUser.id]])
+    })
   })
 
   describe('conversation', () => {
