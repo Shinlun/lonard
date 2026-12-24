@@ -86,8 +86,8 @@ describe('toDisplayableMessages', () => {
 
   it('keeps text only: no tool calls, tool results, thinking or summaries', () => {
     const messages = [
-      { id: 'm1', role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'When is Bob\'s birthday?' }], createdAt },
-      { id: 'm1b', role: AssistantMessageRole.SYSTEM, content: [{ type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }], createdAt },
+      // The date block added for the model is not displayed
+      { id: 'm1', role: AssistantMessageRole.USER, content: [{ type: 'text', text: 'When is Bob\'s birthday?' }, { type: 'text', text: 'Today\'s date is 2026-03-15 (UTC).' }], createdAt },
       { id: 'm2', role: AssistantMessageRole.ASSISTANT, content: [
         { type: 'thinking', thinking: 'Search Bob', signature: 'sig' },
         { type: 'redacted_thinking', data: '...' },

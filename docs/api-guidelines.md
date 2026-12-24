@@ -246,5 +246,6 @@ export class UserController {
 
 - Assistant tools read data through the API's own HTTP routes (`assistant-tools.ts`, loopback with the user's session cookie), never through the services: access rights live in `AuthGuard` and the controllers.
 - The Claude client is `AssistantClaudeClient`, the only place that calls the SDK; tests replace it, so CI never calls Claude.
-- History is append-only and sent back unchanged: never edit or delete stored messages, and keep the system prompt and tool list constant (prompt cache, thinking blocks bound to them). Per-turn data (today's date) goes in a stored `system` message.
+- History is append-only and sent back unchanged: never edit or delete stored messages, and keep the system prompt and tool list constant (prompt cache, thinking blocks bound to them). Per-turn data (today's date) goes in a second text block of the stored user message, not in a mid-conversation `system` message: a `system` message must be followed by an `assistant` turn, so a turn left without an answer (disconnect, error) would make every later request a 400.
+- A model call cancelled or failed mid-stream is still billed: its usage is recorded from the partial message (`AssistantModelCallError`).
 - One running answer per account is an in-memory lock in `AssistantChatService`: it assumes a single API process. Running several instances needs a database lock first.
