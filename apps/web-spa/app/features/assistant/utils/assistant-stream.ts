@@ -1,9 +1,9 @@
 import type { AssistantStreamEventSchema } from '@lonestone/openapi-generator'
 import { client, zAssistantStreamEventSchema } from '@lonestone/openapi-generator'
 
-/** Why a message could not be sent: the HTTP status before the stream, or the network. */
+/** Why a request could not start: the HTTP status and error code before the stream, or the network. */
 export class AssistantSendError extends Error {
-  constructor(readonly status: number | null) {
+  constructor(readonly status: number | null, readonly code: string | null = null) {
     super(`ASSISTANT_SEND_FAILED_${status ?? 'NETWORK'}`)
   }
 }
@@ -13,14 +13,23 @@ export class AssistantSendError extends Error {
  * `EventSource`, which cannot send a POST; no automatic retry, which would send the message twice.
  * Unknown event types (added by later API versions) are ignored.
  */
-export async function streamAssistantMessage(text: string, onEvent: (event: AssistantStreamEventSchema) => void, signal: AbortSignal): Promise<void> {
+export function streamAssistantMessage(text: string, onEvent: (event: AssistantStreamEventSchema) => void, signal: AbortSignal): Promise<void> {
+  return streamAssistant('/api/assistant/messages', { text }, onEvent, signal)
+}
+
+/** Confirms an action card: an `action` event with its final state, then the assistant's answer. */
+export function streamAssistantConfirmation(actionId: string, onEvent: (event: AssistantStreamEventSchema) => void, signal: AbortSignal): Promise<void> {
+  return streamAssistant(`/api/assistant/actions/${encodeURIComponent(actionId)}/confirm`, undefined, onEvent, signal)
+}
+
+async function streamAssistant(path: string, body: object | undefined, onEvent: (event: AssistantStreamEventSchema) => void, signal: AbortSignal): Promise<void> {
   let response: Response
   try {
-    response = await fetch(`${client.getConfig().baseUrl ?? ''}/api/assistant/messages`, {
+    response = await fetch(`${client.getConfig().baseUrl ?? ''}${path}`, {
       method: 'POST',
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
-      body: JSON.stringify({ text }),
+      headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), Accept: 'text/event-stream' },
+      body: body ? JSON.stringify(body) : undefined,
       signal,
     })
   }
@@ -31,7 +40,7 @@ export async function streamAssistantMessage(text: string, onEvent: (event: Assi
     throw new AssistantSendError(null)
   }
   if (!response.ok || !response.body) {
-    throw new AssistantSendError(response.status)
+    throw new AssistantSendError(response.status, await readErrorCode(response))
   }
 
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
@@ -69,5 +78,16 @@ function handleBlock(block: string, onEvent: (event: AssistantStreamEventSchema)
   }
   catch {
     // Not JSON: ignored like an unknown event
+  }
+}
+
+/** The `message` of a Nest error response, for example `ASSISTANT_ACTION_EXPIRED`. */
+async function readErrorCode(response: Response): Promise<string | null> {
+  try {
+    const body: unknown = await response.json()
+    return body && typeof body === 'object' && 'message' in body && typeof body.message === 'string' ? body.message : null
+  }
+  catch {
+    return null
   }
 }

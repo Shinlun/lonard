@@ -4,6 +4,8 @@ import { Injectable, Logger } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
 import * as Sentry from '@sentry/node'
 import { subDays } from 'date-fns'
+import { AssistantAction, AssistantActionStatus } from './assistant-action.entity'
+import { toActionDto } from './assistant-action.service'
 import { AssistantContentBlock, AssistantConversation, AssistantMessage, AssistantMessageRole } from './assistant-conversation.entity'
 import { ASSISTANT_NOTE_PREFIX } from './assistant-prompt'
 import { AssistantConversationDto } from './contracts/assistant.contract'
@@ -60,14 +62,16 @@ export class AssistantConversationService {
     return messages.map(({ role, content }) => ({ role, content }))
   }
 
-  /** What the user sees: text only, without tool calls, tool results, thinking or summaries. */
-  async getDisplayableConversation(userId: string): Promise<AssistantConversationDto> {
-    const messages = await this.em.find(
-      AssistantMessage,
-      { conversation: { user: userId } },
-      { orderBy: { position: 'asc' } },
-    )
-    return { messages: toDisplayableMessages(messages) }
+  /**
+   * What the user sees: text only, without tool calls, tool results, thinking or summaries, and
+   * the action cards with their current state, so that a reload shows how each one ended.
+   */
+  async getDisplayableConversation(userId: string, now = new Date()): Promise<AssistantConversationDto> {
+    const [messages, actions] = await Promise.all([
+      this.em.find(AssistantMessage, { conversation: { user: userId } }, { orderBy: { position: 'asc' } }),
+      this.em.find(AssistantAction, { user: userId }, { orderBy: { createdAt: 'asc' } }),
+    ])
+    return { messages: toDisplayableMessages(messages), actions: toDisplayableActions(messages, actions, now) }
   }
 
   /** Deletes the account's conversation. Usage rows are not related to it and stay. */
@@ -113,5 +117,29 @@ export function toDisplayableMessages(messages: Pick<AssistantMessage, 'id' | 'r
       .join('')
       .trim()
     return text ? [{ id, role, text, createdAt }] : []
+  })
+}
+
+/**
+ * Places each card after the last displayed message at or before the model message that proposed
+ * it (its tool call), and shows a pending card past its expiry as expired: it can no longer be
+ * confirmed, the API marks it on the next request.
+ */
+export function toDisplayableActions(
+  messages: Pick<AssistantMessage, 'id' | 'role' | 'content' | 'createdAt' | 'position'>[],
+  actions: Pick<AssistantAction, 'id' | 'toolUseId' | 'type' | 'status' | 'reason' | 'card' | 'steps' | 'expiresAt' | 'createdAt'>[],
+  now: Date,
+): AssistantConversationDto['actions'] {
+  const displayedIds = new Set(toDisplayableMessages(messages).map(({ id }) => id))
+  return actions.map((action) => {
+    const proposalIndex = messages.findIndex(({ content }) => content.some(block => block.type === 'tool_use' && block.id === action.toolUseId))
+    const before = proposalIndex === -1 ? messages.filter(({ createdAt }) => createdAt <= action.createdAt) : messages.slice(0, proposalIndex + 1)
+    const anchor = before.findLast(({ id }) => displayedIds.has(id))
+    const isExpired = action.status === AssistantActionStatus.PENDING && action.expiresAt <= now
+    return {
+      ...toActionDto(action),
+      ...(isExpired ? { status: AssistantActionStatus.EXPIRED } : {}),
+      afterMessageId: anchor?.id ?? null,
+    }
   })
 }

@@ -41,11 +41,23 @@ export interface AssistantActionCard {
   alsoDeleted: string[]
 }
 
+export enum AssistantActionLinkType {
+  MEMBER = 'member',
+}
+
+/** What a done step created, that the card offers to open. */
+export interface AssistantActionLink {
+  type: AssistantActionLinkType
+  id: string
+}
+
 export interface AssistantActionStepResult {
   name: string
   status: AssistantActionStepStatus
   /** Error code or message returned by the API, for a failed step */
   error?: string
+  /** What the step created, for a done step */
+  link?: AssistantActionLink
 }
 
 /**

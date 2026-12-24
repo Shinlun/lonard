@@ -1,6 +1,6 @@
 import type { BetaTool } from '@anthropic-ai/sdk/resources/beta/messages/messages'
 import type { z } from 'zod'
-import type { AssistantActionCard } from './assistant-action.entity'
+import type { AssistantActionCard, AssistantActionLink } from './assistant-action.entity'
 import { ApiMethod, ApiRequest, AssistantToolError, AssistantToolSession } from './assistant-tools'
 
 /**
@@ -33,6 +33,8 @@ export interface AssistantActionStep<Payload extends object = Record<string, unk
   name: string
   /** Returns the step's output, given to the next steps by step name in `outputs`. */
   run: (payload: Payload, api: AssistantActionApi, outputs: Record<string, unknown>) => Promise<unknown>
+  /** What the step created, from its output, offered to the user once done (for example "Open the profile") */
+  link?: (output: unknown) => AssistantActionLink | null
 }
 
 /** Types a definition by its payload, and erases that type for the list of actions. */

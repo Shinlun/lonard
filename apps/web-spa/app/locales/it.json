@@ -710,7 +710,72 @@
       "unknown": "Si è verificato un errore.",
       "busy": "Una risposta è già in corso.",
       "unavailable": "L'assistente non è disponibile.",
-      "network": "Impossibile inviare il messaggio. Controlla la connessione."
+      "network": "Impossibile inviare il messaggio. Controlla la connessione.",
+      "action_expired": "Questa scheda è scaduta: nulla è stato modificato.",
+      "action_not_pending": "Questa scheda non può più essere confermata."
+    },
+    "action": {
+      "types": {
+        "create_member": "Crea un profilo",
+        "default": "Modifica proposta"
+      },
+      "fields": {
+        "firstName": "Nome",
+        "lastName": "Cognome",
+        "gender": "Genere",
+        "birthDate": "Data di nascita",
+        "parents": "Genitori",
+        "birthName": "Cognome di nascita",
+        "nickname": "Soprannome",
+        "email": "Email",
+        "phoneNumber": "Telefono",
+        "address": "Indirizzo",
+        "zip": "CAP",
+        "city": "Città",
+        "country": "Paese",
+        "manager": "Gestito da"
+      },
+      "values": {
+        "manager-you": "Tu",
+        "empty": "—",
+        "gender": {
+          "male": "Uomo",
+          "female": "Donna",
+          "other": "Altro",
+          "unknown": "Sconosciuto"
+        }
+      },
+      "old-value": "Prima:",
+      "new-value": "Dopo:",
+      "also-deleted": "Verrà eliminato anche:",
+      "status": {
+        "pending": "In attesa della tua conferma. Nulla viene modificato prima che tu clicchi su «Conferma».",
+        "running": "In corso…",
+        "done": "Fatto",
+        "cancelled": "Annullato: nulla è stato modificato.",
+        "cancelled_replaced": "Annullato dal tuo nuovo messaggio: nulla è stato modificato.",
+        "expired": "Scaduto: nulla è stato modificato.",
+        "failed": "Non riuscito: guarda cosa è stato fatto e cosa no.",
+        "failed_data_changed": "Non eseguito: i dati sono cambiati da quando è stata mostrata questa scheda. Nulla è stato modificato."
+      },
+      "expires-at": "Scade il {{date}}",
+      "steps-label": "Passaggi",
+      "steps": {
+        "create_member": "Creare il profilo",
+        "save_contact_details": "Salvare i contatti",
+        "transfer_management": "Trasferire la gestione"
+      },
+      "step-status": {
+        "done": "fatto",
+        "failed": "non riuscito",
+        "not_run": "non fatto"
+      },
+      "confirm": "Conferma",
+      "cancel": "Annulla",
+      "cancel-error": "Non è stato possibile annullare la scheda.",
+      "links": {
+        "member": "Apri il profilo"
+      }
     }
   }
 }

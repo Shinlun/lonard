@@ -710,7 +710,72 @@
       "unknown": "Something went wrong.",
       "busy": "An answer is already in progress.",
       "unavailable": "The assistant is not available.",
-      "network": "The message could not be sent. Check your connection."
+      "network": "The message could not be sent. Check your connection.",
+      "action_expired": "This card has expired: nothing was changed.",
+      "action_not_pending": "This card can no longer be confirmed."
+    },
+    "action": {
+      "types": {
+        "create_member": "Create a profile",
+        "default": "Proposed change"
+      },
+      "fields": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "gender": "Gender",
+        "birthDate": "Birth date",
+        "parents": "Parents",
+        "birthName": "Birth name",
+        "nickname": "Nickname",
+        "email": "Email",
+        "phoneNumber": "Phone",
+        "address": "Address",
+        "zip": "Postal code",
+        "city": "City",
+        "country": "Country",
+        "manager": "Managed by"
+      },
+      "values": {
+        "manager-you": "You",
+        "empty": "—",
+        "gender": {
+          "male": "Male",
+          "female": "Female",
+          "other": "Other",
+          "unknown": "Unknown"
+        }
+      },
+      "old-value": "Before:",
+      "new-value": "After:",
+      "also-deleted": "Also deleted:",
+      "status": {
+        "pending": "Waiting for your confirmation. Nothing is changed before you click \"Confirm\".",
+        "running": "In progress…",
+        "done": "Done",
+        "cancelled": "Cancelled: nothing was changed.",
+        "cancelled_replaced": "Cancelled by your new message: nothing was changed.",
+        "expired": "Expired: nothing was changed.",
+        "failed": "Failed: see what was done and what was not.",
+        "failed_data_changed": "Not done: the data changed since this card was shown. Nothing was changed."
+      },
+      "expires-at": "Expires on {{date}}",
+      "steps-label": "Steps",
+      "steps": {
+        "create_member": "Create the profile",
+        "save_contact_details": "Save the contact details",
+        "transfer_management": "Hand over the management"
+      },
+      "step-status": {
+        "done": "done",
+        "failed": "failed",
+        "not_run": "not done"
+      },
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "cancel-error": "The card could not be cancelled.",
+      "links": {
+        "member": "Open the profile"
+      }
     }
   }
 }

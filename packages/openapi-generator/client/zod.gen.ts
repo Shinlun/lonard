@@ -455,7 +455,7 @@ export const zAssistantStatusSchema = z.object({
 
 /**
  * AssistantConversationSchema
- * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.
  */
 export const zAssistantConversationSchema = z.object({
   messages: z.array(
@@ -468,6 +468,71 @@ export const zAssistantConversationSchema = z.object({
       role: z.enum(["user", "assistant"]),
       text: z.string(),
       createdAt: z.string(),
+    }),
+  ),
+  actions: z.array(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      type: z.string(),
+      status: z.enum([
+        "pending",
+        "running",
+        "done",
+        "cancelled",
+        "expired",
+        "failed",
+      ]),
+      reason: z.union([
+        z.enum([
+          "cancelled_by_user",
+          "replaced",
+          "data_changed",
+          "step_failed",
+        ]),
+        z.null(),
+      ]),
+      card: z.object({
+        isDestructive: z.boolean(),
+        fields: z.array(
+          z.object({
+            name: z.string(),
+            oldValue: z.optional(z.union([z.string(), z.null()])),
+            newValue: z.union([z.string(), z.null()]),
+          }),
+        ),
+        alsoDeleted: z.array(z.string()),
+      }),
+      steps: z.array(
+        z.object({
+          name: z.string(),
+          status: z.enum(["done", "failed", "not_run"]),
+          error: z.optional(z.string()),
+          link: z.optional(
+            z.object({
+              type: z.enum(["member"]),
+              id: z
+                .uuid()
+                .regex(
+                  /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                ),
+            }),
+          ),
+        }),
+      ),
+      expiresAt: z.string(),
+      createdAt: z.string(),
+      afterMessageId: z.union([
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        z.null(),
+      ]),
     }),
   ),
 });
@@ -511,6 +576,16 @@ export const zAssistantActionSchema = z.object({
       name: z.string(),
       status: z.enum(["done", "failed", "not_run"]),
       error: z.optional(z.string()),
+      link: z.optional(
+        z.object({
+          type: z.enum(["member"]),
+          id: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+      ),
     }),
   ),
   expiresAt: z.string(),
@@ -1741,6 +1816,16 @@ export const zAssistantStreamEventSchema = z.union([
           name: z.string(),
           status: z.enum(["done", "failed", "not_run"]),
           error: z.optional(z.string()),
+          link: z.optional(
+            z.object({
+              type: z.enum(["member"]),
+              id: z
+                .uuid()
+                .regex(
+                  /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                ),
+            }),
+          ),
         }),
       ),
       expiresAt: z.string(),
@@ -2706,7 +2791,7 @@ export const zAssistantControllerGetConversationData = z.object({
 });
 
 /**
- * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries.
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.
  */
 export const zAssistantControllerGetConversationResponse =
   zAssistantConversationSchema;
