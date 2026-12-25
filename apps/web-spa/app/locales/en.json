@@ -727,9 +727,9 @@
     },
     "empty-title": "Ask a question about your family, its members or its events.",
     "examples": {
-      "events": "What events are coming up?",
       "birthdays": "Whose birthday is this month?",
-      "family": "Who are my cousins?"
+      "add-member": "Add a new family member",
+      "family-tree": "Show me the family tree"
     },
     "privacy-notice": "To answer, Lonard sends your messages and the information it looks up to Anthropic, which provides the AI. By default, Anthropic does not use them to train its models.",
     "input-label": "Your message",

@@ -727,9 +727,9 @@
     },
     "empty-title": "Zadaj pytanie o swoją rodzinę, jej członków lub wydarzenia.",
     "examples": {
-      "events": "Jakie wydarzenia są w najbliższym czasie?",
       "birthdays": "Kto ma urodziny w tym miesiącu?",
-      "family": "Kim są moi kuzyni?"
+      "add-member": "Dodaj nowego członka rodziny",
+      "family-tree": "Pokaż mi drzewo genealogiczne"
     },
     "privacy-notice": "Aby odpowiedzieć, Lonard wysyła Twoje wiadomości i informacje, które sprawdza, do Anthropic, dostawcy AI. Domyślnie Anthropic nie używa ich do trenowania swoich modeli.",
     "input-label": "Twoja wiadomość",

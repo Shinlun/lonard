@@ -727,9 +727,9 @@
     },
     "empty-title": "가족, 구성원 또는 일정에 대해 질문해 보세요.",
     "examples": {
-      "events": "다가오는 일정은 무엇인가요?",
       "birthdays": "이번 달에 생일인 사람은 누구인가요?",
-      "family": "내 사촌은 누구인가요?"
+      "add-member": "새로운 가족 멤버를 추가해 주세요",
+      "family-tree": "가계도를 보여 주세요"
     },
     "privacy-notice": "답변을 위해 Lonard는 메시지와 조회한 정보를 AI를 제공하는 Anthropic에 보냅니다. 기본적으로 Anthropic은 이를 모델 학습에 사용하지 않습니다.",
     "input-label": "메시지",
