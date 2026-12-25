@@ -24,7 +24,8 @@ import { AssistantUsageGauge } from './assistant-usage-gauge'
 
 /** Same limit as ASSISTANT_MESSAGE_MAX_LENGTH in the API contract. */
 const MESSAGE_MAX_LENGTH = 4000
-const EXAMPLE_KEYS = ['events', 'birthdays', 'family'] as const
+/** One example per ability: answer, act, navigate. Sent as is on click, so they must work for any user. */
+const EXAMPLE_KEYS = ['birthdays', 'add-member', 'family-tree'] as const
 /** Same breakpoint as `lg:`: below it, the panel covers the page. */
 const SIDE_PANEL_MEDIA_QUERY = '(min-width: 64rem)'
 const NO_ACTIONS: AssistantConversationSchema['actions'] = []

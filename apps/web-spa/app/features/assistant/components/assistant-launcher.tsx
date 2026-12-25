@@ -29,9 +29,9 @@ import { AssistantPanel } from './assistant-panel'
  * page is visible; on desktop, it stays open. A page with unsaved changes is only left once the
  * user agrees.
  *
- * The button background is the theme main color darkened with 30% black (all the main colors are
- * light, and `--primary-foreground` is dark in dark mode), so that its white icon and text keep a
- * contrast of at least 5:1 whatever the main color and the mode.
+ * The button is the plain theme main color with a white icon and text in both modes, a design choice:
+ * `--primary-foreground` is not used because it is dark in dark mode. Do not darken the background,
+ * even though the contrast is below WCAG AA (2.05 to 3.50:1 depending on the main color).
  */
 export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
   const { t } = useTranslation('translation', { keyPrefix: 'assistant' })
@@ -94,7 +94,7 @@ export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
               aria-label={t('open')}
               aria-haspopup="dialog"
               className={cn(
-                'group fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--primary)_70%,black)] px-3 text-white shadow-lg',
+                'group fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center rounded-full bg-primary px-3 text-white shadow-lg',
                 'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
               )}
             >
