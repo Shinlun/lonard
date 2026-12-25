@@ -660,7 +660,7 @@
         },
         "assistant": {
           "title": "Chiedi a Lonard",
-          "description": "L’assistente risponde alle tue domande, apre le pagine e fa modifiche dopo la tua conferma."
+          "description": "L’assistente ti guida su Lonard rispondendo alle tue domande, aprendo le pagine o anche eseguendo azioni per te, su tua richiesta."
         }
       }
     },
