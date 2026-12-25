@@ -657,6 +657,10 @@
         "user-menu": {
           "title": "Votre compte",
           "description": "Complétez votre profil, changez votre mot de passe et ajustez vos paramètres."
+        },
+        "assistant": {
+          "title": "Demandez à Lonard",
+          "description": "L’assistant répond à vos questions, ouvre des pages et fait des modifications après votre confirmation."
         }
       }
     },

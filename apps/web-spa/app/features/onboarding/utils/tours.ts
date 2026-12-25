@@ -5,6 +5,8 @@ export interface TourStepDefinition {
   target?: string
   /** i18n key under `onboarding.<tourId>.steps` (title and description). */
   key: string
+  /** Blocks clicks on the highlighted element, when using it would remove it from the page. */
+  isInteractionDisabled?: boolean
 }
 
 export function tourTarget(name: string) {
@@ -27,6 +29,8 @@ export function getHomeTourSteps(isDesktop: boolean): TourStepDefinition[] {
       : [{ key: 'menu', target: tourTarget('menu-button') }]),
     { key: 'notifications', target: tourTarget('notifications') },
     { key: 'user-menu', target: tourTarget('user-menu') },
+    // Skipped when the assistant is not available: its button is not rendered then.
+    { key: 'assistant', target: tourTarget('assistant'), isInteractionDisabled: true },
   ]
 }
 

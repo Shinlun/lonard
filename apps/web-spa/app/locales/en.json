@@ -657,6 +657,10 @@
         "user-menu": {
           "title": "Your account",
           "description": "Complete your profile, change your password and adjust your settings."
+        },
+        "assistant": {
+          "title": "Ask Lonard",
+          "description": "The assistant answers your questions, opens pages and makes changes once you confirm them."
         }
       }
     },

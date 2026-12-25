@@ -22,8 +22,9 @@ import { AssistantPanel } from './assistant-panel'
 
 /**
  * The sparkle button and the chat panel. Mounted in the main layout, outside the `Outlet`, so that the
- * panel and a running answer survive navigation. Hidden during a guided tour (driver.js puts
- * `driver-active` on the body) and when the assistant is disabled.
+ * panel and a running answer survive navigation. Hidden when the assistant is disabled and during a
+ * guided tour (driver.js puts `driver-active` on the body), except for the button on its own step
+ * (`useTour` sets `data-tour-step`). The button stays mounted behind the open panel for that step.
  *
  * Pages the assistant opens: on mobile, where the panel covers the screen, it closes so that the
  * page is visible; on desktop, it stays open. A page with unsaved changes is only left once the
@@ -83,35 +84,39 @@ export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
   }
 
   return (
-    <div className="[body.driver-active_&]:hidden">
-      {isOpen
-        ? <AssistantPanel status={status} chat={chat} onClose={handleClose} />
-        : (
-            <button
-              ref={buttonRef}
-              type="button"
-              onClick={() => setIsOpen(true)}
-              aria-label={t('open')}
-              aria-haspopup="dialog"
-              className={cn(
-                'group fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center rounded-full bg-primary px-3 text-white shadow-lg',
-                'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
-              )}
-            >
-              <Sparkles aria-hidden="true" className="size-5 shrink-0" />
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0',
-                  'transition-[max-width,opacity,margin] duration-300 motion-reduce:transition-none',
-                  'pointer-fine:group-hover:ml-2 pointer-fine:group-hover:max-w-56 pointer-fine:group-hover:opacity-100',
-                  'pointer-fine:group-focus-visible:ml-2 pointer-fine:group-focus-visible:max-w-56 pointer-fine:group-focus-visible:opacity-100',
-                )}
-              >
-                {t('open')}
-              </span>
-            </button>
+    <>
+      {isOpen && (
+        <div className="[body.driver-active_&]:hidden">
+          <AssistantPanel status={status} chat={chat} onClose={handleClose} />
+        </div>
+      )}
+      <button
+        ref={buttonRef}
+        type="button"
+        data-tour="assistant"
+        onClick={() => setIsOpen(true)}
+        aria-label={t('open')}
+        aria-haspopup="dialog"
+        className={cn(
+          'group fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center rounded-full bg-primary px-3 text-white shadow-lg',
+          'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+          '[body.driver-active:not([data-tour-step=assistant])_&]:hidden',
+          isOpen && '[body:not([data-tour-step=assistant])_&]:hidden',
+        )}
+      >
+        <Sparkles aria-hidden="true" className="size-5 shrink-0" />
+        <span
+          aria-hidden="true"
+          className={cn(
+            'max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0',
+            'transition-[max-width,opacity,margin] duration-300 motion-reduce:transition-none',
+            'pointer-fine:group-hover:ml-2 pointer-fine:group-hover:max-w-56 pointer-fine:group-hover:opacity-100',
+            'pointer-fine:group-focus-visible:ml-2 pointer-fine:group-focus-visible:max-w-56 pointer-fine:group-focus-visible:opacity-100',
           )}
+        >
+          {t('open')}
+        </span>
+      </button>
 
       <Dialog open={pendingPath !== null} onOpenChange={isDialogOpen => !isDialogOpen && setPendingPath(null)}>
         <DialogContent>
@@ -129,6 +134,6 @@ export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   )
 }

@@ -657,6 +657,10 @@
         "user-menu": {
           "title": "Il tuo account",
           "description": "Completa il profilo, cambia la password e regola le impostazioni."
+        },
+        "assistant": {
+          "title": "Chiedi a Lonard",
+          "description": "L’assistente risponde alle tue domande, apre le pagine e fa modifiche dopo la tua conferma."
         }
       }
     },
