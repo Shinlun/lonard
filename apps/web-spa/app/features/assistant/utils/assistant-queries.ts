@@ -70,11 +70,15 @@ export function useCancelAssistantAction() {
   })
 }
 
-/** The data an action card can change: members (profiles, relations, genealogy) and events (birthdays). */
+/**
+ * The cached data an action card can change: members (profiles, relations, genealogy), events
+ * (birthdays) and the theme color. The session (email preferences, tours) is refetched by the caller.
+ */
 export function refreshDataChangedByAction() {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: ['members'] }),
     queryClient.invalidateQueries({ queryKey: ['events'] }),
+    queryClient.invalidateQueries({ queryKey: ['ui-preferences'] }),
   ])
 }
 

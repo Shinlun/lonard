@@ -766,6 +766,9 @@
     "action": {
       "types": {
         "create_member": "Utwórz profil",
+        "update_theme_color": "Zmień kolor motywu",
+        "update_email_preferences": "Zmień preferencje e-maili",
+        "reset_tours": "Odtwórz ponownie przewodniki",
         "default": "Proponowana zmiana"
       },
       "fields": {
@@ -782,7 +785,12 @@
         "zip": "Kod pocztowy",
         "city": "Miasto",
         "country": "Kraj",
-        "manager": "Zarządza"
+        "manager": "Zarządza",
+        "primaryColor": "Kolor motywu",
+        "newContent": "Nowe posty i albumy",
+        "eventsReminders": "Przypomnienia o wydarzeniach",
+        "recaps": "Okresowe podsumowania",
+        "tours": "Przewodniki"
       },
       "values": {
         "manager-you": "Ty",
@@ -792,6 +800,13 @@
           "female": "Kobieta",
           "other": "Inna",
           "unknown": "Nieznana"
+        },
+        "email": {
+          "true": "Włączone",
+          "false": "Wyłączone"
+        },
+        "tours": {
+          "replay": "Pokazywane ponownie na każdej stronie"
         }
       },
       "old-value": "Przed:",
@@ -812,7 +827,10 @@
       "steps": {
         "create_member": "Utworzenie profilu",
         "save_contact_details": "Zapisanie danych kontaktowych",
-        "transfer_management": "Przekazanie zarządzania"
+        "transfer_management": "Przekazanie zarządzania",
+        "update_theme_color": "Zmiana koloru",
+        "update_email_preferences": "Zapisanie preferencji e-maili",
+        "reset_tours": "Zresetowanie przewodników"
       },
       "step-status": {
         "done": "zrobione",

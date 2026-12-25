@@ -11,6 +11,8 @@ import { formatDate, formatDateWithTime } from '@/utils/date'
 type ActionField = AssistantActionSchema['card']['fields'][number]
 type ActionStep = AssistantActionSchema['steps'][number]
 
+const EMAIL_PREFERENCE_FIELDS = new Set(['newContent', 'eventsReminders', 'recaps'])
+
 interface AssistantActionCardProps {
   action: AssistantActionSchema
   /** This card is being confirmed: its final state is on its way */
@@ -49,6 +51,7 @@ function useIsExpired(expiresAt: Date | string) {
  */
 export function AssistantActionCard({ action, isConfirming, isDisabled, errorMessage, onConfirm, onCancel, onNavigate }: AssistantActionCardProps) {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'assistant.action' })
+  const { t: tSettings } = useTranslation('translation', { keyPrefix: 'settings-page' })
   const titleId = useId()
   const isExpired = useIsExpired(action.expiresAt)
   const status = action.status === 'pending' && isExpired ? 'expired' : action.status
@@ -62,6 +65,15 @@ export function AssistantActionCard({ action, isConfirming, isDisabled, errorMes
     }
     if (field.name === 'gender') {
       return t(`values.gender.${value}`, { defaultValue: value })
+    }
+    if (field.name === 'primaryColor') {
+      return tSettings(`theme.colors.${value}`, { defaultValue: value })
+    }
+    if (EMAIL_PREFERENCE_FIELDS.has(field.name)) {
+      return t(`values.email.${value}`, { defaultValue: value })
+    }
+    if (field.name === 'tours') {
+      return t(`values.tours.${value}`, { defaultValue: value })
     }
     if (/date$/i.test(field.name) && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
       // A calendar date: parsed as local time, so that it shows the same day everywhere

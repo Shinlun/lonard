@@ -1,11 +1,26 @@
 import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { CompletedTours, User } from '../auth/auth.entity'
-import { BanAuthUserDto, TourId, UpdateUserEmailPreferencesDto, UpdateUserUiPreferencesDto } from '../auth/contracts/auth.contract'
+import { BanAuthUserDto, TourId, UpdateUserEmailPreferencesDto, UpdateUserUiPreferencesDto, UserPreferencesDto } from '../auth/contracts/auth.contract'
 
 @Injectable()
 export class UsersService {
   constructor(private readonly em: EntityManager) {}
+
+  async getPreferences(userId: string): Promise<UserPreferencesDto> {
+    const user = await this.em.findOne(User, userId)
+
+    if (!user) {
+      throw new NotFoundException('User not found')
+    }
+
+    return {
+      userId: user.id,
+      uiPreferences: user.uiPreferences,
+      emailPreferences: user.emailPreferences,
+      completedTours: user.completedTours,
+    }
+  }
 
   async getUiPreferences(userId: string) {
     const user = await this.em.findOne(User, userId)

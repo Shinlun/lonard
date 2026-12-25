@@ -867,6 +867,17 @@ export type RelationTypeSchema =
   (typeof RelationTypeSchema)[keyof typeof RelationTypeSchema];
 
 /**
+ * UserPreferencesSchema
+ * Preferences of the current user, with their user ID
+ */
+export type UserPreferencesSchema = {
+  userId: string;
+  uiPreferences: UiPreferencesSchema;
+  emailPreferences: EmailPreferencesSchema;
+  completedTours: CompletedToursSchema;
+};
+
+/**
  * UiPreferencesSchema
  * Schema for a member's ui preferences
  */
@@ -874,6 +885,16 @@ export type UiPreferencesSchema = {
   theme: "dark" | "light";
   language: "fr" | "en" | "it" | "kr" | "pl" | "system";
   primaryColor: "emerald" | "blue" | "violet" | "amber" | "rose";
+};
+
+/**
+ * EmailPreferencesSchema
+ * Schema for a user's email preferences
+ */
+export type EmailPreferencesSchema = {
+  newContent: boolean;
+  eventsReminders: boolean;
+  recaps: boolean;
 };
 
 /**
@@ -1031,16 +1052,6 @@ export const AuthUserRoleSchema = {
  */
 export type AuthUserRoleSchema =
   (typeof AuthUserRoleSchema)[keyof typeof AuthUserRoleSchema];
-
-/**
- * EmailPreferencesSchema
- * Schema for a user's email preferences
- */
-export type EmailPreferencesSchema = {
-  newContent: boolean;
-  eventsReminders: boolean;
-  recaps: boolean;
-};
 
 /**
  * MemberRelationSchema
@@ -2011,6 +2022,23 @@ export type NotificationsControllerArchiveNotificationsData = {
 export type NotificationsControllerArchiveNotificationsResponses = {
   200: unknown;
 };
+
+export type UsersControllerGetPreferencesData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/users/me/preferences";
+};
+
+export type UsersControllerGetPreferencesResponses = {
+  /**
+   * Preferences of the current user, with their user ID
+   */
+  200: UserPreferencesSchema;
+};
+
+export type UsersControllerGetPreferencesResponse =
+  UsersControllerGetPreferencesResponses[keyof UsersControllerGetPreferencesResponses];
 
 export type UsersControllerGetUiPreferencesData = {
   body?: never;
