@@ -739,7 +739,7 @@
     "searching": "Lonard sta cercando…",
     "you": "Tu:",
     "usage-label": "Consumo dell'assistente",
-    "usage": "{{percent}}% utilizzato",
+    "usage": "{{percent}}% dei crediti utilizzati",
     "limit-reached": "L'assistente si riposa fino al {{date}}.",
     "demo": "Non disponibile nella demo.",
     "conversation-error": "Impossibile caricare la conversazione.",

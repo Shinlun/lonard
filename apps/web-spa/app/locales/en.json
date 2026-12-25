@@ -739,7 +739,7 @@
     "searching": "Lonard is searching…",
     "you": "You:",
     "usage-label": "Assistant usage",
-    "usage": "{{percent}}% used",
+    "usage": "{{percent}}% of credits used",
     "limit-reached": "The assistant is resting until {{date}}.",
     "demo": "Not available in the demo.",
     "conversation-error": "The conversation could not be loaded.",

@@ -739,7 +739,7 @@
     "searching": "Lonard szuka…",
     "you": "Ty:",
     "usage-label": "Zużycie asystenta",
-    "usage": "Wykorzystano {{percent}}%",
+    "usage": "Wykorzystano {{percent}}% kredytów",
     "limit-reached": "Asystent odpoczywa do {{date}}.",
     "demo": "Niedostępne w wersji demo.",
     "conversation-error": "Nie udało się wczytać rozmowy.",

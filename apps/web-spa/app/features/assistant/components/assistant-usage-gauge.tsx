@@ -19,8 +19,9 @@ export function AssistantUsageGauge({ usagePercent, hasPersonalKey }: { usagePer
   const isHigh = usagePercent >= HIGH_USAGE_PERCENT
   const label = t('usage', { percent: usagePercent })
 
+  // The label is always shown, so that an empty gauge (0 %) reads as a measure and not as a broken line
   return (
-    <div className="flex items-center gap-2 px-4 py-1.5" title={label}>
+    <div className="flex items-center gap-2 px-4 py-1.5">
       <div
         role="meter"
         aria-label={t('usage-label')}
@@ -28,14 +29,19 @@ export function AssistantUsageGauge({ usagePercent, hasPersonalKey }: { usagePer
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuetext={label}
-        className={cn('h-1 flex-1 overflow-hidden rounded-full bg-muted', isHigh && 'h-1.5')}
+        className={cn('h-1 flex-1 overflow-hidden rounded-full bg-muted-foreground/15', isHigh && 'h-1.5')}
       >
         <div
-          className={cn('h-full rounded-full', isHigh ? 'bg-amber-500' : 'bg-muted-foreground/30')}
+          className={cn('h-full rounded-full', isHigh ? 'bg-amber-500' : 'bg-muted-foreground/50')}
           style={{ width: `${usagePercent}%` }}
         />
       </div>
-      {isHigh && <span className="text-xs font-medium text-amber-700 dark:text-amber-400" aria-hidden="true">{label}</span>}
+      <span
+        aria-hidden="true"
+        className={cn('shrink-0 text-xs tabular-nums', isHigh ? 'font-medium text-amber-700 dark:text-amber-400' : 'text-muted-foreground')}
+      >
+        {label}
+      </span>
     </div>
   )
 }
