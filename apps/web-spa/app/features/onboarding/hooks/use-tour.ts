@@ -53,6 +53,11 @@ export function useTour(tourId: TourId, steps: TourStepDefinition[], options: { 
         .filter(step => !step.target || document.querySelector(step.target))
         .map(step => ({
           element: step.target,
+          disableActiveInteraction: step.isInteractionDisabled,
+          // Runs before the element is measured, so CSS can reveal an element hidden during tours.
+          onHighlightStarted: () => {
+            document.body.dataset.tourStep = step.key
+          },
           popover: {
             title: tRef.current(`${tourId}.steps.${step.key}.title`),
             description: tRef.current(`${tourId}.steps.${step.key}.description`),
@@ -89,6 +94,7 @@ export function useTour(tourId: TourId, steps: TourStepDefinition[], options: { 
           }
         },
         onDestroyed: () => {
+          delete document.body.dataset.tourStep
           if (activeDriver === instance) {
             activeDriver = null
           }

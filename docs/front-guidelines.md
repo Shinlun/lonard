@@ -70,5 +70,6 @@ export function fetchOrganizationQueryOptions(options: { pageSize: number, page:
 ## Guided tours
 
 - Tours use driver.js through `useTour(tourId, steps)` (`app/features/onboarding`). Step definitions live in `utils/tours.ts`, texts under `onboarding.<tourId>.steps.<key>` in the 5 locale files.
-- Target elements with `data-tour="<name>"` (never a CSS class or a third-party internal element: wrap it). Steps whose target is missing are skipped.
+- Target elements with `data-tour="<name>"` (never a CSS class or a third-party internal element: wrap it). Steps whose target is missing when the tour starts are skipped: if it depends on a request, pass `isReady` once that request has settled.
+- During a tour, the body has `data-tour-step="<key>"`: use it to reveal an element that is hidden while tours run (`driver-active`).
 - A new tour needs its ID in the API `tourIdSchema` (no migration), then `pnpm generate`.

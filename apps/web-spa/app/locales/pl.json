@@ -657,6 +657,10 @@
         "user-menu": {
           "title": "Twoje konto",
           "description": "Uzupełnij profil, zmień hasło i dostosuj ustawienia."
+        },
+        "assistant": {
+          "title": "Zapytaj Lonarda",
+          "description": "Asystent odpowiada na pytania, otwiera strony i wprowadza zmiany po Twoim potwierdzeniu."
         }
       }
     },
