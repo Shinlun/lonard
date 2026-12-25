@@ -766,6 +766,9 @@
     "action": {
       "types": {
         "create_member": "Create a profile",
+        "update_theme_color": "Change the theme color",
+        "update_email_preferences": "Change your email preferences",
+        "reset_tours": "Replay the guided tours",
         "default": "Proposed change"
       },
       "fields": {
@@ -782,7 +785,12 @@
         "zip": "Postal code",
         "city": "City",
         "country": "Country",
-        "manager": "Managed by"
+        "manager": "Managed by",
+        "primaryColor": "Theme color",
+        "newContent": "New posts and albums",
+        "eventsReminders": "Event reminders",
+        "recaps": "Periodic recaps",
+        "tours": "Guided tours"
       },
       "values": {
         "manager-you": "You",
@@ -792,6 +800,13 @@
           "female": "Female",
           "other": "Other",
           "unknown": "Unknown"
+        },
+        "email": {
+          "true": "On",
+          "false": "Off"
+        },
+        "tours": {
+          "replay": "Shown again on each page"
         }
       },
       "old-value": "Before:",
@@ -812,7 +827,10 @@
       "steps": {
         "create_member": "Create the profile",
         "save_contact_details": "Save the contact details",
-        "transfer_management": "Hand over the management"
+        "transfer_management": "Hand over the management",
+        "update_theme_color": "Change the color",
+        "update_email_preferences": "Save the email preferences",
+        "reset_tours": "Reset the guided tours"
       },
       "step-status": {
         "done": "done",

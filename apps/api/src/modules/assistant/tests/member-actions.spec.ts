@@ -25,6 +25,9 @@ describe('member actions', () => {
       'create_event',
       'update_event',
       'delete_event',
+      'update_theme_color',
+      'update_email_preferences',
+      'reset_tours',
     ])
   })
 

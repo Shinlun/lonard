@@ -1,3 +1,4 @@
+import type { UserPreferencesDto } from '../../auth/contracts/auth.contract'
 import type { EventDto } from '../../events/contracts/events.contract'
 import type { MemberDto } from '../../members/contracts/members.contract'
 import type { RelationDto } from '../../relations/contracts/relations.contract'
@@ -35,6 +36,11 @@ export async function getEvent(api: AssistantActionApi, id: string): Promise<Eve
   catch {
     throw new AssistantToolError(`The event ${id} does not exist or the user cannot see it. Find events with list_events.`)
   }
+}
+
+/** The preferences of the session user. Their `userId` is the only one the preference actions use. */
+export async function getOwnPreferences(api: AssistantActionApi): Promise<UserPreferencesDto> {
+  return await api.call('GET', '/users/me/preferences') as UserPreferencesDto
 }
 
 /** The relation `relationId` of a member, read with the user's session. */

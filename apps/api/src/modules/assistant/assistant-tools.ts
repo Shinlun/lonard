@@ -1,9 +1,11 @@
 import type { BetaTool, BetaToolResultBlockParam, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages/messages'
+import type { UserPreferencesDto } from '../auth/contracts/auth.contract'
 import type { EventDto, EventMemberDto } from '../events/contracts/events.contract'
 import type { GenealogyTreeDto, MemberDto, MemberRelationDto, PaginatedMemberDto } from '../members/contracts/members.contract'
 import { z } from 'zod'
 import { config } from '../../config/env.config'
 import { API_PREFIX } from '../../openapi'
+import { uiPreferencesSchema } from '../auth/contracts/auth.contract'
 
 /**
  * Read tools of the assistant. They call the existing HTTP routes of the API with the session
@@ -79,6 +81,17 @@ export const ASSISTANT_TOOLS: BetaTool[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'get_my_preferences',
+    description: 'Gets the current preferences of the user you are talking to: theme color (and the available colors), which emails they receive (newContent: new posts and albums, eventsReminders: event reminders, recaps: periodic recaps) and the guided tours they completed. Only their own: the preferences of another member cannot be read.',
+    strict: true,
+    input_schema: {
+      type: 'object',
+      properties: {},
+      required: [],
+      additionalProperties: false,
+    },
+  },
 ]
 
 const SEARCH_LIMIT = 10
@@ -89,6 +102,7 @@ const toolInputSchemas = {
   get_genealogy_tree: z.object({ memberId: z.uuid() }),
   list_events: z.object({ month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/) }),
   get_event: z.object({ eventId: z.uuid() }),
+  get_my_preferences: z.object({}),
 }
 
 type ToolName = keyof typeof toolInputSchemas
@@ -252,6 +266,15 @@ async function runTool(apiGet: ApiGet, toolName: ToolName, rawInput: unknown, se
       // The route only returns events the user can see: a hidden event is reported as not found
       const event = await getJson(apiGet, `/events/${encodeURIComponent(input.eventId)}`, session, 'This event does not exist or the user cannot see it.') as EventDto
       return toEvent(event)
+    }
+    case 'get_my_preferences': {
+      const preferences = await getJson(apiGet, '/users/me/preferences', session, 'The preferences of the user were not found.') as UserPreferencesDto
+      return {
+        themeColor: preferences.uiPreferences.primaryColor,
+        availableThemeColors: uiPreferencesSchema.shape.primaryColor.options,
+        emails: preferences.emailPreferences,
+        completedTours: Object.keys(preferences.completedTours),
+      }
     }
   }
 }

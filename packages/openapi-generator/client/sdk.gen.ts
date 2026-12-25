@@ -55,6 +55,8 @@ import type {
   NotificationsControllerArchiveNotificationResponses,
   NotificationsControllerArchiveNotificationsData,
   NotificationsControllerArchiveNotificationsResponses,
+  UsersControllerGetPreferencesData,
+  UsersControllerGetPreferencesResponses,
   UsersControllerGetUiPreferencesData,
   UsersControllerGetUiPreferencesResponses,
   UsersControllerCompleteTourData,
@@ -493,6 +495,21 @@ export const notificationsControllerArchiveNotifications = <
     ThrowOnError
   >({
     url: "/api/notifications/archive",
+    ...options,
+  });
+};
+
+export const usersControllerGetPreferences = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<UsersControllerGetPreferencesData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    UsersControllerGetPreferencesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/me/preferences",
     ...options,
   });
 };

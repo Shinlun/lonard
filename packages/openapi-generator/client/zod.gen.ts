@@ -1264,10 +1264,31 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
+ * EmailPreferencesSchema
+ * Schema for a user's email preferences
+ */
+export const zEmailPreferencesSchema = z.object({
+  newContent: z.boolean(),
+  eventsReminders: z.boolean(),
+  recaps: z.boolean(),
+});
+
+/**
  * CompletedToursSchema
  * Completed guided tours (tour ID -> completion date)
  */
 export const zCompletedToursSchema = z.record(z.string(), z.string());
+
+/**
+ * UserPreferencesSchema
+ * Preferences of the current user, with their user ID
+ */
+export const zUserPreferencesSchema = z.object({
+  userId: z.string(),
+  uiPreferences: zUiPreferencesSchema,
+  emailPreferences: zEmailPreferencesSchema,
+  completedTours: zCompletedToursSchema,
+});
 
 /**
  * MembersStatsSchema
@@ -1436,16 +1457,6 @@ export const zMemberPaginatedSchema = z.object({
  * Schema for a role
  */
 export const zAuthUserRoleSchema = z.enum(["user", "admin"]);
-
-/**
- * EmailPreferencesSchema
- * Schema for a user's email preferences
- */
-export const zEmailPreferencesSchema = z.object({
-  newContent: z.boolean(),
-  eventsReminders: z.boolean(),
-  recaps: z.boolean(),
-});
 
 /**
  * MemberLightSchema
@@ -2417,6 +2428,17 @@ export const zNotificationsControllerArchiveNotificationsData = z.object({
   path: z.optional(z.never()),
   query: z.optional(z.never()),
 });
+
+export const zUsersControllerGetPreferencesData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Preferences of the current user, with their user ID
+ */
+export const zUsersControllerGetPreferencesResponse = zUserPreferencesSchema;
 
 export const zUsersControllerGetUiPreferencesData = z.object({
   body: z.optional(z.never()),

@@ -766,6 +766,9 @@
     "action": {
       "types": {
         "create_member": "Créer un profil",
+        "update_theme_color": "Changer la couleur du thème",
+        "update_email_preferences": "Modifier vos préférences d’e-mails",
+        "reset_tours": "Rejouer les visites guidées",
         "default": "Modification proposée"
       },
       "fields": {
@@ -782,7 +785,12 @@
         "zip": "Code postal",
         "city": "Ville",
         "country": "Pays",
-        "manager": "Géré par"
+        "manager": "Géré par",
+        "primaryColor": "Couleur du thème",
+        "newContent": "Nouvelles publications et albums",
+        "eventsReminders": "Rappels d'événements",
+        "recaps": "Récapitulatifs périodiques",
+        "tours": "Visites guidées"
       },
       "values": {
         "manager-you": "Vous",
@@ -792,6 +800,13 @@
           "female": "Femme",
           "other": "Autre",
           "unknown": "Inconnu"
+        },
+        "email": {
+          "true": "Activé",
+          "false": "Désactivé"
+        },
+        "tours": {
+          "replay": "Affichées à nouveau sur chaque page"
         }
       },
       "old-value": "Avant :",
@@ -812,7 +827,10 @@
       "steps": {
         "create_member": "Créer le profil",
         "save_contact_details": "Enregistrer les coordonnées",
-        "transfer_management": "Transférer la gestion"
+        "transfer_management": "Transférer la gestion",
+        "update_theme_color": "Changer la couleur",
+        "update_email_preferences": "Enregistrer les préférences d’e-mails",
+        "reset_tours": "Réinitialiser les visites guidées"
       },
       "step-status": {
         "done": "fait",

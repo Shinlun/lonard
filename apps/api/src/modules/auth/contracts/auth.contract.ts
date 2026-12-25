@@ -29,6 +29,16 @@ export const completedToursSchema = z.record(z.string(), z.string()).meta({
   description: 'Completed guided tours (tour ID -> completion date)',
 })
 
+export const userPreferencesSchema = z.object({
+  userId: z.string(),
+  uiPreferences: uiPreferencesSchema,
+  emailPreferences: emailPreferencesSchema,
+  completedTours: completedToursSchema,
+}).meta({
+  title: 'UserPreferencesSchema',
+  description: 'Preferences of the current user, with their user ID',
+})
+
 export const authUserRoleSchema = z.enum(Role).meta({
   title: 'AuthUserRoleSchema',
   description: 'Schema for a role',
@@ -96,6 +106,7 @@ export type AuthUserDto = z.infer<typeof authUserSchema>
 export type CreateAuthUserDto = z.infer<typeof createAuthUserSchema>
 export type UpdateAuthUserDto = z.infer<typeof updateAuthUserSchema>
 export type BanAuthUserDto = z.infer<typeof banAuthUserSchema>
+export type UserPreferencesDto = z.infer<typeof userPreferencesSchema>
 export type UpdateUserUiPreferencesDto = z.infer<typeof updateUserUiPreferencesSchema>
 export type UpdateUserEmailPreferencesDto = z.infer<typeof updateUserEmailPreferencesSchema>
 

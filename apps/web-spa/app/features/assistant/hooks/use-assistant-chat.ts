@@ -1,6 +1,7 @@
 import type { AssistantActionSchema, AssistantStreamEventSchema } from '@lonestone/openapi-generator'
 import type { AssistantDestination } from '../utils/assistant-destination'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { authClient } from '@/lib/auth-client'
 import { refreshAssistantConversation, refreshAssistantStatus, refreshDataChangedByAction } from '../utils/assistant-queries'
 import { AssistantSendError, streamAssistantConfirmation, streamAssistantMessage } from '../utils/assistant-stream'
 
@@ -20,6 +21,17 @@ export interface PendingExchange {
   action: AssistantActionSchema | null
   /** The card being confirmed */
   confirmingActionId: string | null
+}
+
+/**
+ * Refreshes the session, which holds the user's preferences and completed tours. A failed refetch
+ * clears it, and the layout then opens the login page: only refetch once the API has answered.
+ */
+async function refreshSession(refetch: () => unknown) {
+  const { data } = await authClient.getSession()
+  if (data) {
+    await refetch()
+  }
 }
 
 function toChatError(error: unknown): AssistantChatError {
@@ -53,9 +65,12 @@ export function useAssistantChat({ onNavigate }: { onNavigate: (destination: Ass
   const [failedText, setFailedText] = useState<string | null>(null)
   const abortRef = useRef<AbortController | null>(null)
   const onNavigateRef = useRef(onNavigate)
+  const { refetch: refetchSession } = authClient.useSession()
+  const refetchSessionRef = useRef(refetchSession)
 
   useEffect(() => {
     onNavigateRef.current = onNavigate
+    refetchSessionRef.current = refetchSession
   })
 
   useEffect(() => () => abortRef.current?.abort(), [])
@@ -117,7 +132,7 @@ export function useAssistantChat({ onNavigate }: { onNavigate: (destination: Ass
       refreshAssistantConversation(),
       refreshAssistantStatus(),
       // A confirmed card changed Lonard data, even when it failed halfway or the connection was cut
-      ...(hasConfirmedAction || (exchange.confirmingActionId && failure === 'network') ? [refreshDataChangedByAction()] : []),
+      ...(hasConfirmedAction || (exchange.confirmingActionId && failure === 'network') ? [refreshDataChangedByAction(), refreshSession(refetchSessionRef.current)] : []),
     ])
     setPending(null)
     return !failure
