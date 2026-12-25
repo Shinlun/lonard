@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@lonestone/ui/components/primitives/dialog'
+import { Sparkles } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -20,13 +21,17 @@ import { useAssistantStatus } from '../utils/assistant-queries'
 import { AssistantPanel } from './assistant-panel'
 
 /**
- * The ✨ button and the chat panel. Mounted in the main layout, outside the `Outlet`, so that the
+ * The sparkle button and the chat panel. Mounted in the main layout, outside the `Outlet`, so that the
  * panel and a running answer survive navigation. Hidden during a guided tour (driver.js puts
  * `driver-active` on the body) and when the assistant is disabled.
  *
  * Pages the assistant opens: on mobile, where the panel covers the screen, it closes so that the
  * page is visible; on desktop, it stays open. A page with unsaved changes is only left once the
  * user agrees.
+ *
+ * The button background is the theme main color darkened with 30% black (all the main colors are
+ * light, and `--primary-foreground` is dark in dark mode), so that its white icon and text keep a
+ * contrast of at least 5:1 whatever the main color and the mode.
  */
 export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
   const { t } = useTranslation('translation', { keyPrefix: 'assistant' })
@@ -89,11 +94,11 @@ export function AssistantLauncher({ isEnabled }: { isEnabled: boolean }) {
               aria-label={t('open')}
               aria-haspopup="dialog"
               className={cn(
-                'group fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center rounded-full bg-primary px-3 text-primary-foreground shadow-lg',
+                'group fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--primary)_70%,black)] px-3 text-white shadow-lg',
                 'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
               )}
             >
-              <span aria-hidden="true" className="text-lg leading-none">✨</span>
+              <Sparkles aria-hidden="true" className="size-5 shrink-0" />
               <span
                 aria-hidden="true"
                 className={cn(

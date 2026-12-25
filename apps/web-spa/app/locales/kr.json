@@ -739,7 +739,7 @@
     "searching": "Lonard가 찾는 중…",
     "you": "나:",
     "usage-label": "어시스턴트 사용량",
-    "usage": "{{percent}}% 사용됨",
+    "usage": "크레딧 {{percent}}% 사용됨",
     "limit-reached": "어시스턴트는 {{date}}까지 쉬고 있습니다.",
     "demo": "데모에서는 사용할 수 없습니다.",
     "conversation-error": "대화를 불러올 수 없습니다.",
