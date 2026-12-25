@@ -660,7 +660,7 @@
         },
         "assistant": {
           "title": "Ask Lonard",
-          "description": "The assistant answers your questions, opens pages and makes changes once you confirm them."
+          "description": "The assistant guides you around Lonard by answering your questions, opening pages or even doing things for you, whenever you ask."
         }
       }
     },

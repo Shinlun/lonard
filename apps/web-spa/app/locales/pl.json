@@ -660,7 +660,7 @@
         },
         "assistant": {
           "title": "Zapytaj Lonarda",
-          "description": "Asystent odpowiada na pytania, otwiera strony i wprowadza zmiany po Twoim potwierdzeniu."
+          "description": "Asystent pomaga Ci poruszać się po Lonardzie: odpowiada na pytania, otwiera strony, a na Twoją prośbę wykonuje też różne czynności za Ciebie."
         }
       }
     },
