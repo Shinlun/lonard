@@ -34,6 +34,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { AssistantLauncher } from '@/features/assistant/components/assistant-launcher'
+import { useLogout } from '@/hooks/use-logout'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
 import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH } from '@/lib/primary-colors'
@@ -46,6 +47,7 @@ import Notification from './components/notification'
 export default function MainLayout() {
   const { data: sessionData, isPending } = authClient.useSession()
   const navigate = useNavigate()
+  const logout = useLogout()
   const location = useLocation()
   const mainContentRef = useRef<HTMLDivElement>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -291,10 +293,7 @@ export default function MainLayout() {
 
                 <DropdownMenuItem
                   className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
-                  onClick={async () => {
-                    await authClient.signOut()
-                    navigate('/login')
-                  }}
+                  onClick={logout}
                 >
                   <LogOut className="h-4 w-4" />
                   <span>{t('logout')}</span>

@@ -66,6 +66,7 @@ export function fetchOrganizationQueryOptions(options: { pageSize: number, page:
 - Use react-hook-form for form handling.
 - Each form calls `useUnsavedChanges(form.formState.isDirty)` (`app/hooks/use-unsaved-changes.ts`), so that the assistant asks before opening another page over unsaved changes.
 - Use zod for form validation.
+- Log out with `useLogout()` (`app/hooks/use-logout.ts`), not `authClient.signOut()` alone: `/login` sends a user whose session is still loaded back to the home page.
 
 ## Guided tours
 
