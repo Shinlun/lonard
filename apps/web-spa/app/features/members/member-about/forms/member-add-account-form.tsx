@@ -11,8 +11,8 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect, useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/hooks/use-session'
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
-import { authClient } from '@/lib/auth-client'
 import { useUpdateMember } from '@/queries/members'
 
 type AccountLanguage = NonNullable<CreateAuthUserSchema['language']>
@@ -35,7 +35,7 @@ type FormValues = Pick<CreateAuthUserSchema, 'email'> & { language: AccountLangu
 export default function MemberAddAccountForm({ member, onOpenChange, ...props }: MemberAddAccountFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-add-account-form' })
 
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const adminLanguage = sessionData?.user?.uiPreferences?.language
   const defaultLanguage: AccountLanguage = adminLanguage && adminLanguage !== 'system' ? adminLanguage : 'fr'
 

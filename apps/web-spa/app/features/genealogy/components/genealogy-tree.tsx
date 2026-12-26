@@ -8,7 +8,7 @@ import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch'
 import MemberAutocomplete from '@/features/members/components/member-autocomplete'
 import { useTour } from '@/features/onboarding/hooks/use-tour'
 import { TOUR_STEPS } from '@/features/onboarding/utils/tours'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 import { useGetGenealogyTree } from '@/queries/members'
 import { mapGenealogyTreeToNodes } from '../utils/genealogy-mappers'
 import FamilyTree from './family-tree'
@@ -19,7 +19,7 @@ const HEIGHT = 200
 
 export default function GenealogyTree() {
   const { t } = useTranslation('translation', { keyPrefix: 'genealogy-page' })
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const currentMemberId = sessionData?.user?.member?.id

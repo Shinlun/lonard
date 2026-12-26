@@ -1,10 +1,10 @@
 import type { TourId } from './tours'
 import { usersControllerCompleteTour, usersControllerResetTours } from '@lonestone/openapi-generator'
 import { useMutation } from '@tanstack/react-query'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 
 export function useCompleteTour() {
-  const { refetch: refetchSession } = authClient.useSession()
+  const { refetch: refetchSession } = useSession()
 
   return useMutation({
     mutationFn: async (tourId: TourId) => {
@@ -21,7 +21,7 @@ export function useCompleteTour() {
 }
 
 export function useResetTours() {
-  const { refetch: refetchSession } = authClient.useSession()
+  const { refetch: refetchSession } = useSession()
 
   return useMutation({
     mutationFn: async () => {

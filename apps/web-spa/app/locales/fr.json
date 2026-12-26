@@ -69,6 +69,11 @@
     "change-password-warning": "Vous utilisez un mot de passe temporaire. Merci de le modifier dès que possible.",
     "change-password-cta": "Modifier le mot de passe"
   },
+  "session-load-error": {
+    "title": "Impossible de joindre Lonard",
+    "description": "Vérifiez votre connexion, puis réessayez.",
+    "retry": "Réessayer"
+  },
   "breadcrumbs": {
     "timeline": "Actualités",
     "calendar": "Calendrier",

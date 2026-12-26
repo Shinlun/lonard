@@ -32,21 +32,35 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet, useLocation, useNavigate } from 'react-router'
+import { Link, Navigate, Outlet, useLocation } from 'react-router'
 import { AssistantLauncher } from '@/features/assistant/components/assistant-launcher'
 import { useLogout } from '@/hooks/use-logout'
+import { useSession } from '@/hooks/use-session'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
-import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH } from '@/lib/primary-colors'
 import { useArchiveNotifications, useGetNotifications, useNotificationsSocket } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './components/breadcrumbs'
 import { MobileMenu } from './components/mobile-menu'
 import Notification from './components/notification'
+import { SessionLoadError } from './components/session-load-error'
 
 export default function MainLayout() {
-  const { data: sessionData, isPending } = authClient.useSession()
-  const navigate = useNavigate()
+  const { data: sessionData, isPending, hasLoadFailed, refetch } = useSession()
+
+  if (hasLoadFailed) {
+    return <SessionLoadError isRetrying={isPending} onRetry={refetch} />
+  }
+
+  if (!isPending && !sessionData) {
+    return <Navigate to="/login" />
+  }
+
+  return <MainLayoutContent />
+}
+
+function MainLayoutContent() {
+  const { data: sessionData } = useSession()
   const logout = useLogout()
   const location = useLocation()
   const mainContentRef = useRef<HTMLDivElement>(null)
@@ -58,22 +72,17 @@ export default function MainLayout() {
 
   useNotificationsSocket(user?.member?.id)
 
-  useEffect(() => {
-    if (!isPending && !sessionData) {
-      navigate('/login')
-    }
-  }, [sessionData, navigate, isPending])
-
   const { data: uiPreferences } = useGetUiPreferences()
 
-  const theme = uiPreferences?.theme || 'dark'
-  const language = uiPreferences?.language || 'fr'
+  const [storeTheme, setStoreTheme] = useThemeStore()
+  const [storeLanguage, setStoreLanguage] = useLanguageStore()
+
+  // Until the preferences are loaded, keep the last known ones: the session error screen uses them
+  const theme = uiPreferences ? uiPreferences.theme || 'dark' : storeTheme
+  const language = uiPreferences ? uiPreferences.language || 'fr' : storeLanguage
   const primaryColor = uiPreferences?.primaryColor ?? DEFAULT_PRIMARY_COLOR
 
   const { i18n: { language: i18nLanguage } } = useTranslation()
-
-  const [, setStoreTheme] = useThemeStore()
-  const [, setStoreLanguage] = useLanguageStore()
 
   const { mutate: updateUiPreferences } = useUpdateUiPreferences(user?.id ?? '')
 
