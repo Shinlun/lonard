@@ -3,7 +3,7 @@ import type { TourId, TourStepDefinition } from '../utils/tours'
 import { driver } from 'driver.js'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 import { useGetUiPreferences } from '@/queries/users'
 import { useCompleteTour } from '../utils/onboarding-queries'
 import { onTourPopoverRender, TOUR_POPOVER_CLASS } from '../utils/tour-popover'
@@ -20,7 +20,7 @@ const START_DELAY_MS = 400
 export function useTour(tourId: TourId, steps: TourStepDefinition[], options: { isReady?: boolean, isEnabled?: boolean } = {}) {
   const { isReady = true, isEnabled = true } = options
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'onboarding' })
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const { data: uiPreferences } = useGetUiPreferences()
   const { mutate: completeTour } = useCompleteTour()
 

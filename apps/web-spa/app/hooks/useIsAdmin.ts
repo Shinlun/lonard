@@ -1,9 +1,9 @@
 import { AuthUserRoleSchema } from '@lonestone/openapi-generator'
 import { useMemo } from 'react'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 
 export default function useIsAdmin() {
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
 
   const isAdmin = useMemo(() => {
     if (!sessionData) {

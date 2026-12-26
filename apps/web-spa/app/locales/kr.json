@@ -69,6 +69,11 @@
     "change-password-warning": "임시 비밀번호를 사용 중입니다. 가능한 한 빨리 변경해 주세요.",
     "change-password-cta": "비밀번호 변경"
   },
+  "session-load-error": {
+    "title": "Lonard에 연결할 수 없습니다",
+    "description": "연결 상태를 확인한 후 다시 시도하세요.",
+    "retry": "다시 시도"
+  },
   "breadcrumbs": {
     "timeline": "타임라인",
     "calendar": "캘린더",

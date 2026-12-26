@@ -2,7 +2,7 @@ import type { CommentPaginatedSchema, PostPaginatedSchema, ReactionMemberSchema,
 import type { InfiniteData } from '@tanstack/react-query'
 import { reactionsControllerCreate, reactionsControllerRemove, ReactionTypeSchema } from '@lonestone/openapi-generator'
 import { useMutation } from '@tanstack/react-query'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 import { queryClient } from '@/lib/query-client'
 
 interface OptimisticReaction {
@@ -188,7 +188,7 @@ function updatePostReactionsInCache(
 }
 
 function useReactToComment(postId: string, commentId: string, reactionType: (typeof ReactionTypeSchema)[keyof typeof ReactionTypeSchema]) {
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const currentMember = sessionData?.user?.member as ReactionMemberSchema | undefined
 
   return useMutation({
@@ -217,7 +217,7 @@ function useReactToComment(postId: string, commentId: string, reactionType: (typ
 }
 
 function useUnreactToComment(postId: string, commentId: string, reactionType: (typeof ReactionTypeSchema)[keyof typeof ReactionTypeSchema]) {
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const currentMember = sessionData?.user?.member as ReactionMemberSchema | undefined
 
   return useMutation({
@@ -245,7 +245,7 @@ function useUnreactToComment(postId: string, commentId: string, reactionType: (t
 }
 
 function useReactToPost(postId: string, reactionType: ReactionTypeSchema) {
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const currentMember = sessionData?.user?.member as ReactionMemberSchema | undefined
 
   return useMutation({
@@ -282,7 +282,7 @@ function useReactToPost(postId: string, reactionType: ReactionTypeSchema) {
 }
 
 function useUnreactToPost(postId: string, reactionType: ReactionTypeSchema) {
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const currentMember = sessionData?.user?.member as ReactionMemberSchema | undefined
 
   return useMutation({

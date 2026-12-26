@@ -8,7 +8,7 @@ import { Eye, Frown, Heart, MessageSquare, Pencil, Smile, ThumbsUp, Trash } from
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 import { useFrownPost, useLikePost, useLovePost, useSmilePost, useUnFrownPost, useUnlikePost, useUnLovePost, useUnSmilePost } from '@/queries/reactions'
 import PostDeleteForm from '../forms/post-delete-form'
 import PostEditForm from '../forms/post-edit-form'
@@ -18,7 +18,7 @@ import TimelineItemCard from './timeline-item-card'
 export default function PostCard({ post }: { post: PostSchema }) {
   const { t } = useTranslation('translation', { keyPrefix: 'post-card' })
   const navigate = useNavigate()
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
 
   const [displayEditForm, setDisplayEditForm] = useState(false)
   const [displayDeleteForm, setDisplayDeleteForm] = useState(false)

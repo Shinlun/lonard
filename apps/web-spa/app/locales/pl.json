@@ -69,6 +69,11 @@
     "change-password-warning": "Używasz tymczasowego hasła. Prosimy o jego zmianę jak najszybciej.",
     "change-password-cta": "Zmień hasło"
   },
+  "session-load-error": {
+    "title": "Nie można połączyć się z Lonard",
+    "description": "Sprawdź połączenie i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie"
+  },
   "breadcrumbs": {
     "timeline": "Oś czasu",
     "calendar": "Kalendarz",
