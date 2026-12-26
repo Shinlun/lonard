@@ -4,12 +4,17 @@ import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Admin, CurrentUser } from '../auth/auth.decorator'
 import { UiPreferences } from '../auth/auth.entity'
-import { BanAuthUserDto, banAuthUserSchema, completedToursSchema, TourId, tourIdSchema, uiPreferencesSchema, UpdateUserEmailPreferencesDto, updateUserEmailPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema } from '../auth/contracts/auth.contract'
+import { BanAuthUserDto, banAuthUserSchema, completedToursSchema, TourId, tourIdSchema, uiPreferencesSchema, UpdateUserEmailPreferencesDto, updateUserEmailPreferencesSchema, UpdateUserUiPreferencesDto, updateUserUiPreferencesSchema, userPreferencesSchema } from '../auth/contracts/auth.contract'
 import { UsersService } from './users.service'
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
+
+  @TypedRoute.Get('me/preferences', userPreferencesSchema)
+  getPreferences(@Session() session: LoggedInBetterAuthSession) {
+    return this.usersService.getPreferences(session.user.id)
+  }
 
   @TypedRoute.Get('me/ui-preferences', uiPreferencesSchema)
   getUiPreferences(@Session() session: LoggedInBetterAuthSession): UiPreferences {

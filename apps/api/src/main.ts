@@ -11,6 +11,7 @@ import { config } from './config/env.config'
 import { User } from './modules/auth/auth.entity'
 import { API_PREFIX, buildOpenApiDocument } from './openapi'
 import { InitialSeeder } from './seeders/initial.seeder'
+import { scrubAnthropicKeys } from './sentry-scrub'
 import { SentryExceptionFilter } from './sentry.filter'
 
 async function bootstrap() {
@@ -19,6 +20,10 @@ async function bootstrap() {
     environment: process.env.NODE_ENV,
     release: process.env.GIT_SHA,
     tracesSampleRate: 0.05, // 5% of transactions — adjust to your needs
+    // The personal Anthropic keys of the accounts must never reach Sentry
+    beforeSend: event => scrubAnthropicKeys(event),
+    beforeSendTransaction: event => scrubAnthropicKeys(event),
+    beforeBreadcrumb: breadcrumb => scrubAnthropicKeys(breadcrumb),
   })
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {

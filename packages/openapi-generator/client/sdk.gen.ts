@@ -55,6 +55,8 @@ import type {
   NotificationsControllerArchiveNotificationResponses,
   NotificationsControllerArchiveNotificationsData,
   NotificationsControllerArchiveNotificationsResponses,
+  UsersControllerGetPreferencesData,
+  UsersControllerGetPreferencesResponses,
   UsersControllerGetUiPreferencesData,
   UsersControllerGetUiPreferencesResponses,
   UsersControllerCompleteTourData,
@@ -97,6 +99,22 @@ import type {
   ReactionsControllerRemoveResponses,
   ReactionsControllerCreateData,
   ReactionsControllerCreateResponses,
+  AssistantControllerGetStatusData,
+  AssistantControllerGetStatusResponses,
+  AssistantControllerDeleteApiKeyData,
+  AssistantControllerDeleteApiKeyResponses,
+  AssistantControllerSetApiKeyData,
+  AssistantControllerSetApiKeyResponses,
+  AssistantControllerDeleteConversationData,
+  AssistantControllerDeleteConversationResponses,
+  AssistantControllerGetConversationData,
+  AssistantControllerGetConversationResponses,
+  AssistantControllerSendMessageData,
+  AssistantControllerSendMessageResponses,
+  AssistantControllerConfirmActionData,
+  AssistantControllerConfirmActionResponses,
+  AssistantControllerCancelActionData,
+  AssistantControllerCancelActionResponses,
 } from "./types.gen";
 import { client as _heyApiClient } from "./client.gen";
 
@@ -481,6 +499,21 @@ export const notificationsControllerArchiveNotifications = <
   });
 };
 
+export const usersControllerGetPreferences = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<UsersControllerGetPreferencesData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    UsersControllerGetPreferencesResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/users/me/preferences",
+    ...options,
+  });
+};
+
 export const usersControllerGetUiPreferences = <
   ThrowOnError extends boolean = false,
 >(
@@ -801,5 +834,133 @@ export const reactionsControllerCreate = <ThrowOnError extends boolean = false>(
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+};
+
+export const assistantControllerGetStatus = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerGetStatusData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    AssistantControllerGetStatusResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/status",
+    ...options,
+  });
+};
+
+export const assistantControllerDeleteApiKey = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerDeleteApiKeyData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).delete<
+    AssistantControllerDeleteApiKeyResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/api-key",
+    ...options,
+  });
+};
+
+export const assistantControllerSetApiKey = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerSetApiKeyData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).put<
+    AssistantControllerSetApiKeyResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/api-key",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const assistantControllerDeleteConversation = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerDeleteConversationData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).delete<
+    AssistantControllerDeleteConversationResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/conversation",
+    ...options,
+  });
+};
+
+export const assistantControllerGetConversation = <
+  ThrowOnError extends boolean = false,
+>(
+  options?: Options<AssistantControllerGetConversationData, ThrowOnError>,
+) => {
+  return (options?.client ?? _heyApiClient).get<
+    AssistantControllerGetConversationResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/conversation",
+    ...options,
+  });
+};
+
+export const assistantControllerSendMessage = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerSendMessageData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).sse.post<
+    AssistantControllerSendMessageResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/messages",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+};
+
+export const assistantControllerConfirmAction = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerConfirmActionData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).sse.post<
+    AssistantControllerConfirmActionResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/actions/{id}/confirm",
+    ...options,
+  });
+};
+
+export const assistantControllerCancelAction = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<AssistantControllerCancelActionData, ThrowOnError>,
+) => {
+  return (options.client ?? _heyApiClient).post<
+    AssistantControllerCancelActionResponses,
+    unknown,
+    ThrowOnError
+  >({
+    url: "/api/assistant/actions/{id}/cancel",
+    ...options,
   });
 };

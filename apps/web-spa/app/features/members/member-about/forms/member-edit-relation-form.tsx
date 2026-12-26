@@ -9,6 +9,7 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useUpdateRelation } from '@/queries/relations'
 
 interface MemberEditRelationFormProps extends DialogProps {
@@ -26,6 +27,7 @@ export default function MemberEditRelationForm({ relation, title, onOpenChange, 
       endedAt: relation.endedAt,
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const { mutate: updateRelation, isPending, isSuccess, isError, error } = useUpdateRelation()
 

@@ -1,6 +1,7 @@
 import { createOpenApiDocument, registerSchema } from '@lonestone/nzoth/server'
 import { INestApplication } from '@nestjs/common'
 import { DocumentBuilder } from '@nestjs/swagger'
+import { assistantStreamEventSchema } from './modules/assistant/contracts/assistant.contract'
 import { commentNotificationSchema, eventNotificationSchema, postNotificationSchema, reactionNotificationSchema } from './modules/notifications/contracts/notifications.contract'
 
 export const API_PREFIX = '/api'
@@ -24,6 +25,8 @@ export function buildOpenApiDocument(app: INestApplication) {
   registerSchema(commentNotificationSchema)
   registerSchema(eventNotificationSchema)
   registerSchema(reactionNotificationSchema)
+  // Streamed as server-sent events by POST /assistant/messages, which is not a typed route
+  registerSchema(assistantStreamEventSchema)
 
   return createOpenApiDocument(app, swaggerConfig)
 }

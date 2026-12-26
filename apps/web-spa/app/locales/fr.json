@@ -309,6 +309,49 @@
       "description": "Rejouez les visites guidées de l’application.",
       "button": "Rejouer les visites",
       "error": "Impossible de relancer les visites"
+    },
+    "assistant": {
+      "title": "Assistant",
+      "description": "Par défaut, Lonard utilise la clé commune de la famille, avec des limites d'usage. Vous pouvez utiliser votre propre clé API Claude Console : les limites ne s'appliquent plus à vous.",
+      "billing": "L'usage est alors facturé sur votre compte Anthropic. Vous pouvez y fixer une limite de dépense.",
+      "subscription-warning": "Un jeton d'abonnement Claude (Pro ou Max, commençant par sk-ant-oat) ne fonctionne pas : créez une clé API commençant par sk-ant-api.",
+      "console-link": "Créer une clé dans la Claude Console",
+      "current-key": "Votre clé se terminant par {{lastFour}} est utilisée.",
+      "no-key": "La clé commune de la famille est utilisée.",
+      "add-label": "Votre clé API",
+      "replace-label": "Nouvelle clé API",
+      "add": "Ajouter",
+      "replace": "Remplacer",
+      "delete": "Supprimer ma clé",
+      "added": "Votre clé API a été ajoutée.",
+      "replaced": "Votre clé API a été remplacée.",
+      "deleted": "Votre clé API a été supprimée.",
+      "confirm": {
+        "cancel": "Annuler",
+        "add": {
+          "title": "Utiliser cette clé API ?",
+          "description": "Lonard vérifie la clé auprès d'Anthropic. Votre conversation actuelle avec l'assistant sera supprimée et une nouvelle commencera.",
+          "confirm": "Ajouter la clé"
+        },
+        "replace": {
+          "title": "Remplacer votre clé API ?",
+          "description": "Lonard vérifie la nouvelle clé auprès d'Anthropic. Votre conversation actuelle avec l'assistant sera supprimée et une nouvelle commencera.",
+          "confirm": "Remplacer la clé"
+        },
+        "delete": {
+          "title": "Supprimer votre clé API ?",
+          "description": "La clé commune de la famille et ses limites s'appliqueront de nouveau. Votre conversation actuelle avec l'assistant sera supprimée et une nouvelle commencera.",
+          "confirm": "Supprimer la clé"
+        }
+      },
+      "errors": {
+        "ASSISTANT_API_KEY_INVALID_FORMAT": "Ce n'est pas une clé API Claude Console. Elle commence par sk-ant-api.",
+        "ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN": "C'est un jeton d'abonnement Claude, qui ne fonctionne pas ici. Créez une clé API dans la Claude Console.",
+        "ASSISTANT_API_KEY_INVALID": "Anthropic a refusé cette clé. Vérifiez qu'elle est correcte et toujours active.",
+        "ASSISTANT_API_KEY_CHECK_FAILED": "La clé n'a pas pu être vérifiée auprès d'Anthropic. Réessayez plus tard.",
+        "ASSISTANT_BUSY": "Une réponse de l'assistant est en cours. Réessayez une fois qu'elle est terminée.",
+        "UNKNOWN": "Une erreur est survenue. Réessayez."
+      }
     }
   },
   "upcoming-events": {
@@ -614,6 +657,10 @@
         "user-menu": {
           "title": "Votre compte",
           "description": "Complétez votre profil, changez votre mot de passe et ajustez vos paramètres."
+        },
+        "assistant": {
+          "title": "Demandez à Lonard",
+          "description": "L’assistant vous guide sur Lonard en répondant à vos questions, en ouvrant des pages ou encore en effectuant des actions pour vous, à votre demande."
         }
       }
     },
@@ -669,5 +716,141 @@
         }
       }
     }
+  },
+  "assistant": {
+    "open": "Demandez à Lonard",
+    "title": "Lonard",
+    "close": "Fermer l'assistant",
+    "conversation": "Conversation avec Lonard",
+    "new-conversation": "Nouvelle conversation",
+    "new-conversation-confirm": {
+      "title": "Commencer une nouvelle conversation ?",
+      "description": "La conversation actuelle sera supprimée définitivement.",
+      "confirm": "Supprimer et recommencer",
+      "cancel": "Annuler"
+    },
+    "empty-title": "Posez une question sur votre famille, vos membres ou vos événements.",
+    "examples": {
+      "birthdays": "Qui fête son anniversaire ce mois-ci ?",
+      "add-member": "Ajoute un nouveau membre à la famille",
+      "family-tree": "Montre-moi l'arbre généalogique"
+    },
+    "privacy-notice": "Pour répondre, Lonard envoie vos messages et les informations qu'il consulte à Anthropic, qui fournit l'IA. Par défaut, Anthropic ne les utilise pas pour entraîner ses modèles.",
+    "input-label": "Votre message",
+    "input-placeholder": "Écrivez votre question…",
+    "send": "Envoyer",
+    "retry": "Renvoyer",
+    "searching": "Lonard cherche…",
+    "you": "Vous :",
+    "usage-label": "Consommation de l'assistant",
+    "usage": "{{percent}} % des crédits utilisés",
+    "limit-reached": "L'assistant se repose jusqu'au {{date}}.",
+    "demo": "Non disponible dans la démo.",
+    "conversation-error": "La conversation n'a pas pu être chargée.",
+    "errors": {
+      "limit_reached": "La limite de l'assistant est atteinte.",
+      "credits_exhausted": "L'assistant est momentanément indisponible.",
+      "refusal": "Lonard n'a pas pu répondre à ce message.",
+      "too_long": "La réponse ou la conversation est trop longue. Essayez une question plus courte ou une nouvelle conversation.",
+      "tool_input_failed": "Lonard n'a pas pu chercher l'information.",
+      "too_many_steps": "La recherche a demandé trop d'étapes. Essayez une question plus précise.",
+      "unknown": "Une erreur est survenue.",
+      "busy": "Une réponse est déjà en cours.",
+      "unavailable": "L'assistant n'est pas disponible.",
+      "network": "Le message n'a pas pu être envoyé. Vérifiez votre connexion.",
+      "action_expired": "Cette carte a expiré : rien n’a été modifié.",
+      "action_not_pending": "Cette carte ne peut plus être confirmée.",
+      "personal_key_refused": "Votre clé API a été refusée par Anthropic. Vérifiez-la ou remplacez-la dans les paramètres.",
+      "personal_key_no_credit": "Votre compte Anthropic n'a plus de crédit. Ajoutez du crédit dans la Claude Console ou changez de clé dans les paramètres."
+    },
+    "action": {
+      "types": {
+        "create_member": "Créer un profil",
+        "update_theme_color": "Changer la couleur du thème",
+        "update_email_preferences": "Modifier vos préférences d’e-mails",
+        "reset_tours": "Rejouer les visites guidées",
+        "default": "Modification proposée"
+      },
+      "fields": {
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "gender": "Genre",
+        "birthDate": "Date de naissance",
+        "parents": "Parents",
+        "birthName": "Nom de naissance",
+        "nickname": "Surnom",
+        "email": "E-mail",
+        "phoneNumber": "Téléphone",
+        "address": "Adresse",
+        "zip": "Code postal",
+        "city": "Ville",
+        "country": "Pays",
+        "manager": "Géré par",
+        "primaryColor": "Couleur du thème",
+        "newContent": "Nouvelles publications et albums",
+        "eventsReminders": "Rappels d'événements",
+        "recaps": "Récapitulatifs périodiques",
+        "tours": "Visites guidées"
+      },
+      "values": {
+        "manager-you": "Vous",
+        "empty": "—",
+        "gender": {
+          "male": "Homme",
+          "female": "Femme",
+          "other": "Autre",
+          "unknown": "Inconnu"
+        },
+        "email": {
+          "true": "Activé",
+          "false": "Désactivé"
+        },
+        "tours": {
+          "replay": "Affichées à nouveau sur chaque page"
+        }
+      },
+      "old-value": "Avant :",
+      "new-value": "Après :",
+      "also-deleted": "Également supprimé :",
+      "status": {
+        "pending": "En attente de votre confirmation. Rien n’est modifié avant que vous cliquiez sur « Confirmer ».",
+        "running": "En cours…",
+        "done": "Fait",
+        "cancelled": "Annulé : rien n’a été modifié.",
+        "cancelled_replaced": "Annulé par votre nouveau message : rien n’a été modifié.",
+        "expired": "Expiré : rien n’a été modifié.",
+        "failed": "Échec : voyez ce qui a été fait et ce qui ne l’a pas été.",
+        "failed_data_changed": "Non effectué : les données ont changé depuis l’affichage de cette carte. Rien n’a été modifié."
+      },
+      "expires-at": "Expire le {{date}}",
+      "steps-label": "Étapes",
+      "steps": {
+        "create_member": "Créer le profil",
+        "save_contact_details": "Enregistrer les coordonnées",
+        "transfer_management": "Transférer la gestion",
+        "update_theme_color": "Changer la couleur",
+        "update_email_preferences": "Enregistrer les préférences d’e-mails",
+        "reset_tours": "Réinitialiser les visites guidées"
+      },
+      "step-status": {
+        "done": "fait",
+        "failed": "échec",
+        "not_run": "non fait"
+      },
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "cancel-error": "La carte n’a pas pu être annulée.",
+      "links": {
+        "member": "Ouvrir le profil"
+      }
+    },
+    "leave-page": {
+      "title": "Quitter cette page ?",
+      "description": "L’assistant veut ouvrir une autre page, mais celle-ci contient des modifications non enregistrées. Elles seront perdues si vous la quittez.",
+      "stay": "Rester sur la page",
+      "leave": "Quitter la page"
+    },
+    "personal-key": "Votre clé API",
+    "open-settings": "Ouvrir les paramètres"
   }
 }

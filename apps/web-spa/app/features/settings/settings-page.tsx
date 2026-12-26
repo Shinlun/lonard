@@ -16,6 +16,7 @@ import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH, PRIMARY_COLORS } from '@/li
 import { useChangePassword, useUpdateEmailPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { AuthChangePasswordForm } from '../auth/forms/auth-change-password-form'
 import { useResetTours } from '../onboarding/utils/onboarding-queries'
+import { AssistantApiKeySection } from './components/assistant-api-key-section'
 
 const DEFAULT_EMAIL_PREFERENCES: EmailPreferencesSchema = {
   newContent: true,
@@ -200,6 +201,8 @@ export default function SettingsPage() {
           })}
         </div>
       </div>
+      <AssistantApiKeySection isEnabled={Boolean(user)} />
+
       <div className="flex flex-col gap-2 text-foreground">
         <h2 className="text-lg flex items-center gap-2">
           <Waypoints className="w-4 h-4" />
