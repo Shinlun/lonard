@@ -46,15 +46,27 @@ declare -A titles=(
   [en]='private social network</h1>'
   [ko]='우리 가족만의 비공개 소셜 네트워크</h1>'
 )
+declare -A footers=(
+  [fr]='Votre famille est déjà sur Lonard ?'
+  [en]='Is your family already on Lonard?'
+  [ko]='가족이 이미 Lonard를 사용하고 있나요?'
+)
 for language in fr en ko; do
   page=$(curl -s "$server/$language")
   check "/$language" 200 "$(status "/$language")"
   contains "/$language lang" "<html lang=\"$language\"" "$page"
   contains "/$language text" "${titles[$language]}" "$page"
+  contains "/$language footer" "${footers[$language]}" "$page"
   contains "/$language canonical" "<link rel=\"canonical\" href=\"$landing_url/$language\"" "$page"
   contains "/$language login link" "href=\"$app_url/login\"" "$page"
   check "/$language external resources" '' \
-    "$(grep -oE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
+    "$(grep -oiE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
+
+  images=$(grep -oE "/screenshots/[a-z-]+\.webp" <<< "$page" | sort -u || true)
+  check "/$language screenshots" 16 "$(grep -c . <<< "$images" || true)"
+  for image in $images; do
+    check "$image" 200 "$(status "$image")"
+  done
 done
 
 check '/sitemap.xml' 200 "$(status /sitemap.xml)"

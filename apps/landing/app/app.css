@@ -27,3 +27,8 @@
     @apply outline-2 outline-offset-4 outline-ring;
   }
 }
+
+/* Content column: 1240 px at most, plus its margins */
+@utility page-width {
+  @apply mx-auto w-full max-w-[1288px] px-6;
+}

@@ -41,6 +41,22 @@ To check the redirects, the 404s and the pages of a running image, as CI does:
 apps/landing/scripts/check-server.sh http://localhost:8080 https://www.example.com https://app.example.com
 ```
 
+## Screenshots
+
+The page shows eight screens of the app, each in three languages and two sizes. The files are in `public/screenshots`, named `<screen>-<language>-<size>.webp`, for example `home-fr-desktop.webp`. To change an image, replace its file and keep its name and dimensions. The current files are placeholders.
+
+- Screens: `home`, `post`, `calendar`, `member`, `genealogy`, `assistant`, `notifications`, `settings`
+- Languages: `fr`, `en`, `ko`
+- Sizes: `phone` below 640 px wide, `desktop` from there
+
+| Screen | `desktop` | `phone` |
+| --- | --- | --- |
+| `home` | 2480 × 1400 | 780 × 1200 |
+| `assistant` (light theme) | 960 × 1040 | 780 × 1200 |
+| The six others | 1600 × 1200 | 780 × 1200 |
+
+These are twice the size on the page, for high-density displays. The list and the dimensions are in `app/lib/screenshots.ts`, the descriptions in the text files. A test fails if a file is missing or has other dimensions.
+
 ## Texts and languages
 
 - Texts are in `app/locales/<language>.ts`. `fr.ts` is the reference: a missing or extra key in another file fails the typecheck.

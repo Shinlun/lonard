@@ -14,7 +14,7 @@ export function Header({ language }: { language: Language }) {
   const { header } = texts[language]
 
   return (
-    <header className="flex flex-wrap items-center gap-x-2 gap-y-2 py-[22px] sm:gap-x-6">
+    <header className="page-width flex flex-wrap items-center gap-x-2 gap-y-2 py-[22px] sm:gap-x-6">
       <a
         href={`/${language}`}
         aria-label={header.home}
@@ -22,6 +22,17 @@ export function Header({ language }: { language: Language }) {
       >
         lonard
       </a>
+      <nav aria-label={header.sections} className="hidden md:block">
+        <ul className="flex gap-5 lg:gap-6">
+          {(['features', 'assistant', 'installation'] as const).map(section => (
+            <li key={section}>
+              <a href={`#${section}`} className="block text-base leading-[44px] hover:text-primary lg:text-[19px]">
+                {header[section]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {/* Plain links: each language is its own static page, with its own `lang` and metadata */}
       <nav aria-label={header.languages}>
         <ul className="flex">
@@ -31,7 +42,7 @@ export function Header({ language }: { language: Language }) {
                 href={`/${item}`}
                 hrefLang={item}
                 lang={item}
-                aria-label={`${languageNames[item]} (${item.toUpperCase()})`}
+                aria-label={`${item.toUpperCase()} ${languageNames[item]}`}
                 aria-current={item === language ? 'page' : undefined}
                 className={cn(
                   'block px-2 text-base leading-[44px] uppercase hover:text-foreground',
