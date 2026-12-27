@@ -3,7 +3,8 @@ import { join } from 'node:path'
 import { EntityManager } from '@mikro-orm/core'
 import { Seeder } from '@mikro-orm/seeder'
 import { hashPassword } from 'better-auth/crypto'
-import { Account, Role, User } from '../modules/auth/auth.entity'
+import { Account, CompletedTours, Role, User } from '../modules/auth/auth.entity'
+import { tourIdSchema } from '../modules/auth/contracts/auth.contract'
 import { Event, EventType } from '../modules/events/events.entity'
 import { Media, MediaType } from '../modules/media/media.entity'
 import { Member, MemberGender } from '../modules/members/members.entity'
@@ -11,6 +12,7 @@ import { Comment } from '../modules/posts/entities/comments.entity'
 import { Post } from '../modules/posts/entities/posts.entity'
 import { Reaction, ReactionType } from '../modules/reactions/entities/reactions.entity'
 import { Relation, RelationType } from '../modules/relations/relations.entity'
+import { shiftDemoDates } from './demo-dates'
 import {
   CommentFixture,
   DemoUserFixture,
@@ -30,6 +32,14 @@ function loadFixture<T>(fileName: string): T[] {
   return JSON.parse(readFileSync(join(FIXTURES_DIR, fileName), 'utf8')) as T[]
 }
 
+/** The admin takes the screenshots: no tour must cover them. The other accounts still show the tours. */
+function getCompletedTours(role: Role, now: Date): CompletedTours {
+  if (role !== Role.ADMIN) {
+    return {}
+  }
+  return Object.fromEntries(tourIdSchema.options.map(tourId => [tourId, now.toISOString()]))
+}
+
 function toDate(value: string | null): Date | null {
   return value ? new Date(value) : null
 }
@@ -39,8 +49,9 @@ function toDate(value: string | null): Date | null {
  * `demo-data/`. Entities are inserted with their original IDs so all foreign
  * keys stay consistent, and media rows reference objects already present in the
  * demo bucket (no re-upload). Auth accounts are recreated with a shared password
- * so the demo stays loginable. Intended to run against an empty schema (the
- * restore endpoint truncates first).
+ * so the demo stays loginable. The dates of the content are moved to end on the
+ * day of the restore (see `shiftDemoDates`). Intended to run against an empty
+ * schema (the restore endpoint truncates first).
  */
 export class DemoSeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {
@@ -50,18 +61,28 @@ export class DemoSeeder extends Seeder {
     const memberFixtures = loadFixture<MemberFixture>('members.json')
     const mediaFixtures = loadFixture<MediaFixture>('media.json')
     const relationFixtures = loadFixture<RelationFixture>('relations.json')
-    const postFixtures = loadFixture<PostFixture>('posts.json')
     const postMediaFixtures = loadFixture<PostMediaFixture>('post-medias.json')
-    const commentFixtures = loadFixture<CommentFixture>('comments.json')
-    const reactionFixtures = loadFixture<ReactionFixture>('reactions.json')
-    const eventFixtures = loadFixture<EventFixture>('events.json')
     const guestFixtures = loadFixture<EventGuestFixture>('event-guests.json')
     const userFixtures = loadFixture<DemoUserFixture>('demo-users.json')
+
+    const now = new Date()
+    const {
+      posts: postFixtures,
+      comments: commentFixtures,
+      reactions: reactionFixtures,
+      events: eventFixtures,
+    } = shiftDemoDates({
+      posts: loadFixture<PostFixture>('posts.json'),
+      comments: loadFixture<CommentFixture>('comments.json'),
+      reactions: loadFixture<ReactionFixture>('reactions.json'),
+      events: loadFixture<EventFixture>('events.json'),
+    }, now)
 
     // --- Auth users first (members reference an admin as createdBy) ---
     const usersByEmail = new Map<string, User>()
     let adminUser: User | null = null
     for (const fixture of userFixtures) {
+      const role = fixture.role === 'admin' ? Role.ADMIN : Role.USER
       const user = em.create(User, {
         name: fixture.name,
         email: fixture.email.toLowerCase(),
@@ -70,7 +91,8 @@ export class DemoSeeder extends Seeder {
         banned: false,
         banReason: null,
         banExpires: null,
-        role: fixture.role === 'admin' ? Role.ADMIN : Role.USER,
+        role,
+        completedTours: getCompletedTours(role, now),
         uiPreferences: { theme: 'dark', language: 'fr', primaryColor: 'emerald' },
         emailPreferences: { newContent: true, eventsReminders: true, recaps: true },
         createdAt: new Date(),
@@ -100,6 +122,7 @@ export class DemoSeeder extends Seeder {
         banReason: null,
         banExpires: null,
         role: Role.ADMIN,
+        completedTours: getCompletedTours(Role.ADMIN, now),
         uiPreferences: { theme: 'dark', language: 'fr', primaryColor: 'emerald' },
         emailPreferences: { newContent: true, eventsReminders: true, recaps: true },
         createdAt: new Date(),

@@ -147,6 +147,15 @@ CREATE TABLE IF NOT EXISTS demo_environment_marker (
 INSERT INTO demo_environment_marker (note) VALUES ('demo environment');
 ```
 
+### Dates and tours after a restore
+
+On restore, posts, comments, reactions and events move by the same number of whole days, so that the most recent published post is from the current day (UTC). Birth, death and relation dates, and the birthday and anniversary events that repeat them, do not move. When editing the fixtures:
+
+- Give the most recent post an early time (UTC), and no later comment or reaction: otherwise they are in the future right after a restore.
+- Set all-day events at `12:00:00.000Z`: an event at midnight local time can change day when the shift crosses a daylight saving change.
+
+After a restore, the guided tours are completed for the admin account only.
+
 ## Building with Docker
 
 ### Building the Image
