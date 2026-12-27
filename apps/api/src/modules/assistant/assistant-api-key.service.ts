@@ -25,8 +25,13 @@ export class AssistantApiKeyService {
   /**
    * The key the account's calls use: its personal key when it has one, else the common key.
    * A stored key that cannot be decrypted (no secret, or the secret changed) is ignored.
+   * In demo, only the common key is used.
    */
   async getCredential(userId: string): Promise<AssistantCredential> {
+    if (config.env === 'demo') {
+      return { source: AssistantKeySource.COMMON, apiKey: getAssistantApiKey() }
+    }
+
     const row = await this.em.findOne(AssistantApiKey, { user: userId })
     const secret = getKeyEncryptionSecret()
     if (row && secret) {

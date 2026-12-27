@@ -118,6 +118,12 @@ describe('assistantApiKeyService', () => {
       expect(claude.isApiKeyAccepted).not.toHaveBeenCalled()
     })
 
+    it('ignores a stored key in demo: the common key applies', async () => {
+      await service.setKey('alice', KEY)
+      mockConfig({}, 'demo')
+      expect(await service.getCredential('alice')).toEqual({ source: AssistantKeySource.COMMON, apiKey: 'common-key' })
+    })
+
     it('waits for no answer: refused while one is running for the account', async () => {
       let release!: () => void
       const running = lock.run('alice', () => new Promise<void>((resolve) => {

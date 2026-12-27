@@ -66,12 +66,8 @@ export interface AvailabilityInput {
 
 /** Status before the limits: `null` means the assistant can call Claude, if the limits allow it. */
 export function getAvailabilityStatus({ isEnabled, isDemo, hasApiKey }: AvailabilityInput): AssistantStatus.DISABLED | AssistantStatus.DEMO | null {
-  if (!isEnabled)
-    return AssistantStatus.DISABLED
-  // In demo, Claude is never called, with or without a key
-  if (isDemo)
-    return AssistantStatus.DEMO
-  if (!hasApiKey)
-    return AssistantStatus.DISABLED
-  return null
+  if (isEnabled && hasApiKey)
+    return null
+  // The demo says why the assistant does not answer, instead of hiding it
+  return isDemo ? AssistantStatus.DEMO : AssistantStatus.DISABLED
 }

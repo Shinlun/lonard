@@ -329,5 +329,5 @@ Configure it in `apps/api/.env` (see `apps/api/.env.example`):
 
 - Create the key in a Claude Console workspace of its own, with a spend limit as a safety net.
 - Consumption is counted per database. If several environments share the same credits, split the budget between them.
-- With `NODE_ENV=demo`, Claude is never called.
+- With `NODE_ENV=demo`, the assistant works when it is enabled with a key, and shows "Not available in the demo" otherwise. Personal keys are never used there. "Restore demo" also deletes the recorded consumption, so the budget starts again: rely on the spend limit of the workspace.
 - Each account can add its own Claude Console key (`sk-ant-api...`). With it, the account's and the common limits do not apply to that account and its usage is not counted in them. Changing `ASSISTANT_KEY_ENCRYPTION_SECRET` makes the stored keys unusable: those accounts use the common key until they add theirs again.

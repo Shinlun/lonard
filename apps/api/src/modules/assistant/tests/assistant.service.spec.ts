@@ -95,12 +95,27 @@ describe('assistantService', () => {
     expect(await service.canCallModel('user-1', credential, NOW)).toBe(false)
   })
 
-  it('is in demo when NODE_ENV is demo, even with a key', async () => {
-    mockAssistantConfig({}, 'demo')
+  it('is available in demo when enabled with a key, within the limits and without personal keys', async () => {
+    mockAssistantConfig({ keyEncryptionSecret: 'x'.repeat(32) }, 'demo')
+    mockCosts(0, 0)
+    expect(await service.getStatus('user-1', NOW)).toMatchObject({ status: AssistantStatus.AVAILABLE, isPersonalKeyAvailable: false })
+    mockCosts(0, 0)
+    expect(await service.canCallModel('user-1', COMMON, NOW)).toBe(true)
+    mockCosts(100, 0)
+    expect((await service.getStatus('user-1', NOW)).status).toBe(AssistantStatus.LIMIT_REACHED)
+  })
+
+  it('shows the demo status in demo without the flag or without a key', async () => {
+    mockAssistantConfig({ enabled: false }, 'demo')
+    mockCosts(0, 0)
+    expect((await service.getStatus('user-1', NOW)).status).toBe(AssistantStatus.DEMO)
+
+    mockAssistantConfig({ anthropicApiKey: undefined }, 'demo')
+    credential = { source: AssistantKeySource.COMMON, apiKey: undefined }
     mockCosts(0, 0)
     expect((await service.getStatus('user-1', NOW)).status).toBe(AssistantStatus.DEMO)
     mockCosts(0, 0)
-    expect(await service.canCallModel('user-1', COMMON, NOW)).toBe(false)
+    expect(await service.canCallModel('user-1', credential, NOW)).toBe(false)
   })
 
   it('records one usage row with its cost, from the common key by default', async () => {
@@ -138,11 +153,9 @@ describe('assistantService', () => {
       expect((await service.getAccess('user-1', NOW))).toEqual({ status: AssistantStatus.AVAILABLE, credential: PERSONAL })
     })
 
-    it('stays disabled or in demo', async () => {
+    it('stays disabled without the flag', async () => {
       mockAssistantConfig({ enabled: false })
       expect((await service.getStatus('user-1', NOW)).status).toBe(AssistantStatus.DISABLED)
-      mockAssistantConfig({}, 'demo')
-      expect((await service.getStatus('user-1', NOW)).status).toBe(AssistantStatus.DEMO)
       expect(await service.canCallModel('user-1', PERSONAL, NOW)).toBe(false)
     })
   })
