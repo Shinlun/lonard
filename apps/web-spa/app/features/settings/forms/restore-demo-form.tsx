@@ -1,4 +1,5 @@
 import type { DialogProps } from '@lonestone/ui/components/primitives/dialog'
+import type { DemoLanguage } from '@/queries/demo'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
@@ -9,10 +10,11 @@ import { useLogout } from '@/hooks/use-logout'
 import { useRestoreDemo } from '@/queries/demo'
 
 interface RestoreDemoFormProps extends DialogProps {
+  language: DemoLanguage
   onOpenChange: (open: boolean) => void
 }
 
-export default function RestoreDemoForm({ onOpenChange, ...props }: RestoreDemoFormProps) {
+export default function RestoreDemoForm({ language, onOpenChange, ...props }: RestoreDemoFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'settings-page.restore-demo' })
 
   const { mutate: restoreDemo, isPending, isSuccess, isError, error } = useRestoreDemo()
@@ -20,7 +22,7 @@ export default function RestoreDemoForm({ onOpenChange, ...props }: RestoreDemoF
   const logout = useLogout()
 
   const handleSubmit = () => {
-    restoreDemo()
+    restoreDemo(language)
   }
 
   useEffect(() => {

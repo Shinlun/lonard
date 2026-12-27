@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { EntityManager } from '@mikro-orm/core'
 import { User } from '../modules/auth/auth.entity'
 import { tourIdSchema } from '../modules/auth/contracts/auth.contract'
+import { demoLanguageSchema } from '../modules/demo/contracts/demo.contract'
 import { Event, EventType } from '../modules/events/events.entity'
 import { Member } from '../modules/members/members.entity'
 import { Comment } from '../modules/posts/entities/comments.entity'
@@ -10,6 +11,7 @@ import { Post } from '../modules/posts/entities/posts.entity'
 import { Reaction } from '../modules/reactions/entities/reactions.entity'
 import { Relation } from '../modules/relations/relations.entity'
 import { shiftDemoDates } from './demo-dates'
+import { CommentFixture, EventFixture, getDemoPhotos, loadDemoFixture, LocalizedText, PostFixture, ReactionFixture } from './demo-fixtures'
 import { DemoSeeder } from './demo.seeder'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -42,8 +44,7 @@ describe('demo seeder', () => {
 
   beforeAll(async () => {
     const em = { create, flush: jest.fn().mockResolvedValue(undefined) }
-    // Not `new`: the constructor takes the shared password once #65 is merged
-    const seeder = Reflect.construct(DemoSeeder, ['shared-password']) as DemoSeeder
+    const seeder = new DemoSeeder('shared-password', 'fr')
     restoredFrom = Date.now()
     await seeder.run(em as unknown as EntityManager)
     restoredUntil = Date.now()
@@ -99,6 +100,85 @@ describe('demo seeder', () => {
     for (const user of others) {
       expect(user.completedTours).toEqual({})
     }
+  })
+})
+
+describe('demo fixtures', () => {
+  const load = (name: string) => loadDemoFixture<Row>(`${name}.json`)
+  const localizedFields = [['posts', 'title'], ['posts', 'content'], ['comments', 'content'], ['events', 'title'], ['events', 'description']]
+
+  it('has no reference to a missing row', () => {
+    const references = [
+      ['members', 'avatarMediaId', 'media'],
+      ['media', 'uploadedById', 'members'],
+      ['relations', 'member1Id', 'members'],
+      ['relations', 'member2Id', 'members'],
+      ['posts', 'authorId', 'members'],
+      ['post-medias', 'postId', 'posts'],
+      ['post-medias', 'mediaId', 'media'],
+      ['comments', 'postId', 'posts'],
+      ['comments', 'authorId', 'members'],
+      ['reactions', 'postId', 'posts'],
+      ['reactions', 'commentId', 'comments'],
+      ['reactions', 'memberId', 'members'],
+      ['events', 'createdById', 'members'],
+      ['events', 'relationId', 'relations'],
+      ['events', 'postId', 'posts'],
+      ['event-guests', 'eventId', 'events'],
+      ['event-guests', 'memberId', 'members'],
+      ['demo-users', 'memberId', 'members'],
+    ]
+    const missing = references.flatMap(([source, field, target]) => {
+      const ids = new Set(load(target).map(row => row.id))
+      return load(source).filter(row => row[field] && !ids.has(row[field])).map(row => `${source}.${field}: ${row[field]}`)
+    })
+
+    expect(missing).toEqual([])
+  })
+
+  it('links to existing members in the texts', () => {
+    const memberIds = new Set(load('members').map(row => row.id))
+    const linkedIds = [...JSON.stringify([load('posts'), load('comments')]).matchAll(/\/members\/([^)]+)\)/g)].map(match => match[1])
+
+    expect(linkedIds.length).toBeGreaterThan(0)
+    expect(linkedIds.filter(id => !memberIds.has(id))).toEqual([])
+  })
+
+  it('has every text in the three languages', () => {
+    const texts = localizedFields.flatMap(([name, field]) => load(name)
+      .filter(row => row[field] && row.type !== EventType.BIRTHDAY)
+      .map(row => row[field] as LocalizedText))
+
+    expect(texts.length).toBeGreaterThan(0)
+    for (const text of texts) {
+      expect(Object.keys(text).sort()).toEqual([...demoLanguageSchema.options].sort())
+      expect(Object.values(text).every(value => value.trim().length > 0)).toBe(true)
+    }
+  })
+
+  it('uses every photo, and has the file of each photo that is not an avatar', () => {
+    const avatarIds = new Set(load('members').map(row => row.avatarMediaId))
+    const photoIds = load('media').filter(row => !avatarIds.has(row.id)).map(row => row.id)
+
+    expect(new Set(load('post-medias').map(row => row.mediaId))).toEqual(new Set(photoIds))
+    expect(getDemoPhotos().map(({ media }) => media.id)).toEqual(photoIds)
+  })
+
+  it.each(['2027-01-01T00:30:00.000Z', '2026-12-27T12:00:00.000Z', '2027-02-28T23:30:00.000Z'])('has recent posts, and three public events in the next 14 days, when restored at %s', (date) => {
+    const now = new Date(date)
+    const { posts, comments, reactions, events } = shiftDemoDates({
+      posts: loadDemoFixture<PostFixture>('posts.json'),
+      comments: loadDemoFixture<CommentFixture>('comments.json'),
+      reactions: loadDemoFixture<ReactionFixture>('reactions.json'),
+      events: loadDemoFixture<EventFixture>('events.json'),
+    }, now)
+    const daysFromNow = (value: string | null) => (new Date(value ?? 0).getTime() - now.getTime()) / DAY_MS
+    const upcomingEvents = events.filter(event => event.type === EventType.EVENT && event.public
+      && daysFromNow(event.startDate) > 0 && daysFromNow(event.startDate) <= 14)
+
+    expect(upcomingEvents.length).toBeGreaterThanOrEqual(3)
+    expect(posts.filter(post => daysFromNow(post.publishedAt) > -7).length).toBeGreaterThanOrEqual(5)
+    expect([...posts, ...comments, ...reactions].filter(row => daysFromNow(row.createdAt) > 0)).toEqual([])
   })
 })
 

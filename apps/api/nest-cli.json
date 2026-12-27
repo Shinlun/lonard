@@ -16,6 +16,11 @@
         "include": "seeders/demo-data/**/*.json",
         "outDir": "dist/src",
         "watchAssets": true
+      },
+      {
+        "include": "seeders/demo-data/photos/*.jpg",
+        "outDir": "dist/src",
+        "watchAssets": true
       }
     ]
   }

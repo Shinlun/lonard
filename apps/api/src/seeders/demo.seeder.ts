@@ -1,10 +1,9 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { EntityManager } from '@mikro-orm/core'
 import { Seeder } from '@mikro-orm/seeder'
 import { hashPassword } from 'better-auth/crypto'
 import { Account, CompletedTours, Role, User } from '../modules/auth/auth.entity'
 import { tourIdSchema } from '../modules/auth/contracts/auth.contract'
+import { DemoLanguage } from '../modules/demo/contracts/demo.contract'
 import { Event, EventType } from '../modules/events/events.entity'
 import { Media, MediaType } from '../modules/media/media.entity'
 import { Member, MemberGender } from '../modules/members/members.entity'
@@ -18,6 +17,8 @@ import {
   DemoUserFixture,
   EventFixture,
   EventGuestFixture,
+  loadDemoFixture,
+  LocalizedText,
   MediaFixture,
   MemberFixture,
   PostFixture,
@@ -25,12 +26,6 @@ import {
   ReactionFixture,
   RelationFixture,
 } from './demo-fixtures'
-
-const FIXTURES_DIR = join(__dirname, 'demo-data')
-
-function loadFixture<T>(fileName: string): T[] {
-  return JSON.parse(readFileSync(join(FIXTURES_DIR, fileName), 'utf8')) as T[]
-}
 
 /** The admin takes the screenshots: no tour must cover them. The other accounts still show the tours. */
 function getCompletedTours(role: Role, now: Date): CompletedTours {
@@ -47,26 +42,33 @@ function toDate(value: string | null): Date | null {
 /**
  * Restores the frozen demo dataset from the committed JSON fixtures under
  * `demo-data/`. Entities are inserted with their original IDs so all foreign
- * keys stay consistent, and media rows reference objects already present in the
- * demo bucket (no re-upload). Auth accounts are recreated with a shared password
+ * keys stay consistent, and media rows reference objects of the demo bucket. The
+ * texts and the interface of the accounts are in the given language. Auth accounts are recreated with a shared password
  * so the demo stays loginable. The dates of the content are moved to end on the
  * day of the restore (see `shiftDemoDates`). Intended to run against an empty
  * schema (the restore endpoint truncates first).
  */
 export class DemoSeeder extends Seeder {
-  constructor(private readonly sharedPassword: string) {
+  constructor(
+    private readonly sharedPassword: string,
+    private readonly language: DemoLanguage,
+  ) {
     super()
+  }
+
+  private localize(text: LocalizedText | string): string {
+    return typeof text === 'string' ? text : text[this.language]
   }
 
   async run(em: EntityManager): Promise<void> {
     const hashedPassword = await hashPassword(this.sharedPassword)
 
-    const memberFixtures = loadFixture<MemberFixture>('members.json')
-    const mediaFixtures = loadFixture<MediaFixture>('media.json')
-    const relationFixtures = loadFixture<RelationFixture>('relations.json')
-    const postMediaFixtures = loadFixture<PostMediaFixture>('post-medias.json')
-    const guestFixtures = loadFixture<EventGuestFixture>('event-guests.json')
-    const userFixtures = loadFixture<DemoUserFixture>('demo-users.json')
+    const memberFixtures = loadDemoFixture<MemberFixture>('members.json')
+    const mediaFixtures = loadDemoFixture<MediaFixture>('media.json')
+    const relationFixtures = loadDemoFixture<RelationFixture>('relations.json')
+    const postMediaFixtures = loadDemoFixture<PostMediaFixture>('post-medias.json')
+    const guestFixtures = loadDemoFixture<EventGuestFixture>('event-guests.json')
+    const userFixtures = loadDemoFixture<DemoUserFixture>('demo-users.json')
 
     const now = new Date()
     const {
@@ -75,10 +77,10 @@ export class DemoSeeder extends Seeder {
       reactions: reactionFixtures,
       events: eventFixtures,
     } = shiftDemoDates({
-      posts: loadFixture<PostFixture>('posts.json'),
-      comments: loadFixture<CommentFixture>('comments.json'),
-      reactions: loadFixture<ReactionFixture>('reactions.json'),
-      events: loadFixture<EventFixture>('events.json'),
+      posts: loadDemoFixture<PostFixture>('posts.json'),
+      comments: loadDemoFixture<CommentFixture>('comments.json'),
+      reactions: loadDemoFixture<ReactionFixture>('reactions.json'),
+      events: loadDemoFixture<EventFixture>('events.json'),
     }, now)
 
     // --- Auth users first (members reference an admin as createdBy) ---
@@ -96,7 +98,7 @@ export class DemoSeeder extends Seeder {
         banExpires: null,
         role,
         completedTours: getCompletedTours(role, now),
-        uiPreferences: { theme: 'dark', language: 'fr', primaryColor: 'emerald' },
+        uiPreferences: { theme: 'dark', language: this.language, primaryColor: 'emerald' },
         emailPreferences: { newContent: true, eventsReminders: true, recaps: true },
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -126,7 +128,7 @@ export class DemoSeeder extends Seeder {
         banExpires: null,
         role: Role.ADMIN,
         completedTours: getCompletedTours(Role.ADMIN, now),
-        uiPreferences: { theme: 'dark', language: 'fr', primaryColor: 'emerald' },
+        uiPreferences: { theme: 'dark', language: this.language, primaryColor: 'emerald' },
         emailPreferences: { newContent: true, eventsReminders: true, recaps: true },
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -224,8 +226,8 @@ export class DemoSeeder extends Seeder {
     for (const fixture of postFixtures) {
       const post = em.create(Post, {
         id: fixture.id,
-        title: fixture.title,
-        content: fixture.content,
+        title: fixture.title && this.localize(fixture.title),
+        content: fixture.content && this.localize(fixture.content),
         publishedAt: toDate(fixture.publishedAt),
         author: fixture.authorId ? memberMap.get(fixture.authorId) ?? null : null,
         createdAt: new Date(fixture.createdAt),
@@ -254,7 +256,7 @@ export class DemoSeeder extends Seeder {
       }
       const comment = em.create(Comment, {
         id: fixture.id,
-        content: fixture.content,
+        content: this.localize(fixture.content),
         post,
         author: fixture.authorId ? memberMap.get(fixture.authorId) ?? null : null,
         createdAt: new Date(fixture.createdAt),
@@ -298,8 +300,8 @@ export class DemoSeeder extends Seeder {
       }
       const event = em.create(Event, {
         id: fixture.id,
-        title: fixture.title,
-        description: fixture.description,
+        title: this.localize(fixture.title),
+        description: fixture.description && this.localize(fixture.description),
         startDate: new Date(fixture.startDate),
         endDate: new Date(fixture.endDate),
         allDay: fixture.allDay,

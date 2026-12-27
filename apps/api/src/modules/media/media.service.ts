@@ -208,6 +208,24 @@ export class MediaService {
   }
 
   /**
+   * Uploads an image under a fixed name, with its variants, unless all its files
+   * are already in the bucket. Unlike `generateImageVariants`, a failure throws.
+   */
+  async uploadImageIfMissing(buffer: Buffer, fileName: string, bucket: string, contentType: string): Promise<void> {
+    const names = [fileName, `${fileName}.thumb.webp`, `${fileName}.medium.webp`]
+    const found = await Promise.all(names.map(name => this.storageClient.fileExists(name, bucket)))
+    if (found.every(Boolean)) {
+      return
+    }
+
+    await this.storageClient.uploadFile(buffer, fileName, bucket, contentType)
+    const { thumbnailFileName } = await this.generateImageVariants(buffer, fileName, bucket)
+    if (!thumbnailFileName) {
+      throw new Error(`Failed to generate image variants for ${fileName}`)
+    }
+  }
+
+  /**
    * Self-healing fallback for images uploaded before the variant pipeline (e.g.
    * legacy imports): when a loaded image entity has no thumbnail, generate its
    * variants in the background so later requests benefit. The current response

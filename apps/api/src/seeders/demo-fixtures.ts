@@ -1,9 +1,19 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { DemoLanguage } from '../modules/demo/contracts/demo.contract'
+
 /**
  * Shared shapes for the frozen demo dataset. The committed JSON fixtures under
  * `demo-data/` follow these shapes, and `DemoSeeder` reads them back to restore
  * the demo environment. IDs are preserved so all foreign keys stay consistent;
- * media rows reference objects already present in the demo bucket.
+ * media rows reference objects of the demo bucket: the avatars are already there,
+ * the post photos are committed under `demo-data/photos/` and uploaded on restore.
  */
+
+const FIXTURES_DIR = join(__dirname, 'demo-data')
+
+/** A text of the demo content, with the same meaning in every language. */
+export type LocalizedText = Record<DemoLanguage, string>
 
 export interface MemberFixture {
   id: string
@@ -52,8 +62,8 @@ export interface RelationFixture {
 
 export interface PostFixture {
   id: string
-  title: string | null
-  content: string | null
+  title: LocalizedText | null
+  content: LocalizedText | null
   publishedAt: string | null
   createdAt: string
   updatedAt: string | null
@@ -67,7 +77,7 @@ export interface PostMediaFixture {
 
 export interface CommentFixture {
   id: string
-  content: string
+  content: LocalizedText
   postId: string
   authorId: string | null
   createdAt: string
@@ -86,8 +96,9 @@ export interface ReactionFixture {
 
 export interface EventFixture {
   id: string
-  title: string
-  description: string | null
+  /** Birthday events are named after a member: same title in every language. */
+  title: LocalizedText | string
+  description: LocalizedText | null
   startDate: string
   endDate: string
   createdAt: string
@@ -110,4 +121,15 @@ export interface DemoUserFixture {
   name: string
   role: string
   memberId: string | null
+}
+
+export function loadDemoFixture<T>(fileName: string): T[] {
+  return JSON.parse(readFileSync(join(FIXTURES_DIR, fileName), 'utf8')) as T[]
+}
+
+/** The media rows whose file is committed, with the path of that file. */
+export function getDemoPhotos(): { media: MediaFixture, path: string }[] {
+  return loadDemoFixture<MediaFixture>('media.json')
+    .map(media => ({ media, path: join(FIXTURES_DIR, 'photos', media.fileName) }))
+    .filter(({ path }) => existsSync(path))
 }

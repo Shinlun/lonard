@@ -1,8 +1,10 @@
 import type { EmailPreferencesSchema } from '@lonestone/openapi-generator'
 import type { AuthChangePasswordFormData } from '../auth/forms/auth-change-password-form'
 import type { PrimaryColor } from '@/lib/primary-colors'
+import type { DemoLanguage } from '@/queries/demo'
 import { Button } from '@lonestone/ui/components/primitives/button'
 import { Label } from '@lonestone/ui/components/primitives/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@lonestone/ui/components/primitives/select'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
@@ -19,6 +21,12 @@ import { AuthChangePasswordForm } from '../auth/forms/auth-change-password-form'
 import { useResetTours } from '../onboarding/utils/onboarding-queries'
 import { AssistantApiKeySection } from './components/assistant-api-key-section'
 import RestoreDemoForm from './forms/restore-demo-form'
+
+const DEMO_LANGUAGES: { value: DemoLanguage, label: string }[] = [
+  { value: 'fr', label: 'Français' },
+  { value: 'en', label: 'English' },
+  { value: 'kr', label: '한국어' },
+]
 
 const IS_DEMO = import.meta.env.VITE_DEMO === 'true'
 
@@ -47,6 +55,7 @@ export default function SettingsPage() {
   const { data: sessionData, refetch: refetchSession } = useSession()
 
   const isAdmin = useIsAdmin()
+  const [demoLanguage, setDemoLanguage] = useState<DemoLanguage>('fr')
   const [displayRestoreDemoForm, setDisplayRestoreDemoForm] = useState(false)
 
   const user = sessionData?.user
@@ -234,15 +243,27 @@ export default function SettingsPage() {
           <p className="text-sm text-muted-foreground mb-2">
             {t('restore-demo.section-description')}
           </p>
-          <Button variant="destructive" className="w-fit" onClick={() => setDisplayRestoreDemoForm(true)}>
-            <RotateCcw className="w-4 h-4" />
-            {t('restore-demo.button')}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Select value={demoLanguage} onValueChange={value => setDemoLanguage(value as DemoLanguage)}>
+              <SelectTrigger className="w-36 text-foreground" aria-label={t('restore-demo.language')}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {DEMO_LANGUAGES.map(({ value, label }) => (
+                  <SelectItem key={value} value={value}>{label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button variant="destructive" className="w-fit" onClick={() => setDisplayRestoreDemoForm(true)}>
+              <RotateCcw className="w-4 h-4" />
+              {t('restore-demo.button')}
+            </Button>
+          </div>
         </div>
       )}
 
       {displayRestoreDemoForm && (
-        <RestoreDemoForm open={displayRestoreDemoForm} onOpenChange={setDisplayRestoreDemoForm} />
+        <RestoreDemoForm language={demoLanguage} open={displayRestoreDemoForm} onOpenChange={setDisplayRestoreDemoForm} />
       )}
     </div>
   )

@@ -313,6 +313,7 @@
       "title": "Demo",
       "section-description": "Ripristina l'ambiente demo ai dati originali. Riguarda tutti.",
       "button": "Ripristina i dati demo",
+      "language": "Lingua della demo",
       "description": "Questo cancellerà tutti i dati attuali e ripristinerà la demo allo stato originale. Verrai disconnesso. Continuare?",
       "cancel": "Annulla",
       "confirm": "Ripristina demo",

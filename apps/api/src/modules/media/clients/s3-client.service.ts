@@ -43,6 +43,19 @@ export class S3Service implements StorageClient, OnApplicationBootstrap {
     await this.minioClient.putObject(bucket, fileName, stream, size, metaData)
   }
 
+  async fileExists(fileName: string, bucket: string): Promise<boolean> {
+    try {
+      await this.minioClient.statObject(bucket, fileName)
+      return true
+    }
+    catch (err) {
+      if (err instanceof Minio.S3Error && (err.code === 'NotFound' || err.code === 'NoSuchKey')) {
+        return false
+      }
+      throw err
+    }
+  }
+
   async downloadFile(fileName: string, bucket: string): Promise<Buffer> {
     const stream = await this.minioClient.getObject(bucket, fileName)
     const chunks: Buffer[] = []
