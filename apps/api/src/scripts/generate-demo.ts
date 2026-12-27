@@ -182,7 +182,7 @@ function loadDemoConfig(): DemoConfig {
   const path = join(process.cwd(), '..', '..', 'lonard-demo.env')
   if (!existsSync(path)) {
     throw new Error(
-      `lonard-demo.env not found at ${path}. Create it with DEMO_PG_* and DEMO_S3_* variables (see the template in the repo root).`,
+      `lonard-demo.env not found at ${path}. Create it with DEMO_PG_*, DEMO_S3_* and DEMO_SHARED_PASSWORD variables (see the template in the repo root).`,
     )
   }
   const vars = parseEnvFile(path)
@@ -202,7 +202,7 @@ function loadDemoConfig(): DemoConfig {
       secretKey: requireVar(vars, 'DEMO_S3_SECRET_KEY'),
       bucket: requireVar(vars, 'DEMO_S3_BUCKET'),
     },
-    sharedPassword: vars.DEMO_SHARED_PASSWORD || 'Password123!',
+    sharedPassword: requireVar(vars, 'DEMO_SHARED_PASSWORD'),
     wipe: (vars.DEMO_WIPE ?? 'true').toLowerCase() !== 'false',
   }
 }

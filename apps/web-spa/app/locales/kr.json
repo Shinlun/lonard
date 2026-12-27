@@ -11,8 +11,7 @@
     "email-placeholder": "your@email.com",
     "password": "비밀번호",
     "forgot-password": "비밀번호를 잊으셨나요?",
-    "sign-in": "로그인",
-    "demo-login-message": "이것은 데모 환경입니다. 제공된 자격 증명을 사용하여 로그인하세요."
+    "sign-in": "로그인"
   },
   "auth-forgot-password-page": {
     "title": "비밀번호 찾기",

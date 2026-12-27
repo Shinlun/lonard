@@ -19,8 +19,8 @@ DEMO_S3_ACCESS_KEY=
 DEMO_S3_SECRET_KEY=
 DEMO_S3_BUCKET=
 
-# Shared password for all generated demo login accounts.
-DEMO_SHARED_PASSWORD=Password123!
+# Shared password for all generated demo login accounts (required, no default).
+DEMO_SHARED_PASSWORD=
 
 # When true (default), the target schema is dropped and recreated (clean slate).
 # Set to false to keep existing data and only create missing tables.

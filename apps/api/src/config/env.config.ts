@@ -66,6 +66,9 @@ export const configValidationSchema = z.object({
   ASSISTANT_BUDGET_RESET_DAY: z.coerce.number().int().min(1).max(31).default(1),
   // Encrypts the personal keys of the accounts. Empty: personal keys are unavailable
   ASSISTANT_KEY_ENCRYPTION_SECRET: z.string().optional().transform(val => val || undefined).pipe(z.string().min(32).optional()),
+
+  // Demo: password of every restored account. Empty: the restore is refused
+  DEMO_SHARED_PASSWORD: z.string().optional().transform(val => val?.trim() ? val : undefined),
 })
 
 export type ConfigSchema = z.infer<typeof configValidationSchema>
@@ -131,6 +134,9 @@ export const config = {
     budgetResetDay: configParsed.data.ASSISTANT_BUDGET_RESET_DAY,
     // Read only through getKeyEncryptionSecret() (modules/assistant/assistant-api-key.ts)
     keyEncryptionSecret: configParsed.data.ASSISTANT_KEY_ENCRYPTION_SECRET,
+  },
+  demo: {
+    sharedPassword: configParsed.data.DEMO_SHARED_PASSWORD,
   },
   scheduledEmails: {
     weeklyRecap: {

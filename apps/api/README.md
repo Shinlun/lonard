@@ -42,6 +42,7 @@ pnpm install
 | `API_PORT` | Port on which the API listens | Yes | - |
 | `BETTER_AUTH_SECRET` | Secret key for JWTs | Yes | - |
 | `NODE_ENV` | Environment (`development`, `test`, `develop`, `demo`, `production`). `demo` unlocks the demo restore endpoint. | No | `development` |
+| `DEMO_SHARED_PASSWORD` | Password of every login account after a demo restore. Only used with `NODE_ENV=demo`. | For the demo restore | - |
 | `TRUSTED_ORIGINS` | List of trusted origins. ⚠️ If you change the port of your frontends, you need to update this variable. | Yes | - |
 
 See [`apps/api/.env.example`](/apps/api/.env.example) for reference.
@@ -125,7 +126,9 @@ pnpm db:migrate:down
 
 The demo environment (`NODE_ENV=demo`) hosts an anonymized, shareable copy of the app. Its data is frozen as committed JSON fixtures under [`src/seeders/demo-data/`](src/seeders/demo-data/) and can be restored on demand by an admin via `POST /api/admin/demo/restore` (surfaced as a "Restore demo" button in the SPA settings, only when `VITE_DEMO=true`). The endpoint truncates every table and reseeds from the fixtures; object storage (media files) is left untouched, so the reseeded rows keep pointing at the existing bucket objects.
 
-`DEMO_SHARED_PASSWORD` (optional, defaults to `Password123!`) sets the password given to every reseeded login account.
+`DEMO_SHARED_PASSWORD` is **required for the restore** and has no default. It sets the password given to every reseeded login account. Without it, the restore is refused before any data is deleted. A new value applies at the next restore, after the API has restarted.
+
+With `NODE_ENV=demo`, the API does not create the default `admin@example.com` account at startup. An account created by an earlier version is removed by the next restore.
 
 ### Safety: restore can only run against a marked demo database
 

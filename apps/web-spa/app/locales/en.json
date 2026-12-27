@@ -11,8 +11,7 @@
     "email-placeholder": "your@email.com",
     "password": "Password",
     "forgot-password": "Forgot password?",
-    "sign-in": "Sign in",
-    "demo-login-message": "This is a demo environment. Use the credentials provided above to login."
+    "sign-in": "Sign in"
   },
   "auth-forgot-password-page": {
     "title": "Forgot Password",
