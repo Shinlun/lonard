@@ -75,9 +75,10 @@ lonard/
 │   │   └── src/modules/        # auth, members, posts, events, media,
 │   │                           # relations, reactions, notifications,
 │   │                           # scheduled-emails, email, users, db
-│   └── web-spa/                # Web SPA (React / Vite / React Router)
-│       └── app/features/       # home, timeline, calendar, members,
-│                               # genealogy, settings, auth
+│   ├── web-spa/                # Web SPA (React / Vite / React Router)
+│   │   └── app/features/       # home, timeline, calendar, members,
+│   │                           # genealogy, settings, auth
+│   └── landing/                # Public landing page (static, fr / en / ko)
 ├── packages/                   # Shared packages
 │   ├── ui/                     # Reusable UI components (shadcn/ui + Tailwind)
 │   ├── openapi-generator/      # Generated types, schemas & SDK (API ↔ front)
@@ -127,6 +128,7 @@ The root `.env` is used by Docker Compose; each app has its own `.env`.
 cp .env.example .env
 cp apps/api/.env.example apps/api/.env
 cp apps/web-spa/.env.example apps/web-spa/.env
+cp apps/landing/.env.example apps/landing/.env
 cp packages/openapi-generator/.env.example packages/openapi-generator/.env
 ```
 
@@ -160,7 +162,7 @@ pnpm generate
 pnpm dev
 ```
 
-This starts the API and the web app in parallel with hot reload. See [Services & URLs](#-services--urls) for where to reach them.
+This starts the API, the web app and the landing page in parallel with hot reload. See [Services & URLs](#-services--urls) for where to reach them.
 
 > 📧 **Optional — local emails:** transactional and scheduled emails are sent through [MailDev](https://maildev.github.io/maildev/) in development. Install it (`npm i -g maildev`) and run `maildev` to catch emails locally on `http://localhost:1080`. See the [Email module README](apps/api/src/modules/email/README.md).
 
@@ -231,6 +233,7 @@ With the default configuration, the following endpoints are available locally:
 | Service              | URL                                      | Notes                                  |
 | -------------------- | ---------------------------------------- | -------------------------------------- |
 | Web app (SPA)        | `http://localhost:5173`                  | Vite dev server                        |
+| Landing page         | `http://localhost:5175/fr`               | Also `/en` and `/ko`                   |
 | API                  | `http://localhost:3000`                  | NestJS                                 |
 | API docs (OpenAPI)   | `http://localhost:3000/api/docs`         | Scalar reference                       |
 | Auth docs            | `http://localhost:3000/api/auth/reference` | Better Auth reference                |
@@ -271,6 +274,7 @@ With the default configuration, the following endpoints are available locally:
 
 - The **API** is built with NestJS and exposes a REST API documented with OpenAPI. See the [API README](apps/api/README.md).
 - The **web-spa** is a React single-page application. See the [Web SPA README](apps/web-spa/README.md).
+- The **landing** page is a set of static pages, deployed separately from the app. See the [Landing README](apps/landing/README.md).
 
 You can run each app individually:
 
@@ -280,6 +284,9 @@ pnpm --filter=api dev
 
 # Web app only
 pnpm --filter=web-spa dev
+
+# Landing page only
+pnpm --filter=@lonestone/landing dev
 ```
 
 Shared packages:
@@ -299,6 +306,7 @@ Additional documentation lives in the `docs/` folder and in each app's README. I
 - [Backend Guidelines / API Guidelines](docs/api-guidelines.md)
 - [API README](apps/api/README.md)
 - [Web SPA README](apps/web-spa/README.md)
+- [Landing README](apps/landing/README.md)
 
 ## 🚀 Deployment
 
