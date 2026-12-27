@@ -258,7 +258,8 @@ describe('assistantChatService', () => {
     })
 
     it.each([
-      ['in demo', {}, 'demo'],
+      ['in demo without an API key', { anthropicApiKey: undefined }, 'demo'],
+      ['in demo when disabled', { enabled: false }, 'demo'],
       ['without an API key', { anthropicApiKey: undefined }, 'production'],
       ['when disabled', { enabled: false }, 'production'],
     ] as const)('never calls Claude %s', async (_name, assistant, env) => {
@@ -267,6 +268,14 @@ describe('assistantChatService', () => {
       expect(claude.streamMessage).not.toHaveBeenCalled()
       expect(apiGet).not.toHaveBeenCalled()
     })
+  })
+
+  it('answers in demo when enabled with a key', async () => {
+    mockConfig({}, 'demo')
+    responses = [message([text('Hi')], 'end_turn')]
+    await ask('Hello')
+    expect(claude.streamMessage).toHaveBeenCalledTimes(1)
+    expect(events.at(-1)).toEqual({ type: 'done' })
   })
 
   it('allows one running answer per account', async () => {

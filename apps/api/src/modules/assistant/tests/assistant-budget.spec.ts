@@ -73,10 +73,11 @@ describe('budget limits', () => {
 describe('getAvailabilityStatus', () => {
   it.each([
     [{ isEnabled: false, isDemo: false, hasApiKey: true }, AssistantStatus.DISABLED],
-    [{ isEnabled: false, isDemo: true, hasApiKey: true }, AssistantStatus.DISABLED],
+    [{ isEnabled: false, isDemo: true, hasApiKey: true }, AssistantStatus.DEMO],
+    [{ isEnabled: false, isDemo: true, hasApiKey: false }, AssistantStatus.DEMO],
     [{ isEnabled: true, isDemo: false, hasApiKey: false }, AssistantStatus.DISABLED],
     [{ isEnabled: true, isDemo: true, hasApiKey: false }, AssistantStatus.DEMO],
-    [{ isEnabled: true, isDemo: true, hasApiKey: true }, AssistantStatus.DEMO],
+    [{ isEnabled: true, isDemo: true, hasApiKey: true }, null],
     [{ isEnabled: true, isDemo: false, hasApiKey: true }, null],
   ])('%o gives %s', (input, expected) => {
     expect(getAvailabilityStatus(input)).toBe(expected)

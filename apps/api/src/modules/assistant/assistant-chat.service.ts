@@ -116,7 +116,7 @@ export class AssistantChatService {
       throw new HttpException('ASSISTANT_LIMIT_REACHED', HttpStatus.TOO_MANY_REQUESTS)
     }
     if (status !== AssistantStatus.AVAILABLE) {
-      // Disabled or demo: Claude is never called
+      // Disabled, or demo without the assistant: Claude is never called
       throw new ForbiddenException('ASSISTANT_UNAVAILABLE')
     }
 

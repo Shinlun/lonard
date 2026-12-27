@@ -73,7 +73,7 @@ export class AssistantController {
   /**
    * Sends a message of the session user and streams the answer as server-sent events
    * (AssistantStreamEventSchema). Before the stream starts: 429 when a limit is reached,
-   * 403 when the assistant is disabled or in demo, 409 when an answer is already running.
+   * 403 when the assistant is unavailable (disabled, or no key), 409 when an answer is already running.
    */
   @Post('messages')
   @ApiProduces('text/event-stream')
