@@ -313,6 +313,7 @@
       "title": "Demo",
       "section-description": "Przywróć środowisko demonstracyjne do oryginalnych danych. Dotyczy wszystkich.",
       "button": "Przywróć dane demo",
+      "language": "Język dema",
       "description": "Spowoduje to usunięcie wszystkich bieżących danych i przywrócenie dema do stanu pierwotnego. Zostaniesz wylogowany. Kontynuować?",
       "cancel": "Anuluj",
       "confirm": "Przywróć demo",

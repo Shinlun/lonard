@@ -2937,7 +2937,11 @@ export const zAssistantControllerCancelActionResponse = zAssistantActionSchema;
 export const zDemoControllerRestoreData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
-  query: z.optional(z.never()),
+  query: z.optional(
+    z.object({
+      language: z.optional(z.enum(["fr", "en", "kr"])),
+    }),
+  ),
 });
 
 /**

@@ -313,6 +313,7 @@
       "title": "Demo",
       "section-description": "Reset the demo environment back to its original sample data. This affects everyone.",
       "button": "Restore demo data",
+      "language": "Demo language",
       "description": "This will erase all current data and restore the demo to its original sample data. You will be signed out. Continue?",
       "cancel": "Cancel",
       "confirm": "Restore demo",

@@ -124,7 +124,11 @@ pnpm db:migrate:down
 
 ## Demo environment
 
-The demo environment (`NODE_ENV=demo`) hosts an anonymized, shareable copy of the app. Its data is frozen as committed JSON fixtures under [`src/seeders/demo-data/`](src/seeders/demo-data/) and can be restored on demand by an admin via `POST /api/admin/demo/restore` (surfaced as a "Restore demo" button in the SPA settings, only when `VITE_DEMO=true`). The endpoint truncates every table and reseeds from the fixtures; object storage (media files) is left untouched, so the reseeded rows keep pointing at the existing bucket objects.
+The demo environment (`NODE_ENV=demo`) hosts an anonymized, shareable copy of the app. Its data is frozen as committed JSON fixtures under [`src/seeders/demo-data/`](src/seeders/demo-data/) and can be restored on demand by an admin via `POST /api/admin/demo/restore` (surfaced as a "Restore demo" button in the SPA settings, only when `VITE_DEMO=true`). The endpoint truncates every table and reseeds from the fixtures. Nothing is removed from the object storage.
+
+`POST /api/admin/demo/restore?language=` accepts `fr` (default), `en` or `kr`. It sets the language of the content and of the interface of the demo accounts. In the fixtures, each text holds its three versions side by side: `{ "fr": "…", "en": "…", "kr": "…" }`.
+
+The post photos are committed in [`demo-data/photos/`](src/seeders/demo-data/photos/) and the restore uploads those missing from the bucket, before it deletes any data. `demo-photo-<n>.jpg` is `https://picsum.photos/id/<n>/1200/800`. The avatars are only in the demo bucket: keep their media rows.
 
 `DEMO_SHARED_PASSWORD` is **required for the restore** and has no default. It sets the password given to every reseeded login account. Without it, the restore is refused before any data is deleted. A new value applies at the next restore, after the API has restarted.
 
@@ -156,6 +160,9 @@ On restore, posts, comments, reactions and events move by the same number of who
 
 - Give the most recent post an early time (UTC), and no later comment or reaction: otherwise they are in the future right after a restore.
 - Set all-day events at `12:00:00.000Z`: an event at midnight local time can change day when the shift crosses a daylight saving change.
+- Do not name a day of the week, a season or a holiday in the texts: a restore can happen on any date.
+- Keep at least three public events in the 14 days after the most recent post: the home page shows them.
+- Look at a photo before writing about it.
 
 After a restore, the guided tours are completed for the admin account only.
 

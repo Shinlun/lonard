@@ -8,6 +8,7 @@ import {
   eventsControllerUpdate,
 } from '@lonestone/openapi-generator'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { addDays } from 'date-fns'
 import { queryClient } from '@/lib/query-client'
 
 const eventsQueryKey = ['events'] as const
@@ -55,6 +56,34 @@ export function useGetEvents(date?: Date) {
       }
 
       return events
+    },
+    staleTime: 0,
+    refetchOnMount: 'always',
+  })
+}
+
+/**
+ * Events from `from` over the next `days` days. The API answers by month, so the
+ * range can need more than one request.
+ */
+export function useGetUpcomingEvents(from: Date, days: number) {
+  return useQuery({
+    queryKey: [...eventsQueryKey, 'upcoming', from.toISOString(), days],
+    queryFn: async () => {
+      // The API reads the month in UTC, so the months are compared in UTC too
+      const dates = Array.from({ length: days + 1 }, (_, index) => addDays(from, index).toISOString())
+      const firstDateByMonth = new Map([...dates].reverse().map(date => [date.slice(0, 7), date]))
+
+      const responses = await Promise.all([...firstDateByMonth.values()].map(date => eventsControllerGetAll({ query: { date } })))
+      const eventsById = new Map<string, EventSchema>()
+      for (const { data, error } of responses) {
+        if (error) {
+          throw error
+        }
+        data?.forEach(event => eventsById.set(event.id, event))
+      }
+
+      return [...eventsById.values()]
     },
     staleTime: 0,
     refetchOnMount: 'always',

@@ -313,6 +313,7 @@
       "title": "Démo",
       "section-description": "Réinitialise l'environnement de démo à ses données d'origine. Cela affecte tout le monde.",
       "button": "Restaurer les données de démo",
+      "language": "Langue de la démo",
       "description": "Cela effacera toutes les données actuelles et restaurera la démo à son état d'origine. Vous serez déconnecté. Continuer ?",
       "cancel": "Annuler",
       "confirm": "Restaurer la démo",

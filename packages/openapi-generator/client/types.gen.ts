@@ -2673,7 +2673,12 @@ export type AssistantControllerCancelActionResponse =
 export type DemoControllerRestoreData = {
   body?: never;
   path?: never;
-  query?: never;
+  query?: {
+    /**
+     * Language of the demo content and of the interface of the demo accounts
+     */
+    language?: "fr" | "en" | "kr";
+  };
   url: "/api/admin/demo/restore";
 };
 
