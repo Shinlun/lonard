@@ -1,0 +1,24 @@
+import { Button } from '@lonestone/ui/components/primitives/button'
+import { cn } from '@lonestone/ui/lib/utils'
+
+interface ButtonLinkProps extends React.ComponentProps<'a'> {
+  variant?: 'default' | 'outline'
+}
+
+export function ButtonLink({ variant = 'default', className, ...props }: ButtonLinkProps) {
+  return (
+    <Button
+      asChild
+      variant={variant}
+      className={cn(
+        'h-auto rounded-[10px] px-6 py-3.5 text-[19px] leading-normal shadow-none',
+        // Same focus outline as the other links (see app.css)
+        'focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring focus-visible:outline-solid',
+        variant === 'default' ? 'font-bold' : 'border-[#6b6f68] py-[13px] font-normal',
+        className,
+      )}
+    >
+      <a {...props} />
+    </Button>
+  )
+}
