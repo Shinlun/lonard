@@ -24,9 +24,15 @@ export class DemoService {
     }
     await this.assertDatabaseIsMarkedAsDemo()
 
+    // Checked before anything is deleted: there is no default password
+    const { sharedPassword } = config.demo
+    if (!sharedPassword) {
+      throw new ForbiddenException('Demo restore requires DEMO_SHARED_PASSWORD to be set')
+    }
+
     this.logger.warn('Restoring demo environment: truncating all tables and reseeding')
     await this.orm.getSchemaGenerator().clearDatabase()
-    await new DemoSeeder().run(this.orm.em.fork())
+    await new DemoSeeder(sharedPassword).run(this.orm.em.fork())
     this.logger.log('Demo environment restored')
 
     return { success: true, message: 'Demo environment restored to its frozen dataset' }

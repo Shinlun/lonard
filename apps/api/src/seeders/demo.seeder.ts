@@ -54,9 +54,12 @@ function toDate(value: string | null): Date | null {
  * schema (the restore endpoint truncates first).
  */
 export class DemoSeeder extends Seeder {
+  constructor(private readonly sharedPassword: string) {
+    super()
+  }
+
   async run(em: EntityManager): Promise<void> {
-    const sharedPassword = process.env.DEMO_SHARED_PASSWORD || 'Password123!'
-    const hashedPassword = await hashPassword(sharedPassword)
+    const hashedPassword = await hashPassword(this.sharedPassword)
 
     const memberFixtures = loadFixture<MemberFixture>('members.json')
     const mediaFixtures = loadFixture<MediaFixture>('media.json')

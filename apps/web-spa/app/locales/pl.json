@@ -11,8 +11,7 @@
     "email-placeholder": "twoj@email.com",
     "password": "Hasło",
     "forgot-password": "Zapomniałeś hasła?",
-    "sign-in": "Zaloguj się",
-    "demo-login-message": "To jest środowisko demo. Użyj danych logowania dostarczonych powyżej."
+    "sign-in": "Zaloguj się"
   },
   "auth-forgot-password-page": {
     "title": "Zapomniane Hasło",

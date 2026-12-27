@@ -11,8 +11,7 @@
     "email-placeholder": "tua@email.com",
     "password": "Password",
     "forgot-password": "Password dimenticata?",
-    "sign-in": "Accedi",
-    "demo-login-message": "Questo è un ambiente di demo. Utilizza le credenziali fornite per accedere."
+    "sign-in": "Accedi"
   },
   "auth-forgot-password-page": {
     "title": "Password Dimenticata",

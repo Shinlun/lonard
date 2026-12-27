@@ -11,8 +11,7 @@
     "email-placeholder": "votre@email.com",
     "password": "Mot de passe",
     "forgot-password": "Mot de passe oublié ?",
-    "sign-in": "Se connecter",
-    "demo-login-message": "Ceci est un environnement de demo. Utilisez les identifiants fournis ci-dessus pour vous connecter."
+    "sign-in": "Se connecter"
   },
   "auth-forgot-password-page": {
     "title": "Mot de passe oublié",
