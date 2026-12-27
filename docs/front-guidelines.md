@@ -64,4 +64,14 @@ export function fetchOrganizationQueryOptions(options: { pageSize: number, page:
   })
 ```
 - Use react-hook-form for form handling.
+- Each form calls `useUnsavedChanges(form.formState.isDirty)` (`app/hooks/use-unsaved-changes.ts`), so that the assistant asks before opening another page over unsaved changes.
 - Use zod for form validation.
+- Log out with `useLogout()` (`app/hooks/use-logout.ts`), not `authClient.signOut()` alone: `/login` sends a user whose session is still loaded back to the home page.
+- Read the session with `useSession()` (`app/hooks/use-session.ts`), not `authClient.useSession()`: Better Auth clears the session when a refresh fails, which would close the forms that depend on the user.
+
+## Guided tours
+
+- Tours use driver.js through `useTour(tourId, steps)` (`app/features/onboarding`). Step definitions live in `utils/tours.ts`, texts under `onboarding.<tourId>.steps.<key>` in the 5 locale files.
+- Target elements with `data-tour="<name>"` (never a CSS class or a third-party internal element: wrap it). Steps whose target is missing when the tour starts are skipped: if it depends on a request, pass `isReady` once that request has settled.
+- During a tour, the body has `data-tour-step="<key>"`: use it to reveal an element that is hidden while tours run (`driver-active`).
+- A new tour needs its ID in the API `tourIdSchema` (no migration), then `pnpm generate`.

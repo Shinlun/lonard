@@ -11,7 +11,7 @@ L'OpenAPI Generator a plusieurs objectifs clés :
 - **Productivité** : Réduction du code boilerplate et des erreurs de typage
 - **Documentation** : Fournit une documentation implicite des endpoints disponibles
 
-Le générateur utilise l'outil `@hey-api/openapi-ts` pour transformer la spécification OpenAPI (récupérée depuis l'URL http://localhost:3000/docs-json) en un client TypeScript fortement typé avec validation Zod.
+Le générateur utilise l'outil `@hey-api/openapi-ts` pour transformer la spécification OpenAPI (exportée depuis le code de l'API) en un client TypeScript fortement typé avec validation Zod.
 
 ## Usage
 
@@ -20,6 +20,8 @@ Pour générer le client OpenAPI :
 ```bash
 pnpm run generate
 ```
+
+Cette commande exporte le schéma dans `openapi.json` (non versionné), puis génère le client. Elle ne nécessite ni API lancée, ni base de données.
 
 Pour le développement avec génération automatique quand le schéma change :
 
@@ -47,7 +49,7 @@ Les packages suivants dépendent d'OpenAPI Generator :
 
 La configuration se trouve dans le fichier `openapi-ts.config.ts`. Elle définit :
 
-- La source du schéma OpenAPI (endpoint `/docs-json` de l'API NestJS)
+- La source du schéma OpenAPI (`openapi.json`, ou l'endpoint `/api/docs.json` de l'API si `API_URL` est défini)
 - Les formats de sortie et les plugins utilisés
 - Les transformations appliquées aux données (ex: conversion des dates)
 

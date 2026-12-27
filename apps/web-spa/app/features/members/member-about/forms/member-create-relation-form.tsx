@@ -10,6 +10,7 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect, useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useCreateRelation } from '@/queries/relations'
 import MemberAutocomplete from '../../components/member-autocomplete'
 
@@ -29,6 +30,7 @@ export default function MemberCreateRelationForm({ member, onOpenChange, relatio
       member2Id: relationType === RelationTypeSchema.PARENT ? member.id : undefined,
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const KEY = relationType === RelationTypeSchema.PARENT ? 'member1Id' : 'member2Id'
 

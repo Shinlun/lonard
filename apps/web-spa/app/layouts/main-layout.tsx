@@ -32,19 +32,36 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Outlet, useLocation, useNavigate } from 'react-router'
+import { Link, Navigate, Outlet, useLocation } from 'react-router'
+import { AssistantLauncher } from '@/features/assistant/components/assistant-launcher'
+import { useLogout } from '@/hooks/use-logout'
+import { useSession } from '@/hooks/use-session'
 import { useLanguageStore, useThemeStore } from '@/hooks/useLocalStore'
-import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH } from '@/lib/primary-colors'
 import { useArchiveNotifications, useGetNotifications, useNotificationsSocket } from '@/queries/notifications'
 import { useGetUiPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { Breadcrumbs } from './components/breadcrumbs'
 import { MobileMenu } from './components/mobile-menu'
 import Notification from './components/notification'
+import { SessionLoadError } from './components/session-load-error'
 
 export default function MainLayout() {
-  const { data: sessionData, isPending } = authClient.useSession()
-  const navigate = useNavigate()
+  const { data: sessionData, isPending, hasLoadFailed, refetch } = useSession()
+
+  if (hasLoadFailed) {
+    return <SessionLoadError isRetrying={isPending} onRetry={refetch} />
+  }
+
+  if (!isPending && !sessionData) {
+    return <Navigate to="/login" />
+  }
+
+  return <MainLayoutContent />
+}
+
+function MainLayoutContent() {
+  const { data: sessionData } = useSession()
+  const logout = useLogout()
   const location = useLocation()
   const mainContentRef = useRef<HTMLDivElement>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -55,22 +72,17 @@ export default function MainLayout() {
 
   useNotificationsSocket(user?.member?.id)
 
-  useEffect(() => {
-    if (!isPending && !sessionData) {
-      navigate('/login')
-    }
-  }, [sessionData, navigate, isPending])
-
   const { data: uiPreferences } = useGetUiPreferences()
 
-  const theme = uiPreferences?.theme || 'dark'
-  const language = uiPreferences?.language || 'fr'
+  const [storeTheme, setStoreTheme] = useThemeStore()
+  const [storeLanguage, setStoreLanguage] = useLanguageStore()
+
+  // Until the preferences are loaded, keep the last known ones: the session error screen uses them
+  const theme = uiPreferences ? uiPreferences.theme || 'dark' : storeTheme
+  const language = uiPreferences ? uiPreferences.language || 'fr' : storeLanguage
   const primaryColor = uiPreferences?.primaryColor ?? DEFAULT_PRIMARY_COLOR
 
   const { i18n: { language: i18nLanguage } } = useTranslation()
-
-  const [, setStoreTheme] = useThemeStore()
-  const [, setStoreLanguage] = useLanguageStore()
 
   const { mutate: updateUiPreferences } = useUpdateUiPreferences(user?.id ?? '')
 
@@ -117,6 +129,7 @@ export default function MainLayout() {
               onClick={() => setIsMobileMenuOpen(prev => !prev)}
               aria-label={t('open-menu')}
               aria-expanded={isMobileMenuOpen}
+              data-tour="menu-button"
             >
               <MenuIcon className="h-5 w-5" />
             </Button>
@@ -130,7 +143,7 @@ export default function MainLayout() {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="relative">
+            <div className="relative" data-tour="notifications">
               {(notifications || []).length > 0
                 && (
                   <div className="absolute -top-0.5 right-0 w-5 h-5 bg-primary rounded-full grid place-items-center overflow-hidden border-2 border-background">
@@ -186,6 +199,7 @@ export default function MainLayout() {
                   variant="ghost"
                   size="icon"
                   className="hover:bg-transparent focus-visible:border-0 focus-visible:ring-0 rounded-full"
+                  data-tour="user-menu"
                 >
                   <Avatar className="h-8 w-8">
                     <AvatarImage src={user?.member?.avatar} />
@@ -288,10 +302,7 @@ export default function MainLayout() {
 
                 <DropdownMenuItem
                   className="flex items-center !text-destructive-foreground hover:!text-foreground hover:!bg-destructive hover:cursor-pointer"
-                  onClick={async () => {
-                    await authClient.signOut()
-                    navigate('/login')
-                  }}
+                  onClick={logout}
                 >
                   <LogOut className="h-4 w-4" />
                   <span>{t('logout')}</span>
@@ -310,25 +321,25 @@ export default function MainLayout() {
             <House className="w-4 h-4" />
             <span>{t('menu.home')}</span>
           </MenuLink>
-          <MenuLink to="/posts">
+          <MenuLink to="/posts" data-tour="menu-timeline">
             <ChartGantt className="w-4 h-4" />
             <span>{t('menu.timeline')}</span>
           </MenuLink>
-          <MenuLink to="/calendar">
+          <MenuLink to="/calendar" data-tour="menu-calendar">
             <Calendar className="w-4 h-4" />
             <span>{t('menu.calendar')}</span>
           </MenuLink>
-          <MenuLink to="/members">
+          <MenuLink to="/members" data-tour="menu-members">
             <Users className="w-4 h-4" />
             <span>{t('menu.members')}</span>
           </MenuLink>
-          <MenuLink to="/genealogy">
+          <MenuLink to="/genealogy" data-tour="menu-genealogy">
             <Network className="w-4 h-4" />
             <span>{t('menu.genealogy')}</span>
           </MenuLink>
         </Menu>
 
-        <div ref={mainContentRef} className="flex-1 p-4 overflow-y-auto">
+        <div ref={mainContentRef} className="flex-1 p-4 pb-20 overflow-y-auto">
           {sessionData?.user && sessionData.user.passwordModified === false && (
             <div className="mb-4 flex items-center justify-between gap-4 rounded-md border border-amber-300 bg-amber-100 px-4 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200">
               <div className="flex items-center gap-2">
@@ -343,7 +354,9 @@ export default function MainLayout() {
           <Outlet />
         </div>
       </main>
-      <Toaster richColors />
+      <AssistantLauncher isEnabled={Boolean(user)} />
+      {/* Above the assistant button */}
+      <Toaster richColors offset={{ bottom: 80 }} mobileOffset={{ bottom: 76 }} />
     </>
   )
 }

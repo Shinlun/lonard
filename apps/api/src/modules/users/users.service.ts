@@ -1,11 +1,26 @@
 import { EntityManager } from '@mikro-orm/postgresql'
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { User } from '../auth/auth.entity'
-import { BanAuthUserDto, UpdateUserEmailPreferencesDto, UpdateUserUiPreferencesDto } from '../auth/contracts/auth.contract'
+import { CompletedTours, User } from '../auth/auth.entity'
+import { BanAuthUserDto, TourId, UpdateUserEmailPreferencesDto, UpdateUserUiPreferencesDto, UserPreferencesDto } from '../auth/contracts/auth.contract'
 
 @Injectable()
 export class UsersService {
   constructor(private readonly em: EntityManager) {}
+
+  async getPreferences(userId: string): Promise<UserPreferencesDto> {
+    const user = await this.em.findOne(User, userId)
+
+    if (!user) {
+      throw new NotFoundException('User not found')
+    }
+
+    return {
+      userId: user.id,
+      uiPreferences: user.uiPreferences,
+      emailPreferences: user.emailPreferences,
+      completedTours: user.completedTours,
+    }
+  }
 
   async getUiPreferences(userId: string) {
     const user = await this.em.findOne(User, userId)
@@ -57,6 +72,37 @@ export class UsersService {
     await this.em.flush()
 
     return user
+  }
+
+  /**
+   * Marks a tour as completed. The key is merged in the database (jsonb `||`),
+   * never read-modify-write, so concurrent completions do not erase each other.
+   * Idempotent: an existing completion date is kept.
+   */
+  async completeTour(userId: string, tourId: TourId): Promise<CompletedTours> {
+    const rows = await this.em.getConnection().execute<{ completed_tours: CompletedTours }[]>(
+      `update auth_user set completed_tours = jsonb_build_object(?::text, ?::text) || completed_tours where id = ? returning completed_tours`,
+      [tourId, new Date().toISOString(), userId],
+    )
+
+    if (!rows[0]) {
+      throw new NotFoundException('User not found')
+    }
+
+    return rows[0].completed_tours
+  }
+
+  async resetTours(userId: string): Promise<CompletedTours> {
+    const rows = await this.em.getConnection().execute<{ completed_tours: CompletedTours }[]>(
+      `update auth_user set completed_tours = '{}'::jsonb where id = ? returning completed_tours`,
+      [userId],
+    )
+
+    if (!rows[0]) {
+      throw new NotFoundException('User not found')
+    }
+
+    return rows[0].completed_tours
   }
 
   async ban(id: string, data: BanAuthUserDto): Promise<void> {

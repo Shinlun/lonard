@@ -3,6 +3,22 @@
 import { z } from "zod";
 
 /**
+ * SetAssistantApiKeySchema
+ * A personal Claude Console API key (`sk-ant-api...`). Subscription tokens (`sk-ant-oat...`) are refused.
+ */
+export const zSetAssistantApiKeySchema = z.object({
+  apiKey: z.string().min(1).max(500),
+});
+
+/**
+ * SendAssistantMessageSchema
+ * A message to the assistant. The answer is streamed as server-sent events (AssistantStreamEventSchema).
+ */
+export const zSendAssistantMessageSchema = z.object({
+  text: z.string().min(1).max(4000),
+});
+
+/**
  * CreateEventSchema
  * Schema for creating an event
  */
@@ -436,6 +452,158 @@ export const zRemoveReactionSchema = z.object({
 });
 
 /**
+ * AssistantStatusSchema
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.
+ */
+export const zAssistantStatusSchema = z.object({
+  status: z.enum(["available", "limit_reached", "demo", "disabled"]),
+  usagePercent: z.int().gte(0).lte(100),
+  resetAt: z.string(),
+  keySource: z.enum(["personal", "common"]),
+  keyLastFour: z.union([z.string().length(4), z.null()]),
+  isPersonalKeyAvailable: z.boolean(),
+});
+
+/**
+ * AssistantConversationSchema
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.
+ */
+export const zAssistantConversationSchema = z.object({
+  messages: z.array(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      role: z.enum(["user", "assistant"]),
+      text: z.string(),
+      createdAt: z.string(),
+    }),
+  ),
+  actions: z.array(
+    z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      type: z.string(),
+      status: z.enum([
+        "pending",
+        "running",
+        "done",
+        "cancelled",
+        "expired",
+        "failed",
+      ]),
+      reason: z.union([
+        z.enum([
+          "cancelled_by_user",
+          "replaced",
+          "data_changed",
+          "step_failed",
+        ]),
+        z.null(),
+      ]),
+      card: z.object({
+        isDestructive: z.boolean(),
+        fields: z.array(
+          z.object({
+            name: z.string(),
+            oldValue: z.optional(z.union([z.string(), z.null()])),
+            newValue: z.union([z.string(), z.null()]),
+          }),
+        ),
+        alsoDeleted: z.array(z.string()),
+      }),
+      steps: z.array(
+        z.object({
+          name: z.string(),
+          status: z.enum(["done", "failed", "not_run"]),
+          error: z.optional(z.string()),
+          link: z.optional(
+            z.object({
+              type: z.enum(["member"]),
+              id: z
+                .uuid()
+                .regex(
+                  /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                ),
+            }),
+          ),
+        }),
+      ),
+      expiresAt: z.string(),
+      createdAt: z.string(),
+      afterMessageId: z.union([
+        z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+        z.null(),
+      ]),
+    }),
+  ),
+});
+
+/**
+ * AssistantActionSchema
+ * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+ */
+export const zAssistantActionSchema = z.object({
+  id: z
+    .uuid()
+    .regex(
+      /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+    ),
+  type: z.string(),
+  status: z.enum([
+    "pending",
+    "running",
+    "done",
+    "cancelled",
+    "expired",
+    "failed",
+  ]),
+  reason: z.union([
+    z.enum(["cancelled_by_user", "replaced", "data_changed", "step_failed"]),
+    z.null(),
+  ]),
+  card: z.object({
+    isDestructive: z.boolean(),
+    fields: z.array(
+      z.object({
+        name: z.string(),
+        oldValue: z.optional(z.union([z.string(), z.null()])),
+        newValue: z.union([z.string(), z.null()]),
+      }),
+    ),
+    alsoDeleted: z.array(z.string()),
+  }),
+  steps: z.array(
+    z.object({
+      name: z.string(),
+      status: z.enum(["done", "failed", "not_run"]),
+      error: z.optional(z.string()),
+      link: z.optional(
+        z.object({
+          type: z.enum(["member"]),
+          id: z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        }),
+      ),
+    }),
+  ),
+  expiresAt: z.string(),
+  createdAt: z.string(),
+});
+
+/**
  * MediaSchema
  * Schema for a media
  */
@@ -443,10 +611,14 @@ export const zMediaSchema = z.object({
   id: z.string(),
   type: z.enum(["image", "video", "audio"]),
   url: z.string(),
-  thumbnailUrl: z.string().optional(),
-  mediumUrl: z.string().optional(),
-  width: z.union([z.number().int(), z.null()]).optional(),
-  height: z.union([z.number().int(), z.null()]).optional(),
+  thumbnailUrl: z.optional(z.string()),
+  mediumUrl: z.optional(z.string()),
+  width: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
+  height: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
   uploadedBy: z.union([
     z
       .uuid()
@@ -908,6 +1080,20 @@ export const zPostSchema = z.object({
       id: z.string(),
       type: z.enum(["image", "video", "audio"]),
       url: z.string(),
+      thumbnailUrl: z.optional(z.string()),
+      mediumUrl: z.optional(z.string()),
+      width: z.optional(
+        z.union([
+          z.int().gte(-9007199254740991).lte(9007199254740991),
+          z.null(),
+        ]),
+      ),
+      height: z.optional(
+        z.union([
+          z.int().gte(-9007199254740991).lte(9007199254740991),
+          z.null(),
+        ]),
+      ),
     }),
   ),
   stats: z.object({
@@ -1005,10 +1191,14 @@ export const zPostMediaSchema = z.object({
   id: z.string(),
   type: zMediaTypeSchema,
   url: z.string(),
-  thumbnailUrl: z.string().optional(),
-  mediumUrl: z.string().optional(),
-  width: z.union([z.number().int(), z.null()]).optional(),
-  height: z.union([z.number().int(), z.null()]).optional(),
+  thumbnailUrl: z.optional(z.string()),
+  mediumUrl: z.optional(z.string()),
+  width: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
+  height: z.optional(
+    z.union([z.int().gte(-9007199254740991).lte(9007199254740991), z.null()]),
+  ),
 });
 
 /**
@@ -1074,6 +1264,33 @@ export const zUiPreferencesSchema = z.object({
 });
 
 /**
+ * EmailPreferencesSchema
+ * Schema for a user's email preferences
+ */
+export const zEmailPreferencesSchema = z.object({
+  newContent: z.boolean(),
+  eventsReminders: z.boolean(),
+  recaps: z.boolean(),
+});
+
+/**
+ * CompletedToursSchema
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zCompletedToursSchema = z.record(z.string(), z.string());
+
+/**
+ * UserPreferencesSchema
+ * Preferences of the current user, with their user ID
+ */
+export const zUserPreferencesSchema = z.object({
+  userId: z.string(),
+  uiPreferences: zUiPreferencesSchema,
+  emailPreferences: zEmailPreferencesSchema,
+  completedTours: zCompletedToursSchema,
+});
+
+/**
  * MembersStatsSchema
  * Schema for members stats
  */
@@ -1132,6 +1349,7 @@ export const zAuthUserSchema = z.object({
     eventsReminders: z.boolean(),
     recaps: z.boolean(),
   }),
+  completedTours: z.record(z.string(), z.string()),
   createdAt: z.string(),
   updatedAt: z.string(),
 });
@@ -1241,16 +1459,6 @@ export const zMemberPaginatedSchema = z.object({
 export const zAuthUserRoleSchema = z.enum(["user", "admin"]);
 
 /**
- * EmailPreferencesSchema
- * Schema for a user's email preferences
- */
-export const zEmailPreferencesSchema = z.object({
-  newContent: z.boolean(),
-  eventsReminders: z.boolean(),
-  recaps: z.boolean(),
-});
-
-/**
  * MemberLightSchema
  * Light schema for a member - used for relations
  */
@@ -1333,6 +1541,15 @@ export const zGenealogyTreeItemSchema = z.object({
 export const zGetIdGenealogyTree = z.array(zGenealogyTreeItemSchema);
 
 /**
+ * RestoreDemoResponseSchema
+ * Result of restoring the demo environment to its frozen dataset
+ */
+export const zRestoreDemoResponseSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+});
+
+/**
  * ReactionSchema
  * Schema for a reaction
  */
@@ -1376,6 +1593,18 @@ export const zPaginationQuerySchema = z.object({
  * Schema for sorting items
  */
 export const zSortingQueryStringSchema = z.string();
+
+/**
+ * TourIdSchema
+ * Identifier of a guided tour
+ */
+export const zTourIdSchema = z.enum([
+  "home",
+  "timeline",
+  "members",
+  "genealogy",
+  "profile",
+]);
 
 /**
  * FilterQueryStringSchema
@@ -1567,7 +1796,125 @@ export const zReactionNotificationSchema = z.object({
   }),
 });
 
+/**
+ * AssistantStreamEventSchema
+ * A server-sent event of the assistant answer stream: a text delta, an action card (proposed, or its final state after a confirmation), a page to open (only while the answer streams: never replayed), the end of the answer, or an error that ends it.
+ */
+export const zAssistantStreamEventSchema = z.union([
+  z.object({
+    type: z.literal("text"),
+    text: z.string(),
+  }),
+  z.object({
+    type: z.literal("action"),
+    action: z.object({
+      id: z
+        .uuid()
+        .regex(
+          /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+        ),
+      type: z.string(),
+      status: z.enum([
+        "pending",
+        "running",
+        "done",
+        "cancelled",
+        "expired",
+        "failed",
+      ]),
+      reason: z.union([
+        z.enum([
+          "cancelled_by_user",
+          "replaced",
+          "data_changed",
+          "step_failed",
+        ]),
+        z.null(),
+      ]),
+      card: z.object({
+        isDestructive: z.boolean(),
+        fields: z.array(
+          z.object({
+            name: z.string(),
+            oldValue: z.optional(z.union([z.string(), z.null()])),
+            newValue: z.union([z.string(), z.null()]),
+          }),
+        ),
+        alsoDeleted: z.array(z.string()),
+      }),
+      steps: z.array(
+        z.object({
+          name: z.string(),
+          status: z.enum(["done", "failed", "not_run"]),
+          error: z.optional(z.string()),
+          link: z.optional(
+            z.object({
+              type: z.enum(["member"]),
+              id: z
+                .uuid()
+                .regex(
+                  /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+                ),
+            }),
+          ),
+        }),
+      ),
+      expiresAt: z.string(),
+      createdAt: z.string(),
+    }),
+  }),
+  z.object({
+    type: z.literal("navigate"),
+    destination: z.union([
+      z.object({
+        page: z.enum(["home", "timeline", "calendar", "members", "settings"]),
+      }),
+      z.object({
+        page: z.literal("member"),
+        memberId: z
+          .uuid()
+          .regex(
+            /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+          ),
+      }),
+      z.object({
+        page: z.literal("genealogy"),
+        memberId: z.optional(
+          z
+            .uuid()
+            .regex(
+              /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+            ),
+        ),
+      }),
+    ]),
+  }),
+  z.object({
+    type: z.literal("done"),
+  }),
+  z.object({
+    type: z.literal("error"),
+    code: z.enum([
+      "limit_reached",
+      "credits_exhausted",
+      "personal_key_refused",
+      "personal_key_no_credit",
+      "refusal",
+      "too_long",
+      "tool_input_failed",
+      "too_many_steps",
+      "unknown",
+    ]),
+  }),
+]);
+
 export const zAppControllerGetHelloData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAppControllerGetErrorData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
   query: z.optional(z.never()),
@@ -2091,6 +2438,17 @@ export const zNotificationsControllerArchiveNotificationsData = z.object({
   query: z.optional(z.never()),
 });
 
+export const zUsersControllerGetPreferencesData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Preferences of the current user, with their user ID
+ */
+export const zUsersControllerGetPreferencesResponse = zUserPreferencesSchema;
+
 export const zUsersControllerGetUiPreferencesData = z.object({
   body: z.optional(z.never()),
   path: z.optional(z.never()),
@@ -2101,6 +2459,30 @@ export const zUsersControllerGetUiPreferencesData = z.object({
  * Schema for a member's ui preferences
  */
 export const zUsersControllerGetUiPreferencesResponse = zUiPreferencesSchema;
+
+export const zUsersControllerCompleteTourData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    tourId: z.enum(["home", "timeline", "members", "genealogy", "profile"]),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zUsersControllerCompleteTourResponse = zCompletedToursSchema;
+
+export const zUsersControllerResetToursData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Completed guided tours (tour ID -> completion date)
+ */
+export const zUsersControllerResetToursResponse = zCompletedToursSchema;
 
 export const zUsersControllerBanData = z.object({
   body: z.object({
@@ -2452,3 +2834,113 @@ export const zReactionsControllerCreateData = z.object({
  * Schema for a reaction
  */
 export const zReactionsControllerCreateResponse = zReactionSchema;
+
+export const zAssistantControllerGetStatusData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.
+ */
+export const zAssistantControllerGetStatusResponse = zAssistantStatusSchema;
+
+export const zAssistantControllerDeleteApiKeyData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAssistantControllerDeleteApiKeyResponse = z.void();
+
+export const zAssistantControllerSetApiKeyData = z.object({
+  body: z.object({
+    apiKey: z.string().min(1).max(500),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Availability of the assistant for the current account. `usagePercent` is the higher of the account's and the common consumption, capped at 100. With a personal key (`keySource` `personal`), the limits do not apply and `usagePercent` is 0.
+ */
+export const zAssistantControllerSetApiKeyResponse = zAssistantStatusSchema;
+
+export const zAssistantControllerDeleteConversationData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+export const zAssistantControllerDeleteConversationResponse = z.void();
+
+export const zAssistantControllerGetConversationData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * The conversation of the current account, displayable messages only: no tool calls, tool results, thinking or summaries. `actions` are its cards, oldest first, each shown after the message `afterMessageId` (null: before the first message). A pending card past its expiry is returned as expired.
+ */
+export const zAssistantControllerGetConversationResponse =
+  zAssistantConversationSchema;
+
+export const zAssistantControllerSendMessageData = z.object({
+  body: z.object({
+    text: z.string().min(1).max(4000),
+  }),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Server-sent events, each `data` is an AssistantStreamEventSchema
+ */
+export const zAssistantControllerSendMessageResponse = z.string();
+
+export const zAssistantControllerConfirmActionData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Server-sent events, each `data` is an AssistantStreamEventSchema
+ */
+export const zAssistantControllerConfirmActionResponse = z.string();
+
+export const zAssistantControllerCancelActionData = z.object({
+  body: z.optional(z.never()),
+  path: z.object({
+    id: z
+      .uuid()
+      .regex(
+        /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/,
+      ),
+  }),
+  query: z.optional(z.never()),
+});
+
+/**
+ * A change proposed by the assistant. Nothing is changed until it is confirmed. The card is built from the validated data, not from model text. After a confirmation, `steps` lists what was done, what failed and what was not run.
+ */
+export const zAssistantControllerCancelActionResponse = zAssistantActionSchema;
+
+export const zDemoControllerRestoreData = z.object({
+  body: z.optional(z.never()),
+  path: z.optional(z.never()),
+  query: z.optional(z.never()),
+});
+
+/**
+ * Result of restoring the demo environment to its frozen dataset
+ */
+export const zDemoControllerRestoreResponse = zRestoreDemoResponseSchema;

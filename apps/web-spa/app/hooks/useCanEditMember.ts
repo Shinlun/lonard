@@ -1,10 +1,10 @@
 import type { MemberSchema } from '@lonestone/openapi-generator'
 import { AuthUserRoleSchema } from '@lonestone/openapi-generator'
 import { useMemo } from 'react'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 
 export default function useCanEditMember(member?: MemberSchema) {
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
 
   const { isMe, isAdmin, isCreatedBy } = useMemo(() => {
     if (!sessionData || !member) {

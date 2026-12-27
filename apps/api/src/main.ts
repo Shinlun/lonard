@@ -1,8 +1,7 @@
-import { createOpenApiDocument, registerSchema, ZodSerializationExceptionFilter, ZodValidationExceptionFilter } from '@lonestone/nzoth/server'
+import { ZodSerializationExceptionFilter, ZodValidationExceptionFilter } from '@lonestone/nzoth/server'
 import { MikroORM } from '@mikro-orm/core'
 import { NestFactory } from '@nestjs/core'
 import { NestExpressApplication } from '@nestjs/platform-express'
-import { DocumentBuilder } from '@nestjs/swagger'
 import { apiReference } from '@scalar/nestjs-api-reference'
 import * as Sentry from '@sentry/node'
 import * as express from 'express'
@@ -10,11 +9,10 @@ import { Logger, LoggerErrorInterceptor } from 'nestjs-pino'
 import { AppModule } from './app.module'
 import { config } from './config/env.config'
 import { User } from './modules/auth/auth.entity'
-import { commentNotificationSchema, eventNotificationSchema, postNotificationSchema, reactionNotificationSchema } from './modules/notifications/contracts/notifications.contract'
+import { API_PREFIX, buildOpenApiDocument } from './openapi'
 import { InitialSeeder } from './seeders/initial.seeder'
+import { scrubAnthropicKeys } from './sentry-scrub'
 import { SentryExceptionFilter } from './sentry.filter'
-
-const PREFIX = '/api'
 
 async function bootstrap() {
   Sentry.init({
@@ -22,6 +20,10 @@ async function bootstrap() {
     environment: process.env.NODE_ENV,
     release: process.env.GIT_SHA,
     tracesSampleRate: 0.05, // 5% of transactions — adjust to your needs
+    // The personal Anthropic keys of the accounts must never reach Sentry
+    beforeSend: event => scrubAnthropicKeys(event),
+    beforeSendTransaction: event => scrubAnthropicKeys(event),
+    beforeBreadcrumb: breadcrumb => scrubAnthropicKeys(breadcrumb),
   })
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -50,11 +52,11 @@ async function bootstrap() {
       next: express.NextFunction,
     ) => {
       // If is routes of better auth, next
-      if (req.originalUrl.startsWith(`${PREFIX}/auth`)) {
+      if (req.originalUrl.startsWith(`${API_PREFIX}/auth`)) {
         return next()
       }
       // If is stripe webhook, we need the raw body
-      if (req.originalUrl.startsWith(`${PREFIX}/stripe/webhook`)) {
+      if (req.originalUrl.startsWith(`${API_PREFIX}/stripe/webhook`)) {
         return express.raw({ type: 'application/json' })(req, res, next)
       }
       // Else, apply the express json middleware
@@ -67,35 +69,22 @@ async function bootstrap() {
     credentials: true,
   })
 
-  app.setGlobalPrefix(PREFIX)
+  app.setGlobalPrefix(API_PREFIX)
 
   if (config.env === 'development') {
-    const swaggerConfig = new DocumentBuilder()
-      .setOpenAPIVersion('3.1.0')
-      .setTitle('Lonestone API')
-      .setDescription('The Lonestone API description')
-      .setVersion('1.0')
-      .addTag('@lonestone')
-      .build()
-
-    registerSchema(postNotificationSchema)
-    registerSchema(commentNotificationSchema)
-    registerSchema(eventNotificationSchema)
-    registerSchema(reactionNotificationSchema)
-
-    const document = createOpenApiDocument(app, swaggerConfig)
+    const document = buildOpenApiDocument(app)
 
     app.use(
-      `${PREFIX}/docs.json`,
+      `${API_PREFIX}/docs.json`,
       (_: express.Request, res: express.Response) => {
         res.json(document)
       },
     )
 
     app.use(
-      `${PREFIX}/docs`,
+      `${API_PREFIX}/docs`,
       apiReference({
-        url: `${PREFIX}/docs.json`,
+        url: `${API_PREFIX}/docs.json`,
       }),
     )
   }

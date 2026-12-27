@@ -5,8 +5,8 @@ import { enGB, fr, it, ko, pl } from 'date-fns/locale'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
+import { useSession } from '@/hooks/use-session'
 import { eventColors } from '@/hooks/useColors'
-import { authClient } from '@/lib/auth-client'
 import { useGetEvents, useUpdateEventById } from '@/queries/events'
 import { formatDate } from '@/utils/date'
 import EventCreateForm from './forms/event-create-form'
@@ -39,7 +39,7 @@ export default function Calendar() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const { t, i18n: { language } } = useTranslation()
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
 
   const [date, setDate] = useState(() => typeof searchParams.get('date') === 'string'
     ? new Date(String(searchParams.get('date')))

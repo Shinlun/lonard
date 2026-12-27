@@ -9,6 +9,7 @@ import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useUpdateMember } from '@/queries/members'
 
 interface MemberContactInfosEditFormProps extends DialogProps {
@@ -29,6 +30,7 @@ export default function MemberContactInfosEditForm({ member, onOpenChange, ...pr
       country: member.country,
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const { mutate: updateMember, isPending, isSuccess, isError, error } = useUpdateMember(member.id)
 

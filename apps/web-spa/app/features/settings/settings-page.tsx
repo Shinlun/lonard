@@ -6,15 +6,18 @@ import { Label } from '@lonestone/ui/components/primitives/label'
 import { Separator } from '@lonestone/ui/components/primitives/separator'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Switch } from '@lonestone/ui/components/primitives/switch'
-import { KeyRound, Mail, OctagonAlert, Palette, RotateCcw, Settings } from '@lonestone/ui/icons'
+import { KeyRound, Mail, OctagonAlert, Palette, RotateCcw, Settings, Waypoints } from '@lonestone/ui/icons'
 import { cn } from '@lonestone/ui/lib/utils'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
+import { useSession } from '@/hooks/use-session'
 import useIsAdmin from '@/hooks/useIsAdmin'
-import { authClient } from '@/lib/auth-client'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH, PRIMARY_COLORS } from '@/lib/primary-colors'
 import { useChangePassword, useUpdateEmailPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { AuthChangePasswordForm } from '../auth/forms/auth-change-password-form'
+import { useResetTours } from '../onboarding/utils/onboarding-queries'
+import { AssistantApiKeySection } from './components/assistant-api-key-section'
 import RestoreDemoForm from './forms/restore-demo-form'
 
 const IS_DEMO = import.meta.env.VITE_DEMO === 'true'
@@ -41,7 +44,7 @@ export const handle = {
 export default function SettingsPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'settings-page' })
 
-  const { data: sessionData, refetch: refetchSession } = authClient.useSession()
+  const { data: sessionData, refetch: refetchSession } = useSession()
 
   const isAdmin = useIsAdmin()
   const [displayRestoreDemoForm, setDisplayRestoreDemoForm] = useState(false)
@@ -106,6 +109,18 @@ export default function SettingsPage() {
       },
       onError: () => {
         toast.error(t('theme.error'))
+      },
+    })
+  }
+
+  const navigate = useNavigate()
+  const { mutate: resetTours, isPending: isResettingTours } = useResetTours()
+
+  const handleReplayTours = () => {
+    resetTours(undefined, {
+      onSuccess: () => navigate('/'),
+      onError: () => {
+        toast.error(t('replay-tours.error'))
       },
     })
   }
@@ -192,6 +207,21 @@ export default function SettingsPage() {
             )
           })}
         </div>
+      </div>
+      <AssistantApiKeySection isEnabled={Boolean(user)} />
+
+      <div className="flex flex-col gap-2 text-foreground">
+        <h2 className="text-lg flex items-center gap-2">
+          <Waypoints className="w-4 h-4" />
+          {t('replay-tours.title')}
+        </h2>
+        <Separator className="mb-4" />
+        <p className="text-sm text-muted-foreground mb-2">
+          {t('replay-tours.description')}
+        </p>
+        <Button type="button" variant="outline" className="w-fit" disabled={isResettingTours} onClick={handleReplayTours}>
+          {t('replay-tours.button')}
+        </Button>
       </div>
 
       {IS_DEMO && isAdmin && (

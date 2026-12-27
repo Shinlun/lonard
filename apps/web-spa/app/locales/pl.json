@@ -35,13 +35,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "Ups!",
-      "error": "Błąd",
-      "404": "404"
+      "error": "Błąd"
     },
     "details": {
-      "default": "Wystąpił nieoczekiwany błąd.",
-      "404": "Ta strona nie istnieje."
+      "404": "Ta strona nie istnieje.",
+      "default": "Wystąpił nieoczekiwany błąd."
     },
     "back-to-home": "Powrót do strony głównej"
   },
@@ -69,6 +69,11 @@
     "archive-notifications": "Wszystko archiwizować",
     "change-password-warning": "Używasz tymczasowego hasła. Prosimy o jego zmianę jak najszybciej.",
     "change-password-cta": "Zmień hasło"
+  },
+  "session-load-error": {
+    "title": "Nie można połączyć się z Lonard",
+    "description": "Sprawdź połączenie i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie"
   },
   "breadcrumbs": {
     "timeline": "Oś czasu",
@@ -314,6 +319,55 @@
       "confirm": "Przywróć demo",
       "success": "Demo przywrócone. Zaloguj się ponownie.",
       "error": "Nie udało się przywrócić dema: {{error}}"
+    },
+    "replay-tours": {
+      "title": "Przewodniki",
+      "description": "Odtwórz ponownie przewodniki po aplikacji.",
+      "button": "Odtwórz przewodniki",
+      "error": "Nie udało się uruchomić przewodników"
+    },
+    "assistant": {
+      "title": "Asystent",
+      "description": "Domyślnie Lonard używa wspólnego klucza rodziny, z limitami użycia. Możesz zamiast tego użyć własnego klucza API z Claude Console: limity przestaną Cię dotyczyć.",
+      "billing": "Użycie jest wtedy rozliczane na Twoim koncie Anthropic. Możesz tam ustawić limit wydatków.",
+      "subscription-warning": "Token subskrypcji Claude (Pro lub Max, zaczynający się od sk-ant-oat) nie działa: utwórz klucz API zaczynający się od sk-ant-api.",
+      "console-link": "Utwórz klucz w Claude Console",
+      "current-key": "Używany jest Twój klucz kończący się na {{lastFour}}.",
+      "no-key": "Używany jest wspólny klucz rodziny.",
+      "add-label": "Twój klucz API",
+      "replace-label": "Nowy klucz API",
+      "add": "Dodaj",
+      "replace": "Zastąp",
+      "delete": "Usuń mój klucz",
+      "added": "Twój klucz API został dodany.",
+      "replaced": "Twój klucz API został zastąpiony.",
+      "deleted": "Twój klucz API został usunięty.",
+      "confirm": {
+        "cancel": "Anuluj",
+        "add": {
+          "title": "Użyć tego klucza API?",
+          "description": "Lonard sprawdza klucz w Anthropic. Obecna rozmowa z asystentem zostanie usunięta i rozpocznie się nowa.",
+          "confirm": "Dodaj klucz"
+        },
+        "replace": {
+          "title": "Zastąpić Twój klucz API?",
+          "description": "Lonard sprawdza nowy klucz w Anthropic. Obecna rozmowa z asystentem zostanie usunięta i rozpocznie się nowa.",
+          "confirm": "Zastąp klucz"
+        },
+        "delete": {
+          "title": "Usunąć Twój klucz API?",
+          "description": "Ponownie będzie obowiązywać wspólny klucz rodziny i jego limity. Obecna rozmowa z asystentem zostanie usunięta i rozpocznie się nowa.",
+          "confirm": "Usuń klucz"
+        }
+      },
+      "errors": {
+        "ASSISTANT_API_KEY_INVALID_FORMAT": "To nie jest klucz API z Claude Console. Zaczyna się od sk-ant-api.",
+        "ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN": "To jest token subskrypcji Claude, który tutaj nie działa. Utwórz klucz API w Claude Console.",
+        "ASSISTANT_API_KEY_INVALID": "Anthropic odrzucił ten klucz. Sprawdź, czy jest poprawny i nadal aktywny.",
+        "ASSISTANT_API_KEY_CHECK_FAILED": "Nie udało się sprawdzić klucza w Anthropic. Spróbuj ponownie później.",
+        "ASSISTANT_BUSY": "Trwa odpowiedź asystenta. Spróbuj ponownie, gdy się zakończy.",
+        "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie."
+      }
     }
   },
   "upcoming-events": {
@@ -580,5 +634,239 @@
     "new-reaction-post_some": "<count>{{count}}</count> osób reagowało na twój post",
     "new-reaction-comment_one": "<author>{{author}}</author> reagował na twój komentarz <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> osób reagowało na twój komentarz"
+  },
+  "onboarding": {
+    "progress": "{{current}} z {{total}}",
+    "next": "Dalej",
+    "previous": "Wstecz",
+    "done": "Zakończ",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "Witaj w nowym Lonardzie",
+          "description": "Krótki przewodnik po aplikacji. Możesz go zamknąć w dowolnej chwili."
+        },
+        "timeline": {
+          "title": "Oś czasu",
+          "description": "Czytaj i udostępniaj rodzinne nowości."
+        },
+        "calendar": {
+          "title": "Kalendarz",
+          "description": "Znajdź wydarzenia i urodziny."
+        },
+        "members": {
+          "title": "Członkowie",
+          "description": "Przeglądaj profile członków rodziny."
+        },
+        "genealogy": {
+          "title": "Genealogia",
+          "description": "Poznaj drzewo genealogiczne."
+        },
+        "menu": {
+          "title": "Menu",
+          "description": "Otwórz menu, aby przejść do osi czasu, kalendarza, członków i genealogii."
+        },
+        "notifications": {
+          "title": "Powiadomienia",
+          "description": "Otrzymuj powiadomienia, gdy ktoś Cię wspomni lub zareaguje na Twoje posty."
+        },
+        "user-menu": {
+          "title": "Twoje konto",
+          "description": "Uzupełnij profil, zmień hasło i dostosuj ustawienia."
+        },
+        "assistant": {
+          "title": "Zapytaj Lonarda",
+          "description": "Asystent pomaga Ci poruszać się po Lonardzie: odpowiada na pytania, otwiera strony, a na Twoją prośbę wykonuje też różne czynności za Ciebie."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "Opublikuj",
+          "description": "Dziel się nowościami, zdjęciami, filmami i muzyką z rodziną."
+        },
+        "search": {
+          "title": "Szukaj",
+          "description": "Znajdź wpis po jego treści."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "Szukaj",
+          "description": "Znajdź członka rodziny po nazwisku."
+        },
+        "create": {
+          "title": "Dodaj członka",
+          "description": "Utwórz profil krewnego."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "Osoba początkowa",
+          "description": "Wybierz osobę, od której zaczyna się drzewo."
+        },
+        "tree": {
+          "title": "Drzewo genealogiczne",
+          "description": "Powiększaj i przeciągaj, aby poruszać się po drzewie."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "Twoje zdjęcie",
+          "description": "Zmień swoje zdjęcie profilowe."
+        },
+        "infos": {
+          "title": "Twoje dane",
+          "description": "Edytuj swoje dane osobowe i kontaktowe."
+        },
+        "family": {
+          "title": "Więzi rodzinne",
+          "description": "Dodaj rodziców, partnerów i dzieci."
+        }
+      }
+    }
+  },
+  "assistant": {
+    "open": "Zapytaj Lonarda",
+    "title": "Lonard",
+    "close": "Zamknij asystenta",
+    "conversation": "Rozmowa z Lonardem",
+    "new-conversation": "Nowa rozmowa",
+    "new-conversation-confirm": {
+      "title": "Rozpocząć nową rozmowę?",
+      "description": "Obecna rozmowa zostanie trwale usunięta.",
+      "confirm": "Usuń i zacznij od nowa",
+      "cancel": "Anuluj"
+    },
+    "empty-title": "Zadaj pytanie o swoją rodzinę, jej członków lub wydarzenia.",
+    "examples": {
+      "birthdays": "Kto ma urodziny w tym miesiącu?",
+      "add-member": "Dodaj nowego członka rodziny",
+      "family-tree": "Pokaż mi drzewo genealogiczne"
+    },
+    "privacy-notice": "Aby odpowiedzieć, Lonard wysyła Twoje wiadomości i informacje, które sprawdza, do Anthropic, dostawcy AI. Domyślnie Anthropic nie używa ich do trenowania swoich modeli.",
+    "input-label": "Twoja wiadomość",
+    "input-placeholder": "Napisz swoje pytanie…",
+    "send": "Wyślij",
+    "retry": "Wyślij ponownie",
+    "searching": "Lonard szuka…",
+    "you": "Ty:",
+    "usage-label": "Zużycie asystenta",
+    "usage": "Wykorzystano {{percent}}% kredytów",
+    "limit-reached": "Asystent odpoczywa do {{date}}.",
+    "demo": "Niedostępne w wersji demo.",
+    "conversation-error": "Nie udało się wczytać rozmowy.",
+    "errors": {
+      "limit_reached": "Osiągnięto limit asystenta.",
+      "credits_exhausted": "Asystent jest chwilowo niedostępny.",
+      "refusal": "Lonard nie mógł odpowiedzieć na tę wiadomość.",
+      "too_long": "Odpowiedź lub rozmowa jest zbyt długa. Spróbuj krótszego pytania lub nowej rozmowy.",
+      "tool_input_failed": "Lonard nie mógł wyszukać informacji.",
+      "too_many_steps": "Wyszukiwanie wymagało zbyt wielu kroków. Spróbuj bardziej konkretnego pytania.",
+      "unknown": "Wystąpił błąd.",
+      "busy": "Odpowiedź jest już w toku.",
+      "unavailable": "Asystent jest niedostępny.",
+      "network": "Nie udało się wysłać wiadomości. Sprawdź połączenie.",
+      "action_expired": "Ta karta wygasła: nic nie zostało zmienione.",
+      "action_not_pending": "Tej karty nie można już potwierdzić.",
+      "personal_key_refused": "Twój klucz API został odrzucony przez Anthropic. Sprawdź go lub zastąp w ustawieniach.",
+      "personal_key_no_credit": "Na Twoim koncie Anthropic nie ma już środków. Doładuj je w Claude Console lub zmień klucz w ustawieniach."
+    },
+    "action": {
+      "types": {
+        "create_member": "Utwórz profil",
+        "update_theme_color": "Zmień kolor motywu",
+        "update_email_preferences": "Zmień preferencje e-maili",
+        "reset_tours": "Odtwórz ponownie przewodniki",
+        "default": "Proponowana zmiana"
+      },
+      "fields": {
+        "firstName": "Imię",
+        "lastName": "Nazwisko",
+        "gender": "Płeć",
+        "birthDate": "Data urodzenia",
+        "parents": "Rodzice",
+        "birthName": "Nazwisko rodowe",
+        "nickname": "Pseudonim",
+        "email": "E-mail",
+        "phoneNumber": "Telefon",
+        "address": "Adres",
+        "zip": "Kod pocztowy",
+        "city": "Miasto",
+        "country": "Kraj",
+        "manager": "Zarządza",
+        "primaryColor": "Kolor motywu",
+        "newContent": "Nowe posty i albumy",
+        "eventsReminders": "Przypomnienia o wydarzeniach",
+        "recaps": "Okresowe podsumowania",
+        "tours": "Przewodniki"
+      },
+      "values": {
+        "manager-you": "Ty",
+        "empty": "—",
+        "gender": {
+          "male": "Mężczyzna",
+          "female": "Kobieta",
+          "other": "Inna",
+          "unknown": "Nieznana"
+        },
+        "email": {
+          "true": "Włączone",
+          "false": "Wyłączone"
+        },
+        "tours": {
+          "replay": "Pokazywane ponownie na każdej stronie"
+        }
+      },
+      "old-value": "Przed:",
+      "new-value": "Po:",
+      "also-deleted": "Zostanie też usunięte:",
+      "status": {
+        "pending": "Czeka na Twoje potwierdzenie. Nic nie zostanie zmienione, dopóki nie klikniesz „Potwierdź”.",
+        "running": "W toku…",
+        "done": "Gotowe",
+        "cancelled": "Anulowano: nic nie zostało zmienione.",
+        "cancelled_replaced": "Anulowano przez Twoją nową wiadomość: nic nie zostało zmienione.",
+        "expired": "Wygasło: nic nie zostało zmienione.",
+        "failed": "Niepowodzenie: zobacz, co zostało zrobione, a co nie.",
+        "failed_data_changed": "Nie wykonano: dane zmieniły się od wyświetlenia tej karty. Nic nie zostało zmienione."
+      },
+      "expires-at": "Wygasa {{date}}",
+      "steps-label": "Kroki",
+      "steps": {
+        "create_member": "Utworzenie profilu",
+        "save_contact_details": "Zapisanie danych kontaktowych",
+        "transfer_management": "Przekazanie zarządzania",
+        "update_theme_color": "Zmiana koloru",
+        "update_email_preferences": "Zapisanie preferencji e-maili",
+        "reset_tours": "Zresetowanie przewodników"
+      },
+      "step-status": {
+        "done": "zrobione",
+        "failed": "niepowodzenie",
+        "not_run": "niewykonane"
+      },
+      "confirm": "Potwierdź",
+      "cancel": "Anuluj",
+      "cancel-error": "Nie udało się anulować karty.",
+      "links": {
+        "member": "Otwórz profil"
+      }
+    },
+    "leave-page": {
+      "title": "Opuścić tę stronę?",
+      "description": "Asystent chce otworzyć inną stronę, ale ta zawiera niezapisane zmiany. Zostaną utracone, jeśli ją opuścisz.",
+      "stay": "Zostań na stronie",
+      "leave": "Opuść stronę"
+    },
+    "personal-key": "Twój klucz API",
+    "open-settings": "Otwórz ustawienia"
   }
 }

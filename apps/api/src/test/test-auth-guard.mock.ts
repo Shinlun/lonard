@@ -59,6 +59,7 @@ export class MockAuthGuard implements CanActivate {
             eventsReminders: true,
             recaps: true,
           },
+          completedTours: {},
           createdAt: new Date(),
           updatedAt: new Date(),
         },

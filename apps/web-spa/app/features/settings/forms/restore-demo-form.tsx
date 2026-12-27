@@ -5,8 +5,7 @@ import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Loader2 } from '@lonestone/ui/icons'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
-import { authClient } from '@/lib/auth-client'
+import { useLogout } from '@/hooks/use-logout'
 import { useRestoreDemo } from '@/queries/demo'
 
 interface RestoreDemoFormProps extends DialogProps {
@@ -18,7 +17,7 @@ export default function RestoreDemoForm({ onOpenChange, ...props }: RestoreDemoF
 
   const { mutate: restoreDemo, isPending, isSuccess, isError, error } = useRestoreDemo()
 
-  const navigate = useNavigate()
+  const logout = useLogout()
 
   const handleSubmit = () => {
     restoreDemo()
@@ -30,13 +29,12 @@ export default function RestoreDemoForm({ onOpenChange, ...props }: RestoreDemoF
       onOpenChange(false)
       // The restore truncates all tables (including sessions), so the current
       // session is gone: sign out and send the user back to the login screen.
-      authClient.signOut()
-      navigate('/login')
+      logout()
     }
     if (isError) {
       toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
     }
-  }, [isSuccess, isError, error, onOpenChange, t, navigate])
+  }, [isSuccess, isError, error, onOpenChange, t, logout])
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
