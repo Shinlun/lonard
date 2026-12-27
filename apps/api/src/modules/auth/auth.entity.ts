@@ -28,6 +28,9 @@ export interface EmailPreferences {
   recaps: boolean
 }
 
+/** Tour ID -> ISO date of completion. */
+export type CompletedTours = Record<string, string>
+
 @Entity({ tableName: 'auth_user' })
 export class User {
   @PrimaryKey({ type: 'uuid', defaultRaw: 'gen_random_uuid()' })
@@ -85,6 +88,9 @@ export class User {
     eventsReminders: true,
     recaps: true,
   }
+
+  @Property({ type: 'jsonb', default: '{}' })
+  completedTours: CompletedTours = {}
 
   @Property({ fieldName: 'createdAt' })
   createdAt: Date = new Date()

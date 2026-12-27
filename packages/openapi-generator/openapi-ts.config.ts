@@ -2,8 +2,10 @@ import process from 'node:process'
 import { defineConfig } from '@hey-api/openapi-ts'
 
 export default defineConfig({
-  input:
-    `${process.env.API_URL}/api/docs.json`,
+  // `dev` loads API_URL to watch a running API; `generate` reads the exported file
+  input: process.env.API_URL
+    ? `${process.env.API_URL}/api/docs.json`
+    : './openapi.json',
   output: {
     format: 'prettier',
     lint: 'eslint',

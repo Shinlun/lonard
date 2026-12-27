@@ -35,13 +35,13 @@
   },
   "error-boundary": {
     "message": {
+      "404": "404",
       "default": "Oops!",
-      "error": "Error",
-      "404": "404"
+      "error": "Error"
     },
     "details": {
-      "default": "An unexpected error occurred.",
-      "404": "This page does not exist."
+      "404": "This page does not exist.",
+      "default": "An unexpected error occurred."
     },
     "back-to-home": "Back to home"
   },
@@ -69,6 +69,11 @@
     "archive-notifications": "Archive all",
     "change-password-warning": "You're using a temporary password. Please change it as soon as possible.",
     "change-password-cta": "Change password"
+  },
+  "session-load-error": {
+    "title": "Lonard cannot be reached",
+    "description": "Check your connection, then try again.",
+    "retry": "Try again"
   },
   "breadcrumbs": {
     "timeline": "Timeline",
@@ -314,6 +319,55 @@
       "confirm": "Restore demo",
       "success": "Demo restored. Please sign in again.",
       "error": "Failed to restore demo: {{error}}"
+    },
+    "replay-tours": {
+      "title": "Guided tours",
+      "description": "Replay the guided tours of the app.",
+      "button": "Replay the tours",
+      "error": "Could not restart the tours"
+    },
+    "assistant": {
+      "title": "Assistant",
+      "description": "By default, Lonard uses the family's shared key, with usage limits. You can use your own Claude Console API key instead: the limits no longer apply to you.",
+      "billing": "Usage is then billed to your Anthropic account. You can set a spend limit there.",
+      "subscription-warning": "A Claude subscription token (Pro or Max, starting with sk-ant-oat) does not work: create an API key starting with sk-ant-api.",
+      "console-link": "Create a key in the Claude Console",
+      "current-key": "Your key ending in {{lastFour}} is used.",
+      "no-key": "The family's shared key is used.",
+      "add-label": "Your API key",
+      "replace-label": "New API key",
+      "add": "Add",
+      "replace": "Replace",
+      "delete": "Delete my key",
+      "added": "Your API key was added.",
+      "replaced": "Your API key was replaced.",
+      "deleted": "Your API key was deleted.",
+      "confirm": {
+        "cancel": "Cancel",
+        "add": {
+          "title": "Use this API key?",
+          "description": "Lonard checks the key with Anthropic. Your current conversation with the assistant will be deleted and a new one will start.",
+          "confirm": "Add the key"
+        },
+        "replace": {
+          "title": "Replace your API key?",
+          "description": "Lonard checks the new key with Anthropic. Your current conversation with the assistant will be deleted and a new one will start.",
+          "confirm": "Replace the key"
+        },
+        "delete": {
+          "title": "Delete your API key?",
+          "description": "The family's shared key and its limits will apply again. Your current conversation with the assistant will be deleted and a new one will start.",
+          "confirm": "Delete the key"
+        }
+      },
+      "errors": {
+        "ASSISTANT_API_KEY_INVALID_FORMAT": "This is not a Claude Console API key. It starts with sk-ant-api.",
+        "ASSISTANT_API_KEY_SUBSCRIPTION_TOKEN": "This is a Claude subscription token, which does not work here. Create an API key in the Claude Console.",
+        "ASSISTANT_API_KEY_INVALID": "Anthropic refused this key. Check that it is correct and still active.",
+        "ASSISTANT_API_KEY_CHECK_FAILED": "The key could not be checked with Anthropic. Try again later.",
+        "ASSISTANT_BUSY": "An answer of the assistant is in progress. Try again once it is done.",
+        "UNKNOWN": "Something went wrong. Try again."
+      }
     }
   },
   "upcoming-events": {
@@ -580,5 +634,239 @@
     "new-reaction-post_some": "<count>{{count}}</count> people reacted to your post",
     "new-reaction-comment_one": "<author>{{author}}</author> reacted to your comment <reaction />",
     "new-reaction-comment_some": "<count>{{count}}</count> people reacted to your comment"
+  },
+  "onboarding": {
+    "progress": "{{current}} of {{total}}",
+    "next": "Next",
+    "previous": "Back",
+    "done": "Done",
+    "home": {
+      "steps": {
+        "welcome": {
+          "title": "Welcome to the new Lonard",
+          "description": "A quick tour to show you around. You can close it at any time."
+        },
+        "timeline": {
+          "title": "Timeline",
+          "description": "Read and share family news."
+        },
+        "calendar": {
+          "title": "Calendar",
+          "description": "Find events and birthdays."
+        },
+        "members": {
+          "title": "Members",
+          "description": "Browse family profiles."
+        },
+        "genealogy": {
+          "title": "Genealogy",
+          "description": "Explore the family tree."
+        },
+        "menu": {
+          "title": "Menu",
+          "description": "Open the menu to reach the timeline, the calendar, the members and the genealogy."
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Get notified when someone mentions you or interacts with your posts."
+        },
+        "user-menu": {
+          "title": "Your account",
+          "description": "Complete your profile, change your password and adjust your settings."
+        },
+        "assistant": {
+          "title": "Ask Lonard",
+          "description": "The assistant guides you around Lonard by answering your questions, opening pages or even doing things for you, whenever you ask."
+        }
+      }
+    },
+    "timeline": {
+      "steps": {
+        "publish": {
+          "title": "Publish",
+          "description": "Share news, photos, videos or music with your family."
+        },
+        "search": {
+          "title": "Search",
+          "description": "Look for a post by its content."
+        }
+      }
+    },
+    "members": {
+      "steps": {
+        "search": {
+          "title": "Search",
+          "description": "Find a family member by name."
+        },
+        "create": {
+          "title": "Add a member",
+          "description": "Create the profile of a relative."
+        }
+      }
+    },
+    "genealogy": {
+      "steps": {
+        "root": {
+          "title": "Root member",
+          "description": "Choose the person the tree starts from."
+        },
+        "tree": {
+          "title": "The family tree",
+          "description": "Zoom and drag to move around the tree."
+        }
+      }
+    },
+    "profile": {
+      "steps": {
+        "photo": {
+          "title": "Your photo",
+          "description": "Change your profile photo."
+        },
+        "infos": {
+          "title": "Your information",
+          "description": "Edit your personal and contact information."
+        },
+        "family": {
+          "title": "Family relations",
+          "description": "Add your parents, partners and children."
+        }
+      }
+    }
+  },
+  "assistant": {
+    "open": "Ask Lonard",
+    "title": "Lonard",
+    "close": "Close the assistant",
+    "conversation": "Conversation with Lonard",
+    "new-conversation": "New conversation",
+    "new-conversation-confirm": {
+      "title": "Start a new conversation?",
+      "description": "The current conversation will be deleted permanently.",
+      "confirm": "Delete and start over",
+      "cancel": "Cancel"
+    },
+    "empty-title": "Ask a question about your family, its members or its events.",
+    "examples": {
+      "birthdays": "Whose birthday is this month?",
+      "add-member": "Add a new family member",
+      "family-tree": "Show me the family tree"
+    },
+    "privacy-notice": "To answer, Lonard sends your messages and the information it looks up to Anthropic, which provides the AI. By default, Anthropic does not use them to train its models.",
+    "input-label": "Your message",
+    "input-placeholder": "Write your question…",
+    "send": "Send",
+    "retry": "Send again",
+    "searching": "Lonard is searching…",
+    "you": "You:",
+    "usage-label": "Assistant usage",
+    "usage": "{{percent}}% of credits used",
+    "limit-reached": "The assistant is resting until {{date}}.",
+    "demo": "Not available in the demo.",
+    "conversation-error": "The conversation could not be loaded.",
+    "errors": {
+      "limit_reached": "The assistant's limit has been reached.",
+      "credits_exhausted": "The assistant is temporarily unavailable.",
+      "refusal": "Lonard could not answer this message.",
+      "too_long": "The answer or the conversation is too long. Try a shorter question or a new conversation.",
+      "tool_input_failed": "Lonard could not look up the information.",
+      "too_many_steps": "The search needed too many steps. Try a more specific question.",
+      "unknown": "Something went wrong.",
+      "busy": "An answer is already in progress.",
+      "unavailable": "The assistant is not available.",
+      "network": "The message could not be sent. Check your connection.",
+      "action_expired": "This card has expired: nothing was changed.",
+      "action_not_pending": "This card can no longer be confirmed.",
+      "personal_key_refused": "Your API key was refused by Anthropic. Check it or replace it in Settings.",
+      "personal_key_no_credit": "Your Anthropic account has no credit left. Add credit in the Claude Console or change the key in Settings."
+    },
+    "action": {
+      "types": {
+        "create_member": "Create a profile",
+        "update_theme_color": "Change the theme color",
+        "update_email_preferences": "Change your email preferences",
+        "reset_tours": "Replay the guided tours",
+        "default": "Proposed change"
+      },
+      "fields": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "gender": "Gender",
+        "birthDate": "Birth date",
+        "parents": "Parents",
+        "birthName": "Birth name",
+        "nickname": "Nickname",
+        "email": "Email",
+        "phoneNumber": "Phone",
+        "address": "Address",
+        "zip": "Postal code",
+        "city": "City",
+        "country": "Country",
+        "manager": "Managed by",
+        "primaryColor": "Theme color",
+        "newContent": "New posts and albums",
+        "eventsReminders": "Event reminders",
+        "recaps": "Periodic recaps",
+        "tours": "Guided tours"
+      },
+      "values": {
+        "manager-you": "You",
+        "empty": "—",
+        "gender": {
+          "male": "Male",
+          "female": "Female",
+          "other": "Other",
+          "unknown": "Unknown"
+        },
+        "email": {
+          "true": "On",
+          "false": "Off"
+        },
+        "tours": {
+          "replay": "Shown again on each page"
+        }
+      },
+      "old-value": "Before:",
+      "new-value": "After:",
+      "also-deleted": "Also deleted:",
+      "status": {
+        "pending": "Waiting for your confirmation. Nothing is changed before you click \"Confirm\".",
+        "running": "In progress…",
+        "done": "Done",
+        "cancelled": "Cancelled: nothing was changed.",
+        "cancelled_replaced": "Cancelled by your new message: nothing was changed.",
+        "expired": "Expired: nothing was changed.",
+        "failed": "Failed: see what was done and what was not.",
+        "failed_data_changed": "Not done: the data changed since this card was shown. Nothing was changed."
+      },
+      "expires-at": "Expires on {{date}}",
+      "steps-label": "Steps",
+      "steps": {
+        "create_member": "Create the profile",
+        "save_contact_details": "Save the contact details",
+        "transfer_management": "Hand over the management",
+        "update_theme_color": "Change the color",
+        "update_email_preferences": "Save the email preferences",
+        "reset_tours": "Reset the guided tours"
+      },
+      "step-status": {
+        "done": "done",
+        "failed": "failed",
+        "not_run": "not done"
+      },
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "cancel-error": "The card could not be cancelled.",
+      "links": {
+        "member": "Open the profile"
+      }
+    },
+    "leave-page": {
+      "title": "Leave this page?",
+      "description": "The assistant wants to open another page, but this one has unsaved changes. They will be lost if you leave.",
+      "stay": "Stay on this page",
+      "leave": "Leave the page"
+    },
+    "personal-key": "Your API key",
+    "open-settings": "Open Settings"
   }
 }

@@ -1,8 +1,9 @@
 import { FilteringParams, PaginationParams, SortingParams, TypedBody, TypedParam, TypedQuery, TypedRoute } from '@lonestone/nzoth/server'
-import { Controller, Session } from '@nestjs/common'
+import { Controller, ForbiddenException, Session } from '@nestjs/common'
 import { LoggedInBetterAuthSession } from 'src/config/better-auth.config'
 import { z } from 'zod'
 import { Manager } from '../auth/auth.decorator'
+import { Role } from '../auth/auth.entity'
 import { PaginatedPostDto, postPaginatedSchema, PostPagination, postPaginationQuerySchema } from '../posts/contracts/posts.contracts'
 import {
   CreateMemberDto,
@@ -77,6 +78,8 @@ export class MembersController {
     @TypedBody(createMemberSchema) body: CreateMemberDto,
     @Session() session: LoggedInBetterAuthSession,
   ): Promise<MemberDto> {
+    this.checkAccountRole(body, session)
+
     const member = await this.membersService.create({
       ...body,
       createdBy: session.user.id,
@@ -87,7 +90,13 @@ export class MembersController {
 
   @TypedRoute.Patch(':id', memberSchema)
   @Manager({ source: 'params', key: 'id' })
-  async update(@TypedParam('id', z.uuid()) id: string, @TypedBody(updateMemberSchema) body: UpdateMemberDto): Promise<MemberDto> {
+  async update(
+    @TypedParam('id', z.uuid()) id: string,
+    @TypedBody(updateMemberSchema) body: UpdateMemberDto,
+    @Session() session: LoggedInBetterAuthSession,
+  ): Promise<MemberDto> {
+    this.checkAccountRole(body, session)
+
     const member = await this.membersService.update(id, body)
 
     return this.membersService.getById(member.id)
@@ -97,5 +106,14 @@ export class MembersController {
   @Manager({ source: 'params', key: 'id' })
   remove(@TypedParam('id', z.uuid()) id: string) {
     return this.membersService.remove(id)
+  }
+
+  /** Only admins can give an account a role other than the default one. */
+  private checkAccountRole({ authUser }: UpdateMemberDto, session: LoggedInBetterAuthSession): void {
+    const role = authUser?.role ?? Role.USER
+
+    if (role !== Role.USER && session.user.role !== Role.ADMIN) {
+      throw new ForbiddenException('ADMIN_ROLE_REQUIRED')
+    }
   }
 }

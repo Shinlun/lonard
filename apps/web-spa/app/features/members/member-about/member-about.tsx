@@ -134,14 +134,16 @@ function RelationsItem({
   )
 }
 
-function Section({ title, children, className, icon, editable, onEdit }: { title: string, children?: React.ReactNode, className?: string, icon?: React.ReactNode, editable?: boolean, onEdit?: () => void }) {
+function Section({ title, children, className, icon, editable, onEdit, tour }: { title: string, children?: React.ReactNode, className?: string, icon?: React.ReactNode, editable?: boolean, onEdit?: () => void, tour?: string }) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-about' })
 
   return (
-    <div className={cn(
-      'flex flex-col gap-2 text-foreground',
-      className,
-    )}
+    <div
+      data-tour={tour}
+      className={cn(
+        'flex flex-col gap-2 text-foreground',
+        className,
+      )}
     >
       <span className="flex items-center gap-4">
         <h2 className="text-lg flex items-center gap-2">
@@ -224,7 +226,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
   return (
     <div className={cn('flex flex-col gap-16', className)}>
       {(hasGeneralInfos || isManager) && (
-        <Section title={t('infos')} icon={<BookOpenText className="w-4 h-4" />} editable={isManager} onEdit={() => setDisplayGeneralInfosEditForm(true)}>
+        <Section tour="profile-infos" title={t('infos')} icon={<BookOpenText className="w-4 h-4" />} editable={isManager} onEdit={() => setDisplayGeneralInfosEditForm(true)}>
           {!hasGeneralInfos && (
             <Button variant="outline"className="w-fit" onClick={() => setDisplayGeneralInfosEditForm(true)}>
               <Plus className="w-4 h-4" />
@@ -322,7 +324,7 @@ export default function MemberAbout({ member, className }: MemberAboutProps) {
       )}
       {(hasFamily || isManager)
         && (
-          <Section title={t('family')} icon={<UsersRound className="w-4 h-4" />}>
+          <Section tour="profile-family" title={t('family')} icon={<UsersRound className="w-4 h-4" />}>
             {(parents?.length || isManager) && (
               <RelationsItem
                 label={t('parents')}

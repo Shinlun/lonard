@@ -12,6 +12,7 @@ export function authUserToDto(authUser: User): AuthUserDto {
     uiPreferences: authUser.uiPreferences,
     passwordModified: authUser.passwordModified,
     emailPreferences: authUser.emailPreferences,
+    completedTours: authUser.completedTours,
     createdAt: authUser.createdAt,
     updatedAt: authUser.updatedAt,
   }

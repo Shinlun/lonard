@@ -44,6 +44,8 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
     trustedOrigins: options.trustedOrigins,
     emailAndPassword: {
       enabled: true,
+      // Invite-only: accounts are created from a member, never by the public endpoint
+      disableSignUp: true,
       requireEmailVerification: true,
       autoSignIn: false,
       sendResetPassword: async (data, request) => {
@@ -108,6 +110,10 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
           type: 'string',
           input: false,
         },
+        completedTours: {
+          type: 'string',
+          input: false,
+        },
       },
     },
     session: {
@@ -131,6 +137,7 @@ export function createBetterAuth(options: BetterAuthOptionsDynamic) {
             ...user,
             uiPreferences: fullUser?.uiPreferences,
             emailPreferences: fullUser?.emailPreferences,
+            completedTours: fullUser?.completedTours,
             passwordModified: fullUser?.passwordModified ?? false,
             member,
           },

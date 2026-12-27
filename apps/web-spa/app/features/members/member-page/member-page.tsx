@@ -9,6 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@lonestone/ui/componen
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router'
+import { useTour } from '@/features/onboarding/hooks/use-tour'
+import { TOUR_STEPS } from '@/features/onboarding/utils/tours'
 import useCanEditMember from '@/hooks/useCanEditMember'
 import { useUploadFile } from '@/queries/media'
 import { useGetMemberById } from '@/queries/members'
@@ -70,6 +72,9 @@ export default function MemberPage() {
 
   const { isMe, isManager } = useCanEditMember(member)
 
+  // Only on the user's own profile, once it is loaded.
+  useTour('profile', TOUR_STEPS.profile, { isReady: !isLoadingMember && Boolean(member), isEnabled: isMe })
+
   const [isCarouselOpen, setIsCarouselOpen] = useState(false)
 
   return (
@@ -79,7 +84,7 @@ export default function MemberPage() {
       {!isLoadingMember && member && (
         <div className="flex gap-12 flex-col lg:flex-row">
           <div className="flex flex-col gap-4 items-center lg:items-start">
-            <div className="relative w-fit">
+            <div className="relative w-fit" data-tour="profile-photo">
               <Avatar className="h-34 w-34 text-4xl outline-2 outline-foreground">
                 <AvatarImage src={member.avatar} onClick={() => setIsCarouselOpen(true)} />
                 <AvatarFallback>

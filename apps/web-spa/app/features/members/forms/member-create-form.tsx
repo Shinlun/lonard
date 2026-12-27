@@ -12,6 +12,7 @@ import { Loader2, Mars, NonBinary, Venus, VenusAndMars } from '@lonestone/ui/ico
 import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useUnsavedChanges } from '@/hooks/use-unsaved-changes'
 import { useCreateMember } from '@/queries/members'
 
 interface MemberCreateFormProps extends DialogProps {
@@ -29,6 +30,7 @@ export default function MemberCreateForm({ onOpenChange, onMemberCreate, ...prop
       gender: MemberGenderSchema.UNKNOWN,
     },
   })
+  useUnsavedChanges(form.formState.isDirty)
 
   const { mutate: createMember, isPending, isSuccess, isError, error, data: newMember } = useCreateMember()
 

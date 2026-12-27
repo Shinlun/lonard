@@ -4,11 +4,10 @@ import { Button } from '@lonestone/ui/components/primitives/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@lonestone/ui/components/primitives/dialog'
 import { toast } from '@lonestone/ui/components/primitives/sonner'
 import { Loader2 } from '@lonestone/ui/icons'
-import { useEffect } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
+import { useLogout } from '@/hooks/use-logout'
 import useCanEditMember from '@/hooks/useCanEditMember'
-import { authClient } from '@/lib/auth-client'
 import { useRemoveMember } from '@/queries/members'
 
 interface MemberDeleteFormProps extends DialogProps {
@@ -19,31 +18,29 @@ interface MemberDeleteFormProps extends DialogProps {
 export default function MemberDeleteForm({ member, onOpenChange, ...props }: MemberDeleteFormProps) {
   const { t } = useTranslation('translation', { keyPrefix: 'member-delete-form' })
 
-  const { mutate: deleteMember, isPending, isSuccess, isError, error } = useRemoveMember(member.id)
-
-  const handleSubmit = async () => {
-    await deleteMember()
-  }
+  const { mutate: deleteMember, isPending } = useRemoveMember(member.id)
 
   const { isMe } = useCanEditMember(member)
 
   const navigate = useNavigate()
+  const logout = useLogout()
 
-  useEffect(() => {
-    if (isSuccess) {
-      toast.success(t('success'))
-      onOpenChange(false)
-      if (isMe) {
-        authClient.signOut()
-        navigate('/login')
-        return
-      }
-      navigate('/members')
-    }
-    if (isError) {
-      toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
-    }
-  }, [isSuccess, isError, error, onOpenChange, t, navigate, isMe])
+  const handleSubmit = () => {
+    deleteMember(undefined, {
+      onSuccess: () => {
+        toast.success(t('success'))
+        onOpenChange(false)
+        if (isMe) {
+          logout()
+          return
+        }
+        navigate('/members')
+      },
+      onError: (error) => {
+        toast.error(t('error', { error: error instanceof Error ? error.message : 'Unknown error' }))
+      },
+    })
+  }
 
   return (
     <Dialog {...props} onOpenChange={onOpenChange}>
