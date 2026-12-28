@@ -57,6 +57,32 @@ The page shows eight screens of the app, each in three languages and two sizes. 
 
 These are twice the size on the page, for high-density displays. The list and the dimensions are in `app/lib/screenshots.ts`, the descriptions in the text files. A test fails if a file is missing or has other dimensions.
 
+### Take them
+
+A script takes the 48 images in a demo of Lonard and replaces the files. It runs by hand, never in CI.
+
+> **It erases the data of the demo it targets.** It restores the demo before each language, and once more in French at the end.
+
+The demo must be deployed from the `demo` branch, with the assistant enabled and within its limits: the script asks it two things per language. The account must be an administrator. Its password must be the current `DEMO_SHARED_PASSWORD`, which every restored account gets.
+
+```bash
+# Once, to download the browser
+pnpm --filter=@lonestone/landing exec playwright install chromium
+
+export SCREENSHOTS_APP_URL=https://demo.example.com   # address of the app
+export SCREENSHOTS_EMAIL=admin@example.com
+read -rs SCREENSHOTS_PASSWORD && export SCREENSHOTS_PASSWORD
+
+pnpm --filter=@lonestone/landing screenshots
+```
+
+- If a variable is missing, nothing is restored. The script never prints their values.
+- The files are only written once all the images are taken. Look at them before committing: the answers of the assistant change from one run to the next.
+- The restore creates no notification, so the script signs in with the other accounts of the demo to comment, react and invite.
+- The member requested from the assistant is never confirmed: the script blocks that request, and fails if the member exists.
+- The computer needs a Korean font and an emoji font.
+- What each image shows is in `scripts/screenshots/take-screenshots.ts`, the messages in `scripts/screenshots/texts.ts`.
+
 ## Texts and languages
 
 - Texts are in `app/locales/<language>.ts`. `fr.ts` is the reference: a missing or extra key in another file fails the typecheck.
