@@ -3,7 +3,6 @@ import { texts } from '../locales'
 import { languages } from './languages'
 import { getPageMetadata } from './metadata'
 import { getSitemap } from './sitemap'
-import { loginUrl } from './urls'
 
 const alternates = [
   ['fr', 'https://landing.example/fr'],
@@ -52,11 +51,5 @@ describe('sitemap', () => {
       expect(sitemap).toContain(`<loc>https://landing.example/${language}</loc>`)
     for (const [hreflang, href] of alternates)
       expect(sitemap.split(`hreflang="${hreflang}" href="${href}"`)).toHaveLength(languages.length + 1)
-  })
-})
-
-describe('login link', () => {
-  it('opens the login page of the app, without a double slash', () => {
-    expect(loginUrl).toBe('https://app.example/login')
   })
 })

@@ -7,7 +7,7 @@ export const fr = {
   header: {
     home: 'Lonard, accueil',
     languages: 'Langue',
-    signIn: 'Se connecter',
+    contact: 'Contact',
     sections: 'Sections de la page',
     features: 'Fonctionnalités',
     assistant: 'Assistant',
@@ -102,7 +102,7 @@ export const fr = {
   },
   privacy: {
     title: 'Privé par principe',
-    description: 'Lonard est réservé à la famille qui l\'installe.',
+    description: 'Chaque Lonard est réservé à une seule famille.',
     points: [
       'Comptes créés par la famille, aucune inscription libre',
       'Aucun profil ni fil public',
@@ -111,17 +111,35 @@ export const fr = {
     ],
   },
   installation: {
-    title: 'Installé chez vous',
-    description: 'Une famille, un serveur, ses propres données.',
-    points: [
-      'Déploiement avec Docker',
-      'Base PostgreSQL et stockage compatible S3',
-      'Assistant facultatif, désactivé par défaut',
-      'Code consultable sur GitHub',
-    ],
+    title: 'Un Lonard pour votre famille',
+    description: 'Une famille, un serveur, ses propres données. À vous de choisir qui s\'en occupe.',
+    selfHosted: {
+      title: 'Installez-le vous-même',
+      price: 'Gratuit',
+      description: 'Vous avez un serveur et un nom de domaine : le guide vous accompagne jusqu\'au premier compte.',
+      points: [
+        'Déploiement avec Docker',
+        'Base PostgreSQL et stockage compatible S3',
+        'Assistant facultatif, désactivé par défaut',
+        'Code consultable sur GitHub, libre pour un usage non commercial',
+      ],
+      link: 'Guide d\'installation (en anglais)',
+    },
+    hosted: {
+      title: 'Nous l\'hébergeons pour vous',
+      price: 'Payant',
+      description: 'Vous préférez ne pas gérer de serveur : écrivez-nous, nous en parlons ensemble.',
+      points: [
+        'Un espace réservé à votre famille',
+        'Installation et mises à jour par nos soins',
+        'Sauvegardes comprises',
+      ],
+      link: 'Nous contacter',
+    },
   },
   footer: {
-    question: 'Votre famille est déjà sur Lonard ?',
+    question: 'Envie d\'un Lonard pour votre famille ?',
+    install: 'Installer Lonard',
     seeCode: 'Voir le code',
   },
 }

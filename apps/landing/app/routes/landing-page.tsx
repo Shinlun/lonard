@@ -5,6 +5,7 @@ import { ButtonLink } from '../components/button-link'
 import { FeatureSection } from '../components/feature-section'
 import { Footer } from '../components/footer'
 import { Header } from '../components/header'
+import { InstallationSection } from '../components/installation-section'
 import { Screenshot } from '../components/screenshot'
 import { SectionText } from '../components/section-text'
 import { getLanguageFromPath } from '../lib/languages'
@@ -17,7 +18,7 @@ const featuresClassName = 'page-width flex flex-col gap-[clamp(80px,9vw,128px)] 
 
 export default function LandingPage() {
   const language = getLanguageFromPath(useLocation().pathname)
-  const { hero, privacy, installation } = texts[language]
+  const { hero, privacy } = texts[language]
 
   return (
     <>
@@ -51,9 +52,9 @@ export default function LandingPage() {
         </div>
 
         <div className="border-t border-[#393b37]">
-          <div className="page-width grid gap-x-20 gap-y-16 py-[clamp(80px,9vw,128px)] lg:grid-cols-2">
+          <div className="page-width flex flex-col gap-[clamp(80px,9vw,128px)] py-[clamp(80px,9vw,128px)]">
             <section><SectionText {...privacy} /></section>
-            <section id="installation"><SectionText {...installation} /></section>
+            <InstallationSection language={language} />
           </div>
         </div>
       </main>

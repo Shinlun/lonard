@@ -8,7 +8,7 @@ export const ko: Texts = {
   header: {
     home: 'Lonard 홈',
     languages: '언어',
-    signIn: '로그인',
+    contact: '문의',
     sections: '페이지 섹션',
     features: '기능',
     assistant: '어시스턴트',
@@ -103,7 +103,7 @@ export const ko: Texts = {
   },
   privacy: {
     title: '비공개가 기본',
-    description: 'Lonard는 직접 설치한 가족만 사용합니다.',
+    description: '하나의 Lonard는 한 가족만 사용합니다.',
     points: [
       '계정은 가족이 직접 생성, 공개 가입 없음',
       '공개 프로필과 공개 피드 없음',
@@ -112,17 +112,35 @@ export const ko: Texts = {
     ],
   },
   installation: {
-    title: '우리 집 서버에 설치',
-    description: '한 가족, 하나의 서버, 우리만의 데이터.',
-    points: [
-      'Docker로 배포',
-      'PostgreSQL 데이터베이스와 S3 호환 스토리지',
-      '어시스턴트는 선택 사항이며 기본적으로 꺼져 있음',
-      'GitHub에서 코드 열람 가능',
-    ],
+    title: '우리 가족을 위한 Lonard',
+    description: '한 가족, 하나의 서버, 우리만의 데이터. 누가 관리할지 선택하세요.',
+    selfHosted: {
+      title: '직접 설치하기',
+      price: '무료',
+      description: '서버와 도메인이 있다면, 가이드를 따라 첫 계정까지 만들 수 있습니다.',
+      points: [
+        'Docker로 배포',
+        'PostgreSQL 데이터베이스와 S3 호환 스토리지',
+        '어시스턴트는 선택 사항이며 기본적으로 꺼져 있음',
+        'GitHub에서 코드 열람 가능, 비상업적 용도는 무료',
+      ],
+      link: '설치 가이드 (영어)',
+    },
+    hosted: {
+      title: '호스팅을 맡기기',
+      price: '유료',
+      description: '서버를 직접 관리하고 싶지 않다면 이메일로 문의해 주세요.',
+      points: [
+        '우리 가족만을 위한 공간',
+        '설치와 업데이트를 대신 관리',
+        '백업 포함',
+      ],
+      link: '문의하기',
+    },
   },
   footer: {
-    question: '가족이 이미 Lonard를 사용하고 있나요?',
+    question: '우리 가족도 Lonard를 써 볼까요?',
+    install: 'Lonard 설치하기',
     seeCode: '코드 보기',
   },
 }

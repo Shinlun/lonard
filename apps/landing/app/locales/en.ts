@@ -8,7 +8,7 @@ export const en: Texts = {
   header: {
     home: 'Lonard, home',
     languages: 'Language',
-    signIn: 'Sign in',
+    contact: 'Contact',
     sections: 'Page sections',
     features: 'Features',
     assistant: 'Assistant',
@@ -103,7 +103,7 @@ export const en: Texts = {
   },
   privacy: {
     title: 'Private by design',
-    description: 'Lonard is only for the family that installs it.',
+    description: 'Each Lonard is for one family only.',
     points: [
       'Accounts created by the family, no open sign-up',
       'No public profile or feed',
@@ -112,17 +112,35 @@ export const en: Texts = {
     ],
   },
   installation: {
-    title: 'Hosted by you',
-    description: 'One family, one server, its own data.',
-    points: [
-      'Deployed with Docker',
-      'PostgreSQL database and S3-compatible storage',
-      'Optional assistant, off by default',
-      'Code available to read on GitHub',
-    ],
+    title: 'A Lonard for your family',
+    description: 'One family, one server, its own data. You choose who runs it.',
+    selfHosted: {
+      title: 'Install it yourself',
+      price: 'Free',
+      description: 'You have a server and a domain name: the guide takes you to your first account.',
+      points: [
+        'Deployed with Docker',
+        'PostgreSQL database and S3-compatible storage',
+        'Optional assistant, off by default',
+        'Code available on GitHub, free for noncommercial use',
+      ],
+      link: 'Installation guide',
+    },
+    hosted: {
+      title: 'We host it for you',
+      price: 'Paid',
+      description: 'You would rather not run a server: write to us and we will talk about it.',
+      points: [
+        'A space for your family only',
+        'We install it and keep it up to date',
+        'Backups included',
+      ],
+      link: 'Contact us',
+    },
   },
   footer: {
-    question: 'Is your family already on Lonard?',
+    question: 'Want a Lonard for your family?',
+    install: 'Install Lonard',
     seeCode: 'See the code',
   },
 }

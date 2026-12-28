@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Checks a running landing image: redirects, 404s, pages and metadata.
-# Usage: check-server.sh <server address> <VITE_LANDING_URL of the build> <VITE_APP_URL of the build>
+# Usage: check-server.sh <server address> <VITE_LANDING_URL of the build>
 set -euo pipefail
 
 server=$1
 landing_url=$2
-app_url=$3
 failures=0
 
 check() { # <description> <expected> <actual>
@@ -47,9 +46,9 @@ declare -A titles=(
   [ko]='우리 가족만의 비공개 소셜 네트워크</h1>'
 )
 declare -A footers=(
-  [fr]='Votre famille est déjà sur Lonard ?'
-  [en]='Is your family already on Lonard?'
-  [ko]='가족이 이미 Lonard를 사용하고 있나요?'
+  [fr]='Envie d&#x27;un Lonard pour votre famille ?'
+  [en]='Want a Lonard for your family?'
+  [ko]='우리 가족도 Lonard를 써 볼까요?'
 )
 for language in fr en ko; do
   page=$(curl -s "$server/$language")
@@ -59,7 +58,8 @@ for language in fr en ko; do
   contains "/$language footer" "${footers[$language]}" "$page"
   contains "/$language canonical" "<link rel=\"canonical\" href=\"$landing_url/$language\"" "$page"
   contains "/$language preview image" "<meta property=\"og:image\" content=\"$landing_url/screenshots/home-$language-desktop.webp\"" "$page"
-  contains "/$language login link" "href=\"$app_url/login\"" "$page"
+  contains "/$language installation guide" 'href="https://github.com/Shinlun/lonard/blob/main/docs/self-hosting.md"' "$page"
+  contains "/$language contact" 'href="mailto:contact@lonard.fr"' "$page"
   check "/$language external resources" '' \
     "$(grep -oiE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
 

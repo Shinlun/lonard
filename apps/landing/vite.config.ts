@@ -3,7 +3,7 @@ import { reactRouter } from '@react-router/dev/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, loadEnv } from 'vite'
 
-const requiredVariables = ['VITE_LANDING_URL', 'VITE_APP_URL']
+const requiredVariables = ['VITE_LANDING_URL']
 
 export default defineConfig(({ mode }) => {
   // The addresses end up in the static HTML: without them, the build would contain broken links

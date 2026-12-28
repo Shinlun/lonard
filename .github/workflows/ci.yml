@@ -65,7 +65,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       LANDING_URL: https://landing.example
-      APP_URL: https://app.example
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
@@ -74,14 +73,13 @@ jobs:
         run: |
           docker build -t lonard/landing \
             --build-arg VITE_LANDING_URL="$LANDING_URL" \
-            --build-arg VITE_APP_URL="$APP_URL" \
             -f apps/landing/Dockerfile .
 
       - name: 🔎 Check the redirects, the 404s and the pages
         run: |
           docker run -d --name landing -p 8080:80 lonard/landing
           curl -s -o /dev/null --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8080/en
-          apps/landing/scripts/check-server.sh http://localhost:8080 "$LANDING_URL" "$APP_URL"
+          apps/landing/scripts/check-server.sh http://localhost:8080 "$LANDING_URL"
 
   migrations:
     name: 🗃️ Migrations
