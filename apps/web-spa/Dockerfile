@@ -13,8 +13,9 @@ FROM base AS builder
 ARG VITE_API_URL
 ENV VITE_API_URL=${VITE_API_URL}
 
-# pnpm fetch does require only lockfile
+# pnpm fetch only needs the lockfile and the patches it refers to
 COPY pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches ./patches
 RUN pnpm fetch
 
 # Copy source after fetch
@@ -23,10 +24,6 @@ RUN pnpm install -r --offline --prefer-offline
 
 # Build web-spa and its dependencies
 RUN pnpm --filter {apps/web-spa}... build
-
-# Create a deploy folder with only the required deps
-# This respects gitignore in /apps/web-spa, so remember to include your dist folder in the "files" section of your package.json
-RUN pnpm deploy --legacy --filter="./apps/web-spa" --prod /prop/web-spa
 
 # Stage 3: Production (Final image with Nginx)
 FROM nginx:alpine

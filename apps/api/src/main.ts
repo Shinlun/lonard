@@ -106,9 +106,12 @@ process.on('uncaughtException', (error) => {
 })
 
 bootstrap().catch(async (error) => {
+  // Rethrowing would end in the handler above, which keeps the process alive:
+  // the API would look started without answering, and nothing would restart it
+  console.error('The API could not start', error)
   Sentry.captureException(error)
   // The process may exit before Sentry's background transport flushes, so
-  // wait for delivery before bubbling the failure up.
+  // wait for delivery first.
   await Sentry.flush(2000)
-  throw error
+  process.exit(1)
 })
