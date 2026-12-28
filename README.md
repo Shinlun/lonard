@@ -210,8 +210,12 @@ docker run -p 3000:3000 \
   -e API_PORT=3000 \
   -e BETTER_AUTH_SECRET=test_secret_key_for_better_auth \
   -e TRUSTED_ORIGINS=http://localhost:3000,http://localhost:5173 \
+  -e INITIAL_ADMIN_EMAIL=you@example.com \
+  -e INITIAL_ADMIN_PASSWORD='<at least 12 characters>' \
   lonard/api
 ```
+
+The last two variables create the [first admin account](apps/api/README.md#first-admin-account).
 
 > If you need to apply migrations on startup, override the command:
 > `... lonard/api sh -c "pnpm db:migrate:up && node dist/src/main.js"`
