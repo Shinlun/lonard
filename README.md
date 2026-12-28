@@ -64,7 +64,7 @@ The project is a **monorepo** managed with **pnpm workspaces**. This keeps the f
 
 - [Docker](https://www.docker.com/) - Containerization platform
 - [PostgreSQL](https://www.postgresql.org/) - Relational database
-- [MinIO](https://min.io/) - S3-compatible object storage
+- [RustFS](https://rustfs.com/) - S3-compatible object storage
 - [DotenvX](https://dotenvx.com/) - Environment variable management
 
 ## 📁 Project Structure
@@ -85,7 +85,7 @@ lonard/
 │   ├── openapi-generator/      # Generated types, schemas & SDK (API ↔ front)
 │   └── schematics/             # Code generators for the API
 ├── docs/                       # Project documentation & guidelines
-├── docker-compose.yml          # Local infrastructure (Postgres + MinIO)
+├── docker-compose.yml          # Local infrastructure (Postgres + RustFS)
 └── .github/                    # GitHub Actions workflows
 ```
 
@@ -135,7 +135,7 @@ cp packages/openapi-generator/.env.example packages/openapi-generator/.env
 
 > ⚠️ The API URL and ports appear in several of these files. If you change a port, update every file that references it (including `TRUSTED_ORIGINS` in the API env).
 
-**5. Start the infrastructure (Postgres + MinIO)**
+**5. Start the infrastructure (Postgres + RustFS)**
 
 ```bash
 pnpm docker:up
@@ -148,6 +148,8 @@ For a fresh local database, this creates the schema from the entities and loads 
 ```bash
 pnpm --filter=api db:fresh:seed
 ```
+
+It creates two accounts to sign in with, both with the password `Password123!`: `admin@example.com` (admin) and `user@lonestone.com`.
 
 > See the [API README](apps/api/README.md#database-management) for the migration-based workflow used when production data must be preserved.
 
@@ -169,7 +171,7 @@ This starts the API, the web app and the landing page in parallel with hot reloa
 
 ## 🐳 Run the project with Docker
 
-You can run the whole stack in containers. The provided `docker-compose.yml` only defines the **infrastructure** (Postgres + MinIO); the API and web app are built from their respective `Dockerfile`s.
+You can run the whole stack in containers. The provided `docker-compose.yml` only defines the **infrastructure** (Postgres + RustFS); the API and web app are built from their respective `Dockerfile`s.
 
 **1. Prerequisites**
 
@@ -183,7 +185,7 @@ pnpm docker:up
 # equivalent to: docker-compose up -d
 ```
 
-This brings up PostgreSQL and MinIO with the credentials/ports defined in your root `.env`.
+This brings up PostgreSQL and RustFS with the credentials/ports defined in your root `.env`.
 
 **3. Build the application images** (run from the repo root)
 
@@ -243,8 +245,8 @@ With the default configuration, the following endpoints are available locally:
 | API docs (OpenAPI)   | `http://localhost:3000/api/docs`         | Scalar reference                       |
 | Auth docs            | `http://localhost:3000/api/auth/reference` | Better Auth reference                |
 | PostgreSQL           | `localhost:5111`                         | Port from root `.env`                  |
-| MinIO (S3 API)       | `http://localhost:9000`                  | Object storage                         |
-| MinIO console        | `http://localhost:9001`                  | Web UI                                 |
+| RustFS (S3 API)      | `http://localhost:9000`                  | Object storage                         |
+| RustFS console       | `http://localhost:9001/rustfs/console/`  | Web UI                                 |
 | MailDev (optional)   | `http://localhost:1080`                  | Local email inbox                      |
 
 ## ⌨️ Useful Commands

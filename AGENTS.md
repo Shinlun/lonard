@@ -36,7 +36,7 @@ Key points:
 | Task | Command |
 | --- | --- |
 | Install | `pnpm install` |
-| Infrastructure (Postgres, MinIO) | `pnpm docker:up` / `pnpm docker:down` |
+| Infrastructure (Postgres, RustFS) | `pnpm docker:up` / `pnpm docker:down` |
 | Dev (API + web + landing) | `pnpm dev` |
 | Lint / fix | `pnpm lint` / `pnpm lint:fix` |
 | Typecheck | `pnpm typecheck` |
@@ -57,4 +57,4 @@ Before opening or updating a PR, run `pnpm lint`, `pnpm typecheck` and `pnpm tes
 - If the PR contains a migration, add a "Migrations" section to the description: tables changed, effect on existing data, possible data loss, rollback, and what still needs manual testing. CI only runs migrations on an empty database, so it cannot catch problems with existing data.
 - Do not commit `.env` files or secrets. Only `.env.example` files are tracked.
 
-CI (`.github/workflows/ci.yml`, on PRs and pushes to `develop`/`main`) runs `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, and fails if the committed OpenAPI client is outdated. A second job applies all migrations on an empty Postgres, reverts and reapplies the last one (except the initial migration, which has no `down()`), then runs `db:migrate:check`. A third job builds the Docker image of `apps/landing` and checks its redirects, 404s and pages. `apps/web-spa` imports a type from `apps/api/src`, so its tsconfig carries the API decorator options and a `src/*` path alias: keep them.
+CI (`.github/workflows/ci.yml`, on PRs and pushes to `develop`/`main`) runs `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, and fails if the committed OpenAPI client is outdated. A second job applies all migrations on an empty Postgres, reverts and reapplies the last one (except the initial migration, which has no `down()`), then runs `db:migrate:check`. A third job builds the Docker image of `apps/landing` and checks its redirects, 404s and pages. A fourth job builds the images of `apps/api` and `apps/web-spa` and starts them on an empty database (`.github/scripts/check-app-images.sh`). `apps/web-spa` imports a type from `apps/api/src`, so its tsconfig carries the API decorator options and a `src/*` path alias: keep them.

@@ -81,6 +81,22 @@ jobs:
           curl -s -o /dev/null --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8080/en
           apps/landing/scripts/check-server.sh http://localhost:8080 "$LANDING_URL"
 
+  app-images:
+    name: 🐳 API and web images
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🐳 Build the API image
+        run: docker build -t lonard/api -f apps/api/Dockerfile .
+
+      - name: 🐳 Build the web image
+        run: docker build -t lonard/web --build-arg VITE_API_URL=https://api.example -f apps/web-spa/Dockerfile .
+
+      - name: 🔎 Start them on an empty database
+        run: .github/scripts/check-app-images.sh lonard/api lonard/web
+
   migrations:
     name: 🗃️ Migrations
     runs-on: ubuntu-latest

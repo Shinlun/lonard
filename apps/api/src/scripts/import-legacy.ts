@@ -4,14 +4,14 @@
  * Reads the legacy schema from a restored throwaway Postgres database (see
  * restore-legacy-db.sh) and maps it onto the new MikroORM model, merging and
  * deduping against the already-seeded family. Recovered original JPEGs are
- * re-uploaded to MinIO.
+ * re-uploaded to the storage.
  *
  * Idempotency: every imported entity carries a `legacyId` pointing at its
  * source row. Each phase looks up the target by `legacyId` first and updates
  * it instead of inserting a duplicate, so the script is safe to re-run.
  *
  * Run with: pnpm --filter @lonestone/api import:legacy
- * (requires the legacy DB restored and `docker compose up db minio`).
+ * (requires the legacy DB restored and `docker compose up db storage`).
  */
 
 import { Buffer } from 'node:buffer'
@@ -323,7 +323,7 @@ async function main(): Promise<void> {
     await em.flush()
 
     // ---------------------------------------------------------------------
-    // Phase 2 - media (recover JPEGs -> MinIO) + avatars
+    // Phase 2 - media (recover JPEGs -> storage) + avatars
     // ---------------------------------------------------------------------
     const { rows: legacyImages } = await legacy.query<LegacyImage>('SELECT * FROM public.images')
     const { rows: eventImageLinks } = await legacy.query<{ event_id: string, image_id: string }>(
