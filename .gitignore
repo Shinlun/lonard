@@ -49,7 +49,7 @@ temp
 
 openapi-ts-error-*
 
-# MinIO data
+# Local files of the former MinIO storage
 data/
 
 # Migration data
