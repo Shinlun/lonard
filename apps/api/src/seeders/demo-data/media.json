@@ -1001,19 +1001,6 @@
     "updatedAt": "2026-06-12T14:40:00.000Z"
   },
   {
-    "id": "aaf2839b-0f83-4d37-a7c5-a0fdc0da15ff",
-    "type": "image",
-    "bucketName": "users-files",
-    "fileName": "demo-photo-111.jpg",
-    "thumbnailFileName": "demo-photo-111.jpg.thumb.webp",
-    "mediumFileName": "demo-photo-111.jpg.medium.webp",
-    "width": 1200,
-    "height": 800,
-    "uploadedById": "032a9e93-833d-408f-9fa7-15d777f06dee",
-    "createdAt": "2026-06-12T14:40:00.000Z",
-    "updatedAt": "2026-06-12T14:40:00.000Z"
-  },
-  {
     "id": "143d4840-cce2-4de9-ab9e-7a333e604a2a",
     "type": "image",
     "bucketName": "users-files",
@@ -1222,19 +1209,6 @@
     "updatedAt": "2026-05-24T16:15:00.000Z"
   },
   {
-    "id": "8b74c22c-a6f1-4d7d-acb1-6d3f7633de0d",
-    "type": "image",
-    "bucketName": "users-files",
-    "fileName": "demo-photo-757.jpg",
-    "thumbnailFileName": "demo-photo-757.jpg.thumb.webp",
-    "mediumFileName": "demo-photo-757.jpg.medium.webp",
-    "width": 1200,
-    "height": 800,
-    "uploadedById": "ac48b079-21aa-4a78-90ea-6de8fe5b7c2d",
-    "createdAt": "2026-05-24T16:15:00.000Z",
-    "updatedAt": "2026-05-24T16:15:00.000Z"
-  },
-  {
     "id": "28990dd3-fede-44bf-a32d-78eaf32ec77e",
     "type": "image",
     "bucketName": "users-files",
@@ -1259,19 +1233,6 @@
     "uploadedById": "f51fbe3b-eb5e-4b05-8ef3-28b960e46a54",
     "createdAt": "2026-05-16T22:10:00.000Z",
     "updatedAt": "2026-05-16T22:10:00.000Z"
-  },
-  {
-    "id": "8c35074e-1f0b-4b9e-a2ff-dd084bb5211d",
-    "type": "image",
-    "bucketName": "users-files",
-    "fileName": "demo-photo-431.jpg",
-    "thumbnailFileName": "demo-photo-431.jpg.thumb.webp",
-    "mediumFileName": "demo-photo-431.jpg.medium.webp",
-    "width": 1200,
-    "height": 800,
-    "uploadedById": "a535ff32-97c8-4b8e-81d4-4fa222319c27",
-    "createdAt": "2026-05-13T09:40:00.000Z",
-    "updatedAt": "2026-05-13T09:40:00.000Z"
   },
   {
     "id": "2c3f0c4e-d78c-4940-afb6-a0833b8b2e00",

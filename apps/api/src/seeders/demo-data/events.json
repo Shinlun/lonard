@@ -186,17 +186,17 @@
   {
     "id": "c864bdd6-5776-4d2d-a411-08e45fc7105f",
     "title": {
-      "fr": "Déjeuner au restaurant",
-      "en": "Lunch at the restaurant",
-      "kr": "식당에서 점심 식사"
+      "fr": "Dîner au restaurant",
+      "en": "Dinner at the restaurant",
+      "kr": "식당에서 저녁 식사"
     },
     "description": {
       "fr": "En terrasse, s'il fait beau. Dites-moi combien vous serez.",
       "en": "On the terrace, if the weather is nice. Let me know how many of you are coming.",
       "kr": "날씨가 좋으면 야외 자리에서 먹어요. 몇 명이 올지 알려 주세요."
     },
-    "startDate": "2026-06-09T10:30:00.000Z",
-    "endDate": "2026-06-09T14:00:00.000Z",
+    "startDate": "2026-06-09T17:00:00.000Z",
+    "endDate": "2026-06-09T20:00:00.000Z",
     "createdAt": "2026-05-12T10:00:00.000Z",
     "allDay": false,
     "type": "EVENT",
