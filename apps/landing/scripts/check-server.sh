@@ -58,6 +58,7 @@ for language in fr en ko; do
   contains "/$language text" "${titles[$language]}" "$page"
   contains "/$language footer" "${footers[$language]}" "$page"
   contains "/$language canonical" "<link rel=\"canonical\" href=\"$landing_url/$language\"" "$page"
+  contains "/$language preview image" "<meta property=\"og:image\" content=\"$landing_url/screenshots/home-$language-desktop.webp\"" "$page"
   contains "/$language login link" "href=\"$app_url/login\"" "$page"
   check "/$language external resources" '' \
     "$(grep -oiE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
