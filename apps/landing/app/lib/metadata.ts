@@ -2,7 +2,8 @@ import type { MetaDescriptor } from 'react-router'
 import type { Language } from './languages'
 import { texts } from '../locales'
 import { languages } from './languages'
-import { getPageUrl, rootUrl } from './urls'
+import { getScreenshot } from './screenshots'
+import { getFileUrl, getPageUrl, rootUrl } from './urls'
 
 const openGraphLocales: Record<Language, string> = {
   fr: 'fr_FR',
@@ -12,6 +13,7 @@ const openGraphLocales: Record<Language, string> = {
 
 export function getPageMetadata(language: Language): MetaDescriptor[] {
   const { title, description } = texts[language].meta
+  const image = getScreenshot('home', language, 'desktop')
 
   return [
     { title },
@@ -33,5 +35,11 @@ export function getPageMetadata(language: Language): MetaDescriptor[] {
     ...languages
       .filter(alternate => alternate !== language)
       .map(alternate => ({ property: 'og:locale:alternate', content: openGraphLocales[alternate] })),
+    { property: 'og:image', content: getFileUrl(image.src) },
+    { property: 'og:image:type', content: 'image/webp' },
+    { property: 'og:image:width', content: String(image.width) },
+    { property: 'og:image:height', content: String(image.height) },
+    { property: 'og:image:alt', content: texts[language].hero.image },
+    { name: 'twitter:card', content: 'summary_large_image' },
   ]
 }

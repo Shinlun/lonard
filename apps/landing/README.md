@@ -43,7 +43,7 @@ apps/landing/scripts/check-server.sh http://localhost:8080 https://www.example.c
 
 ## Screenshots
 
-The page shows eight screens of the app, each in three languages and two sizes. The files are in `public/screenshots`, named `<screen>-<language>-<size>.webp`, for example `home-fr-desktop.webp`. To change an image, replace its file and keep its name and dimensions. The current files are placeholders.
+The page shows eight screens of the app, each in three languages and two sizes. The files are in `public/screenshots`, named `<screen>-<language>-<size>.webp`, for example `home-fr-desktop.webp`. To change an image, replace its file and keep its name and dimensions. The current files are placeholders. The `desktop` image of `home` is also the preview of shared links (`og:image`).
 
 - Screens: `home`, `post`, `calendar`, `member`, `genealogy`, `assistant`, `notifications`, `settings`
 - Languages: `fr`, `en`, `ko`

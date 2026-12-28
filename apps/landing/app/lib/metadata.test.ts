@@ -33,6 +33,15 @@ describe.each(languages)('metadata of /%s', (language) => {
     expect(metadata).toContainEqual({ property: 'og:url', content: `https://landing.example/${language}` })
     expect(metadata.filter(tag => 'property' in tag && tag.property === 'og:locale:alternate')).toHaveLength(2)
   })
+
+  it('has a preview image in its language', () => {
+    expect(metadata).toContainEqual({ property: 'og:image', content: `https://landing.example/screenshots/home-${language}-desktop.webp` })
+    expect(metadata).toContainEqual({ property: 'og:image:type', content: 'image/webp' })
+    expect(metadata).toContainEqual({ property: 'og:image:width', content: '2480' })
+    expect(metadata).toContainEqual({ property: 'og:image:height', content: '1400' })
+    expect(metadata).toContainEqual({ property: 'og:image:alt', content: texts[language].hero.image })
+    expect(metadata).toContainEqual({ name: 'twitter:card', content: 'summary_large_image' })
+  })
 })
 
 describe('sitemap', () => {

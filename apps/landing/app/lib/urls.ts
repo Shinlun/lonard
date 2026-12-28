@@ -17,3 +17,8 @@ export const rootUrl = `${landingUrl}/`
 export function getPageUrl(language: Language) {
   return `${landingUrl}/${language}`
 }
+
+/** Absolute address of a file of `public`, from its path with the leading slash. */
+export function getFileUrl(path: string) {
+  return `${landingUrl}${path}`
+}
