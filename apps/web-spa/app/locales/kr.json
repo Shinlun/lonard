@@ -625,15 +625,13 @@
     "this-comment": "이 댓글"
   },
   "notification": {
-    "new-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-post": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-event": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "invited-to-event": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "new-reaction-post_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
-    "new-reaction-post_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다",
-    "new-reaction-comment_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
-    "new-reaction-comment_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다"
+    "new-comment": "<author>{{author}}</author>님이 회원님의 게시물에 댓글을 남겼습니다",
+    "mentioned-in-comment": "<author>{{author}}</author>님이 댓글에서 회원님을 언급했습니다",
+    "mentioned-in-post": "<author>{{author}}</author>님이 게시물에서 회원님을 언급했습니다",
+    "mentioned-in-event": "<author>{{author}}</author>님이 <event>{{event-title}}</event> 이벤트에서 회원님을 언급했습니다",
+    "invited-to-event": "<author>{{author}}</author>님이 <event>{{event-title}}</event> 이벤트에 회원님을 초대했습니다",
+    "new-reaction-post": "<author>{{author}}</author>님이 회원님의 게시물에 반응했습니다 <reaction />",
+    "new-reaction-comment": "<author>{{author}}</author>님이 회원님의 댓글에 반응했습니다 <reaction />"
   },
   "onboarding": {
     "progress": "{{current}} / {{total}}",
