@@ -364,9 +364,9 @@
       "kr": "다락방의 보물"
     },
     "content": {
-      "fr": "Regardez ce que j'ai retrouvé au grenier : la machine à écrire de mamie Mandy. Presque toutes les touches fonctionnent encore !",
-      "en": "Look what I found in the attic: Grandma Mandy's typewriter. Almost all the keys still work!",
-      "kr": "다락방에서 뭘 찾았는지 보세요. Mandy 할머니의 타자기예요. 글쇠도 거의 다 잘 눌려요!"
+      "fr": "Regardez ce que j'ai retrouvé au grenier : la machine à écrire de mamie Mandy, avec ses touches en cyrillique. Presque toutes fonctionnent encore !",
+      "en": "Look what I found in the attic: Grandma Mandy's typewriter, with its Cyrillic keys. Almost all of them still work!",
+      "kr": "다락방에서 뭘 찾았는지 보세요. Mandy 할머니의 키릴 문자 타자기예요. 글쇠도 거의 다 잘 눌려요!"
     },
     "publishedAt": "2026-05-04T14:00:00.000Z",
     "createdAt": "2026-05-04T14:00:00.000Z",
@@ -398,9 +398,9 @@
       "kr": "레몬 쿠키"
     },
     "content": {
-      "fr": "Des flocons d'avoine, un citron et vingt minutes au four. La recette est simple, demandez-la-moi !",
-      "en": "Oats, one lemon and twenty minutes in the oven. It's an easy recipe, just ask me for it!",
-      "kr": "귀리와 레몬 하나, 그리고 오븐에서 20분이면 돼요. 아주 쉬우니 만드는 법이 궁금하면 물어보세요!"
+      "fr": "Des amandes effilées, un citron et vingt minutes au four. La recette est simple, demandez-la-moi !",
+      "en": "Flaked almonds, one lemon and twenty minutes in the oven. It's an easy recipe, just ask me for it!",
+      "kr": "아몬드 슬라이스와 레몬 하나, 그리고 오븐에서 20분이면 돼요. 아주 쉬우니 만드는 법이 궁금하면 물어보세요!"
     },
     "publishedAt": "2026-04-27T15:45:00.000Z",
     "createdAt": "2026-04-27T15:45:00.000Z",
