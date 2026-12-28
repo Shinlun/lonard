@@ -2,8 +2,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "rootDirs": [".", "./.react-router/types"],
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
-  "include": ["app", "*.ts", ".react-router/types/**/*"],
+  "include": ["app", "scripts", "*.ts", ".react-router/types/**/*"],
   "exclude": ["node_modules", "build"]
 }
