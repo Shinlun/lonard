@@ -8,9 +8,8 @@ import * as express from 'express'
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino'
 import { AppModule } from './app.module'
 import { config } from './config/env.config'
-import { User } from './modules/auth/auth.entity'
 import { API_PREFIX, buildOpenApiDocument } from './openapi'
-import { InitialSeeder } from './seeders/initial.seeder'
+import { ensureInitialAdmin } from './seeders/ensure-initial-admin'
 import { scrubAnthropicKeys } from './sentry-scrub'
 import { SentryExceptionFilter } from './sentry.filter'
 
@@ -89,15 +88,7 @@ async function bootstrap() {
     )
   }
 
-  // Initial seeding
-  const orm = app.get(MikroORM)
-  const em = orm.em.fork()
-
-  const adminExist = await em.findOne(User, { email: 'admin@example.com' })
-
-  if (!adminExist) {
-    await new InitialSeeder().run(em)
-  }
+  await ensureInitialAdmin(app.get(MikroORM).em.fork())
 
   app.enableShutdownHooks()
   await app.listen(config.apiPort)
