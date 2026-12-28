@@ -8,8 +8,9 @@ WORKDIR /app
 
 # Stage 2: Installing deps, building and deploying
 FROM base AS builder
-# pnpm fetch does require only lockfile
+# pnpm fetch only needs the lockfile and the patches it refers to
 COPY pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches ./patches
 RUN pnpm fetch
 
 # Copy source after fetch
@@ -18,11 +19,12 @@ RUN pnpm install -r --offline --prefer-offline
 
 RUN pnpm --filter {apps/api}... build
 
-# Create a deploy folder with only the required deps
-# This respects gitignore in /apps/api, so remember to include your dist folder in the "files" section of your package.json
-RUN pnpm deploy --legacy --filter="./apps/api" --prod /app/api
+# Keep only the production dependencies of the API, at the versions of the lockfile
+RUN rm -rf node_modules apps/*/node_modules packages/*/node_modules \
+  && pnpm install --offline --frozen-lockfile --prod --ignore-scripts --filter "./apps/api" \
+  && mkdir -p apps/api/node_modules
 
-# Stage 4: Production (Final image)
+# Stage 3: Production (Final image)
 FROM base AS runner
 
 WORKDIR /app
@@ -30,9 +32,12 @@ WORKDIR /app
 # Set environment
 ENV NODE_ENV=production
 
-COPY --from=builder /app/api/node_modules ./node_modules
-COPY --from=builder /app/api/dist ./dist
-COPY --from=builder /app/api/package.json ./package.json
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/apps/api/node_modules ./apps/api/node_modules
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/apps/api/package.json ./apps/api/package.json
+
+WORKDIR /app/apps/api
 
 # Expose port
 EXPOSE 3000
