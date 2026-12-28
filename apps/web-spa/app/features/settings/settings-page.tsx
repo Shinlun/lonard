@@ -11,7 +11,7 @@ import { cn } from '@lonestone/ui/lib/utils'
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 import { DEFAULT_PRIMARY_COLOR, PRIMARY_COLOR_OKLCH, PRIMARY_COLORS } from '@/lib/primary-colors'
 import { useChangePassword, useUpdateEmailPreferences, useUpdateUiPreferences } from '@/queries/users'
 import { AuthChangePasswordForm } from '../auth/forms/auth-change-password-form'
@@ -40,7 +40,7 @@ export const handle = {
 export default function SettingsPage() {
   const { t } = useTranslation('translation', { keyPrefix: 'settings-page' })
 
-  const { data: sessionData, refetch: refetchSession } = authClient.useSession()
+  const { data: sessionData, refetch: refetchSession } = useSession()
 
   const user = sessionData?.user
   const emailPreferences: EmailPreferencesSchema = user?.emailPreferences ?? DEFAULT_EMAIL_PREFERENCES

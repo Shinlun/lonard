@@ -43,8 +43,16 @@ pnpm install
 | `BETTER_AUTH_SECRET` | Secret key for JWTs | Yes | - |
 | `NODE_ENV` | Environment (development, production) | No | `development` |
 | `TRUSTED_ORIGINS` | List of trusted origins. ⚠️ If you change the port of your frontends, you need to update this variable. | Yes | - |
+| `INITIAL_ADMIN_EMAIL` | Email of the first admin account | No | - |
+| `INITIAL_ADMIN_PASSWORD` | Password of the first admin account, at least 12 characters | No | - |
 
 See [`apps/api/.env.example`](/apps/api/.env.example) for reference.
+
+### First admin account
+
+At startup, when no account is an admin, the API creates one with `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD`. Without them, it only logs a warning: there are no default credentials. They are ignored once there is an admin, so remove them after the first sign-in.
+
+`pnpm db:fresh:seed` creates sample data with a public password. Use it only on your computer.
 
 ## Getting Started
 

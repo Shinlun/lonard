@@ -1,0 +1,12 @@
+{$APP_DOMAIN} {
+	reverse_proxy web:80
+}
+
+{$API_DOMAIN} {
+	reverse_proxy api:3000
+}
+
+{$STORAGE_DOMAIN} {
+	respond /health 200
+	reverse_proxy storage:9000
+}

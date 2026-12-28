@@ -69,6 +69,11 @@
     "change-password-warning": "임시 비밀번호를 사용 중입니다. 가능한 한 빨리 변경해 주세요.",
     "change-password-cta": "비밀번호 변경"
   },
+  "session-load-error": {
+    "title": "Lonard에 연결할 수 없습니다",
+    "description": "연결 상태를 확인한 후 다시 시도하세요.",
+    "retry": "다시 시도"
+  },
   "breadcrumbs": {
     "timeline": "타임라인",
     "calendar": "캘린더",
@@ -413,9 +418,9 @@
     "spouse_male": "남편",
     "spouse_female": "아내",
     "spouse_neutral": "남편 / 아내",
-    "partner_male": "남편",
-    "partner_female": "아내",
-    "partner_neutral": "남편 / 아내",
+    "partner_male": "파트너",
+    "partner_female": "파트너",
+    "partner_neutral": "파트너",
     "children": "자녀",
     "siblings": "형제자매",
     "past-relationships": "과거 관계",
@@ -490,9 +495,9 @@
     "spouse_male": "남편",
     "spouse_female": "아내",
     "spouse_neutral": "남편 / 아내",
-    "partner_male": "남편",
-    "partner_female": "아내",
-    "partner_neutral": "남편 / 아내",
+    "partner_male": "파트너",
+    "partner_female": "파트너",
+    "partner_neutral": "파트너",
     "child": "자녀",
     "optional": "(선택사항)",
     "started-at": "시작일",
@@ -609,15 +614,13 @@
     "this-comment": "이 댓글"
   },
   "notification": {
-    "new-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-comment": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-post": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "mentioned-in-event": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "invited-to-event": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다",
-    "new-reaction-post_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
-    "new-reaction-post_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다",
-    "new-reaction-comment_one": "<author>{{author}}</author>님이 게시물에 댓글을 남겼습니다 <reaction />",
-    "new-reaction-comment_some": "<count>{{count}}</count> 사람이 게시물에 댓글을 남겼습니다"
+    "new-comment": "<author>{{author}}</author>님이 회원님의 게시물에 댓글을 남겼습니다",
+    "mentioned-in-comment": "<author>{{author}}</author>님이 댓글에서 회원님을 언급했습니다",
+    "mentioned-in-post": "<author>{{author}}</author>님이 게시물에서 회원님을 언급했습니다",
+    "mentioned-in-event": "<author>{{author}}</author>님이 <event>{{event-title}}</event> 이벤트에서 회원님을 언급했습니다",
+    "invited-to-event": "<author>{{author}}</author>님이 <event>{{event-title}}</event> 이벤트에 회원님을 초대했습니다",
+    "new-reaction-post": "<author>{{author}}</author>님이 회원님의 게시물에 반응했습니다 <reaction />",
+    "new-reaction-comment": "<author>{{author}}</author>님이 회원님의 댓글에 반응했습니다 <reaction />"
   },
   "onboarding": {
     "progress": "{{current}} / {{total}}",

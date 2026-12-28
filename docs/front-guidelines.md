@@ -66,6 +66,12 @@ export function fetchOrganizationQueryOptions(options: { pageSize: number, page:
 - Use react-hook-form for form handling.
 - Each form calls `useUnsavedChanges(form.formState.isDirty)` (`app/hooks/use-unsaved-changes.ts`), so that the assistant asks before opening another page over unsaved changes.
 - Use zod for form validation.
+- Log out with `useLogout()` (`app/hooks/use-logout.ts`), not `authClient.signOut()` alone: `/login` sends a user whose session is still loaded back to the home page.
+- Read the session with `useSession()` (`app/hooks/use-session.ts`), not `authClient.useSession()`: Better Auth clears the session when a refresh fails, which would close the forms that depend on the user.
+
+## Translations
+
+- Korean uses the code `kr`, which is not a standard one (`ko`), so `Intl.PluralRules` applies the plural rules of the browser's language. In `kr.json`, write texts that take a `count` under the key without a plural suffix: i18next falls back to it whatever the browser.
 
 ## Guided tours
 

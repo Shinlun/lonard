@@ -1,0 +1,34 @@
+@import '@lonestone/ui/globals.css';
+
+/* Colors of the landing page, over the dark theme of @lonestone/ui */
+.dark {
+  color-scheme: dark;
+
+  --background: #1c1c1a;
+  --foreground: #f3f5f1;
+  --muted-foreground: #cfd4cc;
+  --primary: #77cf84;
+  --primary-foreground: #10180f;
+  --ring: #77cf84;
+}
+
+@layer base {
+  body {
+    @apply text-[19px] leading-normal;
+  }
+
+  /* Atkinson Hyperlegible has no Korean glyphs: they come from a font of the system */
+  :lang(ko) {
+    font-family: 'Atkinson Hyperlegible', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
+    word-break: keep-all;
+  }
+
+  a:focus-visible {
+    @apply outline-2 outline-offset-4 outline-ring;
+  }
+}
+
+/* Content column: 1240 px at most, plus its margins */
+@utility page-width {
+  @apply mx-auto w-full max-w-[1288px] px-6;
+}

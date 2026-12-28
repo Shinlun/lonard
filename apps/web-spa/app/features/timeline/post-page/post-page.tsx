@@ -10,7 +10,7 @@ import { CalendarDays, Frown, Heart, Loader2, Pencil, SearchX, Smile, ThumbsUp, 
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
-import { authClient } from '@/lib/auth-client'
+import { useSession } from '@/hooks/use-session'
 import { useCommentsByPostId, useCreateComment } from '@/queries/comments'
 import { useGetPostById } from '@/queries/posts'
 import {
@@ -86,7 +86,7 @@ export default function PostPage() {
   const { t, i18n } = useTranslation('translation', { keyPrefix: 'post-page' })
   const navigate = useNavigate()
 
-  const { data: sessionData } = authClient.useSession()
+  const { data: sessionData } = useSession()
   const { data: post, isLoading: isLoadingPost } = useGetPostById(id!)
   const {
     data: commentsData,

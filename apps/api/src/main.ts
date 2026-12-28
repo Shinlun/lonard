@@ -8,9 +8,8 @@ import * as express from 'express'
 import { Logger, LoggerErrorInterceptor } from 'nestjs-pino'
 import { AppModule } from './app.module'
 import { config } from './config/env.config'
-import { User } from './modules/auth/auth.entity'
 import { API_PREFIX, buildOpenApiDocument } from './openapi'
-import { InitialSeeder } from './seeders/initial.seeder'
+import { ensureInitialAdmin } from './seeders/ensure-initial-admin'
 import { scrubAnthropicKeys } from './sentry-scrub'
 import { SentryExceptionFilter } from './sentry.filter'
 
@@ -89,15 +88,7 @@ async function bootstrap() {
     )
   }
 
-  // Initial seeding
-  const orm = app.get(MikroORM)
-  const em = orm.em.fork()
-
-  const adminExist = await em.findOne(User, { email: 'admin@example.com' })
-
-  if (!adminExist) {
-    await new InitialSeeder().run(em)
-  }
+  await ensureInitialAdmin(app.get(MikroORM).em.fork())
 
   app.enableShutdownHooks()
   await app.listen(config.apiPort)
@@ -115,9 +106,12 @@ process.on('uncaughtException', (error) => {
 })
 
 bootstrap().catch(async (error) => {
+  // Rethrowing would end in the handler above, which keeps the process alive:
+  // the API would look started without answering, and nothing would restart it
+  console.error('The API could not start', error)
   Sentry.captureException(error)
   // The process may exit before Sentry's background transport flushes, so
-  // wait for delivery before bubbling the failure up.
+  // wait for delivery first.
   await Sentry.flush(2000)
-  throw error
+  process.exit(1)
 })

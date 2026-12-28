@@ -69,6 +69,11 @@
     "change-password-warning": "You're using a temporary password. Please change it as soon as possible.",
     "change-password-cta": "Change password"
   },
+  "session-load-error": {
+    "title": "Lonard cannot be reached",
+    "description": "Check your connection, then try again.",
+    "retry": "Try again"
+  },
   "breadcrumbs": {
     "timeline": "Timeline",
     "calendar": "Calendar",

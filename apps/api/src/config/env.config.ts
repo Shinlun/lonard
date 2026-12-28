@@ -29,6 +29,10 @@ export const configValidationSchema = z.object({
   BETTER_AUTH_SECRET: z.string(),
   TRUSTED_ORIGINS: z.string().transform(val => val.split(',')),
 
+  // First admin account, created at startup when there is no admin. No default: it would be public
+  INITIAL_ADMIN_EMAIL: z.string().optional().transform(val => val?.trim().toLowerCase() || undefined).pipe(z.email().optional()),
+  INITIAL_ADMIN_PASSWORD: z.string().optional().transform(val => val || undefined).pipe(z.string().min(12).optional()),
+
   // Clients
   CLIENTS_WEB_APP_URL: z.string(),
 
@@ -88,6 +92,10 @@ export const config = {
   betterAuth: {
     secret: configParsed.data.BETTER_AUTH_SECRET,
     trustedOrigins: configParsed.data.TRUSTED_ORIGINS,
+  },
+  initialAdmin: {
+    email: configParsed.data.INITIAL_ADMIN_EMAIL,
+    password: configParsed.data.INITIAL_ADMIN_PASSWORD,
   },
   database: {
     password: configParsed.data.DATABASE_PASSWORD,
