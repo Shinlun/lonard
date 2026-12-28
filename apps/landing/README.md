@@ -15,12 +15,11 @@ Open `http://localhost:5175/fr`. `/` is a 404 in development: nginx does the red
 
 ## Configure
 
-Both variables are required and written into the pages at build time: changing one needs a new build.
+This variable is required and written into the pages at build time: changing it needs a new build.
 
 | Variable | Meaning |
 | --- | --- |
 | `VITE_LANDING_URL` | Public address of the landing page (canonical, `hreflang` and Open Graph links, sitemap) |
-| `VITE_APP_URL` | Address of the Lonard app ("Se connecter" links) |
 
 ## Build
 
@@ -29,7 +28,6 @@ Both variables are required and written into the pages at build time: changing o
 ```bash
 docker build -t lonard/landing \
   --build-arg VITE_LANDING_URL=https://www.example.com \
-  --build-arg VITE_APP_URL=https://app.example.com \
   -f apps/landing/Dockerfile .
 
 docker run -p 8080:80 lonard/landing
@@ -38,7 +36,7 @@ docker run -p 8080:80 lonard/landing
 To check the redirects, the 404s and the pages of a running image, as CI does:
 
 ```bash
-apps/landing/scripts/check-server.sh http://localhost:8080 https://www.example.com https://app.example.com
+apps/landing/scripts/check-server.sh http://localhost:8080 https://www.example.com
 ```
 
 ## Screenshots

@@ -5,11 +5,12 @@ function withoutTrailingSlash(url: string) {
 }
 
 const landingUrl = withoutTrailingSlash(import.meta.env.VITE_LANDING_URL)
-const appUrl = withoutTrailingSlash(import.meta.env.VITE_APP_URL)
-
-export const loginUrl = `${appUrl}/login`
 
 export const repositoryUrl = 'https://github.com/Shinlun/lonard'
+
+export const installationGuideUrl = `${repositoryUrl}/blob/main/docs/self-hosting.md`
+
+export const contactUrl = 'mailto:contact@lonard.fr'
 
 /** Redirects to the page of the browser's language. */
 export const rootUrl = `${landingUrl}/`

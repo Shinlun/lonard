@@ -8,10 +8,9 @@ WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile --filter "@lonestone/landing..."
 
-# Written into the pages at build time. The build fails if one is missing.
+# Written into the pages at build time. The build fails if it is missing.
 ARG VITE_LANDING_URL
-ARG VITE_APP_URL
-RUN VITE_LANDING_URL="$VITE_LANDING_URL" VITE_APP_URL="$VITE_APP_URL" pnpm --filter @lonestone/landing build
+RUN VITE_LANDING_URL="$VITE_LANDING_URL" pnpm --filter @lonestone/landing build
 
 # Stage 2: serve them
 FROM nginx:alpine

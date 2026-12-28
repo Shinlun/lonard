@@ -1,7 +1,7 @@
 import type { Language } from '../lib/languages'
 import { cn } from '@lonestone/ui/lib/utils'
 import { languages } from '../lib/languages'
-import { loginUrl } from '../lib/urls'
+import { contactUrl } from '../lib/urls'
 import { texts } from '../locales'
 
 const languageNames: Record<Language, string> = {
@@ -55,7 +55,7 @@ export function Header({ language }: { language: Language }) {
           ))}
         </ul>
       </nav>
-      <a href={loginUrl} className="text-base leading-[44px] hover:text-primary sm:text-[19px]">{header.signIn}</a>
+      <a href={contactUrl} className="text-base leading-[44px] hover:text-primary sm:text-[19px]">{header.contact}</a>
     </header>
   )
 }

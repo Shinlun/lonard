@@ -6,7 +6,6 @@ export default defineConfig({
     include: ['{app,scripts}/**/*.test.{ts,tsx}'],
     env: {
       VITE_LANDING_URL: 'https://landing.example',
-      VITE_APP_URL: 'https://app.example/',
     },
   },
 })
