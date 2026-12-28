@@ -31,7 +31,7 @@ export function createMikroOrmOptions(options?: CreateMikroOrmOptions) {
     debug: false,
     extensions: [SeedManager, Migrator],
     seeder: {
-      path: './dist/seeders',
+      path: './dist/src/seeders',
       pathTs: './src/seeders',
       defaultSeeder: 'DatabaseSeeder',
       glob: '!(*.d).{js,ts}',
@@ -39,7 +39,7 @@ export function createMikroOrmOptions(options?: CreateMikroOrmOptions) {
       fileName: (className: string) => className,
     },
     migrations: {
-      path: './dist/modules/db/migrations',
+      path: './dist/src/modules/db/migrations',
       pathTs: './src/modules/db/migrations',
       // Fixed name: the default depends on the database name, which varies per environment
       snapshotName: '.snapshot-lonard-db-dev',
