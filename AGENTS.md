@@ -41,7 +41,7 @@ Key points:
 | Lint / fix | `pnpm lint` / `pnpm lint:fix` |
 | Typecheck | `pnpm typecheck` |
 | Build | `pnpm build` |
-| Tests | `pnpm test` (API Jest tests, landing Vitest tests) |
+| Tests | `pnpm test` (API Jest tests, landing and web Vitest tests) |
 | OpenAPI client | `pnpm generate` |
 | Create / check a migration | `NODE_ENV=test pnpm --filter=api db:migrate:create` / `db:migrate:check` |
 | Local DB reset + seed | `pnpm --filter=api db:fresh:seed` |

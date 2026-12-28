@@ -20,7 +20,7 @@ function getFormatString(locale: string, mode: 'long' | 'short' = 'long') {
   if (locale.startsWith('en'))
     return mode === 'long' ? 'MMMM d yyyy' : 'MMMM d'
   if (locale.startsWith('kr'))
-    return mode === 'long' ? 'yyyy MMMM d' : 'MMMM d'
+    return mode === 'long' ? 'yyyy년 MMMM d일' : 'MMMM d일'
   return mode === 'long' ? 'd MMMM yyyy' : 'd MMMM'
 }
 
@@ -29,7 +29,7 @@ function getFormatStringWithTime(locale: string, mode: 'long' | 'short' = 'short
   if (locale.startsWith('en'))
     return `${monthFormat} d yyyy hh:mm a`
   if (locale.startsWith('kr'))
-    return `yyyy ${monthFormat} d HH:mm`
+    return `yyyy년 ${monthFormat} d일 HH:mm`
   return `d ${monthFormat} yyyy HH:mm`
 }
 
