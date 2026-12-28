@@ -34,7 +34,8 @@ export function createMikroOrmOptions(options?: CreateMikroOrmOptions) {
       path: './dist/src/seeders',
       pathTs: './src/seeders',
       defaultSeeder: 'DatabaseSeeder',
-      glob: '!(*.d).{js,ts}',
+      // Every matching file is loaded: the tests would fail outside Jest
+      glob: '!(*.d|*.spec).{js,ts}',
       emit: 'ts',
       fileName: (className: string) => className,
     },
