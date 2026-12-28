@@ -36,6 +36,7 @@ Everything is invite-only and access-controlled: there is no public feed, no adv
   - [📚 Documentation](#-documentation)
   - [🚀 Deployment](#-deployment)
   - [🤖 Assistant (Claude)](#-assistant-claude)
+  - [📄 License](#-license)
 
 ## 🛠️ Tech Stack
 
@@ -343,3 +344,9 @@ Configure it in `apps/api/.env` (see `apps/api/.env.example`):
 - Consumption is counted per database. If several environments share the same credits, split the budget between them.
 - With `NODE_ENV=demo`, Claude is never called.
 - Each account can add its own Claude Console key (`sk-ant-api...`). With it, the account's and the common limits do not apply to that account and its usage is not counted in them. Changing `ASSISTANT_KEY_ENCRYPTION_SECRET` makes the stored keys unusable: those accounts use the common key until they add theirs again.
+
+## 📄 License
+
+Lonard is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you can read, install, change and share it for any noncommercial purpose, such as hosting your own family. Commercial use, including selling hosting, is not allowed.
+
+Parts of the code come from other projects, under their own licenses: see the [third-party notices](THIRD_PARTY_NOTICES.md).
