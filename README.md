@@ -306,6 +306,7 @@ CI runs on GitHub Actions (`.github/workflows/ci.yml`) for pushes and pull reque
 
 Additional documentation lives in the `docs/` folder and in each app's README. It is also consumed by the project's Cursor rules.
 
+- [Self-hosting guide](docs/self-hosting.md)
 - [Frontend Guidelines](docs/front-guidelines.md)
 - [Backend Guidelines / API Guidelines](docs/api-guidelines.md)
 - [API README](apps/api/README.md)
@@ -314,11 +315,11 @@ Additional documentation lives in the `docs/` folder and in each app's README. I
 
 ## 🚀 Deployment
 
-Lonard is designed to be self-hosted. The main options are:
+Lonard is designed to be self-hosted. **To install it on your own server, follow the [self-hosting guide](docs/self-hosting.md).** The main options are:
 
 - Use a PaaS (e.g. Render, Dokploy) that builds and hosts the API and web app images.
 - Build the Docker images yourself, push them to a registry, and deploy them wherever you like.
-- Use Docker Compose for a simple single-host setup (extend the provided `docker-compose.yml` with the app services).
+- Use Docker Compose for a simple single-host setup, with the files of [`self-hosting`](self-hosting): this is what the guide describes.
 
 Whichever you choose, you will need a managed or self-hosted PostgreSQL database and an S3-compatible object store for media. Refer to the [API README](apps/api/README.md) and [Web SPA README](apps/web-spa/README.md) for image build and configuration details.
 
