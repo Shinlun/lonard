@@ -6,7 +6,7 @@
   "packageManager": "pnpm@10.5.0",
   "description": "Monorepo for Lonestone project",
   "author": "",
-  "license": "ISC",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "keywords": [],
   "engines": {
     "node": "22.14.0",
