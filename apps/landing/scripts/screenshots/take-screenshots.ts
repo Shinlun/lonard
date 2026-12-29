@@ -58,7 +58,11 @@ const scales: Record<Screen, Record<ScreenshotSize, number>> = {
  * On a phone, the text is larger than there when possible, and the window is taller.
  */
 function getFullScale(screen: Screen, size: ScreenshotSize) {
-  return size === 'desktop' ? 25 / 16 : Math.max(scales[screen].phone, 1.5)
+  if (size === 'desktop') {
+    return 25 / 16
+  }
+  // The app limits how far the tree zooms out: it does not fit in a narrower window
+  return screen === 'genealogy' ? scales.genealogy.phone : Math.max(scales[screen].phone, 1.5)
 }
 
 function getFrame(screen: Screen, language: Language, size: ScreenshotSize, version: ScreenshotVersion): Frame {
