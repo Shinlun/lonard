@@ -2,18 +2,20 @@ import type { Language } from '../lib/languages'
 import type { Screen } from '../lib/screenshots'
 import { cn } from '@lonestone/ui/lib/utils'
 import { texts } from '../locales'
-import { Screenshot } from './screenshot'
+import { PhoneOverlay, Screenshot } from './screenshot'
 import { SectionText } from './section-text'
 
 interface FeatureSectionProps {
-  screen: Exclude<Screen, 'home' | 'assistant'>
+  screen: Exclude<Screen, 'home' | 'post' | 'assistant'>
   language: Language
   /** On a wide screen only: the text always comes first on a phone */
   isScreenshotFirst?: boolean
+  /** Phone screenshot over a corner of the main one, from the `sm` breakpoint */
+  phoneOverlay?: { screen: Screen, description: string }
 }
 
-export function FeatureSection({ screen, language, isScreenshotFirst = false }: FeatureSectionProps) {
-  const { image, ...text } = texts[language].features[screen]
+export function FeatureSection({ screen, language, isScreenshotFirst = false, phoneOverlay }: FeatureSectionProps) {
+  const { image, title, description, points } = texts[language].features[screen]
 
   return (
     <section
@@ -22,9 +24,10 @@ export function FeatureSection({ screen, language, isScreenshotFirst = false }: 
         isScreenshotFirst ? 'lg:grid-cols-[29fr_25fr]' : 'lg:grid-cols-[25fr_29fr]',
       )}
     >
-      <SectionText {...text} />
-      <div className={cn(isScreenshotFirst && 'lg:order-first')}>
+      <SectionText title={title} description={description} points={points} />
+      <div className={cn('relative', isScreenshotFirst && 'lg:order-first')}>
         <Screenshot screen={screen} language={language} description={image} />
+        {phoneOverlay && <PhoneOverlay {...phoneOverlay} language={language} />}
       </div>
     </section>
   )

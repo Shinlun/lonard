@@ -23,7 +23,7 @@ export const en: Texts = {
     image: 'Lonard home page, with upcoming birthdays, members and news',
   },
   features: {
-    post: {
+    timeline: {
       title: 'Timeline',
       description: 'Where the family shares its news.',
       points: [
@@ -31,7 +31,8 @@ export const en: Texts = {
         'Comments, reactions and mentions',
         'Advanced search to find a memory again',
       ],
-      image: 'Post with photos, reactions and comments from the family',
+      image: 'Timeline, with several posts from the family',
+      phoneImage: 'Post on a phone, with photos, reactions and comments from the family',
     },
     calendar: {
       title: 'Calendar',
@@ -93,6 +94,7 @@ export const en: Texts = {
         'On a computer or a phone',
       ],
       image: 'Settings, with the theme color, the language and the emails',
+      phoneImage: 'The same settings on a phone',
     },
   },
   privacy: {

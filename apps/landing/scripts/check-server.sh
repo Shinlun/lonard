@@ -64,7 +64,8 @@ for language in fr en ko; do
     "$(grep -oiE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
 
   images=$(grep -oE "/screenshots/[a-z-]+\.webp" <<< "$page" | sort -u || true)
-  check "/$language screenshots" 16 "$(grep -c . <<< "$images" || true)"
+  # Two sizes of the eight main screens, and the phone size of `post`
+  check "/$language screenshots" 17 "$(grep -c . <<< "$images" || true)"
   for image in $images; do
     check "$image" 200 "$(status "$image")"
   done

@@ -33,3 +33,22 @@ export function Screenshot({ screen, language, description, isPriority = false, 
     </picture>
   )
 }
+
+/**
+ * Phone screenshot over the bottom right corner of the main one. It goes past its edges, to leave
+ * the menu of the settings visible. Below `sm` it is hidden, and `loading="lazy"` avoids its download.
+ */
+export function PhoneOverlay({ screen, language, description }: Pick<ScreenshotProps, 'screen' | 'language' | 'description'>) {
+  const { src, width, height } = getScreenshot(screen, language, 'phone')
+
+  return (
+    <img
+      loading="lazy"
+      src={src}
+      width={width}
+      height={height}
+      alt={description}
+      className="absolute -right-3 bottom-[-8%] hidden h-auto w-[26%] rounded-[14px] border border-[#393b37] shadow-[0_12px_40px_rgb(0_0_0/0.6)] sm:block"
+    />
+  )
+}

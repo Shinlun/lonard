@@ -22,7 +22,7 @@ export const fr = {
     image: 'Page d\'accueil de Lonard, avec les prochains anniversaires, les membres et les actualités',
   },
   features: {
-    post: {
+    timeline: {
       title: 'Actualités',
       description: 'Le fil où la famille se donne des nouvelles.',
       points: [
@@ -30,7 +30,8 @@ export const fr = {
         'Commentaires, réactions et mentions',
         'Recherche avancée pour retrouver un souvenir',
       ],
-      image: 'Publication avec des photos, des réactions et des commentaires de la famille',
+      image: 'Fil d\'actualités, avec plusieurs publications de la famille',
+      phoneImage: 'Publication sur un téléphone, avec des photos, des réactions et des commentaires de la famille',
     },
     calendar: {
       title: 'Calendrier',
@@ -92,6 +93,7 @@ export const fr = {
         'Sur ordinateur comme sur téléphone',
       ],
       image: 'Paramètres, avec la couleur du thème, la langue et les e-mails',
+      phoneImage: 'Les mêmes paramètres sur un téléphone',
     },
   },
   privacy: {
