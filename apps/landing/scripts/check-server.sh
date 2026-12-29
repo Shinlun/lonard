@@ -46,9 +46,9 @@ declare -A titles=(
   [ko]='우리 가족만의 비공개 소셜 네트워크</h1>'
 )
 declare -A footers=(
-  [fr]='Envie d&#x27;un Lonard pour votre famille ?'
-  [en]='Want a Lonard for your family?'
-  [ko]='우리 가족도 Lonard를 써 볼까요?'
+  [fr]='Prêt à réunir votre famille sur Lonard ?'
+  [en]='Ready to bring your family together on Lonard?'
+  [ko]='Lonard에서 온 가족이 함께할 준비가 되셨나요?'
 )
 for language in fr en ko; do
   page=$(curl -s "$server/$language")

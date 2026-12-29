@@ -13,6 +13,17 @@
 }
 
 @layer base {
+  /* The header stays at the top: a link to a section stops below it.
+     Not `--header-height`: @lonestone/ui already defines it. */
+  html {
+    --landing-header-height: 68px;
+    scroll-padding-top: calc(var(--landing-header-height) + 24px);
+
+    @variant sm {
+      --landing-header-height: 88px;
+    }
+  }
+
   body {
     @apply text-[19px] leading-normal;
   }

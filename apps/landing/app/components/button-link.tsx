@@ -3,9 +3,11 @@ import { cn } from '@lonestone/ui/lib/utils'
 
 interface ButtonLinkProps extends React.ComponentProps<'a'> {
   variant?: 'default' | 'outline'
+  /** Opens the link in a new tab, and says so to screen readers with this text */
+  newTabText?: string
 }
 
-export function ButtonLink({ variant = 'default', className, ...props }: ButtonLinkProps) {
+export function ButtonLink({ variant = 'default', className, newTabText, children, ...props }: ButtonLinkProps) {
   return (
     <Button
       asChild
@@ -18,7 +20,10 @@ export function ButtonLink({ variant = 'default', className, ...props }: ButtonL
         className,
       )}
     >
-      <a {...props} />
+      <a target={newTabText ? '_blank' : undefined} {...props}>
+        {children}
+        {newTabText && <span className="sr-only">{` ${newTabText}`}</span>}
+      </a>
     </Button>
   )
 }

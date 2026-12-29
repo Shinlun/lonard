@@ -5,10 +5,11 @@ import { ButtonLink } from './button-link'
 import { SectionPoints, SectionTitle } from './section-text'
 
 export function InstallationSection({ language }: { language: Language }) {
-  const { title, description, selfHosted, hosted } = texts[language].installation
+  const { installation, links } = texts[language]
+  const { title, description, selfHosted, hosted } = installation
   const choices = [
-    { ...selfHosted, href: installationGuideUrl },
-    { ...hosted, href: contactUrl },
+    { ...selfHosted, href: installationGuideUrl, newTabText: links.newTab },
+    { ...hosted, href: contactUrl, newTabText: undefined },
   ]
 
   return (
@@ -26,7 +27,9 @@ export function InstallationSection({ language }: { language: Language }) {
             </div>
             <p>{choice.description}</p>
             <SectionPoints points={choice.points} className="mb-3 text-muted-foreground" />
-            <ButtonLink href={choice.href} className="mt-auto whitespace-normal text-center">{choice.link}</ButtonLink>
+            <ButtonLink href={choice.href} newTabText={choice.newTabText} className="mt-auto whitespace-normal text-center">
+              {choice.link}
+            </ButtonLink>
           </div>
         ))}
       </div>

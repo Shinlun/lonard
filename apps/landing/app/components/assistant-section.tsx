@@ -7,7 +7,7 @@ export function AssistantSection({ language }: { language: Language }) {
   const { title, description, points, note, image } = texts[language].features.assistant
 
   return (
-    <section id="assistant" className="bg-primary text-primary-foreground">
+    <section className="bg-primary text-primary-foreground">
       <div className="page-width grid items-center gap-x-[88px] gap-y-12 py-[clamp(64px,8vw,112px)] lg:grid-cols-[1fr_480px]">
         <div className="flex flex-col gap-5">
           <SectionTitle className="text-[clamp(40px,5.6vw,80px)] leading-none tracking-[-0.035em]">{title}</SectionTitle>

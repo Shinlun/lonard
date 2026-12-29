@@ -84,5 +84,6 @@ pnpm --filter=@lonestone/landing screenshots
 ## Texts and languages
 
 - Texts are in `app/locales/<language>.ts`. `fr.ts` is the reference: a missing or extra key in another file fails the typecheck.
+- "Lonard" is the name of the product: never "un Lonard" or "a Lonard". Use the names of the app (`apps/web-spa/app/locales`).
 - Korean is `ko` here, although the app uses `kr`.
 - To add a language, update `app/lib/languages.ts`, `app/locales` and `nginx.conf`. The typecheck points to the other places.
