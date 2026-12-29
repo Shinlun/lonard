@@ -1,8 +1,7 @@
 import type { Buffer } from 'node:buffer'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { languages } from './languages'
-import { getScreenshot, screens, screenshotSizes } from './screenshots'
+import { screenshots } from './screenshots'
 
 /** Reads the dimensions in the header of a WebP file, for its three formats. */
 function getWebpDimensions(file: Buffer) {
@@ -20,14 +19,16 @@ function getWebpDimensions(file: Buffer) {
   }
 }
 
-const screenshots = screens.flatMap(screen =>
-  languages.flatMap(language => screenshotSizes.map(size => getScreenshot(screen, language, size))),
-)
-
 describe('screenshots', () => {
   it.each(screenshots)('$src exists, in $width × $height', ({ src, width, height }) => {
     const file = readFileSync(new URL(`../../public${src}`, import.meta.url))
 
     expect(getWebpDimensions(file)).toEqual({ width, height })
+  })
+
+  it('has no other file', () => {
+    const files = readdirSync(new URL('../../public/screenshots', import.meta.url))
+
+    expect(files.map(file => `/screenshots/${file}`).sort()).toEqual(screenshots.map(({ src }) => src).sort())
   })
 })

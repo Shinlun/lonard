@@ -7,6 +7,11 @@ export const fr = {
   links: {
     newTab: '(s\'ouvre dans un nouvel onglet)',
   },
+  screenshots: {
+    enlarge: 'Agrandir l\'image',
+    enlarged: 'Image agrandie',
+    close: 'Fermer',
+  },
   header: {
     home: 'Lonard, accueil',
     languages: 'Langue',
