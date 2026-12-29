@@ -18,7 +18,7 @@ const featuresClassName = 'page-width flex flex-col gap-[clamp(80px,9vw,128px)] 
 
 export default function LandingPage() {
   const language = getLanguageFromPath(useLocation().pathname)
-  const { hero, privacy } = texts[language]
+  const { hero, features, privacy } = texts[language]
 
   return (
     <>
@@ -38,7 +38,11 @@ export default function LandingPage() {
         </div>
 
         <div id="features" className={featuresClassName}>
-          <FeatureSection screen="post" language={language} />
+          <FeatureSection
+            screen="timeline"
+            language={language}
+            phoneOverlay={{ screen: 'post', description: features.timeline.phoneImage }}
+          />
           <FeatureSection screen="calendar" language={language} isScreenshotFirst />
           <FeatureSection screen="member" language={language} />
           <FeatureSection screen="genealogy" language={language} isScreenshotFirst />
@@ -48,7 +52,12 @@ export default function LandingPage() {
 
         <div className={featuresClassName}>
           <FeatureSection screen="notifications" language={language} />
-          <FeatureSection screen="settings" language={language} isScreenshotFirst />
+          <FeatureSection
+            screen="settings"
+            language={language}
+            isScreenshotFirst
+            phoneOverlay={{ screen: 'settings', description: features.settings.phoneImage }}
+          />
         </div>
 
         <div className="border-t border-[#393b37]">

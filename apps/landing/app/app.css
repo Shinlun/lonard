@@ -13,6 +13,23 @@
 }
 
 @layer base {
+  /* The header stays at the top: a link to a section stops below it.
+     Not `--header-height`: @lonestone/ui already defines it. */
+  html {
+    --landing-header-height: 68px;
+    scroll-padding-top: calc(var(--landing-header-height) + 24px);
+    /* The page does not move when a dialog hides its scrollbar */
+    scrollbar-gutter: stable;
+
+    @variant sm {
+      --landing-header-height: 88px;
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     @apply text-[19px] leading-normal;
   }

@@ -46,9 +46,9 @@ declare -A titles=(
   [ko]='우리 가족만의 비공개 소셜 네트워크</h1>'
 )
 declare -A footers=(
-  [fr]='Envie d&#x27;un Lonard pour votre famille ?'
-  [en]='Want a Lonard for your family?'
-  [ko]='우리 가족도 Lonard를 써 볼까요?'
+  [fr]='Prêt à réunir votre famille sur Lonard ?'
+  [en]='Ready to bring your family together on Lonard?'
+  [ko]='Lonard에서 온 가족이 함께할 준비가 되셨나요?'
 )
 for language in fr en ko; do
   page=$(curl -s "$server/$language")
@@ -64,9 +64,13 @@ for language in fr en ko; do
     "$(grep -oiE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
 
   images=$(grep -oE "/screenshots/[a-z-]+\.webp" <<< "$page" | sort -u || true)
-  check "/$language screenshots" 16 "$(grep -c . <<< "$images" || true)"
+  # Two sizes of the eight main screens, and the phone size of `post`
+  check "/$language screenshots" 17 "$(grep -c . <<< "$images" || true)"
   for image in $images; do
     check "$image" 200 "$(status "$image")"
+    # Opened in the dialog, so not in the page
+    full="${image%.webp}-full.webp"
+    check "$full" 200 "$(status "$full")"
   done
 done
 
