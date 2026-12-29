@@ -16,6 +16,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="icon" href="/favicon.ico" />
         <Meta />
         <Links />
+        <script defer src="https://analytics.nomelie.fr/assets.js" data-website-id="354b91d5-b84a-49d5-8633-642c1e2cda88" />
       </head>
       <body>
         {children}

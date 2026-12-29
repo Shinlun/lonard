@@ -60,7 +60,8 @@ for language in fr en ko; do
   contains "/$language preview image" "<meta property=\"og:image\" content=\"$landing_url/screenshots/home-$language-desktop.webp\"" "$page"
   contains "/$language installation guide" 'href="https://github.com/Shinlun/lonard/blob/main/docs/self-hosting.md"' "$page"
   contains "/$language contact" 'href="mailto:contact@lonard.fr"' "$page"
-  check "/$language external resources" '' \
+  # Only the analytics script, once
+  check "/$language external resources" 'src="https://analytics.nomelie.fr/assets.js"' \
     "$(grep -oiE '(src|srcset)="(https?:)?//[^"]*"|<link rel="(stylesheet|preload|modulepreload|preconnect)" href="(https?:)?//[^"]*"' <<< "$page" || true)"
 
   images=$(grep -oE "/screenshots/[a-z-]+\.webp" <<< "$page" | sort -u || true)
