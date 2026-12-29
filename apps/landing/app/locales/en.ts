@@ -8,6 +8,11 @@ export const en: Texts = {
   links: {
     newTab: '(opens in a new tab)',
   },
+  screenshots: {
+    enlarge: 'Enlarge the image',
+    enlarged: 'Enlarged image',
+    close: 'Close',
+  },
   header: {
     home: 'Lonard, home',
     languages: 'Language',

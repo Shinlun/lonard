@@ -68,6 +68,9 @@ for language in fr en ko; do
   check "/$language screenshots" 17 "$(grep -c . <<< "$images" || true)"
   for image in $images; do
     check "$image" 200 "$(status "$image")"
+    # Opened in the dialog, so not in the page
+    full="${image%.webp}-full.webp"
+    check "$full" 200 "$(status "$full")"
   done
 done
 

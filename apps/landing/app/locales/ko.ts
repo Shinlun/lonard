@@ -8,6 +8,11 @@ export const ko: Texts = {
   links: {
     newTab: '(새 탭에서 열림)',
   },
+  screenshots: {
+    enlarge: '이미지 크게 보기',
+    enlarged: '확대한 이미지',
+    close: '닫기',
+  },
   header: {
     home: 'Lonard 홈',
     languages: '언어',

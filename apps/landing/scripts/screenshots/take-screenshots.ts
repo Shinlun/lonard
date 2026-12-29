@@ -5,7 +5,7 @@ import type { Buffer } from 'node:buffer'
  */
 import type { Browser, BrowserContext, Page, Request } from 'playwright'
 import type { Language } from '../../app/lib/languages.ts'
-import type { Screen, ScreenshotSize } from '../../app/lib/screenshots.ts'
+import type { Screen, ScreenshotSize, ScreenshotVersion } from '../../app/lib/screenshots.ts'
 import type { DemoMember } from './demo-api.ts'
 import type { Settings } from './settings.ts'
 import { writeFile } from 'node:fs/promises'
@@ -13,7 +13,7 @@ import process from 'node:process'
 import { chromium } from 'playwright'
 import sharp from 'sharp'
 import { languages } from '../../app/lib/languages.ts'
-import { getScreenshot, screens, screenshotSizes } from '../../app/lib/screenshots.ts'
+import { getScreenshot, getScreenshotVersions, screenshots, screenshotSizes } from '../../app/lib/screenshots.ts'
 import { createNotifications, DemoApi } from './demo-api.ts'
 import { readSettings, redact } from './settings.ts'
 import { scriptTexts } from './texts.ts'
@@ -53,12 +53,20 @@ const scales: Record<Screen, Record<ScreenshotSize, number>> = {
   settings: { desktop: 2, phone: 1.5 },
 }
 
-function getFrame(screen: Screen, language: Language, size: ScreenshotSize): Frame {
-  const file = getScreenshot(screen, language, size)
-  const scale = scales[screen][size]
+/**
+ * Same for the full versions. On a computer, the window shows at least what is in the image of the page.
+ * On a phone, the text is larger than there when possible, and the window is taller.
+ */
+function getFullScale(screen: Screen, size: ScreenshotSize) {
+  return size === 'desktop' ? 25 / 16 : Math.max(scales[screen].phone, 1.5)
+}
+
+function getFrame(screen: Screen, language: Language, size: ScreenshotSize, version: ScreenshotVersion): Frame {
+  const file = getScreenshot(screen, language, size, version)
+  const scale = version === 'full' ? getFullScale(screen, size) : scales[screen][size]
   const image = { width: Math.round(file.width / scale), height: Math.round(file.height / scale) }
   // The assistant covers the window when it is narrow
-  if (size === 'phone' || screen === 'home' || screen === 'assistant') {
+  if (version === 'full' || size === 'phone' || screen === 'home' || screen === 'assistant') {
     return { viewport: image, origin: { x: 0, y: 0 }, scale }
   }
   // Without the menu, and without the header unless something opens from it
@@ -135,11 +143,12 @@ class Photographer {
     this.language = language
   }
 
-  /** Opens a page of the app in both sizes, prepares it and keeps its image. */
+  /** Opens a page of the app in both sizes, for each version, prepares it and keeps its image. */
   async take(screen: Screen, path: string, prepare?: (page: Page, size: ScreenshotSize) => Promise<void>) {
-    for (const size of screenshotSizes) {
-      const { src, width, height } = getScreenshot(screen, this.language, size)
-      const { viewport, origin, scale } = getFrame(screen, this.language, size)
+    const shots = screenshotSizes.flatMap(size => getScreenshotVersions(screen, size).map(version => ({ size, version })))
+    for (const { size, version } of shots) {
+      const { src, width, height } = getScreenshot(screen, this.language, size, version)
+      const { viewport, origin, scale } = getFrame(screen, this.language, size, version)
       const context = await this.context.browser()!.newContext({
         ...contextOptions(this.language),
         storageState: await this.context.storageState(),
@@ -393,9 +402,8 @@ async function takeScreenshots(settings: Settings, addSecret: (secret: string) =
     }
 
     // Written together at the end: a failure never leaves a mix of old and new images
-    const expected = screens.length * languages.length * screenshotSizes.length
-    if (images.size !== expected) {
-      throw new Error(`${images.size} images instead of ${expected}`)
+    if (images.size !== screenshots.length) {
+      throw new Error(`${images.size} images instead of ${screenshots.length}`)
     }
     for (const [src, image] of images) {
       await writeFile(new URL(`../../public${src}`, import.meta.url), image)

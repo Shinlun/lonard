@@ -18,10 +18,16 @@
   html {
     --landing-header-height: 68px;
     scroll-padding-top: calc(var(--landing-header-height) + 24px);
+    /* The page does not move when a dialog hides its scrollbar */
+    scrollbar-gutter: stable;
 
     @variant sm {
       --landing-header-height: 88px;
     }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
