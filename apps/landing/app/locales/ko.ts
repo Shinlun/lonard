@@ -23,7 +23,7 @@ export const ko: Texts = {
     image: '다가오는 생일, 멤버, 소식이 보이는 Lonard 홈 화면',
   },
   features: {
-    post: {
+    timeline: {
       title: '타임라인',
       description: '가족이 서로 소식을 전하는 공간입니다.',
       points: [
@@ -31,7 +31,8 @@ export const ko: Texts = {
         '댓글, 반응, 멘션',
         '추억을 다시 찾아 주는 고급 검색',
       ],
-      image: '사진과 가족들의 반응, 댓글이 달린 게시물',
+      image: '가족들의 여러 게시물이 보이는 타임라인',
+      phoneImage: '휴대폰에서 본 게시물, 사진과 가족들의 반응, 댓글',
     },
     calendar: {
       title: '캘린더',
@@ -93,6 +94,7 @@ export const ko: Texts = {
         '컴퓨터에서도 휴대폰에서도',
       ],
       image: '테마 색상, 언어, 이메일을 설정하는 화면',
+      phoneImage: '휴대폰에서 본 같은 설정 화면',
     },
   },
   privacy: {

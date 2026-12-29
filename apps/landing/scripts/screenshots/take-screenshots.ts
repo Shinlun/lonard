@@ -43,6 +43,7 @@ interface Frame {
 const scales: Record<Screen, Record<ScreenshotSize, number>> = {
   // Wide enough for the three columns
   home: { desktop: 40 / 21, phone: 2 },
+  timeline: { desktop: 1.25, phone: 1.25 },
   post: { desktop: 1.25, phone: 1.25 },
   calendar: { desktop: 1.25, phone: 1.5 },
   member: { desktop: 1.25, phone: 1.25 },
@@ -331,6 +332,13 @@ async function takeLanguage(browser: Browser, apiUrl: string, settings: Settings
   const photographer = new Photographer(context, appUrl, language)
 
   await photographer.take('home', '/')
+
+  await photographer.take('timeline', '/posts', async (page, size) => {
+    if (size === 'phone') {
+      // The photos of the first post fill the screen: start at the second one, by its "view" button
+      await scrollTo(page, 'main .lucide-eye >> nth=1', 0.13)
+    }
+  })
 
   const posts = await api.getPosts()
   const post = posts

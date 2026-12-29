@@ -1,6 +1,6 @@
 import type { Language } from './languages'
 
-export const screens = ['home', 'post', 'calendar', 'member', 'genealogy', 'assistant', 'notifications', 'settings'] as const
+export const screens = ['home', 'timeline', 'post', 'calendar', 'member', 'genealogy', 'assistant', 'notifications', 'settings'] as const
 
 export type Screen = typeof screens[number]
 
